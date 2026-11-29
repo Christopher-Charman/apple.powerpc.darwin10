@@ -1,0 +1,11 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/ld64-95.2.12",
+  "source_tree_sha": "6eddbd84730dc25fb0e273d21dc60b484cb2a6a1",
+  "upstream_tag": "ld64-95.2.12",
+  "upstream_commit": "17c3bf31a959c0abd9658ab7657e51c54c4daa84",
+  "patch": "patches/ld64-95.2.12-ppc-ppc64-release.patch",
+  "supersedes_patch": "patches/ld64-95.2.12-ppc-release.patch",
+  "rationale": "Expand the conservative PPC32 Release restoration to PPC32+PPC64 and admit ppc64 in VALID_ARCHS. ld64-95.2.12 already contains explicit PPC64 architecture parsing, readers, writers, relocations, Mach-O headers, branch islands, stubs, and output selection.",
+  "reviewer": "pending independent source review"
+}
