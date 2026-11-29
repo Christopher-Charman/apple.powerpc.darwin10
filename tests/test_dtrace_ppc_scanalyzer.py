@@ -78,7 +78,7 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
 
     def test_all_donor_files_match_pinned_apple_blobs(self):
         donor_files = self.manifest["donor_files"]
-        self.assertEqual(len(donor_files), 14)
+        self.assertEqual(len(donor_files), 15)
         for relative, expected in donor_files.items():
             path = WORKING / relative
             self.assertTrue(path.is_file(), relative)
@@ -109,6 +109,21 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
             self.project,
         )
 
+        sources = re.search(
+            r"^\\t\\t6EBC97EB099BFB9E0001019C\\b.*?^\\t\\t};$",
+            self.project,
+            re.M | re.S,
+        )
+        shell = re.search(
+            r"^\\t\\tD2EFEB7D0A6E9E200021B5E2\\b.*?^\\t\\t};$",
+            self.project,
+            re.M | re.S,
+        )
+        self.assertIsNotNone(sources)
+        self.assertIsNotNone(shell)
+        self.assertIn("18D79D9E0B2E60FC005BEE83 /* dt_isadep_ppc.c in Sources */", sources.group(0))
+        self.assertNotIn("18D79D9E0B2E60FC005BEE83", shell.group(0))
+
     def test_leopard_scanalyzer_pbx_objects_are_defined_once(self):
         object_ids = (
             "18D79D590B2E5916005BEE83",  # target
@@ -122,10 +137,39 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
             "18D79D570B2E5916005BEE83",  # sources phase
             "18D79D580B2E5916005BEE83",  # frameworks phase
             "18D79D5E0B2E5935005BEE83",  # config list
+            "D2D272CB0A6C637D0097D37F",  # regs_ppc.d file ref
+            "D2D272D30A6C63EC0097D37F",  # regs_ppc.d copy build ref
         )
         for oid in object_ids:
             definitions = re.findall(r"^\t\t" + oid + r"\b", self.project, re.M)
             self.assertEqual(len(definitions), 1, oid)
+
+
+    def test_ppc_register_library_is_installed_with_libdtrace(self):
+        copy_phase = re.search(
+            r"^\\t\\t1892F88C0A111CD9004957F8\\b.*?^\\t\\t};$",
+            self.project,
+            re.M | re.S,
+        )
+        scripts_group = re.search(
+            r"^\\t\\t6EBC9886099D41360001019C\\b.*?^\\t\\t};$",
+            self.project,
+            re.M | re.S,
+        )
+        self.assertIsNotNone(copy_phase)
+        self.assertIsNotNone(scripts_group)
+        self.assertIn(
+            "D2D272D30A6C63EC0097D37F /* regs_ppc.d in CopyFiles */",
+            copy_phase.group(0),
+        )
+        self.assertIn(
+            "D2D272CB0A6C637D0097D37F /* regs_ppc.d */",
+            scripts_group.group(0),
+        )
+        self.assertIn(
+            'mv $DSTROOT/usr/lib/dtrace/regs.d $DSTROOT/usr/lib/dtrace/regs_x86_64.d',
+            self.project,
+        )
 
     def test_scanalyzer_target_preserves_apple_ppc_scope(self):
         self.assertIn('18D79D590B2E5916005BEE83 /* libscanalyzer.a */', self.project)
