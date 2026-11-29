@@ -17,6 +17,7 @@ The inconsistency remained visible in the Snow Leopard project itself: the `libd
 The restoration copies the following files byte-for-byte from Apple's `dtrace-48.1` tag:
 
 - `libdtrace/dt_isadep_ppc.c`
+- `scripts/regs_ppc.d`
 - `Scanalyzer/core.c`, `core.h`
 - `Scanalyzer/decode.c`, `decode.h`
 - `Scanalyzer/execute.c`
@@ -28,6 +29,8 @@ The restoration copies the following files byte-for-byte from Apple's `dtrace-48
 
 Every working-tree donor blob is pinned in `patches/dtrace-78-ppc-scanalyzer.json` and is byte-identical to the official Apple donor blob.
 
+Leopard also installed `scripts/regs_ppc.d` into `/usr/lib/dtrace` alongside the generic `regs.d`; the common deployment shell phase then renamed `regs.d` to `regs_x86_64.d`. Snow Leopard retained that x86 rename phase but removed the PowerPC register library. The restoration therefore reinstates Apple's `regs_ppc.d` file and its original PBX file/build references in the scripts group and `/usr/lib/dtrace` CopyFiles phase.
+
 The donor implementation is explicitly guarded for `__ppc__ || __ppc64__` and supplies the missing `dt_pid_create_entry_probe`, return-probe, offset-probe and glob-offset-probe ISA logic. It uses Scanalyzer to identify safe PowerPC instructions and reservation regions.
 
 ## Xcode restoration
@@ -37,7 +40,8 @@ The Snow Leopard Xcode project receives the exact non-colliding Leopard PBX obje
 - the Scanalyzer source/header file references;
 - `libscanalyzer.a` product, group, headers/sources/framework phases and native target;
 - the Debug/Release target configurations;
-- `dt_isadep_ppc.c` file/build references;
+- `dt_isadep_ppc.c` file/build references and its membership in the actual libdtrace Sources phase;
+- `regs_ppc.d` file/build references and its `/usr/lib/dtrace` CopyFiles membership;
 - the `libscanalyzer.a` target proxy and libdtrace target dependency.
 
 Those objects retain Apple's Leopard target settings: `ARCHS = ppc` and `VALID_ARCHS = "ppc64 ppc7400 ppc970 ppc"`. The actual Scanalyzer target remains PPC32 as Apple configured it; the wider valid-architecture list is not treated as proof that Snow Leopard libdtrace is ready for a PPC64 build.
