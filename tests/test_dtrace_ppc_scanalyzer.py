@@ -110,12 +110,12 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
         )
 
         sources = re.search(
-            r"^\\t\\t6EBC97EB099BFB9E0001019C\\b.*?^\\t\\t};$",
+            r"^\t\t6EBC97EB099BFB9E0001019C\b.*?^\t\t};$",
             self.project,
             re.M | re.S,
         )
         shell = re.search(
-            r"^\\t\\tD2EFEB7D0A6E9E200021B5E2\\b.*?^\\t\\t};$",
+            r"^\t\tD2EFEB7D0A6E9E200021B5E2\b.*?^\t\t};$",
             self.project,
             re.M | re.S,
         )
@@ -147,12 +147,12 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
 
     def test_ppc_register_library_is_installed_with_libdtrace(self):
         copy_phase = re.search(
-            r"^\\t\\t1892F88C0A111CD9004957F8\\b.*?^\\t\\t};$",
+            r"^\t\t1892F88C0A111CD9004957F8\b.*?^\t\t};$",
             self.project,
             re.M | re.S,
         )
         scripts_group = re.search(
-            r"^\\t\\t6EBC9886099D41360001019C\\b.*?^\\t\\t};$",
+            r"^\t\t6EBC9886099D41360001019C\b.*?^\t\t};$",
             self.project,
             re.M | re.S,
         )
@@ -175,7 +175,7 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
         self.assertIn('18D79D590B2E5916005BEE83 /* libscanalyzer.a */', self.project)
         for config_id in ("18D79D5F0B2E5935005BEE83", "18D79D600B2E5935005BEE83"):
             match = re.search(
-                r"^\\t\\t" + config_id + r"\\b.*?^\\t\\t};$",
+                r"^\t\t" + config_id + r"\b.*?^\t\t};$",
                 self.project,
                 re.M | re.S,
             )
