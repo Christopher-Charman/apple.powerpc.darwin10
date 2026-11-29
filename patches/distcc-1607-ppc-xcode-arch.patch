@@ -1,0 +1,47 @@
+--- a/src/powerpc/distcc-1607/distcc.xcodeproj/project.pbxproj
++++ b/src/powerpc/distcc-1607/distcc.xcodeproj/project.pbxproj
+@@ -658,7 +658,7 @@
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = 50367E020EDB29BD0049A223 /* DevToolsGlobalBuildAndIntegration.xcconfig */;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				CURRENT_PROJECT_VERSION = 1607;
+ 				GCC_PREPROCESSOR_DEFINITIONS_NOT_USED_IN_PRECOMPS = "_FORTIFY_SOURCE=2";
+@@ -670,7 +670,7 @@
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = 50367E030EDB29BD0049A223 /* DevToolsGlobalDebug.xcconfig */;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				CURRENT_PROJECT_VERSION = 1607;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -682,7 +682,7 @@
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = 50367E040EDB29BD0049A223 /* DevToolsGlobalRelease.xcconfig */;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				CURRENT_PROJECT_VERSION = 1607;
+ 				VERSIONING_SYSTEM = "apple-generic";
+@@ -692,7 +692,7 @@
+ 		B3BA8F30087CA105009521B6 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+ 				GCC_OPTIMIZATION_LEVEL = 0;
+@@ -733,7 +733,7 @@
+ 		B3CC5D02087DFBC700EB91A2 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
++				ARCHS = ppc;
+ 				GCC_TREAT_WARNINGS_AS_ERRORS = "$(DT_TREAT_WARNINGS_AS_ERRORS)";
+ 				ONLY_ACTIVE_ARCH = YES;
+ 			};
