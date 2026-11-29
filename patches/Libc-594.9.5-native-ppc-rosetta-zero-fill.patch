@@ -1,0 +1,25 @@
+--- a/src/powerpc/Libc-594.9.5/gen/magazine_malloc.c
++++ b/src/powerpc/Libc-594.9.5/gen/magazine_malloc.c
+@@ -55,6 +55,9 @@
+ #include <sys/mman.h>
+ #include <sys/sysctl.h>
+ #include <libkern/OSAtomic.h>
++#if defined(__ppc__) || defined(__ppc64__)
++#include <libkern/OSCrossEndian.h>
++#endif
+ #include <mach-o/dyld.h> /* for NSVersionOfLinkTimeLibrary() */
+ 
+ /*********************	DEFINITIONS	************************/
+@@ -6860,8 +6863,11 @@
+     /*
+      * In the interest of compatibility for PPC applications executing via Rosetta,
+      * arrange to zero-fill allocations as occurred by side effect in Leopard and earlier.
++     * Native PowerPC does not require this Rosetta compatibility behavior.
+      */
+-    zeroify_scalable_zone((malloc_zone_t *)szone);
++    IF_ROSETTA() {
++        zeroify_scalable_zone((malloc_zone_t *)szone);
++    }
+ #endif
+ 
+     if ((err = pthread_key_create(&(szone->cpu_id_key), NULL))) {
