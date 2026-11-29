@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "ef2443348c910b2bf6498a5bcb5da384da1d2bab",
+  "depends_on": [
+    "PR #127: PPC64 shared-cache backend",
+    "PR #130: PPC64 dsc cache iterator",
+    "PR #132: PPC64 libdyld static slice"
+  ],
+  "patch": "patches/dyld-132.13-ppc64-dsc-slice.patch",
+  "restored_settings": {
+    "dsc Debug ARCHS": "ppc ppc64",
+    "dsc Release ARCHS": "ppc ppc64"
+  },
+  "rationale": "The Snow dyld project makes update_dyld_shared_cache depend explicitly on the dsc target. After PPC64 cache generation and parsing were restored, libdsc.a remained PPC32-only in Release and unpinned in Debug. Produce deterministic PPC32/PPC64 dsc static-library slices without changing the already-merged iterator implementation.",
+  "reviewer": "pending independent source review"
+}
