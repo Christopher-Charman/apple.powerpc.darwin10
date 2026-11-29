@@ -1,0 +1,54 @@
+--- a/src/powerpc/IOGraphics-392.1/IONDRVSupport/IONDRVFramebuffer.cpp
++++ b/src/powerpc/IOGraphics-392.1/IONDRVSupport/IONDRVFramebuffer.cpp
+@@ -4118,6 +4118,51 @@
+         }
+     }
+     while (false);
++
++#if __ppc__
++    // Preserve the Open Firmware boot-display path used by Leopard and
++    // the initial Snow Leopard IOGraphics source when no device-memory
++    // range describes the console framebuffer.
++    if (inst && !result)
++    do
++    {
++        UInt32 address;
++        UInt32 rowBytes;
++        UInt32 width;
++        UInt32 height;
++        UInt32 depth;
++        OSData * data;
++
++        if (!getUInt32Property(regEntry, "address", &address))
++            break;
++        if (!getUInt32Property(regEntry, "linebytes", &rowBytes))
++            break;
++        if (!getUInt32Property(regEntry, "width", &width))
++            break;
++        if (!getUInt32Property(regEntry, "height", &height))
++            break;
++        if (!getUInt32Property(regEntry, "depth", &depth))
++            break;
++
++        if ((data = OSDynamicCast(OSData, regEntry->getProperty("display-type")))
++          && data->isEqualTo("NONE", 4 /* strlen("NONE") */))
++            break;
++
++        IODeviceMemory * mem = IODeviceMemory::withRange(
++                                    (IOPhysicalAddress) address,
++                                    (IOPhysicalLength) rowBytes * height);
++        if (!mem)
++            break;
++
++        inst->fVRAMDesc      = mem;
++        inst->fRowBytes      = rowBytes;
++        inst->fWidth         = width;
++        inst->fHeight        = height;
++        inst->fBitsPerPixel  = depth;
++        result = inst;
++    }
++    while (false);
++#endif
+ 
+     if (inst && !result)
+         inst->release();
