@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/distcc-1607",
+  "source_tree_sha": "8a0f7d2f31ae5e531b62fb9470c55bddd30e5ad5",
+  "upstream_tag": "distcc-1607",
+  "upstream_commit": "2f9200b529caaa1def113e6f7131d85816d52955",
+  "patch": "patches/distcc-1607-ppc-xcode-arch.patch",
+  "rationale": "Restore PPC32 selection across distcc's explicit Xcode project and target architecture overrides, consistent with its retained RC_ARCHS default containing ppc; see docs/provenance/distcc-1607-ppc-xcode-arch.md.",
+  "reviewer": "pending independent source review"
+}
