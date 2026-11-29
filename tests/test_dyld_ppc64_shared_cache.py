@@ -80,7 +80,7 @@ class DyldPPC64SharedCacheTests(unittest.TestCase):
         self.assertIn("#elif __ppc__ || __ppc64__", source)
         self.assertIn("#if __ppc__ || __ppc64__", source)
 
-    def test_cache_tool_target_only_is_widened(self):
+    def test_cache_tool_target_restoration_is_bounded_in_recorded_patch(self):
         project = (BASE / "dyld.xcodeproj/project.pbxproj").read_text()
         pristine = (PRISTINE / "dyld.xcodeproj/project.pbxproj").read_text()
         self.assertIn('VALID_ARCHS = "ppc ppc64 i386";', project)
@@ -88,11 +88,14 @@ class DyldPPC64SharedCacheTests(unittest.TestCase):
         self.assertIn('VALID_ARCHS = "ppc i386";', pristine)
         self.assertIn('VALID_ARCHS = "x86_64 i386";', pristine)
 
-        # Main dyld target remains a separate restoration step in this PR.
-        for block_id in ("F9D8C7DE087B087300E93EFB", "F9D8C7E0087B087300E93EFB"):
-            block = project.split(block_id, 1)[1].split("};", 2)[0]
-            self.assertIn("ppc,", block)
-            self.assertNotIn("ppc64,", block)
+        # Preserve the historical scope of the shared-cache PR without
+        # turning it into a permanent prohibition on later dyld PPC64 work.
+        patch = PATCH.read_text()
+        self.assertIn('VALID_ARCHS = "ppc ppc64 i386";', patch)
+        self.assertIn('VALID_ARCHS = "ppc ppc64 x86_64 i386";', patch)
+        self.assertNotIn("BASE_ADDRESS_ppc64", patch)
+        self.assertNotIn("EXCEPTION_LIB_ppc64", patch)
+        self.assertNotIn("PER_ARCH_CFLAGS_ppc64", patch)
 
     def test_provenance_and_patch_surface(self):
         manifest = json.loads(MANIFEST.read_text())
