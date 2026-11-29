@@ -80,6 +80,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_SecurityTool_40596_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_security_ocspd_55005_ppc_deployment_arch.py" -v
           python3 -m unittest discover -s tests -p "test_directoryservice_framework_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_mdns_support_targets_ppc.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
           python3 -m unittest discover -s tests -p "test_securitytokend_ppc_ipc_key_handles.py" -v
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
