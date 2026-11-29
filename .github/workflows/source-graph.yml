@@ -92,5 +92,6 @@ jobs:
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
           python3 -m unittest discover -s tests -p "test_webcore_7533_21_1_ppc_debugrelease_arch.py" -v
           python3 -m unittest discover -s tests -p "test_javascriptcore_7533_20_20_ppc_debugrelease_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_libgcc_ppc64_compat_stubs.py" -v
           python3 -m unittest discover -s tests -p "test_securitytokend_ppc_ipc_key_handles.py" -v
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
