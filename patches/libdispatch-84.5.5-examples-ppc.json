@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "release_tree_sha": "c5b42ddb7f3106cd0cdb7a4a664e5603f1e7cbd2",
+  "upstream_tag": "libdispatch-84.5.5",
+  "upstream_commit": "72538b442a5112614507196d8d7ef94787f362b6",
+  "base_file_shas": {
+    "examples/DispatchLife/DispatchLife.xcodeproj/project.pbxproj": "68972782d03aeb18391915018c3da732fd084c0a",
+    "examples/DispatchWebServer/DispatchWebServer.xcodeproj/project.pbxproj": "444288a7a8c3cbef92c45391b47ffc387ab10aab"
+  },
+  "patch": "patches/libdispatch-84.5.5-examples-ppc.patch",
+  "rationale": "Restore PPC32 selection in generic DispatchLife and DispatchWebServer example configurations; the shipping libdispatch Release target was restored separately.",
+  "reviewer": "pending independent source review"
+}
