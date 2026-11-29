@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/IOKitUser-514.16.50",
+  "source_tree_sha": "94160a3426312298b83cf11c1715299891e5a70b",
+  "upstream_tag": "IOKitUser-514.16.50",
+  "upstream_commit": "6e5dd8cc074e51190c17b866d68b87e61467b839",
+  "leopard_reference_tag": "IOKitUser-388.53.30",
+  "leopard_reference_commit": "cedec2f5d828435650d35946e522f374036d376f",
+  "patch": "patches/IOKitUser-514.16.50-devicemig-ppc-arch.patch",
+  "rationale": "Preserve Apple's original standard-macro MIG generation for non-PowerPC builds while selecting ppc/ppc64 MIG data models when the requested target architecture list contains a PowerPC architecture.",
+  "reviewer": "pending independent source review"
+}
