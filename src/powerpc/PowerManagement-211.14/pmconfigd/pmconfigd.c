@@ -135,6 +135,9 @@ static void _ioupsd_exited(pid_t, int, struct rusage *, void *);
 static void UPSDeviceAdded(void *, io_iterator_t);
 static void BatteryMatch(void *, io_iterator_t);
 static void BatteryInterest(void *, io_service_t, natural_t, void *);
+#if __ppc__
+static void PMUInterest(void *, io_service_t, natural_t, void *);
+#endif
 static void RootDomainInterest(void *, io_service_t, natural_t, void *);
 extern void PowerSourcesHaveChanged(void *info);
 static void broadcastGMTOffset(void);
@@ -330,6 +333,23 @@ void *pm_run_thread(void *arg)
     CFRunLoopRun();
     return NULL;
 }
+
+#if __ppc__
+/* PMUInterest
+ *
+ * Receives legacy AutoWake/AutoPower messages from the ApplePMU driver and
+ * forwards them to the queued power-event scheduler.
+ */
+static void
+PMUInterest(void *refcon, io_service_t service, natural_t messageType, void *arg)
+{
+    if ((kIOPMUMessageLegacyAutoWake == messageType) ||
+        (kIOPMUMessageLegacyAutoPower == messageType))
+    {
+        AutoWakePMUInterestNotification(messageType, (UInt32)arg);
+    }
+}
+#endif
 
 static void BatteryMatch(
     void *refcon, 
@@ -1269,6 +1289,21 @@ initializeInterestNotifications()
     rlser = IONotificationPortGetRunLoopSource(notify_port);
     if(!rlser) goto finish;
     CFRunLoopAddSource(CFRunLoopGetCurrent(), rlser, kCFRunLoopDefaultMode);
+
+#if __ppc__
+    {
+        io_object_t notification_ref = 0;
+
+        pmu_service_ref = IOServiceGetMatchingService(
+                                0, IOServiceNameMatching("ApplePMU"));
+        if (MACH_PORT_NULL != pmu_service_ref) {
+            IOServiceAddInterestNotification(
+                                notify_port, pmu_service_ref,
+                                kIOGeneralInterest, PMUInterest,
+                                0, &notification_ref);
+        }
+    }
+#endif
 
     kr = IOServiceAddMatchingNotification(
                                 notify_port,
