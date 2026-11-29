@@ -1,5 +1,6 @@
 """Source-only guard for the dtrace-78 PowerPC Scanalyzer restoration."""
 
+import difflib
 import hashlib
 import json
 import os
@@ -12,6 +13,7 @@ WORKING = ROOT / "src/powerpc/dtrace-78"
 PRISTINE = ROOT / "src/releases/10.6.8/dtrace-78"
 PROJECT = WORKING / "dtrace.xcodeproj/project.pbxproj"
 MANIFEST = ROOT / "patches/dtrace-78-ppc-scanalyzer.json"
+PATCH = ROOT / "patches/dtrace-78-ppc-scanalyzer.patch"
 
 
 def git_blob_sha(path: Path) -> str:
@@ -38,6 +40,40 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
         self.assertEqual(
             self.manifest["donor_commit"],
             "cbd060d9143f5f9164b4d1fc772a900ad3b5342d",
+        )
+
+
+    def test_canonical_patch_matches_complete_pristine_to_working_delta(self):
+        modified = ("head/arch.h", "dtrace.xcodeproj/project.pbxproj")
+        added = tuple(self.manifest["donor_files"].keys())
+        parts = []
+
+        for relative in modified:
+            pristine = (PRISTINE / relative).read_text().splitlines(keepends=True)
+            working = (WORKING / relative).read_text().splitlines(keepends=True)
+            parts.append("".join(difflib.unified_diff(
+                pristine,
+                working,
+                fromfile="a/src/powerpc/dtrace-78/" + relative,
+                tofile="b/src/powerpc/dtrace-78/" + relative,
+            )))
+
+        for relative in added:
+            working = (WORKING / relative).read_text().splitlines(keepends=True)
+            parts.append("".join(difflib.unified_diff(
+                [],
+                working,
+                fromfile="/dev/null",
+                tofile="b/src/powerpc/dtrace-78/" + relative,
+            )))
+
+        expected = "".join(parts)
+        actual = PATCH.read_text()
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(actual.encode()), self.manifest["patch_size_bytes"])
+        self.assertEqual(
+            hashlib.sha256(actual.encode()).hexdigest(),
+            self.manifest["patch_sha256"],
         )
 
     def test_all_donor_files_match_pinned_apple_blobs(self):
