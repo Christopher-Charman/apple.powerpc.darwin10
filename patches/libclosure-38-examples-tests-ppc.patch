@@ -1,0 +1,40 @@
+--- a/src/powerpc/libclosure-38/Examples/ArraySortExample/Sort.xcodeproj/project.pbxproj
++++ b/src/powerpc/libclosure-38/Examples/ArraySortExample/Sort.xcodeproj/project.pbxproj
+@@ -171,7 +171,7 @@
+ 		1DEB927908733DD40010E9CD /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
++				ARCHS = ppc;
+ 				GCC_ENABLE_OBJC_GC = required;
+ 				GCC_OPTIMIZATION_LEVEL = 0;
+ 				GCC_VERSION = "";
+@@ -185,7 +185,7 @@
+ 		1DEB927A08733DD40010E9CD /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
++				ARCHS = ppc;
+ 				GCC_ENABLE_OBJC_GC = required;
+ 				GCC_VERSION = "";
+ 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+--- a/src/powerpc/libclosure-38/escapeTests/btest.xcodeproj/project.pbxproj
++++ b/src/powerpc/libclosure-38/escapeTests/btest.xcodeproj/project.pbxproj
+@@ -103,7 +103,7 @@
+ 		1DEB919408733D9F0010E9CD /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
++				ARCHS = ppc;
+ 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				ONLY_ACTIVE_ARCH = YES;
+@@ -114,7 +114,7 @@
+ 		1DEB919508733D9F0010E9CD /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_BIT)";
++				ARCHS = ppc;
+ 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				PREBINDING = NO;

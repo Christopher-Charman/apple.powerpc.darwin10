@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "release_tree_sha": "f29ae461575b52e3061d6178d9ee34e15cb14acd",
+  "working_base_file_sha": "60fe7060c7618bb5439e27adeb4eb5e133033ea8",
+  "upstream_tag": "DirectoryService-621.12",
+  "upstream_commit": "efdac78d65018f461adea259d24fd132c4a5109d",
+  "patch": "patches/DirectoryService-621.12-membershiptests-ppc.patch",
+  "rationale": "Restore PPC32 selection in the generic membershipTests Development, Deployment and Default configurations after the shipping DirectoryService framework and daemon restorations.",
+  "reviewer": "pending independent source review"
+}

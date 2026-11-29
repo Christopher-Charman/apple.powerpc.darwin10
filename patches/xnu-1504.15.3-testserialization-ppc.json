@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "release_tree_sha": "0ffff24afe52ed47d20c5a06f07a10200f89f32b",
+  "upstream_tag": "xnu-1504.15.3",
+  "upstream_commit": "99c11f3f90a18f35d3692ea77444b51fd972a4f4",
+  "base_file_shas": {
+    "libkern/c++/Tests/TestSerialization/test1/test1.xcodeproj/project.pbxproj": "3f4a3744e273aa49088ba5df1c3c6ce25961ad34",
+    "libkern/c++/Tests/TestSerialization/test2/test2.xcodeproj/project.pbxproj": "8984a83a7c398257dc2c5915f08230fbaa0e2aa2"
+  },
+  "patch": "patches/xnu-1504.15.3-testserialization-ppc.patch",
+  "rationale": "Restore PPC32 selection in both TestSerialization kext and companion test-project Debug/Release configurations. The targets already retain G5 tuning.",
+  "reviewer": "pending independent source review"
+}

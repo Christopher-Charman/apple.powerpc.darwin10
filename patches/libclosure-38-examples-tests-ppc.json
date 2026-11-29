@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "release_tree_sha": "431a7849ba34cd6526c332fe3fe70d544a405dcb",
+  "upstream_tag": "libclosure-38",
+  "upstream_commit": "bbad697601d83d19ecc2a830103409d00c62cd06",
+  "base_file_shas": {
+    "Examples/ArraySortExample/Sort.xcodeproj/project.pbxproj": "9b4e9484aec9bdf6709a54188768579036077f47",
+    "escapeTests/btest.xcodeproj/project.pbxproj": "08ec5a9164c00295d7f47c397fd21c0d2a75ba7f"
+  },
+  "patch": "patches/libclosure-38-examples-tests-ppc.patch",
+  "rationale": "Restore PPC32 selection in the generic ArraySort example and escape-test Xcode configurations.",
+  "reviewer": "pending independent source review"
+}

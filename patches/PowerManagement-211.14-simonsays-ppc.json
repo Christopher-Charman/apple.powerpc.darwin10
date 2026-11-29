@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "release_tree_sha": "e1c94ddbaaad0a053bb6b290d1bcf9da927f97b7",
+  "upstream_tag": "PowerManagement-211.14",
+  "upstream_commit": "79f149793c566fbacc205fca3b74a6f55980bc0f",
+  "base_file_shas": {
+    "SimonSays/PMSimonSays.xcodeproj/project.pbxproj": "76ad55808029687091ef7c65dc6547ed4a009d62"
+  },
+  "patch": "patches/PowerManagement-211.14-simonsays-ppc.patch",
+  "rationale": "Restore PPC32 selection in the generic SimonSays project Debug/Release configurations while leaving Intel-only AppleSmartBatteryManager hardware targeting unchanged.",
+  "reviewer": "pending independent source review"
+}
