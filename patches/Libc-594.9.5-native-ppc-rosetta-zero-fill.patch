@@ -10,7 +10,7 @@
  #include <mach-o/dyld.h> /* for NSVersionOfLinkTimeLibrary() */
  
  /*********************	DEFINITIONS	************************/
-@@ -6860,8 +6863,11 @@ create_scalable_zone(size_t initial_size, unsigned debug_flags)
+@@ -6860,8 +6863,11 @@
      /*
       * In the interest of compatibility for PPC applications executing via Rosetta,
       * arrange to zero-fill allocations as occurred by side effect in Leopard and earlier.
