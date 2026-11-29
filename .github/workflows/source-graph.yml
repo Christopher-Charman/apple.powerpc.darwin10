@@ -70,6 +70,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_x11apps_ppc32_exec_arch.py" -v
           python3 -m unittest discover -s tests -p "test_less_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_libiconv_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_distcc_ppc_xcode_arch.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
           python3 -m unittest discover -s tests -p "test_securitytokend_ppc_ipc_key_handles.py" -v
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
