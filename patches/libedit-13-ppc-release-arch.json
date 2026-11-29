@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libedit-13",
+  "source_tree_sha": "13615e39a599110aad2a4306cdfa2eb58cb744b9",
+  "upstream_tag": "libedit-13",
+  "upstream_commit": "46949325c7936bed69030cca5101e7cd34a16d9c",
+  "patch": "patches/libedit-13-ppc-release-arch.patch",
+  "rationale": "Replace Snow Leopard's Intel-only standard 32/64 Release architecture selector with PPC32 in the tracked libedit working source; see docs/provenance/libedit-13-ppc-release-arch.md.",
+  "reviewer": "pending independent source review"
+}
