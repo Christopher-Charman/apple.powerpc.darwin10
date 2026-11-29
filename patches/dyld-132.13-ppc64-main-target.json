@@ -12,12 +12,12 @@
     "ARCHS": "ppc ppc64 i386 x86_64",
     "BASE_ADDRESS_ppc64": "0x7fff5fc00000",
     "PER_ARCH_CFLAGS_ppc64": "-msoft-float",
-    "EXCEPTION_LIB_ppc64": "/usr/local/lib/dyld/libunwind.a",
+    "EXCEPTION_LIB_ppc64": "-lgcc_eh",
     "EXPORTED_SYMBOLS_FILE": "$(SRCROOT)/src/dyld.exp"
   },
   "snow_adaptations": [
     "reuse Snow's unified dyld.exp export list rather than restoring Leopard's obsolete per-architecture dyld64.exp split",
-    "bind PPC64 to Snow's desktop static libunwind model, matching the existing PPC and x86_64 target settings"
+    "bind PPC64 to the GCC/libgcc EH path used by Leopard's PPC64 dyld; Snow already accepts -lgcc_eh through its per-architecture exception-library indirection"
   ],
   "runtime_evidence": [
     "src/dyldStartup.s contains a PPC/PPC64 startup path",
