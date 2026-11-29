@@ -1,0 +1,13 @@
+diff --git a/src/powerpc/dyld-132.13/launch-cache/dsc_iterator.cpp b/src/powerpc/dyld-132.13/launch-cache/dsc_iterator.cpp
+index 5110cbc75..b943a150e 100644
+--- a/src/powerpc/dyld-132.13/launch-cache/dsc_iterator.cpp
++++ b/src/powerpc/dyld-132.13/launch-cache/dsc_iterator.cpp
+@@ -101,6 +101,8 @@ int dyld_shared_cache_iterate_segments(const void* shared_cache_file, dyld_share
+ 			return dyld::walkImages<x86_64>(cache, callback);
+ 	else if ( strcmp((char*)cache, "dyld_v1     ppc") == 0 ) 
+ 			return dyld::walkImages<ppc>(cache, callback);
++	else if ( strcmp((char*)cache, "dyld_v1   ppc64") == 0 )
++			return dyld::walkImages<ppc64>(cache, callback);
+ 	else
+ 		return -1;
+ }
