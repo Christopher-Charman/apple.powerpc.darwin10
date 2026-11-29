@@ -733,7 +733,7 @@
 				EXCEPTION_LIB_armv7 = "-lgcc_eh";
 				EXCEPTION_LIB_i386 = /usr/local/lib/dyld/libunwind.a;
 				EXCEPTION_LIB_ppc = /usr/local/lib/dyld/libunwind.a;
-				EXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a;
+				EXCEPTION_LIB_ppc64 = "-lgcc_eh";
 				EXCEPTION_LIB_x86_64 = /usr/local/lib/dyld/libunwind.a;
 				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/src/dyld.exp";
 				GCC_C_LANGUAGE_STANDARD = c99;
@@ -807,7 +807,7 @@
 				EXCEPTION_LIB_armv7 = "-lgcc_eh";
 				EXCEPTION_LIB_i386 = /usr/local/lib/dyld/libunwind.a;
 				EXCEPTION_LIB_ppc = /usr/local/lib/dyld/libunwind.a;
-				EXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a;
+				EXCEPTION_LIB_ppc64 = "-lgcc_eh";
 				EXCEPTION_LIB_x86_64 = /usr/local/lib/dyld/libunwind.a;
 				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/src/dyld.exp";
 				GCC_C_LANGUAGE_STANDARD = c99;
