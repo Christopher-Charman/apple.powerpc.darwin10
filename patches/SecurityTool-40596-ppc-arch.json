@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/SecurityTool-40596",
+  "source_tree_sha": "c256017e7ef077237a0b49183ac989376e8f4387",
+  "upstream_tag": "SecurityTool-40596",
+  "upstream_commit": "0821f89bc27b47b463a104238d75f01e745ffba5",
+  "patch": "patches/SecurityTool-40596-ppc-arch.patch",
+  "rationale": "Restore PPC32 selection in Development and Deployment configurations while retaining the project's existing PPC-valid architecture contract; see docs/provenance/SecurityTool-40596-ppc-arch.md.",
+  "reviewer": "pending independent source review"
+}
