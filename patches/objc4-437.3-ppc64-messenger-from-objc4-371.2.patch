@@ -1,0 +1,122 @@
+--- a/upstream/objc4-371.2/runtime/Messengers.subproj/objc-msg-ppc64.s
++++ b/src/powerpc/objc4-437.3/runtime/Messengers.subproj/objc-msg-ppc64.s
+@@ -145,8 +145,8 @@
+ 
+ ; Cache header
+ #define MASK             0
+-#define OCCUPIED         4
+-#define BUCKETS          8	// variable length array
++#define OCCUPIED         8
++#define BUCKETS          16	// variable length array
+ 
+ #if defined(OBJC_INSTRUMENTED)
+ ; Cache instrumentation data, follows buckets
+@@ -474,7 +474,7 @@
+ 	mr      r6,r2			; save cache pointer
+ #endif
+ 
+-	lwz     r11,MASK(r2)		; mask = cache->mask
++	ld      r11,MASK(r2)		; mask = cache->mask
+ 	addi    r0,r2,BUCKETS		; buckets = cache->buckets
+ 	sldi    r11,r11,3		; r11 = mask << 3 
+ 	and     r9,$0,r11		; bytes = sel & (mask<<3)
+@@ -484,21 +484,21 @@
+ 
+ LMiss_$0_$1:
+ 	; r6 = cache, r7 = probeCount
+-	lwz     r9,MASK(r6)		; entryCount = mask + 1
++	ld      r9,MASK(r6)		; entryCount = mask + 1
+ 	addi    r9,r9,1			;
+-	sldi    r9,r9,2			; tableSize = entryCount * sizeof(entry)
++	sldi    r9,r9,3			; tableSize = entryCount * sizeof(entry)
+ 	addi    r9,r9,BUCKETS		; offset = buckets + tableSize
+ 	add     r11,r6,r9		; cacheData = &cache->buckets[mask+1]
+-	ld      r9,missCount(r11)	; cacheData->missCount += 1
++	lwz     r9,missCount(r11)	; cacheData->missCount += 1
+ 	addi    r9,r9,1			; 
+-	std     r9,missCount(r11)	; 
+-	ld      r9,missProbes(r11)	; cacheData->missProbes += probeCount
++	stw     r9,missCount(r11)	; 
++	lwz     r9,missProbes(r11)	; cacheData->missProbes += probeCount
+ 	add     r9,r9,r7		; 
+-	std     r9,missProbes(r11)	; 
+-	ld      r9,maxMissProbes(r11)	; if (probeCount > cacheData->maxMissProbes)
++	stw     r9,missProbes(r11)	; 
++	lwz     r9,maxMissProbes(r11)	; if (probeCount > cacheData->maxMissProbes)
+ 	cmpld   r7,r9			; maxMissProbes = probeCount
+ 	ble     .+8			; 
+-	std     r7,maxMissProbes(r11)	;
++	stw     r7,maxMissProbes(r11)	;
+ 
+ 	ld      r6,72(r1)		; restore r6
+ 	ld      r7,80(r1)		; restore r7
+@@ -532,9 +532,9 @@
+ 
+ #if defined(OBJC_INSTRUMENTED)
+ 	; r6 = cache, r7 = probeCount
+-	lwz     r9,MASK(r6)		; entryCount = mask + 1
++	ld      r9,MASK(r6)		; entryCount = mask + 1
+ 	addi    r9,r9,1			;
+-	sldi    r9,r9,2			; tableSize = entryCount * sizeof(entry)
++	sldi    r9,r9,3			; tableSize = entryCount * sizeof(entry)
+ 	addi    r9,r9,BUCKETS		; offset = buckets + tableSize
+ 	add     r11,r6,r9		; cacheData = &cache->buckets[mask+1]
+ 	lwz     r9,hitCount(r11)	; cache->hitCount += 1
+@@ -801,11 +801,11 @@
+  * If not found, returns NULL.
+  *
+  * NOTE: _cache_getMethod never returns any cache entry whose implementation
+- * is _objc_msgForward. It returns NULL instead. This prevents thread-
++ * is _objc_msgForward_internal. It returns (Method)1 instead. This prevents thread-
+  * safety and memory management bugs in _class_lookupMethodAndLoadCache. 
+  * See _class_lookupMethodAndLoadCache for details.
+  *
+- * _objc_msgForward is passed as a parameter because it's more efficient
++ * _objc_msgForward_internal is passed as a parameter because it's more efficient
+  * to do the (PIC) lookup once in the caller than repeatedly here.
+  ********************************************************************/
+ 
+@@ -819,12 +819,14 @@
+     CacheLookup r4, LGetMethodMiss
+ 
+ ; cache hit, method triplet in r2 and imp in r12
+-    cmpld   r12, r5                 ; check for _objc_msgForward
++    cmpld   r12, r5                 ; check for _objc_msgForward_internal
+     mr      r3, r2                  ; optimistically get the return value
+     bnelr                           ; Not _objc_msgForward, return the triplet address
++    li      r3, 1                   ; Is _objc_msgForward_internal, return (Method)1
++    blr
+ 
+ LGetMethodMiss:
+-    li      r3, 0                   ; cache miss or _objc_msgForward, return nil
++    li      r3, 0                   ; cache miss, return nil
+     blr
+ 
+ LGetMethodExit: 
+@@ -1320,6 +1322,17 @@
+ __objc_forward_stret_handler:	.quad 0
+ 
+ 	ENTRY __objc_msgForward
++	li	r11,kFwdMsgSend
++	b	__objc_msgForward_internal
++	END_ENTRY __objc_msgForward
++
++	ENTRY __objc_msgForward_stret
++	li	r11,kFwdMsgSendStret
++	b	__objc_msgForward_internal
++	END_ENTRY __objc_msgForward_stret
++
++	ENTRY __objc_msgForward_internal
++	.private_extern __objc_msgForward_internal
+ ; do profiling when enabled
+ 	CALL_MCOUNT
+ 
+@@ -1411,7 +1424,7 @@
+ 	CALL_EXTERN(___objc_error)	; never returns
+ 	trap
+ 
+-	END_ENTRY __objc_msgForward
++	END_ENTRY __objc_msgForward_internal
+ 
+ 
+ 	ENTRY _method_invoke

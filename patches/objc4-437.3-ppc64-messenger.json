@@ -1,0 +1,21 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/objc4-437.3",
+  "source_tree_sha": "c3b040475df791419f59d6f3b50f918d5744c107",
+  "upstream_tag": "objc4-437.3",
+  "upstream_commit": "a7739f90bf3ecdc3b74cb41affd0d50bc4d6ff06",
+  "pristine_project_blob_sha": "d7aa9389d608e03f3a1b676107d57cd7207b6d72",
+  "donor_tag": "objc4-371.2",
+  "donor_commit": "aff89c23fdcfae5566dc64174e3fbbf01e587a07",
+  "donor_path": "runtime/Messengers.subproj/objc-msg-ppc64.s",
+  "donor_source_blob_sha": "9f24607a29df9793832d7ba91b132672d12f2e59",
+  "adapted_source_blob_sha": "e20f3a70338fd0772aab4563f09c063403de4d98",
+  "working_project_blob_sha": "5cf9a91ce23aee67004b7f9ed9f5cae9d3c033e1",
+  "adaptation_patch": "patches/objc4-437.3-ppc64-messenger-from-objc4-371.2.patch",
+  "adaptation_patch_blob_sha": "8a7afb11605f030004c672051cc2f7717aced825",
+  "project_patch": "patches/objc4-437.3-ppc64-project.patch",
+  "project_patch_blob_sha": "5f68da2528b0178dc96804c1410d2196226e5071",
+  "rationale": "Restore Snow Leopard objc4 PPC64 message dispatch from Apple's last complete PPC64 messenger, adapting it to objc4-437.3's 64-bit cache layout, forward-entry sentinel contract, and forwarding split, then wire the source and PPC64 Debug/Release slice into the existing Xcode project. See docs/provenance/objc4-437.3-ppc64-messenger.md.",
+  "validation": "source_only",
+  "reviewer": "pending independent source review"
+}
