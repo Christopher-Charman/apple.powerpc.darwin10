@@ -685,7 +685,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				PREBINDING = NO;
 				PRODUCT_NAME = update_dyld_shared_cache;
-				VALID_ARCHS = "ppc i386";
+				VALID_ARCHS = "ppc ppc64 i386";
 			};
 			name = Debug;
 		};
@@ -703,7 +703,7 @@
 				PRODUCT_NAME = update_dyld_shared_cache;
 				STRIP_INSTALLED_PRODUCT = YES;
 				STRIP_STYLE = debugging;
-				VALID_ARCHS = "ppc x86_64 i386";
+				VALID_ARCHS = "ppc ppc64 x86_64 i386";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;
