@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/launchd-329.3.3",
+  "source_tree_sha": "de2e1307a0fea7673db994b2b417caad86d2fe33",
+  "upstream_tag": "launchd-329.3.3",
+  "upstream_commit": "c7e42775ac53457c214e0d44e0978ac95f8f5a79",
+  "powerpc_base_commit": "0cda24ee0ed5876ccf26ed3faf75b4b0fa0dc247",
+  "donor_tag": "launchd-258.25",
+  "donor_commit": "613b191503acf5c7feb576ac25d3952091a60d40",
+  "consumer": "src/powerpc/Libsystem-125.2.11/Makefile",
+  "patch": "patches/launchd-329.3.3-liblaunch-ppc64.patch",
+  "restored_setting": {
+    "liblaunch Release ARCHS": [
+      "ppc",
+      "ppc64"
+    ]
+  },
+  "rationale": "Libsystem links -llaunch for every RC_ARCHS slice. Snow's liblaunch Release configuration still selects only NATIVE_ARCH_ACTUAL while explicitly declaring ppc64 valid. Restore deterministic PPC32/PPC64 liblaunch.a slices; Snow liblaunch already contains LP64 socket-control alignment and pointer-width-scaled Mach VM handling, and Leopard's liblaunch configuration retained PPC64 in its universal architecture contract.",
+  "reviewer": "pending independent source review"
+}
