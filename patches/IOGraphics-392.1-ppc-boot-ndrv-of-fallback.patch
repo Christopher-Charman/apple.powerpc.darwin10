@@ -1,9 +1,10 @@
 --- a/src/powerpc/IOGraphics-392.1/IONDRVSupport/IONDRVFramebuffer.cpp
 +++ b/src/powerpc/IOGraphics-392.1/IONDRVSupport/IONDRVFramebuffer.cpp
-@@ -4119,6 +4119,51 @@ IONDRV * IOBootNDRV::fromRegistryEntry( IORegistryEntry * regEntry )
+@@ -4118,6 +4118,51 @@
+         }
      }
      while (false);
- 
++
 +#if __ppc__
 +    // Preserve the Open Firmware boot-display path used by Leopard and
 +    // the initial Snow Leopard IOGraphics source when no device-memory
@@ -48,7 +49,6 @@
 +    }
 +    while (false);
 +#endif
-+
+ 
      if (inst && !result)
          inst->release();
- 
