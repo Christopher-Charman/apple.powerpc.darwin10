@@ -1,6 +1,6 @@
 --- a/src/powerpc/libstdcxx-39/Makefile
 +++ b/src/powerpc/libstdcxx-39/Makefile
-@@ -51,7 +51,7 @@ AEP_Patches    = tilde-in-pathnames.patch emergency-buffer-reduction.patch \
+@@ -51,7 +51,7 @@
  		 libtool-jaguar.patch jaguar-semun.patch jaguar-abilimits.patch \
  		 stdexcept_vis.patch x86_vis.patch libiberty-config.patch typeinfo-abi.patch \
  		 libtool-darwin10.patch abi-search.patch \
