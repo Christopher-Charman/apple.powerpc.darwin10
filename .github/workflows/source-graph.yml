@@ -97,5 +97,6 @@ jobs:
           python3 -m unittest discover -s tests -p "test_libffi_ppc64_release_arch.py" -v
           python3 -m unittest discover -s tests -p "test_objc4_ppc64_messenger.py" -v
           python3 -m unittest discover -s tests -p "test_libc_native_ppc_malloc_rosetta_zero_fill.py" -v
+          python3 -m unittest discover -s tests -p "test_libstdcxx_39_ppc64_multilib.py" -v
           python3 -m unittest discover -s tests -p "test_securitytokend_ppc_ipc_key_handles.py" -v
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
