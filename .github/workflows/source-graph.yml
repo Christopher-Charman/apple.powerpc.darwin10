@@ -40,6 +40,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_ppc_source_guards.py" -v
           python3 -m unittest discover -s tests -p "test_dspasswordserverplugin_ppc_ref_decode.py" -v
           python3 -m unittest discover -s tests -p "test_dspasswordserverplugin_ppc_targets.py" -v
+          python3 -m unittest discover -s tests -p "test_passwordserver_sasl_ppc_targets.py" -v
           python3 -m unittest discover -s tests -p "test_xnu_ppc_kpi_pipefail.py" -v
           python3 -m unittest discover -s tests -p "test_xnu_ppc_linker_pipeline.py" -v
           python3 -m unittest discover -s tests -p "test_xnu_ppc_kpi_atomic.py" -v
