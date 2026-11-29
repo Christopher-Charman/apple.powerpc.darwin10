@@ -1,0 +1,27 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "ef2443348c910b2bf6498a5bcb5da384da1d2bab",
+  "depends_on": [
+    "patches/dyld-132.13-ppc64-shared-cache.patch",
+    "patches/dyld-132.13-dsc-ppc64-cache-iterator.patch",
+    "patches/dyld-132.13-ppc64-main-target.patch",
+    "patches/dyld-132.13-libdyld-ppc64.patch"
+  ],
+  "patch": "patches/dyld-132.13-libdsc-ppc64.patch",
+  "restored_settings": {
+    "dsc Debug ARCHS": "ppc ppc64",
+    "dsc Release ARCHS": "ppc ppc64"
+  },
+  "rationale": "update_dyld_shared_cache has an explicit target dependency on dsc/libdsc.a. After PPC64 cache generation and iteration were restored, the helper archive itself remained PPC32-only. Produce deterministic PPC/PPC64 libdsc.a slices without duplicating the already-accepted iterator source change.",
+  "supersedes": "the dsc PPC32-only architecture pin recorded in docs/provenance/dyld-132.13-ppc-static-library-arch.md",
+  "scope_excludes": [
+    "changing dsc_iterator.cpp, already restored by PR #130",
+    "changing cache layout, dyld main runtime, or libdyld API implementation",
+    "compilation, archive creation, linking, cache execution, installation, or hardware testing on PowerPC-Darwin.org"
+  ],
+  "reviewer": "pending independent source review"
+}
