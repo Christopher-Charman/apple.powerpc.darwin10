@@ -1,0 +1,21 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libdispatch-84.5.5",
+  "source_tree_sha": "c5b42ddb7f3106cd0cdb7a4a664e5603f1e7cbd2",
+  "upstream_tag": "libdispatch-84.5.5",
+  "upstream_commit": "72538b442a5112614507196d8d7ef94787f362b6",
+  "patch": "patches/libdispatch-84.5.5-ppc-ppc64-release.patch",
+  "supersedes_patch": "patches/libdispatch-84.5.5-ppc-release.patch",
+  "dependency_evidence": [
+    "src/powerpc/libdispatch-84.5.5/src/hw_shims.h",
+    "src/powerpc/libdispatch-84.5.5/src/os_shims.h",
+    "src/powerpc/libdispatch-84.5.5/src/semaphore.c",
+    "src/powerpc/libdispatch-84.5.5/src/time.c",
+    "src/powerpc/libdispatch-84.5.5/src/source.c",
+    "src/powerpc/libclosure-38/Makefile",
+    "src/powerpc/libclosure-38/Block_private.h",
+    "src/powerpc/gcc-5646/gcc/libgcc-std.ver"
+  ],
+  "rationale": "Expand the previously restored PPC32 Release target to PPC32+PPC64 after source review confirmed non-x86 atomic/barrier/semaphore/TLS fallbacks, LP64-aware timer conversion, pointer-sized Blocks ABI fields, and bundled GCC/libgcc TI-mode runtime support.",
+  "reviewer": "pending independent source review"
+}

@@ -397,7 +397,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ARCHS = ppc;
+				ARCHS = "ppc ppc64";
 				BUILD_VARIANTS = (
 					normal,
 					debug,
