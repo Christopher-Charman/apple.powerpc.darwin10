@@ -1,0 +1,21 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/Libnotify-54.3",
+  "source_tree_sha": "7e626c25a337eeebdddd3a2f6640354f304b5cb6",
+  "upstream_tag": "Libnotify-54.3",
+  "upstream_commit": "3fc56736039177aa14343aba66c936355816f0d5",
+  "powerpc_base_commit": "a260f7e6633f45ab45c22cac6ed3377ce47085b0",
+  "donor_tag": "Libnotify-36",
+  "donor_commit": "48bfaba53ac6c9953e9bf26a49b6c8a29745b9b2",
+  "consumer": "src/powerpc/Libsystem-125.2.11/Makefile",
+  "supersedes_patch": "patches/Libnotify-54.3-ppc-release.patch",
+  "patch": "patches/Libnotify-54.3-ppc-ppc64-release.patch",
+  "restored_setting": {
+    "Libnotify project Release ARCHS": [
+      "ppc",
+      "ppc64"
+    ]
+  },
+  "rationale": "Supersede the conservative PPC32-only first restoration. Libsystem links -lnotify per RC_ARCHS slice; Snow originally selected a 32/64 architecture set, its notify API/MIG source uses fixed-width and Mach types, shared-memory slots use network byte order, and dispatch notification delivery now has a PPC64-capable dependency path.",
+  "reviewer": "pending independent source review"
+}
