@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/less-22",
+  "source_tree_sha": "bb09b47b6a5e55dfa11f62bbd13a5bf48e3b5af5",
+  "upstream_tag": "less-22",
+  "upstream_commit": "70cb480a2aeee958038dd54210806c7669f0caa9",
+  "patch": "patches/less-22-ppc-arch.patch",
+  "rationale": "Replace Snow Leopard's Intel-only standard architecture selection with PPC32 in both the shared BSD configuration and the less project release configuration; see docs/provenance/less-22-ppc-arch.md.",
+  "reviewer": "pending independent source review"
+}
