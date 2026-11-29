@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/file-39",
+  "source_tree_sha": "d9ea6e331715cc7e13b4f95021151bcfb4d4f35e",
+  "upstream_tag": "file-39",
+  "upstream_commit": "3f61a0e08eb442a32c61b978559a9a24a1152463",
+  "patch": "patches/file-39-ppc-release-arch.patch",
+  "rationale": "Replace Snow Leopard's Intel-only standard 32/64 architecture selector with PPC32 in file-39; see docs/provenance/file-39-ppc-release-arch.md.",
+  "reviewer": "pending independent source review"
+}

@@ -1,0 +1,11 @@
+--- a/src/powerpc/screen-19/screen.xcodeproj/project.pbxproj
++++ b/src/powerpc/screen-19/screen.xcodeproj/project.pbxproj
+@@ -448,7 +448,7 @@
+ 		1DEB928B08733DD80010E9CD /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
++				ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";

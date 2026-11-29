@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/rsync-40",
+  "source_tree_sha": "8fbbf58f7cc51fb4fb25dbacc09a2b6f49bab52e",
+  "upstream_tag": "rsync-40",
+  "upstream_commit": "8ef1fe1e3fc7680df681eb7076dd3cc99b2361a2",
+  "patch": "patches/rsync-40-ppc-release-arch.patch",
+  "rationale": "Replace Snow Leopard's Intel-only standard 32/64 architecture selector with PPC32 in rsync-40; see docs/provenance/rsync-40-ppc-release-arch.md.",
+  "reviewer": "pending independent source review"
+}
