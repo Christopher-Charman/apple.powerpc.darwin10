@@ -1,0 +1,11 @@
+--- a/src/powerpc/libgcc-13/stub.c
++++ b/src/powerpc/libgcc-13/stub.c
+@@ -95,7 +95,7 @@
+ FUNCTION_IN_LIBGCC_DYLIB_IN_10_4_THROUGH_10_5(__mulxc3)
+ FUNCTION_IN_LIBGCC_DYLIB_IN_10_4_THROUGH_10_5(__powixf2)
+ #endif
+-#if __ppc__
++#if __ppc__ || __ppc64__
+ FUNCTION_IN_LIBGCC_DYLIB_IN_10_4_THROUGH_10_5(__divtc3)
+ FUNCTION_IN_LIBGCC_DYLIB_IN_10_4_THROUGH_10_5(__fixtfdi)
+ FUNCTION_IN_LIBGCC_DYLIB_IN_10_4_THROUGH_10_5(__fixunstfdi)

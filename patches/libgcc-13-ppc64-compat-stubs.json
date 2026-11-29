@@ -1,0 +1,15 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libgcc-13",
+  "source_tree_sha": "1b8d9722b0aebee3a8f250015e147d5138219677",
+  "upstream_tag": "libgcc-13",
+  "upstream_commit": "d7567aadc84362a869f288fcf0bc54555db196e4",
+  "predecessor_tag": "libgcc-8.1",
+  "predecessor_commit": "0242135b8411404c9e37b4f7d3f50b5978735388",
+  "abi_evidence_tree": "src/releases/10.6.8/gcc-5646",
+  "abi_evidence_tree_sha": "33d57846660f3c1c94d8fd5b66f64f44931a3b21",
+  "abi_evidence_upstream_commit": "03a56dc4c05a97809e6178f833a6a52ba7a1bf84",
+  "patch": "patches/libgcc-13-ppc64-compat-stubs.patch",
+  "rationale": "Darwin PPC64 defines __ppc64__ instead of __ppc__, while Apple's Darwin 10.5 libgcc version map exports every helper in libgcc-13's PowerPC compatibility block and the PowerPC t-darwin multilib includes the matching long-double/trampoline support. Widen the compatibility directive guard to PPC64; see docs/provenance/libgcc-13-ppc64-compat-stubs.md.",
+  "reviewer": "pending independent source review"
+}
