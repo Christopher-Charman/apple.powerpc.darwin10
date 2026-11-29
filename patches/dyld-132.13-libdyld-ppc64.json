@@ -1,0 +1,19 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "6430c188ac9caf2180bba90196d859319d1dea23",
+  "donor_tag": "dyld-97.1",
+  "donor_commit": "038de1519d13a9bd83d8580aa41d84031a754a04",
+  "consumer": "src/powerpc/Libsystem-125.2.11/Makefile",
+  "patch": "patches/dyld-132.13-libdyld-ppc64.patch",
+  "rationale": "Libsystem links -ldyldapis for every RC_ARCHS slice and already defines a PPC64 system slice. Snow's dyld API implementation is LP64-aware and explicitly enables shared-cache support for __ppc64__, while Leopard's libdyld target declared PPC64 valid. Produce deterministic PPC/PPC64 libdyldapis.a slices in both Debug and Release.",
+  "scope_excludes": [
+    "widening dsc static-library target architecture",
+    "changing libdyld API implementation source",
+    "compilation, linking, installation, or Libsystem assembly on PowerPC-Darwin.org"
+  ],
+  "reviewer": "pending independent source review"
+}
