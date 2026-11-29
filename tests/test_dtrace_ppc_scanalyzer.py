@@ -93,13 +93,19 @@ class DTracePPCScanalyzerTests(unittest.TestCase):
 
     def test_scanalyzer_target_preserves_apple_ppc_scope(self):
         self.assertIn('18D79D590B2E5916005BEE83 /* libscanalyzer.a */', self.project)
-        self.assertEqual(self.project.count("\t\t\t\tARCHS = ppc;"), 2)
-        self.assertEqual(
-            self.project.count(
-                '\t\t\t\tVALID_ARCHS = "ppc64 ppc7400 ppc970 ppc";'
-            ),
-            2,
-        )
+        for config_id in ("18D79D5F0B2E5935005BEE83", "18D79D600B2E5935005BEE83"):
+            match = re.search(
+                r"^\\t\\t" + config_id + r"\\b.*?^\\t\\t};$",
+                self.project,
+                re.M | re.S,
+            )
+            self.assertIsNotNone(match, config_id)
+            block = match.group(0)
+            self.assertIn("\t\t\t\tARCHS = ppc;", block)
+            self.assertIn(
+                '\t\t\t\tVALID_ARCHS = "ppc64 ppc7400 ppc970 ppc";',
+                block,
+            )
         self.assertGreaterEqual(self.project.count('"-lscanalyzer",'), 2)
         # The Snow core libdtrace target remains PPC32/i386/x86_64, not PPC64.
         self.assertIn('VALID_ARCHS = "x86_64 i386 ppc";', self.project)
