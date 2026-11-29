@@ -500,6 +500,21 @@
 		D2FAD5970BCC596200EDD5A2 /* DTrace.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = D2FAD5950BCC593A00EDD5A2 /* DTrace.plist */; };
 		D2FAD59F0BCC599D00EDD5A2 /* DTrace.txt in CopyFiles */ = {isa = PBXBuildFile; fileRef = D2FAD5960BCC593A00EDD5A2 /* DTrace.txt */; };
 		E1A86B1B0EB7978B00E30655 /* coreprofile.d in CopyFiles */ = {isa = PBXBuildFile; fileRef = E1A86B1A0EB7978B00E30655 /* coreprofile.d */; };
+		18409B240B2E6E9E00CA3472 /* core.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA73520B2E6CB300ECDC19 /* core.c */; };
+		18409B250B2E6E9E00CA3472 /* core.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA73530B2E6CB300ECDC19 /* core.h */; };
+		18409B260B2E6E9E00CA3472 /* decode.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA73540B2E6CB300ECDC19 /* decode.c */; };
+		18409B270B2E6E9E00CA3472 /* decode.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA73550B2E6CB300ECDC19 /* decode.h */; };
+		18409B280B2E6E9E00CA3472 /* execute.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA73560B2E6CB300ECDC19 /* execute.c */; };
+		18409B290B2E6E9E00CA3472 /* misc.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA73570B2E6CB300ECDC19 /* misc.c */; };
+		18409B2A0B2E6E9E00CA3472 /* misc.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA73580B2E6CB300ECDC19 /* misc.h */; };
+		18409B2B0B2E6E9E00CA3472 /* ppcinsts.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA73590B2E6CB300ECDC19 /* ppcinsts.h */; };
+		18409B2C0B2E6E9E00CA3472 /* Scanalyzer.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA735A0B2E6CB300ECDC19 /* Scanalyzer.c */; };
+		18409B2D0B2E6E9E00CA3472 /* Scanalyzer.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA735B0B2E6CB300ECDC19 /* Scanalyzer.h */; };
+		18409B2E0B2E6E9E00CA3472 /* sprs.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA735C0B2E6CB300ECDC19 /* sprs.h */; };
+		18409B2F0B2E6E9E00CA3472 /* sym.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA735D0B2E6CB300ECDC19 /* sym.c */; };
+		18409B300B2E6E9E00CA3472 /* sym.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA735E0B2E6CB300ECDC19 /* sym.h */; };
+		18D79D9E0B2E60FC005BEE83 /* dt_isadep_ppc.c in Sources */ = {isa = PBXBuildFile; fileRef = 18D79D9C0B2E60FC005BEE83 /* dt_isadep_ppc.c */; };
+		D2D272D30A6C63EC0097D37F /* regs_ppc.d in CopyFiles */ = {isa = PBXBuildFile; fileRef = D2D272CB0A6C637D0097D37F /* regs_ppc.d */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -622,6 +637,13 @@
 			remoteGlobalIDString = D2DF085C0A683FE100384A72;
 			remoteInfo = libdwarf;
 		};
+		18D79D760B2E5A07005BEE83 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 08FB7793FE84155DC02AAC07 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 18D79D590B2E5916005BEE83;
+			remoteInfo = Scanalizer;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -641,6 +663,7 @@
 			dstPath = /usr/lib/dtrace/;
 			dstSubfolderSpec = 0;
 			files = (
+				D2D272D30A6C63EC0097D37F /* regs_ppc.d in CopyFiles */,
 				E1A86B1B0EB7978B00E30655 /* coreprofile.d in CopyFiles */,
 				D2E1A17A0A9419B900196E8C /* darwin.d in CopyFiles */,
 				1892F8910A111CF9004957F8 /* errno.d in CopyFiles */,
@@ -1298,6 +1321,22 @@
 		D2FAD5950BCC593A00EDD5A2 /* DTrace.plist */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text.plist; path = DTrace.plist; sourceTree = "<group>"; };
 		D2FAD5960BCC593A00EDD5A2 /* DTrace.txt */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; path = DTrace.txt; sourceTree = "<group>"; };
 		E1A86B1A0EB7978B00E30655 /* coreprofile.d */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.dtrace; name = coreprofile.d; path = scripts/coreprofile.d; sourceTree = "<group>"; };
+		18D79D5A0B2E5916005BEE83 /* libscanalyzer.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libscanalyzer.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		18D79D9C0B2E60FC005BEE83 /* dt_isadep_ppc.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = dt_isadep_ppc.c; path = libdtrace/dt_isadep_ppc.c; sourceTree = "<group>"; };
+		18DA73520B2E6CB300ECDC19 /* core.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = core.c; path = Scanalyzer/core.c; sourceTree = "<group>"; };
+		18DA73530B2E6CB300ECDC19 /* core.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = core.h; path = Scanalyzer/core.h; sourceTree = "<group>"; };
+		18DA73540B2E6CB300ECDC19 /* decode.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = decode.c; path = Scanalyzer/decode.c; sourceTree = "<group>"; };
+		18DA73550B2E6CB300ECDC19 /* decode.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = decode.h; path = Scanalyzer/decode.h; sourceTree = "<group>"; };
+		18DA73560B2E6CB300ECDC19 /* execute.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = execute.c; path = Scanalyzer/execute.c; sourceTree = "<group>"; };
+		18DA73570B2E6CB300ECDC19 /* misc.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = misc.c; path = Scanalyzer/misc.c; sourceTree = "<group>"; };
+		18DA73580B2E6CB300ECDC19 /* misc.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = misc.h; path = Scanalyzer/misc.h; sourceTree = "<group>"; };
+		18DA73590B2E6CB300ECDC19 /* ppcinsts.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = ppcinsts.h; path = Scanalyzer/ppcinsts.h; sourceTree = "<group>"; };
+		18DA735A0B2E6CB300ECDC19 /* Scanalyzer.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = Scanalyzer.c; path = Scanalyzer/Scanalyzer.c; sourceTree = "<group>"; };
+		18DA735B0B2E6CB300ECDC19 /* Scanalyzer.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = Scanalyzer.h; path = Scanalyzer/Scanalyzer.h; sourceTree = "<group>"; };
+		18DA735C0B2E6CB300ECDC19 /* sprs.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = sprs.h; path = Scanalyzer/sprs.h; sourceTree = "<group>"; };
+		18DA735D0B2E6CB300ECDC19 /* sym.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = sym.c; path = Scanalyzer/sym.c; sourceTree = "<group>"; };
+		18DA735E0B2E6CB300ECDC19 /* sym.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = sym.h; path = Scanalyzer/sym.h; sourceTree = "<group>"; };
+		D2D272CB0A6C637D0097D37F /* regs_ppc.d */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; name = regs_ppc.d; path = scripts/regs_ppc.d; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1375,6 +1414,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		18D79D580B2E5916005BEE83 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -1411,6 +1457,8 @@
 				6EBC9742099BFAA30001019C /* sys */,
 				6EBC9886099D41360001019C /* scripts */,
 				D204CE870B5DD78900B38FA2 /* DTTk */,
+				18D79CDF0B2E44A4005BEE83 /* libscanalyzer */,
+				18D79D5A0B2E5916005BEE83 /* libscanalyzer.a */,
 			);
 			name = Source;
 			sourceTree = "<group>";
@@ -1419,6 +1467,7 @@
 			isa = PBXGroup;
 			children = (
 				1824E64B0A9ACFF400F794DD /* dis_tables.c */,
+				18D79D9C0B2E60FC005BEE83 /* dt_isadep_ppc.c */,
 			);
 			name = disassembler;
 			sourceTree = "<group>";
@@ -1661,6 +1710,7 @@
 		6EBC9886099D41360001019C /* scripts */ = {
 			isa = PBXGroup;
 			children = (
+				D2D272CB0A6C637D0097D37F /* regs_ppc.d */,
 				7EF9CBD90B94F7AB007FDEDC /* dt_cpp.h */,
 				E1A86B1A0EB7978B00E30655 /* coreprofile.d */,
 				D2E1A1790A9419B900196E8C /* darwin.d */,
@@ -2054,6 +2104,26 @@
 			name = User;
 			sourceTree = "<group>";
 		};
+		18D79CDF0B2E44A4005BEE83 /* libscanalyzer */ = {
+			isa = PBXGroup;
+			children = (
+				18DA73520B2E6CB300ECDC19 /* core.c */,
+				18DA73530B2E6CB300ECDC19 /* core.h */,
+				18DA73540B2E6CB300ECDC19 /* decode.c */,
+				18DA73550B2E6CB300ECDC19 /* decode.h */,
+				18DA73560B2E6CB300ECDC19 /* execute.c */,
+				18DA73570B2E6CB300ECDC19 /* misc.c */,
+				18DA73580B2E6CB300ECDC19 /* misc.h */,
+				18DA73590B2E6CB300ECDC19 /* ppcinsts.h */,
+				18DA735A0B2E6CB300ECDC19 /* Scanalyzer.c */,
+				18DA735B0B2E6CB300ECDC19 /* Scanalyzer.h */,
+				18DA735C0B2E6CB300ECDC19 /* sprs.h */,
+				18DA735D0B2E6CB300ECDC19 /* sym.c */,
+				18DA735E0B2E6CB300ECDC19 /* sym.h */,
+			);
+			name = libscanalyzer;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
@@ -2184,6 +2254,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		18D79D560B2E5916005BEE83 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18409B250B2E6E9E00CA3472 /* core.h in Headers */,
+				18409B270B2E6E9E00CA3472 /* decode.h in Headers */,
+				18409B2A0B2E6E9E00CA3472 /* misc.h in Headers */,
+				18409B2B0B2E6E9E00CA3472 /* ppcinsts.h in Headers */,
+				18409B2D0B2E6E9E00CA3472 /* Scanalyzer.h in Headers */,
+				18409B2E0B2E6E9E00CA3472 /* sprs.h in Headers */,
+				18409B300B2E6E9E00CA3472 /* sym.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
@@ -2255,6 +2339,7 @@
 			dependencies = (
 				6EBC9881099D3F9D0001019C /* PBXTargetDependency */,
 				6EBC9883099D3FA30001019C /* PBXTargetDependency */,
+				18D79D770B2E5A07005BEE83 /* PBXTargetDependency */,
 			);
 			name = libdtrace.so;
 			productName = libdtrace;
@@ -2368,6 +2453,23 @@
 			productReference = D2E5F03309D0DB2B0035AE2D /* ctfconvert */;
 			productType = "com.apple.product-type.tool";
 		};
+		18D79D590B2E5916005BEE83 /* libscanalyzer.a */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18D79D5E0B2E5935005BEE83 /* Build configuration list for PBXNativeTarget "libscanalyzer.a" */;
+			buildPhases = (
+				18D79D560B2E5916005BEE83 /* Headers */,
+				18D79D570B2E5916005BEE83 /* Sources */,
+				18D79D580B2E5916005BEE83 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = libscanalyzer.a;
+			productName = Scanalizer;
+			productReference = 18D79D5A0B2E5916005BEE83 /* libscanalyzer.a */;
+			productType = "com.apple.product-type.library.static";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -2398,6 +2500,7 @@
 				D23490E60B617D3200CAA3F1 /* DTTk */,
 				7EE82FAD0BB094BF0037B667 /* plockstat */,
 				183C01C70F80B95C0061FD4F /* dtrace_dyld */,
+				18D79D590B2E5916005BEE83 /* libscanalyzer.a */,
 			);
 		};
 /* End PBXProject section */
@@ -2513,6 +2616,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				18D79D9E0B2E60FC005BEE83 /* dt_isadep_ppc.c in Sources */,
 				6EBC982D099BFBBF0001019C /* dt_aggregate.c in Sources */,
 				6EBC982E099BFBBF0001019C /* dt_as.c in Sources */,
 				6EBC9830099BFBBF0001019C /* dt_buf.c in Sources */,
@@ -2717,6 +2821,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		18D79D570B2E5916005BEE83 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				18409B240B2E6E9E00CA3472 /* core.c in Sources */,
+				18409B260B2E6E9E00CA3472 /* decode.c in Sources */,
+				18409B280B2E6E9E00CA3472 /* execute.c in Sources */,
+				18409B290B2E6E9E00CA3472 /* misc.c in Sources */,
+				18409B2C0B2E6E9E00CA3472 /* Scanalyzer.c in Sources */,
+				18409B2F0B2E6E9E00CA3472 /* sym.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -2799,6 +2916,11 @@
 			isa = PBXTargetDependency;
 			target = D2DF085C0A683FE100384A72 /* libdwarf.a */;
 			targetProxy = D2DF091C0A68433700384A72 /* PBXContainerItemProxy */;
+		};
+		18D79D770B2E5A07005BEE83 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 18D79D590B2E5916005BEE83 /* libscanalyzer.a */;
+			targetProxy = 18D79D760B2E5A07005BEE83 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3440,6 +3562,47 @@
 			};
 			name = Release;
 		};
+		18D79D5F0B2E5935005BEE83 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = ppc;
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "";
+				INSTALL_PATH = /usr/local/lib;
+				OTHER_LDFLAGS = "";
+				PREBINDING = NO;
+				PRODUCT_NAME = scanalyzer;
+				SKIP_INSTALL = YES;
+				VALID_ARCHS = "ppc64 ppc7400 ppc970 ppc";
+				ZERO_LINK = NO;
+			};
+			name = Debug;
+		};
+		18D79D600B2E5935005BEE83 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = ppc;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_MODEL_TUNING = G5;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "";
+				INSTALL_PATH = /usr/local/lib;
+				OTHER_LDFLAGS = "";
+				PREBINDING = NO;
+				PRODUCT_NAME = scanalyzer;
+				SKIP_INSTALL = YES;
+				VALID_ARCHS = "ppc64 ppc7400 ppc970 ppc";
+				ZERO_LINK = NO;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -3556,6 +3719,15 @@
 			buildConfigurations = (
 				D2E5F03609D0DB4A0035AE2D /* Debug */,
 				D2E5F03709D0DB4A0035AE2D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		18D79D5E0B2E5935005BEE83 /* Build configuration list for PBXNativeTarget "libscanalyzer.a" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18D79D5F0B2E5935005BEE83 /* Debug */,
+				18D79D600B2E5935005BEE83 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
