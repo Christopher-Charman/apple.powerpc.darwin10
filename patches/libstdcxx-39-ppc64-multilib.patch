@@ -1,0 +1,11 @@
+--- a/src/powerpc/libstdcxx-39/Makefile
++++ b/src/powerpc/libstdcxx-39/Makefile
+@@ -51,7 +51,7 @@ AEP_Patches    = tilde-in-pathnames.patch emergency-buffer-reduction.patch \
+ 		 libtool-jaguar.patch jaguar-semun.patch jaguar-abilimits.patch \
+ 		 stdexcept_vis.patch x86_vis.patch libiberty-config.patch typeinfo-abi.patch \
+ 		 libtool-darwin10.patch abi-search.patch \
+-		 noppc64.patch abi-stdio.patch abi-stdio-filebuf.patch \
++		 abi-stdio.patch abi-stdio-filebuf.patch \
+ 		 abi-setfill.patch block.patch version.patch string_compare.patch \
+ 		 stl_tree_system_header.patch copy_doc.patch test_cleanup.patch \
+ 		 fix_64bit_test.patch vector_copy_no_alloc.patch \
