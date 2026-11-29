@@ -1,6 +1,6 @@
 --- a/src/powerpc/IOKitUser-514.16.50/DeviceMIG.sh
 +++ b/src/powerpc/IOKitUser-514.16.50/DeviceMIG.sh
-@@ -31,6 +31,17 @@ runMig()
+@@ -31,6 +31,17 @@
      eval $cmd
  }
  
@@ -18,7 +18,7 @@
  # which input files is newest.
  if [ $SCRIPT_INPUT_FILE_0 -nt $SCRIPT_INPUT_FILE_1 ]
  then
-@@ -42,11 +53,11 @@ fi
+@@ -42,11 +53,11 @@
  if [ $testFile -nt $SCRIPT_OUTPUT_FILE_0 -o $testFile -nt $SCRIPT_OUTPUT_FILE_1 \
    -o $testFile -nt $SCRIPT_OUTPUT_FILE_2 -o $testFile -nt $SCRIPT_OUTPUT_FILE_3 ]
  then
