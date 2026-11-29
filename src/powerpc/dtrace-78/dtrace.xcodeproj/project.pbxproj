@@ -514,6 +514,7 @@
 		18409B2F0B2E6E9E00CA3472 /* sym.c in Sources */ = {isa = PBXBuildFile; fileRef = 18DA735D0B2E6CB300ECDC19 /* sym.c */; };
 		18409B300B2E6E9E00CA3472 /* sym.h in Headers */ = {isa = PBXBuildFile; fileRef = 18DA735E0B2E6CB300ECDC19 /* sym.h */; };
 		18D79D9E0B2E60FC005BEE83 /* dt_isadep_ppc.c in Sources */ = {isa = PBXBuildFile; fileRef = 18D79D9C0B2E60FC005BEE83 /* dt_isadep_ppc.c */; };
+		D2D272D30A6C63EC0097D37F /* regs_ppc.d in CopyFiles */ = {isa = PBXBuildFile; fileRef = D2D272CB0A6C637D0097D37F /* regs_ppc.d */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -662,6 +663,7 @@
 			dstPath = /usr/lib/dtrace/;
 			dstSubfolderSpec = 0;
 			files = (
+				D2D272D30A6C63EC0097D37F /* regs_ppc.d in CopyFiles */,
 				E1A86B1B0EB7978B00E30655 /* coreprofile.d in CopyFiles */,
 				D2E1A17A0A9419B900196E8C /* darwin.d in CopyFiles */,
 				1892F8910A111CF9004957F8 /* errno.d in CopyFiles */,
@@ -1334,6 +1336,7 @@
 		18DA735C0B2E6CB300ECDC19 /* sprs.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = sprs.h; path = Scanalyzer/sprs.h; sourceTree = "<group>"; };
 		18DA735D0B2E6CB300ECDC19 /* sym.c */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.c; name = sym.c; path = Scanalyzer/sym.c; sourceTree = "<group>"; };
 		18DA735E0B2E6CB300ECDC19 /* sym.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = sym.h; path = Scanalyzer/sym.h; sourceTree = "<group>"; };
+		D2D272CB0A6C637D0097D37F /* regs_ppc.d */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text; name = regs_ppc.d; path = scripts/regs_ppc.d; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1707,6 +1710,7 @@
 		6EBC9886099D41360001019C /* scripts */ = {
 			isa = PBXGroup;
 			children = (
+				D2D272CB0A6C637D0097D37F /* regs_ppc.d */,
 				7EF9CBD90B94F7AB007FDEDC /* dt_cpp.h */,
 				E1A86B1A0EB7978B00E30655 /* coreprofile.d */,
 				D2E1A1790A9419B900196E8C /* darwin.d */,
