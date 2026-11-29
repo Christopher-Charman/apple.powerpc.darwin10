@@ -44,4 +44,6 @@ Both main dyld Debug and Release configurations now:
 
 No dyld runtime implementation source is changed by this patch. The exact project delta is recorded in `patches/dyld-132.13-ppc64-main-target.patch`.
 
+The earlier shared-cache regression guard is also made progression-safe here: it now validates the recorded #127 patch boundary rather than asserting that the live main dyld target must remain non-PPC64 forever. This preserves #127's historical scope without turning a completed stage into a blocker for the explicitly separate main-target stage.
+
 `libdyld` and `dsc` PPC64 target widening remain separate source decisions. No compilation, linking, installation, shared-cache generation, or hardware execution is performed on PowerPC-Darwin.org.
