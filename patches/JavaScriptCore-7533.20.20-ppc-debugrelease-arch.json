@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/JavaScriptCore-7533.20.20",
+  "source_tree_sha": "1363ec942d4789b195c8b541715983b3a392490b",
+  "upstream_tag": "JavaScriptCore-7533.20.20",
+  "upstream_commit": "8d532c657322c00ed86263e6cb934a4c30123e81",
+  "predecessor_tag": "JavaScriptCore-6531.5",
+  "predecessor_commit": "088a0565e25d0530e41047f5d01223e3b9cb599a",
+  "patch": "patches/JavaScriptCore-7533.20.20-ppc-debugrelease-arch.patch",
+  "rationale": "Restore PPC32/PPC64 selection for the Snow Leopard 10.6 configuration; the component already admits both architectures and retains matching export-symbol contracts. See docs/provenance/javascriptcore-7533.20.20-ppc-debugrelease-arch.md.",
+  "reviewer": "pending independent source review"
+}

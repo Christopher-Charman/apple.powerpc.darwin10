@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/WebCore-7533.21.1",
+  "source_tree_sha": "4520069ae8765a652c9793cd09a8f760e00c33e2",
+  "upstream_tag": "WebCore-7533.21.1",
+  "upstream_commit": "e59c84f075591d8b912deb5adad17f1a26e96233",
+  "predecessor_tag": "WebCore-6531.9",
+  "predecessor_commit": "b4d3f88963e7e250e40aeaa3861f9e0153ba7e69",
+  "patch": "patches/WebCore-7533.21.1-ppc-debugrelease-arch.patch",
+  "rationale": "Restore PPC32/PPC64 selection for the Snow Leopard 10.6 configuration; the component already admits both architectures and retains matching export-symbol contracts. See docs/provenance/webcore-7533.21.1-ppc-debugrelease-arch.md.",
+  "reviewer": "pending independent source review"
+}
