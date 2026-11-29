@@ -88,6 +88,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_xnu_testserialization_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_powermanagement_simonsays_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_tcl_universal_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_iographics_ppc_boot_ndrv_fallback.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
           python3 -m unittest discover -s tests -p "test_securitytokend_ppc_ipc_key_handles.py" -v
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
