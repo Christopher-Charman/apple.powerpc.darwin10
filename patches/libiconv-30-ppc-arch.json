@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libiconv-30",
+  "source_tree_sha": "c472d4048e963885829046356260b0fabdbec717",
+  "upstream_tag": "libiconv-30",
+  "upstream_commit": "1ba549ed0e68e7dd0eb741ae5084a26eacf7eafc",
+  "patch": "patches/libiconv-30-ppc-arch.patch",
+  "rationale": "Replace Snow Leopard's Intel-only standard architecture selection with PPC32 in libiconv's shared Xcode configuration while preserving the pristine 10.6.8 source snapshot; see docs/provenance/libiconv-30-ppc-arch.md.",
+  "reviewer": "pending independent source review"
+}
