@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/tcl-87",
+  "source_tree_sha": "8f3ae7a14805d0e2d0013aa87b443183fc49b719",
+  "upstream_tag": "tcl-87",
+  "upstream_commit": "ebda5d20e96b1e1693bf5fd7fa12b2d6ff473c9f",
+  "patch": "patches/tcl-87-universal-ppc-arch.patch",
+  "rationale": "Restore the four-architecture universal set already declared by each affected configuration's explicit CFLAGS. Snow Leopard's ARCHS_STANDARD_32_64_BIT narrows those ReleaseUniversal configurations to Intel while their flags still request ppc and ppc64.",
+  "reviewer": "pending independent source review"
+}
