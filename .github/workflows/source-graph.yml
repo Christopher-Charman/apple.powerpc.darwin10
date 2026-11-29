@@ -59,6 +59,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_dyld_ppc64_main_target.py" -v
           python3 -m unittest discover -s tests -p "test_dyld_ppc64_dsc_iterator.py" -v
           python3 -m unittest discover -s tests -p "test_dyld_libdyld_ppc64.py" -v
+          python3 -m unittest discover -s tests -p "test_dyld_ppc64_dsc_slice.py" -v
           python3 -m unittest discover -s tests -p "test_ioata_ppc_abstract_registers.py" -v
           python3 -m unittest discover -s tests -p "test_iopcifamily_ppc_cpuid.py" -v
           python3 -m unittest discover -s tests -p "test_iofwdvcomponents_ppc_camera_name_buffer.py" -v
