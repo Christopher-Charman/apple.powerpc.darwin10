@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/Libc-594.9.5",
+  "source_tree_sha": "c577656a4766b334a0c8e0d6bc8dbd68c2bb4ae0",
+  "upstream_tag": "Libc-594.9.5",
+  "upstream_commit": "7380dc7cf0fc04550c72f34d38088b4db8668f40",
+  "leopard_reference_tag": "Libc-498.1.7",
+  "leopard_reference_commit": "7198b93dbba0617e5927ff5a5e783f0e54ff957b",
+  "rosetta_discriminator_source": "xnu-1504.15.3/libkern/libkern/OSCrossEndian.h",
+  "rosetta_discriminator_commit": "99c11f3f90a18f35d3692ea77444b51fd972a4f4",
+  "patch": "patches/Libc-594.9.5-native-ppc-rosetta-zero-fill.patch",
+  "rationale": "Snow's allocator zero-fills large PPC allocations for Rosetta compatibility but applies that behavior to every PPC/PPC64 build. Gate the compatibility path with Apple's existing IF_ROSETTA()/sysctl.proc_native discriminator so native PowerPC uses Snow's normal magazine allocator semantics.",
+  "reviewer": "pending independent source review"
+}
