@@ -1,0 +1,24 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "6430c188ac9caf2180bba90196d859319d1dea23",
+  "depends_on": [
+    "patches/dyld-132.13-ppc64-shared-cache.patch",
+    "patches/dyld-132.13-ppc64-main-target.patch"
+  ],
+  "patch": "patches/dyld-132.13-ppc64-dsc.patch",
+  "restored_settings": {
+    "dsc Debug ARCHS": "ppc ppc64",
+    "dsc Release ARCHS": "ppc ppc64"
+  },
+  "source_restoration": [
+    "recognize dyld_v1   ppc64 shared-cache magic in dyld_shared_cache_iterate_segments",
+    "dispatch PPC64 cache iteration through walkImages<ppc64>",
+    "reuse the Pointer64<BigEndian> ppc64 architecture restored by the shared-cache backend"
+  ],
+  "rationale": "Close the static-helper/API side of the PPC64 shared-cache restoration: update_dyld_shared_cache has an explicit target dependency on dsc, while dsc remained PPC32-only and its public iterator rejected PPC64 cache files.",
+  "reviewer": "pending independent source review"
+}
