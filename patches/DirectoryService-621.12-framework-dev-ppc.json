@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/DirectoryService-621.12",
+  "source_tree_sha": "f29ae461575b52e3061d6178d9ee34e15cb14acd",
+  "working_base_blob_sha": "9666540ff1e2dca372983af66cf4c2c54f19d4b2",
+  "upstream_tag": "DirectoryService-621.12",
+  "upstream_commit": "efdac78d65018f461adea259d24fd132c4a5109d",
+  "leopard_reference_tag": "DirectoryService-514.25",
+  "leopard_reference_commit": "310ba8e5163716c60b6bc3737c07c441326b5109",
+  "preexisting_restoration": "patches/DirectoryService-621.12-daemon-ppc.patch",
+  "patch": "patches/DirectoryService-621.12-framework-dev-ppc.patch",
+  "rationale": "Restore PPC32 selection in the DirectoryService API Framework and Core Framework Development configurations. Both still declare PPC/PPC64 valid, and the Leopard source lineage explicitly includes PPC in these framework targets.",
+  "reviewer": "pending independent source review"
+}
