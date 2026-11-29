@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libffi-15",
+  "source_tree_sha": "b0e5c056f7ba9131a8580f30936d557e00409ad5",
+  "upstream_tag": "libffi-15",
+  "upstream_commit": "11f305b05348a944dd6b6b49f776886ddc797496",
+  "predecessor_tag": "libffi-10",
+  "predecessor_commit": "61a33a3d7f1c89c93d19d761b8d854bcbea23232",
+  "patch": "patches/libffi-15-ppc64-release-arch.patch",
+  "rationale": "Restore the PPC64 Release slice present in Leopard libffi-10 and still fully implemented by Snow Leopard libffi-15, whose source phase retains PPC64 closure/ABI support but whose project Release ARCHS list dropped only ppc64; see docs/provenance/libffi-15-ppc64-release-arch.md.",
+  "reviewer": "pending independent source review"
+}
