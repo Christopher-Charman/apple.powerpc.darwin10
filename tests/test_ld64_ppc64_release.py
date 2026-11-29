@@ -53,7 +53,7 @@ class Ld64PPC64ReleaseTests(unittest.TestCase):
         self.assertIn("Writer<ppc64>", main)
         self.assertIn("Reader<ppc64>::validFile", reloc)
         self.assertIn("Reader<ppc64>::validFile", dylib)
-        self.assertIn("Writer<ppc64>::setHeaderInfo", writer)
+        self.assertIn("MachHeaderAtom<ppc64>::setHeaderInfo", writer)
         self.assertIn('getArchString()  { return "ppc64"; }', writer)
 
 
