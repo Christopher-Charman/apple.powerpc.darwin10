@@ -1,0 +1,27 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/PowerManagement-211.14",
+  "source_tree_sha": "e1c94ddbaaad0a053bb6b290d1bcf9da927f97b7",
+  "upstream_tag": "PowerManagement-211.14",
+  "upstream_commit": "79f149793c566fbacc205fca3b74a6f55980bc0f",
+  "base_integration_commit": "702ab1cd61b0a5d2ca658c9c5f038b3bc31b2790",
+  "base_working_tree_sha": "9354e25368d1d248f009edd954be4dfb5b775c50",
+  "donor_release": "10.5.8",
+  "donor_tag": "PowerManagement-158.10.9",
+  "donor_commit": "1f12d5a2611eaa07298edf5cb6bd1bdd72c79367",
+  "donor_tree_sha": "7fd3207f0fab458ae53ba1a7c683548fc459a9da",
+  "donor_blobs": {
+    "pmconfigd/AutoWakeScheduler.c": "60baf6fe961b930b7b4c238c5fa7cbf9fff86d23",
+    "pmconfigd/pmconfigd.c": "d226e9cf7ff93e6d1b32799d390b04dd245f5c45"
+  },
+  "pristine_blobs": {
+    "pmconfigd/AutoWakeScheduler.c": "9ebfb9692f4d91daf03146b21f13e93eb465fb45",
+    "pmconfigd/pmconfigd.c": "fca6e7d8c05503041f2dbeec3ca997744949fe1a"
+  },
+  "patch": "patches/PowerManagement-211.14-ppc-pmu-autowake.patch",
+  "patch_sha256": "6a900953d6b646d16c883edca850cc411bbd80b29afdf6b1804771488bfdbb12",
+  "patch_size_bytes": 3383,
+  "rationale": "Restore only the Leopard PPC ApplePMU legacy AutoWake/AutoPower notification funnel that Snow Leopard removed: register for ApplePMU interest messages, forward legacy PMU wake/power notifications, and translate their relative delay into Snow Leopard's queued IOPMSchedulePowerEvent API. Preserve all newer Snow Leopard scheduling, root-domain and battery logic.",
+  "scope": "PPC32 ApplePMU legacy AutoWake/AutoPower compatibility for PMU-based PowerPC hardware; not a claim of complete system-sleep restoration.",
+  "reviewer": "pending independent source review"
+}

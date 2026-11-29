@@ -810,3 +810,40 @@ _getScheduledEventDate(CFDictionaryRef event)
     return isA_CFDate(CFDictionaryGetValue(event, CFSTR(kIOPMPowerEventTimeKey)));
 }
 
+#if __ppc__
+/*
+ * Preserve the Leopard compatibility path for legacy ApplePMU clients that
+ * still submit relative AutoWake/AutoPower requests through setProperties.
+ * Funnel those notifications into Snow Leopard's queued power-event API.
+ */
+__private_extern__ void
+AutoWakePMUInterestNotification(natural_t messageType, UInt32 messageArgument)
+{
+    CFDateRef eventDate;
+    CFAbsoluteTime eventTime;
+
+    if (0 == messageArgument) return;
+
+    eventTime = CFAbsoluteTimeGetCurrent() + (CFAbsoluteTime)messageArgument;
+    eventDate = CFDateCreate(kCFAllocatorDefault, eventTime);
+    if (!eventDate) return;
+
+    if (kIOPMUMessageLegacyAutoWake == messageType)
+    {
+        IOPMSchedulePowerEvent(
+                        eventDate,
+                        CFSTR("Legacy PMU setProperties"),
+                        CFSTR(kIOPMAutoWake));
+    }
+    else if (kIOPMUMessageLegacyAutoPower == messageType)
+    {
+        IOPMSchedulePowerEvent(
+                        eventDate,
+                        CFSTR("Legacy PMU setProperties"),
+                        CFSTR(kIOPMAutoPowerOn));
+    }
+
+    CFRelease(eventDate);
+}
+#endif /* __ppc__ */
+
