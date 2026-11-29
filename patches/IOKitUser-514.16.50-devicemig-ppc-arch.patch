@@ -1,0 +1,35 @@
+--- a/src/powerpc/IOKitUser-514.16.50/DeviceMIG.sh
++++ b/src/powerpc/IOKitUser-514.16.50/DeviceMIG.sh
+@@ -31,6 +31,17 @@ runMig()
+     eval $cmd
+ }
+ 
++# Preserve Apple's original Intel/embedded path, but select the matching
++# MIG data model when this working tree is built for PowerPC.
++MIGARCHS32=${ARCHS_STANDARD_32_BIT}
++MIGARCHS64=${ARCHS_STANDARD_64_BIT}
++case " ${ARCHS} " in
++    *" ppc "*|*" ppc7400 "*|*" ppc970 "*|*" ppc64 "*)
++        MIGARCHS32=ppc
++        MIGARCHS64=ppc64
++        ;;
++esac
++
+ # which input files is newest.
+ if [ $SCRIPT_INPUT_FILE_0 -nt $SCRIPT_INPUT_FILE_1 ]
+ then
+@@ -42,11 +53,11 @@ fi
+ if [ $testFile -nt $SCRIPT_OUTPUT_FILE_0 -o $testFile -nt $SCRIPT_OUTPUT_FILE_1 \
+   -o $testFile -nt $SCRIPT_OUTPUT_FILE_2 -o $testFile -nt $SCRIPT_OUTPUT_FILE_3 ]
+ then
+-	ARCHS=${ARCHS_STANDARD_32_BIT}
++	ARCHS=${MIGARCHS32}
+     runMig $SCRIPT_INPUT_FILE_0 $SCRIPT_OUTPUT_FILE_0 $SCRIPT_OUTPUT_FILE_1 $OTHER_CFLAGS
+-	if [ "${ARCHS_STANDARD_64_BIT}" ]
++	if [ "${MIGARCHS64}" ]
+ 	then
+-		ARCHS=${ARCHS_STANDARD_64_BIT}
++		ARCHS=${MIGARCHS64}
+ 		OTHER_CFLAGS="$OTHER_CFLAGS -D__LP64__"
+ 		runMig $SCRIPT_INPUT_FILE_0 $SCRIPT_OUTPUT_FILE_2 $SCRIPT_OUTPUT_FILE_3 $OTHER_CFLAGS
+ 	fi
