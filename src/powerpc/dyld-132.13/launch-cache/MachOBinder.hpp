@@ -199,11 +199,13 @@ Binder<A>::Binder(const MachOLayoutAbstraction& layout, uint64_t dyldBaseAddress
 }
 
 template <> uint8_t	Binder<ppc>::pointerRelocSize()    { return 2; }
+template <> uint8_t	Binder<ppc64>::pointerRelocSize()  { return 3; }
 template <> uint8_t	Binder<x86>::pointerRelocSize()   { return 2; }
 template <> uint8_t	Binder<x86_64>::pointerRelocSize() { return 3; }
 template <> uint8_t	Binder<arm>::pointerRelocSize() { return 2; }
 
 template <> uint8_t	Binder<ppc>::pointerRelocType()    { return GENERIC_RELOC_VANILLA; }
+template <> uint8_t	Binder<ppc64>::pointerRelocType()  { return GENERIC_RELOC_VANILLA; }
 template <> uint8_t	Binder<x86>::pointerRelocType()   { return GENERIC_RELOC_VANILLA; }
 template <> uint8_t	Binder<x86_64>::pointerRelocType() { return X86_64_RELOC_UNSIGNED; }
 template <> uint8_t	Binder<arm>::pointerRelocType() { return ARM_RELOC_VANILLA; }

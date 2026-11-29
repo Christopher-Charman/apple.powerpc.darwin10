@@ -1,0 +1,251 @@
+diff --git a/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj b/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj
+index c9b8dc3c66..d73ab3dbb8 100644
+--- a/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj
++++ b/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj
+@@ -685,7 +685,7 @@
+ 				GCC_WARN_UNUSED_VARIABLE = YES;
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = update_dyld_shared_cache;
+-				VALID_ARCHS = "ppc i386";
++				VALID_ARCHS = "ppc ppc64 i386";
+ 			};
+ 			name = Debug;
+ 		};
+@@ -703,7 +703,7 @@
+ 				PRODUCT_NAME = update_dyld_shared_cache;
+ 				STRIP_INSTALLED_PRODUCT = YES;
+ 				STRIP_STYLE = debugging;
+-				VALID_ARCHS = "ppc x86_64 i386";
++				VALID_ARCHS = "ppc ppc64 x86_64 i386";
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 			};
+ 			name = Release;
+diff --git a/src/powerpc/dyld-132.13/launch-cache/Architectures.hpp b/src/powerpc/dyld-132.13/launch-cache/Architectures.hpp
+index 05d64306f8..216bdde28a 100644
+--- a/src/powerpc/dyld-132.13/launch-cache/Architectures.hpp
++++ b/src/powerpc/dyld-132.13/launch-cache/Architectures.hpp
+@@ -37,6 +37,12 @@ struct ppc
+ 	
+ };
+ 
++struct ppc64
++{
++	typedef Pointer64<BigEndian>		P;
++	
++};
++
+ struct x86
+ {
+ 	typedef Pointer32<LittleEndian>		P;
+diff --git a/src/powerpc/dyld-132.13/launch-cache/MachOBinder.hpp b/src/powerpc/dyld-132.13/launch-cache/MachOBinder.hpp
+index 5b99dbf782..9d30d47206 100644
+--- a/src/powerpc/dyld-132.13/launch-cache/MachOBinder.hpp
++++ b/src/powerpc/dyld-132.13/launch-cache/MachOBinder.hpp
+@@ -199,11 +199,13 @@ Binder<A>::Binder(const MachOLayoutAbstraction& layout, uint64_t dyldBaseAddress
+ }
+ 
+ template <> uint8_t	Binder<ppc>::pointerRelocSize()    { return 2; }
++template <> uint8_t	Binder<ppc64>::pointerRelocSize()  { return 3; }
+ template <> uint8_t	Binder<x86>::pointerRelocSize()   { return 2; }
+ template <> uint8_t	Binder<x86_64>::pointerRelocSize() { return 3; }
+ template <> uint8_t	Binder<arm>::pointerRelocSize() { return 2; }
+ 
+ template <> uint8_t	Binder<ppc>::pointerRelocType()    { return GENERIC_RELOC_VANILLA; }
++template <> uint8_t	Binder<ppc64>::pointerRelocType()  { return GENERIC_RELOC_VANILLA; }
+ template <> uint8_t	Binder<x86>::pointerRelocType()   { return GENERIC_RELOC_VANILLA; }
+ template <> uint8_t	Binder<x86_64>::pointerRelocType() { return X86_64_RELOC_UNSIGNED; }
+ template <> uint8_t	Binder<arm>::pointerRelocType() { return ARM_RELOC_VANILLA; }
+diff --git a/src/powerpc/dyld-132.13/launch-cache/MachOLayout.hpp b/src/powerpc/dyld-132.13/launch-cache/MachOLayout.hpp
+index 945227b727..453e4b3945 100644
+--- a/src/powerpc/dyld-132.13/launch-cache/MachOLayout.hpp
++++ b/src/powerpc/dyld-132.13/launch-cache/MachOLayout.hpp
+@@ -470,7 +470,7 @@ UniversalMachOLayout::UniversalMachOLayout(const char* path, const std::set<Arch
+ 								fLayouts.push_back(new MachOLayout<arm>(&p[fileOffset], fileOffset, fPath, stat_buf.st_ino, stat_buf.st_mtime, stat_buf.st_uid));
+ 								break;
+ 							case CPU_TYPE_POWERPC64:
+-								// ignore ppc64 slices
++								fLayouts.push_back(new MachOLayout<ppc64>(&p[fileOffset], fileOffset, fPath, stat_buf.st_ino, stat_buf.st_mtime, stat_buf.st_uid));
+ 								break;
+ 							default:
+ 								throw "unknown slice in fat file";
+@@ -485,7 +485,7 @@ UniversalMachOLayout::UniversalMachOLayout(const char* path, const std::set<Arch
+ 		else {
+ 			try {
+ 				if ( (OSSwapBigToHostInt32(mh->magic) == MH_MAGIC) && (OSSwapBigToHostInt32(mh->cputype) == CPU_TYPE_POWERPC)) {
+-					if ( (onlyArchs == NULL) || compatibleSubtype(onlyArchs, OSSwapLittleToHostInt32(mh->cputype), OSSwapLittleToHostInt32(mh->cpusubtype)) ) 
++					if ( (onlyArchs == NULL) || compatibleSubtype(onlyArchs, OSSwapBigToHostInt32(mh->cputype), OSSwapBigToHostInt32(mh->cpusubtype)) ) 
+ 						fLayouts.push_back(new MachOLayout<ppc>(mh, 0, fPath, stat_buf.st_ino, stat_buf.st_mtime, stat_buf.st_uid));
+ 				}
+ 				else if ( (OSSwapLittleToHostInt32(mh->magic) == MH_MAGIC) && (OSSwapLittleToHostInt32(mh->cputype) == CPU_TYPE_I386)) {
+@@ -501,7 +501,8 @@ UniversalMachOLayout::UniversalMachOLayout(const char* path, const std::set<Arch
+ 						fLayouts.push_back(new MachOLayout<arm>(mh, 0, fPath, stat_buf.st_ino, stat_buf.st_mtime, stat_buf.st_uid));
+ 				}
+ 				else if ( (OSSwapBigToHostInt32(mh->magic) == MH_MAGIC_64) && (OSSwapBigToHostInt32(mh->cputype) == CPU_TYPE_POWERPC64)) {
+-					// ignore ppc64 slices
++					if ( (onlyArchs == NULL) || compatibleSubtype(onlyArchs, OSSwapBigToHostInt32(mh->cputype), OSSwapBigToHostInt32(mh->cpusubtype)) )
++						fLayouts.push_back(new MachOLayout<ppc64>(mh, 0, fPath, stat_buf.st_ino, stat_buf.st_mtime, stat_buf.st_uid));
+ 				}
+ 				else {
+ 					throw "unknown file format";
+@@ -624,6 +625,7 @@ MachOLayout<A>::MachOLayout(const void* machHeader, uint64_t offset, const char*
+ }
+ 
+ template <> cpu_type_t MachOLayout<ppc>::arch()     { return CPU_TYPE_POWERPC; }
++template <> cpu_type_t MachOLayout<ppc64>::arch()   { return CPU_TYPE_POWERPC64; }
+ template <> cpu_type_t MachOLayout<x86>::arch()     { return CPU_TYPE_I386; }
+ template <> cpu_type_t MachOLayout<x86_64>::arch()  { return CPU_TYPE_X86_64; }
+ template <> cpu_type_t MachOLayout<arm>::arch()		{ return CPU_TYPE_ARM; }
+diff --git a/src/powerpc/dyld-132.13/launch-cache/MachORebaser.hpp b/src/powerpc/dyld-132.13/launch-cache/MachORebaser.hpp
+index 9dcfc6babd..fde21bb789 100644
+--- a/src/powerpc/dyld-132.13/launch-cache/MachORebaser.hpp
++++ b/src/powerpc/dyld-132.13/launch-cache/MachORebaser.hpp
+@@ -166,6 +166,7 @@ Rebaser<A>::Rebaser(const MachOLayoutAbstraction& layout)
+ }
+ 
+ template <> cpu_type_t Rebaser<ppc>::getArchitecture()    const { return CPU_TYPE_POWERPC; }
++template <> cpu_type_t Rebaser<ppc64>::getArchitecture()  const { return CPU_TYPE_POWERPC64; }
+ template <> cpu_type_t Rebaser<x86>::getArchitecture()    const { return CPU_TYPE_I386; }
+ template <> cpu_type_t Rebaser<x86_64>::getArchitecture() const { return CPU_TYPE_X86_64; }
+ template <> cpu_type_t Rebaser<arm>::getArchitecture() const { return CPU_TYPE_ARM; }
+@@ -843,6 +844,26 @@ void Rebaser<A>::calculateRelocBase()
+ }
+ 
+ 
++template <>
++void Rebaser<ppc64>::calculateRelocBase()
++{
++	// PPC64 relocation addresses are based either from the first segment
++	// or, when writable content is more than 4GB away, the first writable segment.
++	const std::vector<MachOLayoutAbstraction::Segment>& segments = fLayout.getSegments();
++	uint64_t threshold = segments[0].address() + 0x100000000ULL;
++	for(std::vector<MachOLayoutAbstraction::Segment>::const_iterator it = segments.begin(); it != segments.end(); ++it) {
++		const MachOLayoutAbstraction::Segment& seg = *it;
++		if ( seg.writable() && (seg.address()+seg.size()) > threshold ) {
++			fOrignalVMRelocBaseAddress = seg.address();
++			fOrignalVMRelocBaseAddressValid = true;
++			return;
++		}
++	}
++	fOrignalVMRelocBaseAddress = segments[0].address();
++	fOrignalVMRelocBaseAddressValid = true;
++}
++
++
+ template <>
+ void Rebaser<x86_64>::calculateRelocBase()
+ {
+diff --git a/src/powerpc/dyld-132.13/launch-cache/update_dyld_shared_cache.cpp b/src/powerpc/dyld-132.13/launch-cache/update_dyld_shared_cache.cpp
+index 704aa81c13..e5f3c9111a 100644
+--- a/src/powerpc/dyld-132.13/launch-cache/update_dyld_shared_cache.cpp
++++ b/src/powerpc/dyld-132.13/launch-cache/update_dyld_shared_cache.cpp
+@@ -381,6 +381,8 @@ const char*	ArchGraph::archName(ArchPair ap)
+ 	switch ( ap.arch ) {
+ 		case CPU_TYPE_POWERPC:
+ 			return "ppc";
++		case CPU_TYPE_POWERPC64:
++			return "ppc64";
+ 		case CPU_TYPE_I386:
+ 			return "i386";
+ 		case CPU_TYPE_X86_64:
+@@ -641,37 +643,44 @@ class ArraySection
+ 
+ 	
+ template <>	 cpu_type_t	SharedCache<ppc>::arch()	{ return CPU_TYPE_POWERPC; }
++template <>	 cpu_type_t	SharedCache<ppc64>::arch()	{ return CPU_TYPE_POWERPC64; }
+ template <>	 cpu_type_t	SharedCache<x86>::arch()	{ return CPU_TYPE_I386; }
+ template <>	 cpu_type_t	SharedCache<x86_64>::arch()	{ return CPU_TYPE_X86_64; }
+ template <>	 cpu_type_t	SharedCache<arm>::arch()	{ return CPU_TYPE_ARM; }
+ 
+ template <>	 uint64_t	SharedCache<ppc>::sharedRegionReadOnlyStartAddress()	{ return 0x90000000; }
++template <>	 uint64_t	SharedCache<ppc64>::sharedRegionReadOnlyStartAddress()	{ return 0x7FFF80000000LL; }
+ template <>	 uint64_t	SharedCache<x86>::sharedRegionReadOnlyStartAddress()	{ return 0x90000000; }
+ template <>	 uint64_t	SharedCache<x86_64>::sharedRegionReadOnlyStartAddress()	{ return 0x7FFF80000000LL; }
+ template <>	 uint64_t	SharedCache<arm>::sharedRegionReadOnlyStartAddress()	{ return 0x30000000; }
+ 
+ template <>	 uint64_t	SharedCache<ppc>::sharedRegionWritableStartAddress()	{ return 0xA0000000; }
++template <>	 uint64_t	SharedCache<ppc64>::sharedRegionWritableStartAddress()	{ return 0x7FFF70000000LL; }
+ template <>	 uint64_t	SharedCache<x86>::sharedRegionWritableStartAddress()	{ return 0xA0000000; }
+ template <>	 uint64_t	SharedCache<x86_64>::sharedRegionWritableStartAddress()	{ return 0x7FFF70000000LL; }
+ template <>	 uint64_t	SharedCache<arm>::sharedRegionWritableStartAddress()	{ return 0x38000000; }
+ 
+ template <>	 uint64_t	SharedCache<ppc>::sharedRegionReadOnlySize()			{ return 0x10000000; }
++template <>	 uint64_t	SharedCache<ppc64>::sharedRegionReadOnlySize()			{ return 0x7FE00000; }
+ template <>	 uint64_t	SharedCache<x86>::sharedRegionReadOnlySize()			{ return 0x10000000; }
+ template <>	 uint64_t	SharedCache<x86_64>::sharedRegionReadOnlySize()			{ return 0x7FE00000; }
+ template <>	 uint64_t	SharedCache<arm>::sharedRegionReadOnlySize()			{ return 0x08000000; }
+ 
+ template <>	 uint64_t	SharedCache<ppc>::sharedRegionWritableSize()			{ return 0x10000000; }
++template <>	 uint64_t	SharedCache<ppc64>::sharedRegionWritableSize()			{ return 0x20000000; }
+ template <>	 uint64_t	SharedCache<x86>::sharedRegionWritableSize()			{ return 0x10000000; }
+ template <>	 uint64_t	SharedCache<x86_64>::sharedRegionWritableSize()			{ return 0x20000000; }
+ template <>	 uint64_t	SharedCache<arm>::sharedRegionWritableSize()			{ return 0x08000000; }
+ 
+ 
+ template <>	 const char*	SharedCache<ppc>::archName()	{ return "ppc"; }
++template <>	 const char*	SharedCache<ppc64>::archName()	{ return "ppc64"; }
+ template <>	 const char*	SharedCache<x86>::archName()	{ return "i386"; }
+ template <>	 const char*	SharedCache<x86_64>::archName()	{ return "x86_64"; }
+ template <>	 const char*	SharedCache<arm>::archName()	{ return "arm"; }
+ 
+ template <>	 const char*	SharedCache<ppc>::cacheFileSuffix(bool optimized, const char*)	{ return optimized ? "ppc" : "rosetta"; }
++template <>	 const char*	SharedCache<ppc64>::cacheFileSuffix(bool, const char*)	{ return "ppc64"; }
+ template <>	 const char*	SharedCache<x86>::cacheFileSuffix(bool, const char* archName)	{ return archName; }
+ template <>	 const char*	SharedCache<x86_64>::cacheFileSuffix(bool, const char* archName){ return archName; }
+ template <>	 const char*	SharedCache<arm>::cacheFileSuffix(bool, const char* archName)	{ return archName; }
+@@ -774,6 +783,14 @@ uint64_t SharedCache<ppc>::getWritableSegmentNewAddress(uint64_t proposedNewAddr
+ }
+ 
+ 
++template <>
++uint64_t SharedCache<ppc64>::getWritableSegmentNewAddress(uint64_t proposedNewAddress, uint64_t originalAddress, uint64_t executableSlide)
++{
++	// for ppc64 writable segments can only move in increments of 64K
++	return (((executableSlide & 0x000000000000F000ULL) - ((proposedNewAddress - originalAddress) & 0x000000000000F000ULL)) & 0x000000000000F000ULL) + proposedNewAddress;
++}
++
++
+ template <typename A>
+ void SharedCache<A>::assignNewBaseAddresses()
+ {
+@@ -2391,6 +2408,12 @@ static bool updateSharedeCacheFile(const char* rootPath, bool usesOverlay, const
+ 		#endif
+ 				}
+ 				break;
++			case CPU_TYPE_POWERPC64:
++				{
++					SharedCache<ppc64> cache(ArchGraph::graphForArchPair(*a), rootPath, alphaSort, verify, optimize, usesOverlay, dyldBaseAddress);
++					didUpdate |= cache.update(usesOverlay, force, optimize, deleteExistingFirst, index, archCount, keepSignatures);
++				}
++				break;
+ 			case CPU_TYPE_I386:
+ 				{
+ 					SharedCache<x86> cache(ArchGraph::graphForArchPair(*a), rootPath, alphaSort, verify, optimize, usesOverlay, dyldBaseAddress);
+@@ -2489,6 +2512,8 @@ int main(int argc, const char* argv[])
+ 					const char* arch = argv[++i];
+ 					if ( strcmp(arch, "ppc") == 0 ) 
+ 						onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC, CPU_SUBTYPE_POWERPC_ALL));
++					else if ( strcmp(arch, "ppc64") == 0 )
++						onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC64, CPU_SUBTYPE_POWERPC_ALL));
+ 					else if ( strcmp(arch, "i386") == 0 )
+ 						onlyArchs.insert(ArchPair(CPU_TYPE_I386, CPU_SUBTYPE_I386_ALL));
+ 					else if ( strcmp(arch, "x86_64") == 0 )
+@@ -2505,7 +2530,7 @@ int main(int argc, const char* argv[])
+ 						throwf("unknown architecture %s", arch);
+ 				}
+ 				else if ( strcmp(arg, "-universal_boot") == 0 ) {
+-			#if __ppc__
++			#if __ppc__ || __ppc64__
+ 					throwf("universal_boot option can only be used on Intel machines");
+ 			#endif
+ 					onlyArchs.insert(ArchPair(CPU_TYPE_X86_64, CPU_SUBTYPE_X86_64_ALL));
+@@ -2555,6 +2580,10 @@ int main(int argc, const char* argv[])
+ 			// check system is capable of running 64-bit programs
+ 			if ( (sysctlbyname("hw.optional.x86_64", &available, &len, NULL, 0) == 0) && available )
+ 				onlyArchs.insert(ArchPair(CPU_TYPE_X86_64, CPU_SUBTYPE_X86_64_ALL));
++		#elif __ppc__ || __ppc64__
++			onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC, CPU_SUBTYPE_POWERPC_ALL));
++			if ( (sysctlbyname("hw.optional.64bitops", &available, &len, NULL, 0) == 0) && available )
++				onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC64, CPU_SUBTYPE_POWERPC_ALL));
+ 		#else
+ 			#error unknown architecture
+ 		#endif
