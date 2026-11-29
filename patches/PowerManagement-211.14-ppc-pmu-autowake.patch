@@ -1,0 +1,101 @@
+--- a/src/powerpc/PowerManagement-211.14/pmconfigd/AutoWakeScheduler.c
++++ b/src/powerpc/PowerManagement-211.14/pmconfigd/AutoWakeScheduler.c
+@@ -810,3 +810,40 @@
+     return isA_CFDate(CFDictionaryGetValue(event, CFSTR(kIOPMPowerEventTimeKey)));
+ }
+ 
++#if __ppc__
++/*
++ * Preserve the Leopard compatibility path for legacy ApplePMU clients that
++ * still submit relative AutoWake/AutoPower requests through setProperties.
++ * Funnel those notifications into Snow Leopard's queued power-event API.
++ */
++__private_extern__ void
++AutoWakePMUInterestNotification(natural_t messageType, UInt32 messageArgument)
++{
++    CFDateRef eventDate;
++    CFAbsoluteTime eventTime;
++
++    if (0 == messageArgument) return;
++
++    eventTime = CFAbsoluteTimeGetCurrent() + (CFAbsoluteTime)messageArgument;
++    eventDate = CFDateCreate(kCFAllocatorDefault, eventTime);
++    if (!eventDate) return;
++
++    if (kIOPMUMessageLegacyAutoWake == messageType)
++    {
++        IOPMSchedulePowerEvent(
++                        eventDate,
++                        CFSTR("Legacy PMU setProperties"),
++                        CFSTR(kIOPMAutoWake));
++    }
++    else if (kIOPMUMessageLegacyAutoPower == messageType)
++    {
++        IOPMSchedulePowerEvent(
++                        eventDate,
++                        CFSTR("Legacy PMU setProperties"),
++                        CFSTR(kIOPMAutoPowerOn));
++    }
++
++    CFRelease(eventDate);
++}
++#endif /* __ppc__ */
++
+--- a/src/powerpc/PowerManagement-211.14/pmconfigd/pmconfigd.c
++++ b/src/powerpc/PowerManagement-211.14/pmconfigd/pmconfigd.c
+@@ -135,6 +135,9 @@
+ static void UPSDeviceAdded(void *, io_iterator_t);
+ static void BatteryMatch(void *, io_iterator_t);
+ static void BatteryInterest(void *, io_service_t, natural_t, void *);
++#if __ppc__
++static void PMUInterest(void *, io_service_t, natural_t, void *);
++#endif
+ static void RootDomainInterest(void *, io_service_t, natural_t, void *);
+ extern void PowerSourcesHaveChanged(void *info);
+ static void broadcastGMTOffset(void);
+@@ -330,6 +333,23 @@
+     CFRunLoopRun();
+     return NULL;
+ }
++
++#if __ppc__
++/* PMUInterest
++ *
++ * Receives legacy AutoWake/AutoPower messages from the ApplePMU driver and
++ * forwards them to the queued power-event scheduler.
++ */
++static void
++PMUInterest(void *refcon, io_service_t service, natural_t messageType, void *arg)
++{
++    if ((kIOPMUMessageLegacyAutoWake == messageType) ||
++        (kIOPMUMessageLegacyAutoPower == messageType))
++    {
++        AutoWakePMUInterestNotification(messageType, (UInt32)arg);
++    }
++}
++#endif
+ 
+ static void BatteryMatch(
+     void *refcon, 
+@@ -1269,6 +1289,21 @@
+     rlser = IONotificationPortGetRunLoopSource(notify_port);
+     if(!rlser) goto finish;
+     CFRunLoopAddSource(CFRunLoopGetCurrent(), rlser, kCFRunLoopDefaultMode);
++
++#if __ppc__
++    {
++        io_object_t notification_ref = 0;
++
++        pmu_service_ref = IOServiceGetMatchingService(
++                                0, IOServiceNameMatching("ApplePMU"));
++        if (MACH_PORT_NULL != pmu_service_ref) {
++            IOServiceAddInterestNotification(
++                                notify_port, pmu_service_ref,
++                                kIOGeneralInterest, PMUInterest,
++                                0, &notification_ref);
++        }
++    }
++#endif
+ 
+     kr = IOServiceAddMatchingNotification(
+                                 notify_port,
