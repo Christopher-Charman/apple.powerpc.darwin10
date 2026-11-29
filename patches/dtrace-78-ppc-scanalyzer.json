@@ -30,5 +30,7 @@
   },
   "rationale": "Restore the Apple 10.5.8 PowerPC ISA-dependent libdtrace implementation and its Scanalyzer static-library dependency that Snow Leopard dtrace-78 removed, while preserving Snow Leopard's later generic/x86 source and the existing PPC architecture-selection restoration.",
   "scope": "PPC32 libdtrace PID-probe implementation closure; donor source itself contains PPC64 conditionals but this change does not widen Snow Leopard libdtrace build targets to PPC64.",
-  "reviewer": "pending independent source review"
+  "reviewer": "pending independent source review",
+  "patch_sha256": "0415817502cb0906ff70c644878362ba9f55720477bf8802c74d1e487094206b",
+  "patch_size_bytes": 282705
 }
