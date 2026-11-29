@@ -46,7 +46,7 @@ class DyldPPC64MainTargetTests(unittest.TestCase):
             self.assertIn("\t\t\t\t\tppc64,", block)
             self.assertIn("BASE_ADDRESS_ppc64 = 0x7fff5fc00000;", block)
             self.assertIn(
-                "EXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a;",
+                'EXCEPTION_LIB_ppc64 = "-lgcc_eh";',
                 block,
             )
             self.assertIn('PER_ARCH_CFLAGS_ppc64 = "-msoft-float";', block)
@@ -77,6 +77,17 @@ class DyldPPC64MainTargetTests(unittest.TestCase):
             "#define DYLD_SHARED_CACHE_SUPPORT (__ppc__ || __i386__ || __ppc64__ || __x86_64__)",
             image_loader,
         )
+
+        t_darwin8 = (
+            ROOT / "src/powerpc/gcc-5646/gcc/config/rs6000/t-darwin8"
+        ).read_text()
+        t_darwin = (
+            ROOT / "src/powerpc/gcc-5646/gcc/config/rs6000/t-darwin"
+        ).read_text()
+        self.assertIn("MULTILIB_OPTIONS = m64", t_darwin8)
+        self.assertIn("MULTILIB_DIRNAMES = ppc64", t_darwin8)
+        self.assertIn("libgcc-ppc64.ver", t_darwin)
+        self.assertIn("ppc64-fp.c", t_darwin)
 
     def test_snow_unified_export_file_matches_64bit_surface(self):
         self.assertEqual(export_symbols(BASE / "src/dyld.exp"), EXPORTS_64)
