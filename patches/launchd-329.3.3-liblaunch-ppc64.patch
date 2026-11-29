@@ -1,0 +1,14 @@
+--- a/src/powerpc/launchd-329.3.3/launchd.xcodeproj/project.pbxproj
++++ b/src/powerpc/launchd-329.3.3/launchd.xcodeproj/project.pbxproj
+@@ -1242,7 +1242,10 @@
+ 		FC59A0620E8C885100D41150 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+-				ARCHS = "$(NATIVE_ARCH_ACTUAL)";
++				ARCHS = (
++					ppc,
++					ppc64,
++				);
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
