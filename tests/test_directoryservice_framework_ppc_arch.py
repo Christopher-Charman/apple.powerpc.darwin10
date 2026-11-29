@@ -28,15 +28,17 @@ class DirectoryServiceFrameworkPowerPCTests(unittest.TestCase):
             self.assertIn("ARCHS = ppc;", block)
             self.assertNotIn(OLD, block)
 
-    def test_remaining_plain_standard_selectors_are_membership_tests_only(self):
+    def test_no_plain_intel_standard_selectors_remain(self):
         text = PROJECT.read_text()
-        self.assertEqual(text.count(OLD), 3)
+        self.assertEqual(text.count(OLD), 0)
         for config_id in (
             "6BCE3C710EA2C0F000FC0708",
             "6BCE3C720EA2C0F000FC0708",
             "6BCE3C730EA2C0F000FC0708",
         ):
-            self.assertIn(OLD, config_block(text, config_id))
+            block = config_block(text, config_id)
+            self.assertIn("PRODUCT_NAME = membershipTests;", block)
+            self.assertIn("ARCHS = ppc;", block)
 
     def test_pristine_and_existing_daemon_evidence_are_preserved(self):
         pristine = PRISTINE.read_text()
