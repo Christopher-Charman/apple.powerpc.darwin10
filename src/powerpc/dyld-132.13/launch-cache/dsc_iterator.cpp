@@ -101,6 +101,8 @@ int dyld_shared_cache_iterate_segments(const void* shared_cache_file, dyld_share
 			return dyld::walkImages<x86_64>(cache, callback);
 	else if ( strcmp((char*)cache, "dyld_v1     ppc") == 0 ) 
 			return dyld::walkImages<ppc>(cache, callback);
+	else if ( strcmp((char*)cache, "dyld_v1   ppc64") == 0 ) 
+			return dyld::walkImages<ppc64>(cache, callback);
 	else
 		return -1;
 }
