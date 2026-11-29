@@ -86,7 +86,7 @@ class DyldPPC64SharedCacheTests(unittest.TestCase):
         self.assertIn('VALID_ARCHS = "ppc ppc64 i386";', project)
         self.assertIn('VALID_ARCHS = "ppc ppc64 x86_64 i386";', project)
         self.assertIn('VALID_ARCHS = "ppc i386";', pristine)
-        self.assertIn('VALID_ARCHS = "ppc x86_64 i386";', pristine)
+        self.assertIn('VALID_ARCHS = "x86_64 i386";', pristine)
 
         # Main dyld target remains a separate restoration step in this PR.
         for block_id in ("F9D8C7DE087B087300E93EFB", "F9D8C7E0087B087300E93EFB"):
