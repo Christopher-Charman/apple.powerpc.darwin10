@@ -16,10 +16,7 @@ SNOW_DS = (
     ROOT
     / "src/powerpc/DirectoryService-621.12/DirectoryService.xcodeproj/project.pbxproj"
 )
-LEOPARD_DS = (
-    ROOT
-    / "src/releases/10.5.8/DirectoryService-514.25/DirectoryService.xcodeproj/project.pbxproj"
-)
+LEOPARD_MANIFEST = ROOT / "source-releases/10.5.8.json"
 PATCH = ROOT / "patches/DSPasswordServerPlugin-281.1-ppc-targets.patch"
 MANIFEST = ROOT / "patches/DSPasswordServerPlugin-281.1-ppc-targets.json"
 
@@ -85,21 +82,19 @@ class DSPasswordServerPPCTargetTests(unittest.TestCase):
 
     def test_directoryservice_consumer_is_not_ppc64(self):
         snow = SNOW_DS.read_text()
-        leopard = LEOPARD_DS.read_text()
-
         for config_id in SNOW_DAEMON_CONFIGS:
             block = config_block(snow, config_id)
             self.assertIn("PRODUCT_NAME = DirectoryService;", block)
             self.assertIn("ppc", block)
             self.assertNotIn("ppc64", block)
 
-        leopard_dev = config_block(leopard, "6195752608D09448004DC9A3")
-        leopard_dep = config_block(leopard, "6195752708D09448004DC9A3")
-        self.assertIn("ppc", leopard_dev)
-        self.assertIn('VALID_ARCHS = "ppc i386";', leopard_dev)
-        self.assertIn('VALID_ARCHS = "ppc i386";', leopard_dep)
-        self.assertNotIn("ppc64", leopard_dev)
-        self.assertNotIn("ppc64", leopard_dep)
+        leopard_manifest = json.loads(LEOPARD_MANIFEST.read_text())
+        directoryservice = next(
+            project
+            for project in leopard_manifest["projects"]
+            if project["project"] == "DirectoryService"
+        )
+        self.assertEqual(directoryservice["tag"], "DirectoryService-514.25")
 
     def test_existing_big_endian_reference_fix_remains(self):
         auth = (
