@@ -82,7 +82,7 @@ class DyldLibdyldPPC64Tests(unittest.TestCase):
         )
         self.assertEqual(
             manifest["powerpc_base_commit"],
-            "6430c188ac9caf2180bba90196d859319d1dea23",
+            "cf564e3806b2eb587b665f1be96159043a70c506",
         )
 
 
