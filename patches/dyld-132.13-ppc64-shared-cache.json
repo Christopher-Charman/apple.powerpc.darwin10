@@ -1,0 +1,34 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "e93f7d79142cb73105bb2c0041b88c1243627b2d",
+  "donor_tag": "dyld-97.1",
+  "donor_commit": "038de1519d13a9bd83d8580aa41d84031a754a04",
+  "donor_surface": [
+    "launch-cache/Architectures.hpp",
+    "launch-cache/MachOLayout.hpp",
+    "launch-cache/MachORebaser.hpp",
+    "launch-cache/MachOBinder.hpp",
+    "launch-cache/update_dyld_shared_cache.cpp"
+  ],
+  "patch": "patches/dyld-132.13-ppc64-shared-cache.patch",
+  "adaptations": [
+    "restore Pointer64<BigEndian> ppc64 architecture type",
+    "restore fat and thin PPC64 Mach-O layout selection",
+    "correct thin PPC subtype byte order from LittleToHost to BigToHost",
+    "restore PPC64 rebaser architecture and relocation-base policy",
+    "restore PPC64 binder pointer relocation size/type",
+    "restore PPC64 shared-cache region, suffix, 64K writable-slide policy, dispatch and CLI selection",
+    "restore native PPC/PPC64 default cache architecture discovery using hw.optional.64bitops",
+    "allow PPC64 in update_dyld_shared_cache target VALID_ARCHS"
+  ],
+  "scope_excludes": [
+    "enabling the main dyld executable target for PPC64",
+    "restoring or synthesizing a Snow-specific dyld64 export list",
+    "compilation or runtime cache generation on PowerPC-Darwin.org"
+  ],
+  "reviewer": "pending independent source review"
+}

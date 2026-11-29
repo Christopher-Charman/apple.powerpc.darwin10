@@ -381,6 +381,8 @@ const char*	ArchGraph::archName(ArchPair ap)
 	switch ( ap.arch ) {
 		case CPU_TYPE_POWERPC:
 			return "ppc";
+		case CPU_TYPE_POWERPC64:
+			return "ppc64";
 		case CPU_TYPE_I386:
 			return "i386";
 		case CPU_TYPE_X86_64:
@@ -641,37 +643,44 @@ public:
 
 	
 template <>	 cpu_type_t	SharedCache<ppc>::arch()	{ return CPU_TYPE_POWERPC; }
+template <>	 cpu_type_t	SharedCache<ppc64>::arch()	{ return CPU_TYPE_POWERPC64; }
 template <>	 cpu_type_t	SharedCache<x86>::arch()	{ return CPU_TYPE_I386; }
 template <>	 cpu_type_t	SharedCache<x86_64>::arch()	{ return CPU_TYPE_X86_64; }
 template <>	 cpu_type_t	SharedCache<arm>::arch()	{ return CPU_TYPE_ARM; }
 
 template <>	 uint64_t	SharedCache<ppc>::sharedRegionReadOnlyStartAddress()	{ return 0x90000000; }
+template <>	 uint64_t	SharedCache<ppc64>::sharedRegionReadOnlyStartAddress()	{ return 0x7FFF80000000LL; }
 template <>	 uint64_t	SharedCache<x86>::sharedRegionReadOnlyStartAddress()	{ return 0x90000000; }
 template <>	 uint64_t	SharedCache<x86_64>::sharedRegionReadOnlyStartAddress()	{ return 0x7FFF80000000LL; }
 template <>	 uint64_t	SharedCache<arm>::sharedRegionReadOnlyStartAddress()	{ return 0x30000000; }
 
 template <>	 uint64_t	SharedCache<ppc>::sharedRegionWritableStartAddress()	{ return 0xA0000000; }
+template <>	 uint64_t	SharedCache<ppc64>::sharedRegionWritableStartAddress()	{ return 0x7FFF70000000LL; }
 template <>	 uint64_t	SharedCache<x86>::sharedRegionWritableStartAddress()	{ return 0xA0000000; }
 template <>	 uint64_t	SharedCache<x86_64>::sharedRegionWritableStartAddress()	{ return 0x7FFF70000000LL; }
 template <>	 uint64_t	SharedCache<arm>::sharedRegionWritableStartAddress()	{ return 0x38000000; }
 
 template <>	 uint64_t	SharedCache<ppc>::sharedRegionReadOnlySize()			{ return 0x10000000; }
+template <>	 uint64_t	SharedCache<ppc64>::sharedRegionReadOnlySize()			{ return 0x7FE00000; }
 template <>	 uint64_t	SharedCache<x86>::sharedRegionReadOnlySize()			{ return 0x10000000; }
 template <>	 uint64_t	SharedCache<x86_64>::sharedRegionReadOnlySize()			{ return 0x7FE00000; }
 template <>	 uint64_t	SharedCache<arm>::sharedRegionReadOnlySize()			{ return 0x08000000; }
 
 template <>	 uint64_t	SharedCache<ppc>::sharedRegionWritableSize()			{ return 0x10000000; }
+template <>	 uint64_t	SharedCache<ppc64>::sharedRegionWritableSize()			{ return 0x20000000; }
 template <>	 uint64_t	SharedCache<x86>::sharedRegionWritableSize()			{ return 0x10000000; }
 template <>	 uint64_t	SharedCache<x86_64>::sharedRegionWritableSize()			{ return 0x20000000; }
 template <>	 uint64_t	SharedCache<arm>::sharedRegionWritableSize()			{ return 0x08000000; }
 
 
 template <>	 const char*	SharedCache<ppc>::archName()	{ return "ppc"; }
+template <>	 const char*	SharedCache<ppc64>::archName()	{ return "ppc64"; }
 template <>	 const char*	SharedCache<x86>::archName()	{ return "i386"; }
 template <>	 const char*	SharedCache<x86_64>::archName()	{ return "x86_64"; }
 template <>	 const char*	SharedCache<arm>::archName()	{ return "arm"; }
 
 template <>	 const char*	SharedCache<ppc>::cacheFileSuffix(bool optimized, const char*)	{ return optimized ? "ppc" : "rosetta"; }
+template <>	 const char*	SharedCache<ppc64>::cacheFileSuffix(bool, const char*)	{ return "ppc64"; }
 template <>	 const char*	SharedCache<x86>::cacheFileSuffix(bool, const char* archName)	{ return archName; }
 template <>	 const char*	SharedCache<x86_64>::cacheFileSuffix(bool, const char* archName){ return archName; }
 template <>	 const char*	SharedCache<arm>::cacheFileSuffix(bool, const char* archName)	{ return archName; }
@@ -770,6 +779,14 @@ template <>
 uint64_t SharedCache<ppc>::getWritableSegmentNewAddress(uint64_t proposedNewAddress, uint64_t originalAddress, uint64_t executableSlide)
 {
 	// for ppc writable segments can only move in increments of 64K (so only hi16 instruction needs to be modified)
+	return (((executableSlide & 0x000000000000F000ULL) - ((proposedNewAddress - originalAddress) & 0x000000000000F000ULL)) & 0x000000000000F000ULL) + proposedNewAddress;
+}
+
+
+template <>
+uint64_t SharedCache<ppc64>::getWritableSegmentNewAddress(uint64_t proposedNewAddress, uint64_t originalAddress, uint64_t executableSlide)
+{
+	// for ppc64 writable segments can only move in increments of 64K
 	return (((executableSlide & 0x000000000000F000ULL) - ((proposedNewAddress - originalAddress) & 0x000000000000F000ULL)) & 0x000000000000F000ULL) + proposedNewAddress;
 }
 
@@ -2391,6 +2408,12 @@ static bool updateSharedeCacheFile(const char* rootPath, bool usesOverlay, const
 		#endif
 				}
 				break;
+			case CPU_TYPE_POWERPC64:
+				{
+					SharedCache<ppc64> cache(ArchGraph::graphForArchPair(*a), rootPath, alphaSort, verify, optimize, usesOverlay, dyldBaseAddress);
+					didUpdate |= cache.update(usesOverlay, force, optimize, deleteExistingFirst, index, archCount, keepSignatures);
+				}
+				break;
 			case CPU_TYPE_I386:
 				{
 					SharedCache<x86> cache(ArchGraph::graphForArchPair(*a), rootPath, alphaSort, verify, optimize, usesOverlay, dyldBaseAddress);
@@ -2489,6 +2512,8 @@ int main(int argc, const char* argv[])
 					const char* arch = argv[++i];
 					if ( strcmp(arch, "ppc") == 0 ) 
 						onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC, CPU_SUBTYPE_POWERPC_ALL));
+					else if ( strcmp(arch, "ppc64") == 0 )
+						onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC64, CPU_SUBTYPE_POWERPC_ALL));
 					else if ( strcmp(arch, "i386") == 0 )
 						onlyArchs.insert(ArchPair(CPU_TYPE_I386, CPU_SUBTYPE_I386_ALL));
 					else if ( strcmp(arch, "x86_64") == 0 )
@@ -2505,7 +2530,7 @@ int main(int argc, const char* argv[])
 						throwf("unknown architecture %s", arch);
 				}
 				else if ( strcmp(arg, "-universal_boot") == 0 ) {
-			#if __ppc__
+			#if __ppc__ || __ppc64__
 					throwf("universal_boot option can only be used on Intel machines");
 			#endif
 					onlyArchs.insert(ArchPair(CPU_TYPE_X86_64, CPU_SUBTYPE_X86_64_ALL));
@@ -2555,6 +2580,10 @@ int main(int argc, const char* argv[])
 			// check system is capable of running 64-bit programs
 			if ( (sysctlbyname("hw.optional.x86_64", &available, &len, NULL, 0) == 0) && available )
 				onlyArchs.insert(ArchPair(CPU_TYPE_X86_64, CPU_SUBTYPE_X86_64_ALL));
+		#elif __ppc__ || __ppc64__
+			onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC, CPU_SUBTYPE_POWERPC_ALL));
+			if ( (sysctlbyname("hw.optional.64bitops", &available, &len, NULL, 0) == 0) && available )
+				onlyArchs.insert(ArchPair(CPU_TYPE_POWERPC64, CPU_SUBTYPE_POWERPC_ALL));
 		#else
 			#error unknown architecture
 		#endif

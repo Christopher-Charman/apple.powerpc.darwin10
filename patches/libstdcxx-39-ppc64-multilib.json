@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libstdcxx-39",
+  "source_tree_sha": "93428c92b0acac6a9d9e51593a502426b941e997",
+  "upstream_tag": "libstdcxx-39",
+  "upstream_commit": "dac27f80215d2c496945244c2cc83fadca676335",
+  "patch": "patches/libstdcxx-39-ppc64-multilib.patch",
+  "preserved_apple_patch": "src/powerpc/libstdcxx-39/patches-4.2.1/noppc64.patch",
+  "supporting_lineage": "src/powerpc/libstdcxx_40-5/Makefile",
+  "rationale": "Stop applying Apple's Snow Leopard noppc64.patch so GCC 4.2.1 retains its native Darwin m64 -> ppc64 multilib definition. Preserve the Apple patch as provenance and leave the pristine 10.6.8 snapshot unchanged.",
+  "reviewer": "pending independent source review"
+}

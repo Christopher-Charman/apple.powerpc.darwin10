@@ -37,6 +37,12 @@ struct ppc
 	
 };
 
+struct ppc64
+{
+	typedef Pointer64<BigEndian>		P;
+	
+};
+
 struct x86
 {
 	typedef Pointer32<LittleEndian>		P;
