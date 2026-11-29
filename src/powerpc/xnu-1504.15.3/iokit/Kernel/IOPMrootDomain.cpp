@@ -5781,7 +5781,9 @@ IOReturn PMAssertionsTracker::createAssertion(
 
     // Warning: trillions and trillions of created assertions may overflow the unique ID.
 #ifdef __ppc__
-    track.id = issuingUniqueID++;  // FIXME: need OSIncrementAtomic64() for ppc
+    IOLockLock(assertionsArrayLock);
+    track.id = issuingUniqueID++;
+    IOLockUnlock(assertionsArrayLock);
 #else
     track.id = OSIncrementAtomic64((SInt64*) &issuingUniqueID);
 #endif
