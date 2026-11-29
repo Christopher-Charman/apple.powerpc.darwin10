@@ -52,8 +52,9 @@ class DirectoryServiceFrameworkPowerPCTests(unittest.TestCase):
         self.assertEqual(manifest["working_base_blob_sha"], "9666540ff1e2dca372983af66cf4c2c54f19d4b2")
         self.assertEqual(manifest["upstream_commit"], "efdac78d65018f461adea259d24fd132c4a5109d")
         self.assertEqual(manifest["leopard_reference_commit"], "310ba8e5163716c60b6bc3737c07c441326b5109")
-        self.assertIn("API Framework", PATCH.read_text())
-        self.assertIn("Core Framework", PATCH.read_text())
+        patch = PATCH.read_text()
+        self.assertIn("6195743108D09447004DC9A3", patch)
+        self.assertIn("6195749908D09447004DC9A3", patch)
 
 
 if __name__ == "__main__":
