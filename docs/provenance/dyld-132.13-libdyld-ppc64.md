@@ -32,6 +32,6 @@ The PowerPC development target is intentionally narrowed to PowerPC architecture
 No libdyld implementation source is modified. The exact project delta is recorded in `patches/dyld-132.13-libdyld-ppc64.patch`.
 The patch is stored in the repository's canonical unified-diff form (`---`/`+++` headers, without requiring a Git `diff --git` preamble); the source guard validates that format directly.
 
-The `dsc` library target remains a separate decision; PPC64 cache *parsing* is being restored independently without assuming that a native PPC64 dsc binary is required.
+PPC64 cache parsing is already restored by PR #130. The native `dsc`/`libdsc.a` PPC64 binary slice remains a separate follow-on because it changes a different target contract.
 
 No compilation, linking, installation, Libsystem assembly, or hardware execution is performed on PowerPC-Darwin.org.
