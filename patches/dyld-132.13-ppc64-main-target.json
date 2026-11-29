@@ -1,0 +1,35 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "44dc411182f381377e8ae933db773a1f1d0071d2",
+  "donor_tag": "dyld-97.1",
+  "donor_commit": "038de1519d13a9bd83d8580aa41d84031a754a04",
+  "patch": "patches/dyld-132.13-ppc64-main-target.patch",
+  "restored_settings": {
+    "ARCHS": "ppc ppc64 i386 x86_64",
+    "BASE_ADDRESS_ppc64": "0x7fff5fc00000",
+    "PER_ARCH_CFLAGS_ppc64": "-msoft-float",
+    "EXCEPTION_LIB_ppc64": "-lgcc_eh",
+    "EXPORTED_SYMBOLS_FILE": "$(SRCROOT)/src/dyld.exp"
+  },
+  "snow_adaptations": [
+    "reuse Snow's unified dyld.exp export list rather than restoring Leopard's obsolete per-architecture dyld64.exp split",
+    "bind PPC64 to the GCC/libgcc EH path used by Leopard's PPC64 dyld; Snow already accepts -lgcc_eh through its per-architecture exception-library indirection"
+  ],
+  "runtime_evidence": [
+    "src/dyldStartup.s contains a PPC/PPC64 startup path",
+    "src/stub_binding_helper.s contains PPC/PPC64 lazy-binding support",
+    "src/ImageLoaderMachO.cpp decodes ppc_thread_state64_t",
+    "src/dyld.cpp defines PPC64 architecture name, CPU type, and shared-cache magic",
+    "src/ImageLoader.h enables DYLD_SHARED_CACHE_SUPPORT for PPC64"
+  ],
+  "scope_excludes": [
+    "libdyld static-library PPC64 widening",
+    "dsc static-library PPC64 widening",
+    "compilation, linking, installation, or boot validation on PowerPC-Darwin.org"
+  ],
+  "reviewer": "pending independent source review"
+}

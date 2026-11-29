@@ -714,6 +714,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = (
 					ppc,
+					ppc64,
 					i386,
 					x86_64,
 				);
@@ -723,6 +724,7 @@
 				BASE_ADDRESS_armv7 = 0x2fe00000;
 				BASE_ADDRESS_i386 = 0x8fe00000;
 				BASE_ADDRESS_ppc = 0x8fe00000;
+				BASE_ADDRESS_ppc64 = 0x7fff5fc00000;
 				BASE_ADDRESS_x86_64 = 0x7fff5fc00000;
 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";
 				DEAD_CODE_STRIPPING = YES;
@@ -731,6 +733,7 @@
 				EXCEPTION_LIB_armv7 = "-lgcc_eh";
 				EXCEPTION_LIB_i386 = /usr/local/lib/dyld/libunwind.a;
 				EXCEPTION_LIB_ppc = /usr/local/lib/dyld/libunwind.a;
+				EXCEPTION_LIB_ppc64 = "-lgcc_eh";
 				EXCEPTION_LIB_x86_64 = /usr/local/lib/dyld/libunwind.a;
 				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/src/dyld.exp";
 				GCC_C_LANGUAGE_STANDARD = c99;
@@ -767,6 +770,7 @@
 					"-Wl,-dylinker_install_name,/usr/lib/dyld",
 				);
 				PER_ARCH_CFLAGS_ppc = "";
+				PER_ARCH_CFLAGS_ppc64 = "-msoft-float";
 				PREBINDING = NO;
 				PRODUCT_NAME = dyld;
 				STRIPFLAGS = "-S";
@@ -784,6 +788,7 @@
 			buildSettings = {
 				ARCHS = (
 					ppc,
+					ppc64,
 					i386,
 					x86_64,
 				);
@@ -793,6 +798,7 @@
 				BASE_ADDRESS_armv7 = 0x2fe00000;
 				BASE_ADDRESS_i386 = 0x8fe00000;
 				BASE_ADDRESS_ppc = 0x8fe00000;
+				BASE_ADDRESS_ppc64 = 0x7fff5fc00000;
 				BASE_ADDRESS_x86_64 = 0x7fff5fc00000;
 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";
 				DEAD_CODE_STRIPPING = YES;
@@ -801,6 +807,7 @@
 				EXCEPTION_LIB_armv7 = "-lgcc_eh";
 				EXCEPTION_LIB_i386 = /usr/local/lib/dyld/libunwind.a;
 				EXCEPTION_LIB_ppc = /usr/local/lib/dyld/libunwind.a;
+				EXCEPTION_LIB_ppc64 = "-lgcc_eh";
 				EXCEPTION_LIB_x86_64 = /usr/local/lib/dyld/libunwind.a;
 				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/src/dyld.exp";
 				GCC_C_LANGUAGE_STANDARD = c99;
@@ -834,6 +841,7 @@
 					"-Wl,-dylinker_install_name,/usr/lib/dyld",
 				);
 				PER_ARCH_CFLAGS_ppc = "";
+				PER_ARCH_CFLAGS_ppc64 = "-msoft-float";
 				PREBINDING = NO;
 				PRODUCT_NAME = dyld;
 				STRIPFLAGS = "-S";
