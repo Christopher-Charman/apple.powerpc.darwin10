@@ -166,6 +166,7 @@ Rebaser<A>::Rebaser(const MachOLayoutAbstraction& layout)
 }
 
 template <> cpu_type_t Rebaser<ppc>::getArchitecture()    const { return CPU_TYPE_POWERPC; }
+template <> cpu_type_t Rebaser<ppc64>::getArchitecture()  const { return CPU_TYPE_POWERPC64; }
 template <> cpu_type_t Rebaser<x86>::getArchitecture()    const { return CPU_TYPE_I386; }
 template <> cpu_type_t Rebaser<x86_64>::getArchitecture() const { return CPU_TYPE_X86_64; }
 template <> cpu_type_t Rebaser<arm>::getArchitecture() const { return CPU_TYPE_ARM; }
@@ -840,6 +841,26 @@ void Rebaser<A>::calculateRelocBase()
 		fOrignalVMRelocBaseAddress = segments[0].address();
 		fOrignalVMRelocBaseAddressValid = true;
 	}
+}
+
+
+template <>
+void Rebaser<ppc64>::calculateRelocBase()
+{
+	// PPC64 relocation addresses are based either from the first segment
+	// or, when writable content is more than 4GB away, the first writable segment.
+	const std::vector<MachOLayoutAbstraction::Segment>& segments = fLayout.getSegments();
+	uint64_t threshold = segments[0].address() + 0x100000000ULL;
+	for(std::vector<MachOLayoutAbstraction::Segment>::const_iterator it = segments.begin(); it != segments.end(); ++it) {
+		const MachOLayoutAbstraction::Segment& seg = *it;
+		if ( seg.writable() && (seg.address()+seg.size()) > threshold ) {
+			fOrignalVMRelocBaseAddress = seg.address();
+			fOrignalVMRelocBaseAddressValid = true;
+			return;
+		}
+	}
+	fOrignalVMRelocBaseAddress = segments[0].address();
+	fOrignalVMRelocBaseAddressValid = true;
 }
 
 
