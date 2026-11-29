@@ -402,7 +402,7 @@
 		AACD2CBA0E12D81D00D485EA /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CURRENT_PROJECT_VERSION = 40596;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -442,7 +442,7 @@
 		AACD2CBB0E12D81D00D485EA /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
