@@ -31,7 +31,7 @@ Leopard selected a separate `dyld64.exp` for PPC64/x86_64. Snow no longer uses p
 
 Therefore this restoration keeps Snow's unified export model rather than reintroducing an obsolete Leopard file.
 
-Snow also changed exception support from Leopard's direct `-lgcc_eh` arrangement to per-architecture `EXCEPTION_LIB_$(CURRENT_ARCH)` values. Both PPC32 and x86_64 use `/usr/local/lib/dyld/libunwind.a`; PPC64 is wired to the same Snow desktop exception-library contract.
+Snow changed exception support to per-architecture `EXCEPTION_LIB_$(CURRENT_ARCH)` values. The repository does not contain a source or slice contract proving that Snow's `/usr/local/lib/dyld/libunwind.a` carries PPC64. Leopard's working PPC64 dyld instead links `-lgcc_eh`, while Snow's dyld project already accepts `-lgcc_eh` through the same exception-library indirection for ARM. Snow's bundled GCC 4.2 PowerPC configuration explicitly restores the `m64`/`ppc64` multilib, includes `libgcc-ppc64.ver`, `ppc64-fp.c`, Darwin unwind support and the PPC64 libgcc runtime. PPC64 is therefore bound to the source-proven `-lgcc_eh` path rather than assuming an unverified libunwind slice.
 
 ## Exact target restoration
 
@@ -39,7 +39,7 @@ Both main dyld Debug and Release configurations now:
 
 - include `ppc64` in `ARCHS`;
 - define `BASE_ADDRESS_ppc64 = 0x7fff5fc00000`;
-- define `EXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a`;
+- define `EXCEPTION_LIB_ppc64 = "-lgcc_eh"`;
 - define `PER_ARCH_CFLAGS_ppc64 = "-msoft-float"`.
 
 No dyld runtime implementation source is changed by this patch. The exact project delta is recorded in `patches/dyld-132.13-ppc64-main-target.patch`.
