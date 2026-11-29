@@ -1,5 +1,3 @@
-diff --git a/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj b/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj
-index d73ab3dbb..01025b4f7 100644
 --- a/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj
 +++ b/src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj
 @@ -714,6 +714,7 @@
@@ -22,7 +20,7 @@ index d73ab3dbb..01025b4f7 100644
  				EXCEPTION_LIB_armv7 = "-lgcc_eh";
  				EXCEPTION_LIB_i386 = /usr/local/lib/dyld/libunwind.a;
  				EXCEPTION_LIB_ppc = /usr/local/lib/dyld/libunwind.a;
-+				EXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a;
++				EXCEPTION_LIB_ppc64 = "-lgcc_eh";
  				EXCEPTION_LIB_x86_64 = /usr/local/lib/dyld/libunwind.a;
  				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/src/dyld.exp";
  				GCC_C_LANGUAGE_STANDARD = c99;
@@ -54,7 +52,7 @@ index d73ab3dbb..01025b4f7 100644
  				EXCEPTION_LIB_armv7 = "-lgcc_eh";
  				EXCEPTION_LIB_i386 = /usr/local/lib/dyld/libunwind.a;
  				EXCEPTION_LIB_ppc = /usr/local/lib/dyld/libunwind.a;
-+				EXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a;
++				EXCEPTION_LIB_ppc64 = "-lgcc_eh";
  				EXCEPTION_LIB_x86_64 = /usr/local/lib/dyld/libunwind.a;
  				EXPORTED_SYMBOLS_FILE = "$(SRCROOT)/src/dyld.exp";
  				GCC_C_LANGUAGE_STANDARD = c99;
