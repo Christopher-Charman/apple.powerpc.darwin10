@@ -1,0 +1,17 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "9fd69ba6c98bbd58e39e641347840188694eaa05",
+  "dependency": "PR #127 / dyld PPC64 shared-cache backend",
+  "patch": "patches/dyld-132.13-dsc-ppc64-cache-iterator.patch",
+  "rationale": "Snow's dsc iterator dispatch recognizes i386, x86_64, and ppc cache magic but not the PPC64 cache magic retained by the runtime and restored in the shared-cache builder. Dispatch the existing generic iterator through the restored ppc64 Pointer64<BigEndian> architecture type.",
+  "scope_excludes": [
+    "widening the dsc static-library target to PPC64",
+    "changing cache layout or builder behavior",
+    "compilation or runtime cache iteration on PowerPC-Darwin.org"
+  ],
+  "reviewer": "pending independent source review"
+}
