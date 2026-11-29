@@ -489,16 +489,16 @@ LMiss_$0_$1:
 	sldi    r9,r9,3			; tableSize = entryCount * sizeof(entry)
 	addi    r9,r9,BUCKETS		; offset = buckets + tableSize
 	add     r11,r6,r9		; cacheData = &cache->buckets[mask+1]
-	ld      r9,missCount(r11)	; cacheData->missCount += 1
+	lwz     r9,missCount(r11)	; cacheData->missCount += 1
 	addi    r9,r9,1			; 
-	std     r9,missCount(r11)	; 
-	ld      r9,missProbes(r11)	; cacheData->missProbes += probeCount
+	stw     r9,missCount(r11)	; 
+	lwz     r9,missProbes(r11)	; cacheData->missProbes += probeCount
 	add     r9,r9,r7		; 
-	std     r9,missProbes(r11)	; 
-	ld      r9,maxMissProbes(r11)	; if (probeCount > cacheData->maxMissProbes)
+	stw     r9,missProbes(r11)	; 
+	lwz     r9,maxMissProbes(r11)	; if (probeCount > cacheData->maxMissProbes)
 	cmpld   r7,r9			; maxMissProbes = probeCount
 	ble     .+8			; 
-	std     r7,maxMissProbes(r11)	;
+	stw     r7,maxMissProbes(r11)	;
 
 	ld      r6,72(r1)		; restore r6
 	ld      r7,80(r1)		; restore r7
@@ -801,11 +801,11 @@ LLoop_$0_$1:
  * If not found, returns NULL.
  *
  * NOTE: _cache_getMethod never returns any cache entry whose implementation
- * is _objc_msgForward. It returns NULL instead. This prevents thread-
+ * is _objc_msgForward_internal. It returns (Method)1 instead. This prevents thread-
  * safety and memory management bugs in _class_lookupMethodAndLoadCache. 
  * See _class_lookupMethodAndLoadCache for details.
  *
- * _objc_msgForward is passed as a parameter because it's more efficient
+ * _objc_msgForward_internal is passed as a parameter because it's more efficient
  * to do the (PIC) lookup once in the caller than repeatedly here.
  ********************************************************************/
 
@@ -819,14 +819,14 @@ LLoop_$0_$1:
     CacheLookup r4, LGetMethodMiss
 
 ; cache hit, method triplet in r2 and imp in r12
-    cmpld   r12, r5                 ; check for _objc_msgForward
+    cmpld   r12, r5                 ; check for _objc_msgForward_internal
     mr      r3, r2                  ; optimistically get the return value
     bnelr                           ; Not _objc_msgForward, return the triplet address
     li      r3, 1                   ; Is _objc_msgForward_internal, return (Method)1
     blr
 
 LGetMethodMiss:
-    li      r3, 0                   ; cache miss or _objc_msgForward, return nil
+    li      r3, 0                   ; cache miss, return nil
     blr
 
 LGetMethodExit: 
