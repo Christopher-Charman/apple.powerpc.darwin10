@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/mDNSResponder-258.21",
+  "source_tree_sha": "550d1c8e18e853a1e2ab750f020de64518631748",
+  "upstream_tag": "mDNSResponder-258.21",
+  "upstream_commit": "ab368627edf73eb12d0145ddea3c6fd3b0b9ad43",
+  "leopard_reference_tag": "mDNSResponder-176.3",
+  "leopard_reference_commit": "5152298c44e32b54e45bfef9d0faada0ac06d538",
+  "patch": "patches/mDNSResponder-258.21-support-targets-ppc.patch",
+  "rationale": "Restore PPC32 selection in ddnswriteconfig and the Bonjour PreferencePane Development targets. These targets had no architecture narrowing in the Leopard source lineage and were narrowed to Snow Leopard's Intel standard 32/64 selector in 10.6.8.",
+  "reviewer": "pending independent source review"
+}
