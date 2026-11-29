@@ -56,7 +56,8 @@ class DyldLibdyldPPC64Tests(unittest.TestCase):
 
     def test_patch_is_bounded_to_libdyld_project_wiring(self):
         patch = PATCH.read_text()
-        self.assertEqual(patch.count("diff --git "), 1)
+        self.assertEqual(patch.count("--- a/"), 1)
+        self.assertEqual(patch.count("+++ b/"), 1)
         self.assertIn(
             "src/powerpc/dyld-132.13/dyld.xcodeproj/project.pbxproj",
             patch,
