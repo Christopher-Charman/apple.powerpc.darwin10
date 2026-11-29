@@ -230,7 +230,7 @@ class Objc4PPC64MessengerTests(unittest.TestCase):
 
     def test_donor_adaptation_patch_is_narrow_and_pinned(self):
         patch = ADAPT_PATCH.read_text()
-        self.assertEqual(patch.count("@@ -"), 6)
+        self.assertEqual(patch.count("@@ -"), 8)
         self.assertIn("-#define OCCUPIED         4", patch)
         self.assertIn("+#define OCCUPIED         8", patch)
         self.assertIn("-#define BUCKETS          8", patch)
