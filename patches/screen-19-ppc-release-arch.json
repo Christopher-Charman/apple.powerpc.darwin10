@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/screen-19",
+  "source_tree_sha": "2dd45599d05549e3080f44113074e4c3a64f57d0",
+  "upstream_tag": "screen-19",
+  "upstream_commit": "6f5ae52fa1edab6f0af6b9dd1df79f27121714ce",
+  "patch": "patches/screen-19-ppc-release-arch.patch",
+  "rationale": "Replace Snow Leopard's Intel-only standard 32/64 architecture selector with PPC32 in screen-19; see docs/provenance/screen-19-ppc-release-arch.md.",
+  "reviewer": "pending independent source review"
+}
