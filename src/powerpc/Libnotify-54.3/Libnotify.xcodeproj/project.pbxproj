@@ -272,7 +272,10 @@
 		1DEB91F108733DB70010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = ppc;
+				ARCHS = (
+					ppc,
+					ppc64,
+				);
 				BUILD_VARIANTS = (
 					normal,
 					debug,
