@@ -2516,7 +2516,6 @@
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 8;
 			files = (
-				18D79D9E0B2E60FC005BEE83 /* dt_isadep_ppc.c in Sources */,
 			);
 			inputPaths = (
 			);
@@ -2613,6 +2612,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				18D79D9E0B2E60FC005BEE83 /* dt_isadep_ppc.c in Sources */,
 				6EBC982D099BFBBF0001019C /* dt_aggregate.c in Sources */,
 				6EBC982E099BFBBF0001019C /* dt_as.c in Sources */,
 				6EBC9830099BFBBF0001019C /* dt_buf.c in Sources */,
