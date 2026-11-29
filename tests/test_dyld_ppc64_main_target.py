@@ -102,7 +102,7 @@ class DyldPPC64MainTargetTests(unittest.TestCase):
         self.assertEqual(patch.count("+\t\t\t\t\tppc64,"), 2)
         self.assertEqual(patch.count("+\t\t\t\tBASE_ADDRESS_ppc64 = 0x7fff5fc00000;"), 2)
         self.assertEqual(
-            patch.count("+\t\t\t\tEXCEPTION_LIB_ppc64 = /usr/local/lib/dyld/libunwind.a;"),
+            patch.count('+\t\t\t\tEXCEPTION_LIB_ppc64 = "-lgcc_eh";'),
             2,
         )
         self.assertEqual(
