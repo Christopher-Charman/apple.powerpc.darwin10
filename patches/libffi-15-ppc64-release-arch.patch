@@ -1,0 +1,10 @@
+--- a/src/powerpc/libffi-15/libffi.xcodeproj/project.pbxproj
++++ b/src/powerpc/libffi-15/libffi.xcodeproj/project.pbxproj
+@@ -266,6 +266,7 @@
+ 				ALWAYS_SEARCH_USER_PATHS = YES;
+ 				ARCHS = (
+ 					ppc,
++					ppc64,
+ 					i386,
+ 					x86_64,
+ 				);
