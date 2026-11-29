@@ -82,6 +82,11 @@ jobs:
           python3 -m unittest discover -s tests -p "test_directoryservice_framework_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_mdns_support_targets_ppc.py" -v
           python3 -m unittest discover -s tests -p "test_iokituser_devicemig_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_directoryservice_membershiptests_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_libdispatch_examples_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_libclosure_examples_tests_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_xnu_testserialization_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_powermanagement_simonsays_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
           python3 -m unittest discover -s tests -p "test_securitytokend_ppc_ipc_key_handles.py" -v
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
