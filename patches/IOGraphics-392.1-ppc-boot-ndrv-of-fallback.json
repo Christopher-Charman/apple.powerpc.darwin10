@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/IOGraphics-392.1",
+  "source_tree_sha": "ed07eb1e310d0f0a2ac01946619e0590e37ce60d",
+  "upstream_tag": "IOGraphics-392.1",
+  "upstream_commit": "2e341c2cee640a8a684c3593035193b17ddbbbb1",
+  "predecessor_tag": "IOGraphics-330",
+  "predecessor_commit": "3eb595d943a208df85ba39aea3589c3e2692e085",
+  "patch": "patches/IOGraphics-392.1-ppc-boot-ndrv-of-fallback.patch",
+  "rationale": "Restore the PowerPC/Open Firmware boot NDRV fallback removed after IOGraphics-330, using IOGraphics-392.1's own IODeviceMemory descriptor model when the newer device-memory match cannot describe the console framebuffer; see docs/provenance/iographics-392.1-ppc-boot-ndrv-of-fallback.md.",
+  "reviewer": "pending independent source review"
+}
