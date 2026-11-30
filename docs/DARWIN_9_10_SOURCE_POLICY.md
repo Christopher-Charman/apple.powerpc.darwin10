@@ -128,13 +128,19 @@ This is a bounded PPC boot-storage layer. K2 SATA and Kiwi have explicit root/co
 
 These are donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.6.8 IOATA/IOPCI KPI, matching and source-delta review. See `docs/provenance/leopard-ppc-ata-sata-donors.md`.
 
+## Snow Leopard IOI2CFamily source materialization
+
+`IOI2CFamily-111.0.2` is now materialized under `src/powerpc/` as active Snow Leopard source. This is not a Leopard backport: the Darwin 10.6.8 superproject itself pins the exact Apple commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, and the active tree is byte/mode-identical to that commit's recovered tree `fd6506dace2f0886ec3e83d994fc3e44bba7e3c8`.
+
+All concrete IOI2CFamily products already declare `VALID_ARCHS = ppc`, so promotion requires no architecture mutation. The active-tree materialization is guarded independently from the preserved comparison/dependency snapshot. See `docs/provenance/IOI2CFamily-111.0.2-snow-source.md`.
+
 ## PowerPC ADB and I2C donor source recovery
 
 The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFamily-6`, `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` are now vendored immutably under `src/releases/10.5.8/`.
 
 This layer has explicit source dependency edges: the ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`; AppleI2C provides the PPC I²C interface/user client. In addition, the existing Darwin 10.6.8 superproject gitlink for `IOI2CFamily` is commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, exactly the recovered IOI2CFamily tag commit, providing direct Snow Leopard source continuity.
 
-These are source donors/materializations, not accepted 10.6.8 KEXT builds. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`.
+The ADB/AppleI2C projects remain donor sources. IOI2CFamily is separately materialized as active Snow Leopard source because its exact commit is pinned by the 10.6.8 superproject; source identity does not itself claim a built or loaded KEXT. See `docs/provenance/leopard-ppc-adb-i2c-donors.md` and `docs/provenance/IOI2CFamily-111.0.2-snow-source.md`.
 
 ## PowerPC platform-foundation donor source recovery
 

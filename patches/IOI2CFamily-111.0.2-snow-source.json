@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/powerpc/IOI2CFamily-111.0.2",
+  "source_tree_sha": "fd6506dace2f0886ec3e83d994fc3e44bba7e3c8",
+  "recovered_source": "src/releases/10.5.8/IOI2CFamily-111.0.2",
+  "recovered_source_tree_sha": "fd6506dace2f0886ec3e83d994fc3e44bba7e3c8",
+  "snow_leopard_superproject_path": "src/apple-darwin-10.6.8/IOI2CFamily",
+  "snow_leopard_gitlink_commit": "7e0cc3f7e809668d5ec44d360b6e8974348b7537",
+  "upstream_tag": "IOI2CFamily-111.0.2",
+  "upstream_commit": "7e0cc3f7e809668d5ec44d360b6e8974348b7537",
+  "mutation": "none",
+  "rationale": "Materialize the exact IOI2CFamily source already pinned by the Darwin 10.6.8 superproject. All concrete product configurations are already PowerPC-only.",
+  "reviewer": "pending independent source review"
+}
