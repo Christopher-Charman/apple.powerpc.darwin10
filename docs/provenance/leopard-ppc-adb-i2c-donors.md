@@ -1,0 +1,38 @@
+# Leopard PPC ADB and I2C donor layer
+
+This layer recovers the exact Apple source needed for two PowerPC-era platform buses: ADB input devices and I²C platform/control devices. The sources are retained as immutable donor snapshots under `src/releases/10.5.8/`; they are not silently promoted into the Snow Leopard working tree.
+
+| Project | Apple tag | Commit | Exact tree | Blobs |
+| --- | --- | --- | --- | ---: |
+| IOI2CFamily | `IOI2CFamily-111.0.2` | `7e0cc3f7e809668d5ec44d360b6e8974348b7537` | `fd6506dace2f0886ec3e83d994fc3e44bba7e3c8` | 18 |
+| AppleI2C | `AppleI2C-400.0.3` | `24566fc9341f8ea6e7a7b77e1e3552e567814d2e` | `1ec00cff53444fce1999e382be93bfa66eddf607` | 18 |
+| IOADBFamily | `IOADBFamily-6` | `228caa6338975842d71d2bb671c967214c02d83b` | `2a1a5e26636168143bdff3a3def412f004ffea1c` | 15 |
+| AppleADBKeyboard | `AppleADBKeyboard-239.1` | `8ded65e596fceeb6f84b6a3295f14990a7850992` | `851143a7adf05b08081bf155eb77beb4ef3e84cd` | 14 |
+| AppleADBMouse | `AppleADBMouse-212` | `90ca94adbc14a39170fdd8187c4ce32cd43ac71e` | `1c1bd6d9dcc0161540bd165f2340b98c67075188` | 14 |
+| AppleADBButtons | `AppleADBButtons-300` | `e4e2a51c35f26354826c3b3e237517e361c4b61d` | `ddc1d80742f119469e93fb230ef19044e520ed08` | 3 |
+
+All six imported subtrees match the listed Apple Git trees exactly, including file modes and the two non-text project artifacts preserved through Git blob objects.
+
+## Snow Leopard continuity
+
+`IOI2CFamily` has stronger continuity than a Leopard-only donor. The repository's pinned Apple Darwin 10.6.8 superproject contains a gitlink at:
+
+`src/apple-darwin-10.6.8/IOI2CFamily`
+
+whose commit is exactly `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, the same commit represented by `IOI2CFamily-111.0.2`. The full source bytes were previously absent; this recovery materializes the exact source behind that existing Snow Leopard gitlink without changing the gitlink itself.
+
+## Verified dependency edges
+
+The ADB device drivers explicitly consume `IOADBFamily`:
+
+- `AppleADBKeyboard.h` and `AppleADBMouse.h` include `<IOKit/adb/IOADBDevice.h>`;
+- `AppleADBButtons.h` also includes `IOADBDevice.h`;
+- their project metadata declares `com.apple.iokit.IOADBFamily` dependencies and matches against `IOADBDevice`.
+
+`AppleI2C` provides the PowerPC `PPCI2CInterface`, an I²C user client and KeyLargo/PMU/SMU/Uni-N I²C matches. The recovered `IOI2CFamily` supplies the corresponding family/controller/user-space source layer.
+
+## Scope boundary
+
+This is source recovery, not automatic KEXT promotion. Before a donor becomes active Snow Leopard working source, its IOKit KPI use, Info.plist matching, architecture settings and dependencies must be reconciled against the 10.6.8 working tree.
+
+No compilation, KEXT loading, input-device mutation, I²C transactions or hardware validation is performed on PowerPC-Darwin.org.
