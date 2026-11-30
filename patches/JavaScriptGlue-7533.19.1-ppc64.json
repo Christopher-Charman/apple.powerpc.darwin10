@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/JavaScriptGlue-7533.19.1",
+  "source_tree_sha": "377a8446cee07031cf4b72b032392530a9b0fdbd",
+  "upstream_tag": "JavaScriptGlue-7533.19.1",
+  "upstream_commit": "f90d9bbd34f4a880ac12eae830edd1be2a6e5872",
+  "predecessor_tag": "JavaScriptGlue-5530.19",
+  "predecessor_commit": "e3ebb8d2202d93ee40ebe7cff5756e893c847fa5",
+  "patch": "patches/JavaScriptGlue-7533.19.1-ppc-ppc64-arch.patch",
+  "supersedes_patch": "patches/JavaScriptGlue-7533.19.1-ppc-arch.patch",
+  "dependency": "src/powerpc/JavaScriptCore-7533.20.20/Configurations/DebugRelease.xcconfig",
+  "rationale": "Complete the earlier PPC32-only 10.6 architecture restoration by adding PPC64. JavaScriptGlue already declares PPC64 valid, contains no architecture-specific implementation branch, and links JavaScriptCore whose accepted 10.6 architecture set now includes PPC/PPC64.",
+  "reviewer": "pending independent source review"
+}
