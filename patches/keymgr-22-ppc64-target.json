@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/keymgr-22",
+  "source_tree_sha": "ca43ae7e238ed29faaa3204c0c54a7cac6e514f1",
+  "upstream_tag": "keymgr-22",
+  "upstream_commit": "2be8b49dc839680794891e5f6e4ca0723d46793a",
+  "predecessor_tag": "keymgr-18",
+  "predecessor_commit": "adea87d26a31162bbf92dba8b94c4bef1b0c3815",
+  "predecessor_arch_contract": "VALID_ARCHS = \"ppc ppc64 i386\"",
+  "patch": "patches/keymgr-22-ppc64-target.patch",
+  "rationale": "Restore explicit PPC32/PPC64 target selection removed from Snow Leopard even though keymgr-22 retains PowerPC64 source and LP64 atomic paths; see docs/provenance/keymgr-22-ppc64-target.md.",
+  "reviewer": "pending independent source review"
+}
