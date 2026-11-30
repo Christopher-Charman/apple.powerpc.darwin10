@@ -1,0 +1,19 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleGMACEthernet-159.3.1",
+  "source_tree_sha": "0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500",
+  "recovered_source": "src/releases/10.5.8/AppleGMACEthernet-159.3.1",
+  "recovered_source_tree_sha": "0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500",
+  "upstream_tag": "AppleGMACEthernet-159.3.1",
+  "upstream_commit": "216a3da0ee3c3ab4f55dec3d2bd9653598cc19fc",
+  "provenance": "Mac OS X 10.5.8 donor promoted unchanged after Snow Leopard API/source compatibility review",
+  "snow_dependencies": {
+    "IONetworkingFamily": "src/powerpc/IONetworkingFamily-65.2.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "KeyLargo_contract": "recovered Leopard platform source; runtime platform-function dependency retained"
+  },
+  "mutation": "none",
+  "rationale": "The driver uses IOEthernetController, IOPCIDevice, IOMbufMemoryCursor and IOService/platform-function contracts retained in the Snow Leopard source tree. Materialize the exact donor as active PPC working source without inventing source changes.",
+  "validation_boundary": "source/API compatibility only; no compile, link, KEXT load, network or hardware validation",
+  "reviewer": "pending independent source review"
+}

@@ -110,7 +110,7 @@ The exact 10.5.8 source tree for `AppleGMACEthernet-159.3.1` is now vendored imm
 
 This is a bounded built-in PowerMac Ethernet donor. The driver installs as an `IONetworkingFamily.kext` plug-in, declares IONetworkingFamily/IOPCIFamily dependencies, matches Uni-N/K2 GMAC hardware, and uses the recovered KeyLargo platform service for PHY reset. Its source therefore joins the already recovered MacRISC/KeyLargo platform layer rather than a generic networking sample.
 
-It remains donor source, not an accepted Snow Leopard KEXT. Promotion requires 10.6.8 IONetworkingFamily/IOPCI KPI and matching review. See `docs/provenance/AppleGMACEthernet-159.3.1-ppc-donor.md`.
+The exact donor tree is now also materialized unchanged at `src/powerpc/AppleGMACEthernet-159.3.1/` after source-level reconciliation with Snow Leopard `IONetworkingFamily-65.2.1` and `IOPCIFamily-144`. This is a reviewed working-source promotion, not a claim of successful KEXT build or hardware operation. The immutable donor remains the comparison baseline. See `docs/provenance/AppleGMACEthernet-159.3.1-ppc-donor.md` and `docs/provenance/AppleGMACEthernet-159.3.1-snow-source.md`.
 
 ## PowerPC thermal, fan, GPIO and dynamic-power donor source recovery
 

@@ -34,3 +34,7 @@ This creates a direct source relationship to the already recovered MacRISC/KeyLa
 Snow Leopard retains later IONetworkingFamily/IOPCIFamily source, so donor admission does not establish KPI compatibility or authorize installing the Leopard KEXT unchanged. Promotion requires explicit comparison against the 10.6.8 networking/PCI interfaces and matching environment.
 
 No compilation, interface activation, network traffic, PHY writes, KEXT loading or hardware validation is performed on PowerPC-Darwin.org.
+
+## Promoted working source
+
+The exact donor tree is now also materialized unchanged at `src/powerpc/AppleGMACEthernet-159.3.1/` after Snow Leopard IONetworkingFamily/IOPCIFamily API review. The donor snapshot remains immutable; the active-tree classification and validation boundary are recorded in `docs/provenance/AppleGMACEthernet-159.3.1-snow-source.md`.
