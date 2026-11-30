@@ -404,11 +404,11 @@ def verify():
         raise ValueError('duplicate submodule path')
     entries = run('ls-tree', '-r', 'HEAD').splitlines()
     links = {line.split('\t', 1)[1] for line in entries if line.startswith('160000 commit ')}
-    if set(paths) != links or len(links) != 367:
+    if set(paths) != links or len(links) != 368:
         raise ValueError('gitlink mapping mismatch')
     if sum(path.startswith(SNOW) for path in paths) != 353:
         raise ValueError('10.6.8 component graph mismatch')
-    if sum(path.startswith('historical/') for path in paths) != 14:
+    if sum(path.startswith('historical/') for path in paths) != 15:
         raise ValueError('10.5/10.6 historical graph mismatch')
     for path in EXCLUDED:
         if any(line.split('\t', 1)[1].startswith(path) for line in entries):
@@ -422,7 +422,7 @@ def verify():
     if not pin.startswith('160000 commit 99c11f3f90a18f35d3692ea77444b51fd972a4f4\t'):
         raise ValueError('10.6.8 XNU pin mismatch')
     xnu = sum('/xnu-' in path for path in EXPECTED)
-    print('PASS: 353 Snow Leopard + 14 historical source pins; {} verified XNU snapshots; modern whole-tree exclusions'.format(xnu))
+    print('PASS: 353 Snow Leopard + 15 historical source pins; {} verified XNU snapshots; modern whole-tree exclusions'.format(xnu))
 
 
 if __name__ == '__main__':
