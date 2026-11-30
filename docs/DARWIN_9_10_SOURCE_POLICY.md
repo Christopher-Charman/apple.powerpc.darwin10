@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## CMD646 ATA donor source recovery
+
+The exact public Apple source for the CMD646 root/controller chain is now vendored immutably under `src/releases/10.5.8/`: Leopard-era `drvAppleCMD646Root-104.2.2` plus the latest public controller `CMD646ATA-107.3.1`.
+
+The public tags are not contemporaneous: the root source is a 2007 Leopard update while Apple's final public CMD646ATA tag is from 2005. That version skew is recorded rather than hidden. The dependency edge is explicit in source: CMD646Root publishes `CMD646Device` nubs, and CMD646ATA includes the root header, matches `CMD646Device`, declares the root KEXT, and subclasses `IOPCIATA`.
+
+These remain donor sources, not accepted Snow Leopard KEXTs. Promotion requires explicit root/controller source-delta and 10.6.8 IOATA/IOPCI compatibility review. See `docs/provenance/leopard-cmd646-ata-donors.md`.
+
 ## Legacy PCI Ethernet donor source recovery
 
 The exact 10.5.8 source trees for `Apple3Com3C90x-10` and `AppleIntel8255x-19` are now vendored immutably under `src/releases/10.5.8/`.
