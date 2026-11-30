@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC platform-foundation donor source recovery
+
+Six official Mac OS X 10.5.8 PPC platform sources are now vendored immutably under `src/releases/10.5.8/`: `AppleMacRISC2PE-187.0.5`, `AppleMacRISC4PE-204.0.9`, `AppleMacRiscPCI-3.4`, `AppleKeyLargo-172.3.1`, `AppleMPIC-1.5.3` and `AppleVIA-151.0.1`.
+
+They are treated as one bounded donor layer because the platform-expert source itself exposes the dependency edges: MacRISC2 and MacRISC4 CPU/platform paths consume KeyLargo, MPIC and PCI services, while the companion projects provide those machine-level facilities. Each imported subtree is pinned to its exact Apple Git tree in `tools/verify_source_graph.py`.
+
+These are Leopard donors, not 10.6.8 release members and not accepted Snow Leopard KEXTs. Promotion requires separate Snow Leopard KPI, matching, dependency and source-delta review. See `docs/provenance/leopard-ppc-platform-foundation-donors.md`.
+
 ## PowerPC bootloader donor source recovery
 
 The last Leopard release member `BootX-81` is now vendored at `src/releases/10.5.8/BootX-81/` from Apple OSS commit `814114e6a6cf10dfa512c520f5a1c1fb9c58a432`, exact tree `bbdabe9d297a565705316039581861f438791389`. BootX is absent from Apple's 10.6.x OSS manifests, so it remains explicitly classified as a Leopard PowerPC boot donor.
