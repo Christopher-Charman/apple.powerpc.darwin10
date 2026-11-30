@@ -99,6 +99,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_libcpp_kext_ppc64_deployment.py" -v
           python3 -m unittest discover -s tests -p "test_ioaudiofamily_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_smb_libsmb_ppc64.py" -v
+          python3 -m unittest discover -s tests -p "test_webdavfs_netfs_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_tcl_universal_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_iographics_ppc_boot_ndrv_fallback.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
