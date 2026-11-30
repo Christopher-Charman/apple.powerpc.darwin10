@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleMacRISC4PE-204.0.9",
+  "source_tree_sha": "83eef0342bb954fd7d8f999ea796f3e776586272",
+  "recovered_source": "src/releases/10.5.8/AppleMacRISC4PE-204.0.9",
+  "recovered_source_tree_sha": "83eef0342bb954fd7d8f999ea796f3e776586272",
+  "upstream_tag": "AppleMacRISC4PE-204.0.9",
+  "upstream_commit": "2da5ad05042ee400eee42c47542922b351f8281c",
+  "mutation": "none",
+  "bundle": {
+    "id": "com.apple.driver.AppleMacRISC4PE",
+    "version": "2.0.4d9",
+    "required": "Root",
+    "class": "MacRISC4PE",
+    "cpu_class": "MacRISC4CPU"
+  },
+  "reviewed_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "AppleMPIC": "src/powerpc/AppleMPIC-1.5.3",
+    "AppleMacRiscPCI": "src/powerpc/AppleMacRiscPCI-3.4",
+    "IOPlatformFunction": "src/powerpc/AppleMacRISC2PE-187.0.5 target IOPlatformFunction",
+    "AppleI2C": "src/powerpc/AppleI2C-400.0.3"
+  },
+  "external_runtime_provider_boundary": [
+    "IOPMU / ApplePMU runtime service on PMU-backed machines"
+  ],
+  "architecture_boundary": "Development explicitly VALID_ARCHS=ppc and the KEXT is big-endian. Deployment/Default inherit architecture selection. MacRISC4CPU contains 32-bit PPC pointer/scalar casts in its legacy I2C timebase path; this promotion is a PPC32 source baseline and makes no PPC64 KEXT claim.",
+  "rationale": "Snow XNU retains IOCPU, ApplePlatformExpert/IOPlatformExpert, root-domain power-management and CPU interrupt contracts. The recovered platform dependencies KeyLargo, MPIC, PCI/DART and IOPlatformFunction are active, and AppleI2C restores the PPCI2CInterface.i2c-uni-n resource/method contract required for MacRISC4 timebase synchronization.",
+  "validation_boundary": "source/API/dependency compatibility only; no compile, link, KEXT load, CPU start/stop, sleep/wake, timebase synchronization or hardware validation",
+  "reviewer": "pending independent source review"
+}
