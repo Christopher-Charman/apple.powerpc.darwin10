@@ -40,6 +40,12 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC bootloader donor source recovery
+
+The last Leopard release member `BootX-81` is now vendored at `src/releases/10.5.8/BootX-81/` from Apple OSS commit `814114e6a6cf10dfa512c520f5a1c1fb9c58a432`, exact tree `bbdabe9d297a565705316039581861f438791389`. BootX is absent from Apple's 10.6.x OSS manifests, so it remains explicitly classified as a Leopard PowerPC boot donor.
+
+This donor has a direct restoration role rather than merely chronological interest: its build contract is `INCLUDED_ARCHS=ppc` and its install rules produce `/usr/standalone/ppc/bootx.bootinfo` and `bootx.xcoff`. Source recovery does not authorize blind reversion into Snow Leopard; kernel/booter interfaces must be reviewed before any working-tree promotion. See `docs/provenance/BootX-81-ppc-boot-donor.md`.
+
 ## Objective-C GC dependency source recovery
 
 The Snow Leopard 10.6 release member `libauto-141` is now vendored at `src/releases/10.6/libauto-141/` from Apple OSS commit `f86a87f7b86eb55e963a2e0ec0a88a0e57339fd8`, exact tree `af6613690cde12aba7da82927ba2c694045f5339`. Apple did not republish libauto in the 10.6.8 manifest, so this remains explicitly classified as a same-era runtime dependency source.
