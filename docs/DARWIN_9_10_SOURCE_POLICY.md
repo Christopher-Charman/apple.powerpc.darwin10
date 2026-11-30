@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC NVRAM donor source recovery
+
+The exact 10.5.8 source trees for `AppleCore99NVRAM-111.3.1` and `AppleFlashNVRAM-105.4.0` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded boot/platform-state layer. Both projects subclass `IONVRAMController`, map flash-backed BootROM NVRAM storage, maintain shadow copies and alternating NVRAM regions, and expose read/write/sync operations. AppleFlashNVRAM additionally contains Micron/Sharp and AMD flash implementations.
+
+These remain donor sources, not accepted Snow Leopard NVRAM KEXTs. Promotion requires 10.6.8 IONVRAMController/XNU/IOKit and platform-matching review. See `docs/provenance/leopard-ppc-nvram-donors.md`.
+
 ## PowerPC onboard-audio and I2S donor source recovery
 
 The exact 10.5.8 source trees for `AppleI2S-101.3.1` and `AppleOnboardAudio-258.3.1` are now vendored immutably under `src/releases/10.5.8/`.
