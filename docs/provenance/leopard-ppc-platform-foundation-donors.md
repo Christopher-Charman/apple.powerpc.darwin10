@@ -37,6 +37,8 @@ The relationships above are present in the donor source itself; they are not inf
 
 `AppleMacRiscPCI-3.4` is now also materialized unchanged at `src/powerpc/AppleMacRiscPCI-3.4/` after its PPC-only PCI/HT/PCIe/AGP bridge interfaces and AppleDART `IOMapper` contract were reconciled with Snow Leopard `IOPCIFamily-144` and XNU. Its direct `pmap_find_phys` dependency remains exported by Snow's System6.0 kernel export set. See `docs/provenance/AppleMacRiscPCI-3.4-snow-source.md`.
 
-`AppleMacRISC4PE` is now the remaining donor-only project in this original platform-foundation group. Its presence in the donor corpus does **not** establish that the Leopard platform expert can be installed unchanged into 10.6.8; it still requires its own XNU/IOKit KPI, processor/power-management, platform-function, matching and dependency review before active-tree promotion.
+`AppleMacRISC4PE-204.0.9` is now also materialized unchanged at `src/powerpc/AppleMacRISC4PE-204.0.9/` after its IOCPU/ApplePlatformExpert/root-domain contracts and recovered KeyLargo, MPIC, PCI/DART, IOPlatformFunction and AppleI2C dependencies were reconciled against the Snow working tree. The timebase/I²C path is explicitly treated as a PPC32 baseline and no PPC64 KEXT claim is made. See `docs/provenance/AppleMacRISC4PE-204.0.9-snow-source.md`.
+
+All six source trees in this original platform-foundation donor layer are therefore now represented under `src/powerpc/`, but source materialization is not equivalent to blanket target acceptance: the MacRISC2 project remains reviewed only for its embedded IOPlatformFunction target, and every promoted project still retains the no-build/no-hardware-validation boundary recorded in its own provenance.
 
 No compilation, KEXT linking/loading, platform-function execution, interrupt manipulation, platform mutation or hardware validation is performed on PowerPC-Darwin.org.
