@@ -1,0 +1,17 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/bless-71.3",
+  "source_tree_sha": "f0a0645258d6aeda53d1ac976810646ea47b5d4b",
+  "upstream_tag": "bless-71.3",
+  "upstream_commit": "c0bab34069d4e230651eaaaa8b6a08a598edcdd5",
+  "predecessor_tag": "bless-63.2",
+  "predecessor_commit": "58b8f5a42b1c27ac0133a4a0e7f14e4f4d39c1a5",
+  "patch": "patches/bless-71.3-extractBootBlocks-ppc64.patch",
+  "target_configurations": {
+    "Embedded": "BA4E13EC0C19B1D60049A1EA",
+    "Release": "BA7EB3E5086BD01A000A41C1",
+    "Debug": "BA7EB489086BDDED000A41C1"
+  },
+  "rationale": "Restore the Leopard-supported PPC64 extractBootBlocks slice with target-local ARCHS overrides. Snow Leopard retains ppc64 in VALID_ARCHS but inherits a project ARCHS list that omits ppc64; the extractBootBlocks source is unchanged from bless-63.2.",
+  "reviewer": "pending independent source review"
+}
