@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## Legacy PCI Ethernet donor source recovery
+
+The exact 10.5.8 source trees for `Apple3Com3C90x-10` and `AppleIntel8255x-19` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded legacy PCI networking layer. Both drivers subclass `IOEthernetController`, consume `IOPCIDevice`, install through IONetworkingFamily and declare IONetworkingFamily/IOPCIFamily dependencies. Their source covers the PCI, DMA, EEPROM, PHY/media and power-management paths for 3Com 3C90x and Intel 8255x hardware.
+
+These remain donor sources, not accepted Snow Leopard networking KEXTs. Promotion requires 10.6.8 IONetworkingFamily/IOPCIFamily KPI, DMA/address-width, matching, endian and power-management review. See `docs/provenance/leopard-legacy-pci-ethernet-donors.md`.
+
 ## PowerPC Symbios 8xx SCSI donor source recovery
 
 The exact 10.5.8 source tree for `AppleSym8xx-122.3.1` is now vendored immutably under `src/releases/10.5.8/`.
