@@ -27,6 +27,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleMPIC-1.5.3': ('370a2e9ce18a1cc30458ea1120166a42e65e79b6', 4),
     'src/powerpc/AppleMPIC-1.5.3': ('370a2e9ce18a1cc30458ea1120166a42e65e79b6', 4),
     'src/releases/10.5.8/AppleVIA-151.0.1': ('606d2da2eb6b9d61e64a7b474c374ca3effba682', 5),
+    'src/powerpc/AppleVIA-151.0.1': ('606d2da2eb6b9d61e64a7b474c374ca3effba682', 5),
     'src/releases/10.5.8/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/powerpc/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/releases/10.5.8/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
