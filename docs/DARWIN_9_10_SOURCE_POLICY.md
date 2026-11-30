@@ -148,7 +148,7 @@ Six official Mac OS X 10.5.8 PPC platform sources are now vendored immutably und
 
 They are treated as one bounded donor layer because the platform-expert source itself exposes the dependency edges: MacRISC2 and MacRISC4 CPU/platform paths consume KeyLargo, MPIC and PCI services, while the companion projects provide those machine-level facilities. Each imported subtree is pinned to its exact Apple Git tree in `tools/verify_source_graph.py`.
 
-These are Leopard donors, not 10.6.8 release members and not accepted Snow Leopard KEXTs. Promotion requires separate Snow Leopard KPI, matching, dependency and source-delta review. See `docs/provenance/leopard-ppc-platform-foundation-donors.md`.
+`AppleMPIC-1.5.3` is now also materialized unchanged at `src/powerpc/AppleMPIC-1.5.3/` after direct Snow Leopard XNU interrupt-controller/platform-expert API review. The other five projects remain Leopard donor-only sources pending their own KPI, matching, dependency and source-delta review. AppleMPIC's active-tree status is a source promotion, not a claim of successful KEXT build or interrupt delivery. See `docs/provenance/leopard-ppc-platform-foundation-donors.md` and `docs/provenance/AppleMPIC-1.5.3-snow-source.md`.
 
 ## PowerPC bootloader donor source recovery
 
