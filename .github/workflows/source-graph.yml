@@ -102,6 +102,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_webdavfs_netfs_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_libauto_141_source_dependency.py" -v
           python3 -m unittest discover -s tests -p "test_bless_extractbootblocks_ppc64.py" -v
+          python3 -m unittest discover -s tests -p "test_bootx_81_donor_source.py" -v
           python3 -m unittest discover -s tests -p "test_tcl_universal_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_iographics_ppc_boot_ndrv_fallback.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
