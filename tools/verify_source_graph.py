@@ -19,6 +19,7 @@ EXPECTED = {
     'src/releases/10.6.3/xnu-1504.3.12': ('c1c00d94faad04b56ded4d40e21a1724898c3e13', 3386),
     'src/releases/10.5.8/BootX-81': ('bbdabe9d297a565705316039581861f438791389', 99),
     'src/releases/10.5.8/AppleMacRISC2PE-187.0.5': ('3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8', 30),
+    'src/powerpc/AppleMacRISC2PE-187.0.5': ('3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8', 30),
     'src/releases/10.5.8/AppleMacRISC4PE-204.0.9': ('83eef0342bb954fd7d8f999ea796f3e776586272', 13),
     'src/releases/10.5.8/AppleMacRiscPCI-3.4': ('66b304681d00e10789b6df51e97ce9d548144236', 4),
     'src/releases/10.5.8/AppleKeyLargo-172.3.1': ('68d7bb218f901a84316ca96561a2a1b11e6a6732', 19),
