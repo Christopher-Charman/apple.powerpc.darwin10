@@ -26,7 +26,7 @@ class LeopardPPCATASATADonorTests(unittest.TestCase):
             self.assertEqual(actual, expected, name)
 
     def test_k2_sata_root_controller_contract(self):
-        sata = (BASE / "AppleK2SATA-104.3.2/AppleK2SATA.cpp").read_text()
+        sata = (BASE / "AppleK2SATA-104.3.2/AppleK2SATA.cpp").read_text(, encoding="latin-1")
         sata_project = (
             BASE / "AppleK2SATA-104.3.2/AppleK2SATA.pbproj/project.pbxproj"
         ).read_text()
