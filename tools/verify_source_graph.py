@@ -51,6 +51,7 @@ EXPECTED = {
     'src/releases/10.5.8/IOPCCardFamily-48': ('01c7f3bab1a4e9e34c44b4cfcbd645c8857e6c0e', 82),
     'src/releases/10.5.8/ApplePCCardATA-103.3.2': ('4295d2b9b086ee979a29cbb0a87322ec18f390c8', 4),
     'src/releases/10.5.8/ApplePCCard16ATA-113': ('25becbed83abf4a70c1e9fe734610e8ef755a6a2', 3),
+    'src/releases/10.5.8/AppleSym8xx-122.3.1': ('664ce404178bc76400fe72118bc613cddebf6fa7', 14),
     'src/releases/10.5.8/notify-16': ('bdf9bfe291059e6e8d3958b653e88d9da8728407', 24),
     'src/releases/10.6/notify-23': ('38946c7473e54cd68bbe85d8b6c907f835ba9d2c', 22),
     'src/releases/10.6.8/notify-25.1': ('11e89af8448d664497294015b8f128878b16b4de', 21),
