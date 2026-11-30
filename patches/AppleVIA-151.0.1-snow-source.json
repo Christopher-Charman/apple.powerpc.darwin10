@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleVIA-151.0.1",
+  "source_tree_sha": "606d2da2eb6b9d61e64a7b474c374ca3effba682",
+  "recovered_source": "src/releases/10.5.8/AppleVIA-151.0.1",
+  "recovered_source_tree_sha": "606d2da2eb6b9d61e64a7b474c374ca3effba682",
+  "upstream_tag": "AppleVIA-151.0.1",
+  "upstream_commit": "3f60d1b889a22b3facf623975b5eab22bc2f3139",
+  "mutation": "none",
+  "architecture": "ppc",
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "provider": "AppleMacIODevice",
+    "superclass": "IOService",
+    "interrupt_superclass": "IOInterruptController"
+  },
+  "rationale": "The donor is PPC-only/big-endian and its AppleMacIODevice provider, IOService memory/interrupt/platform-function APIs and IOInterruptController override signatures remain represented in Snow Leopard XNU.",
+  "validation_boundary": "source/API compatibility only; no compile, link, KEXT load, interrupt delivery, VIA register access or hardware validation",
+  "reviewer": "pending independent source review"
+}
