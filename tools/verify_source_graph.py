@@ -23,6 +23,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleMacRISC4PE-204.0.9': ('83eef0342bb954fd7d8f999ea796f3e776586272', 13),
     'src/releases/10.5.8/AppleMacRiscPCI-3.4': ('66b304681d00e10789b6df51e97ce9d548144236', 4),
     'src/releases/10.5.8/AppleKeyLargo-172.3.1': ('68d7bb218f901a84316ca96561a2a1b11e6a6732', 19),
+    'src/powerpc/AppleKeyLargo-172.3.1': ('68d7bb218f901a84316ca96561a2a1b11e6a6732', 19),
     'src/releases/10.5.8/AppleMPIC-1.5.3': ('370a2e9ce18a1cc30458ea1120166a42e65e79b6', 4),
     'src/powerpc/AppleMPIC-1.5.3': ('370a2e9ce18a1cc30458ea1120166a42e65e79b6', 4),
     'src/releases/10.5.8/AppleVIA-151.0.1': ('606d2da2eb6b9d61e64a7b474c374ca3effba682', 5),
