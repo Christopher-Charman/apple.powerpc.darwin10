@@ -31,6 +31,8 @@ The relationships above are present in the donor source itself; they are not inf
 
 `AppleMacRISC2PE-187.0.5` is also materialized unchanged under `src/powerpc/`, but for a narrower reason: its embedded `IOPlatformFunction` target closes a verified source dependency for Snow Leopard `AppleHWSensor-193` and `IOI2CFamily-111.0.2`. Only the IOPlatformFunction target is source/API-reviewed by that promotion. The MacRISC2 platform-expert, PFParse and platform-monitor targets contained in the same Apple OSS project remain unaccepted. See `docs/provenance/AppleMacRISC2PE-187.0.5-ioplatformfunction-snow-source.md`.
 
-`AppleMacRISC4PE`, `AppleMacRiscPCI`, `AppleKeyLargo` and `AppleVIA` remain donor-only. Recovery establishes a reproducible source corpus for dependency closure; it does **not** establish that those Leopard sources can be installed unchanged into 10.6.8. Each still requires its own XNU/IOKit KPI, matching, platform-function and dependency review before active-tree promotion.
+`AppleKeyLargo-172.3.1` is now also materialized unchanged at `src/powerpc/AppleKeyLargo-172.3.1/` after its four PPC-only targets were reconciled with Snow Leopard AppleMacIO/AppleMacIODevice, IOPCI, DBDMA, power-management and platform-function contracts. Its required `com.apple.driver.IOPlatformFunction` implementation is now active through the exact MacRISC2 project source. See `docs/provenance/AppleKeyLargo-172.3.1-snow-source.md`.
+
+`AppleMacRISC4PE`, `AppleMacRiscPCI` and `AppleVIA` remain donor-only. Recovery establishes a reproducible source corpus for dependency closure; it does **not** establish that those Leopard sources can be installed unchanged into 10.6.8. Each still requires its own XNU/IOKit KPI, matching, platform-function and dependency review before active-tree promotion.
 
 No compilation, KEXT linking/loading, platform-function execution, interrupt manipulation, platform mutation or hardware validation is performed on PowerPC-Darwin.org.
