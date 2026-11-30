@@ -17,9 +17,9 @@ class AppleGMACEthernetDonorTests(unittest.TestCase):
         self.assertEqual(tree, "0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500")
 
     def test_networking_and_platform_dependencies(self):
-        project = (GMAC / "AppleGMACEthernet.xcodeproj/project.pbxproj").read_text()
-        source = (GMAC / "UniNEnet.cpp").read_text()
-        header = (GMAC / "UniNEnet.h").read_text()
+        project = (GMAC / "AppleGMACEthernet.xcodeproj/project.pbxproj").read_text(encoding="latin-1")
+        source = (GMAC / "UniNEnet.cpp").read_text(encoding="latin-1")
+        header = (GMAC / "UniNEnet.h").read_text(encoding="latin-1")
 
         self.assertIn("IONetworkingFamily.kext/Contents/PlugIns", project)
         self.assertIn("com.apple.iokit.IONetworkingFamily", project)
@@ -30,8 +30,8 @@ class AppleGMACEthernetDonorTests(unittest.TestCase):
         self.assertIn("IOEthernetController", header)
 
     def test_phy_and_power_paths_exist(self):
-        mii = (GMAC / "UniNEnetMII.cpp").read_text()
-        power = (GMAC / "UniNPowerSaver.cpp").read_text()
+        mii = (GMAC / "UniNEnetMII.cpp").read_text(encoding="latin-1")
+        power = (GMAC / "UniNPowerSaver.cpp").read_text(encoding="latin-1")
 
         self.assertIn("miiReadWord", mii)
         self.assertIn("miiWriteWord", mii)
