@@ -46,18 +46,16 @@ class SMBPowerPCValidArchitectureTests(unittest.TestCase):
             end = expected.find("\n\t\t};", start)
             self.assertNotEqual(end, -1, config_id)
             end += len("\n\t\t};")
-            match = pattern.search(expected)
-            self.assertIsNotNone(match, config_id)
-            block = match.group(1)
+            block = expected[start:end]
             self.assertEqual(block.count('VALID_ARCHS = "i386 ppc x86_64";'), 1)
             expected = (
-                expected[:match.start(1)]
+                expected[:start]
                 + block.replace(
                     'VALID_ARCHS = "i386 ppc x86_64";',
                     'VALID_ARCHS = "i386 ppc ppc64 x86_64";',
                     1,
                 )
-                + expected[match.end(1):]
+                + expected[end:]
             )
         self.assertEqual(WORKING.read_text(), expected)
 
