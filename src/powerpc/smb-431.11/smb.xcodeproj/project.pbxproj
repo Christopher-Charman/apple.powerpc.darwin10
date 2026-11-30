@@ -2304,7 +2304,7 @@
 				PRODUCT_NAME = smb;
 				REZ_EXECUTABLE = YES;
 				STRIP = /usr/bin/true;
-				VALID_ARCHS = "i386 ppc x86_64";
+				VALID_ARCHS = "i386 ppc ppc64 x86_64";
 				WARNING_CFLAGS = (
 					"-Wmissing-prototypes",
 					"-Wall",
@@ -2373,7 +2373,7 @@
 				PRODUCT_NAME = smb;
 				REZ_EXECUTABLE = YES;
 				STRIP = /usr/bin/true;
-				VALID_ARCHS = "i386 ppc x86_64";
+				VALID_ARCHS = "i386 ppc ppc64 x86_64";
 				WARNING_CFLAGS = (
 					"-Wmissing-prototypes",
 					"-Wall",
