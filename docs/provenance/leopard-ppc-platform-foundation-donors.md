@@ -25,8 +25,10 @@ This is a bounded platform-foundation group rather than a bulk historical import
 
 The relationships above are present in the donor source itself; they are not inferred solely from project names.
 
-## Scope boundary
+## Promotion state and scope boundary
 
-Recovery establishes a reproducible source corpus for Snow Leopard-on-PowerPC dependency closure. It does **not** establish that Leopard binaries or unmodified Leopard KEXTs can be installed into 10.6.8. Before any source is promoted into `src/powerpc/`, its XNU/IOKit KPI use, Info.plist matching, platform-function contracts and dependencies must be reconciled against the Snow Leopard working tree.
+`AppleMPIC-1.5.3` is now also materialized unchanged at `src/powerpc/AppleMPIC-1.5.3/` after direct reconciliation with Snow Leopard XNU's `IOInterruptController`, `IOPlatformExpert`, `AppleMacIODevice` and PowerPC interrupt contracts. Its immutable Leopard donor remains the comparison baseline; see `docs/provenance/AppleMPIC-1.5.3-snow-source.md`.
 
-No compilation, KEXT linking/loading, platform mutation or hardware validation is performed on PowerPC-Darwin.org.
+`AppleMacRISC2PE`, `AppleMacRISC4PE`, `AppleMacRiscPCI`, `AppleKeyLargo` and `AppleVIA` remain donor-only. Recovery establishes a reproducible source corpus for dependency closure; it does **not** establish that those Leopard sources can be installed unchanged into 10.6.8. Each still requires its own XNU/IOKit KPI, matching, platform-function and dependency review before active-tree promotion.
+
+No compilation, KEXT linking/loading, interrupt manipulation, platform mutation or hardware validation is performed on PowerPC-Darwin.org.
