@@ -1,0 +1,10 @@
+--- a/src/powerpc/keymgr-22/keymgr.xcodeproj/project.pbxproj
++++ b/src/powerpc/keymgr-22/keymgr.xcodeproj/project.pbxproj
+@@ -135,6 +135,7 @@
+ 		05B1F3CC089068690080B6E2 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = "ppc ppc64";
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
