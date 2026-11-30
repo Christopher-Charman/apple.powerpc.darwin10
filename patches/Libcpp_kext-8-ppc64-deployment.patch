@@ -1,0 +1,10 @@
+--- a/src/powerpc/Libcpp_kext-8/Libcpp_kext.xcodeproj/project.pbxproj
++++ b/src/powerpc/Libcpp_kext-8/Libcpp_kext.xcodeproj/project.pbxproj
+@@ -216,6 +216,7 @@
+ 			buildSettings = {
+ 				ARCHS = (
+ 					ppc,
++					ppc64,
+ 					i386,
+ 					x86_64,
+ 				);
