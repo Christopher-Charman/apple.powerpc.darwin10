@@ -31,3 +31,7 @@ Source-only regression: `python3 -m unittest discover -s tests -p
 "test_javascriptglue_ppc_arch.py" -v` compares working bytes against the
 exact pristine replacement and checks 10.6 selection, deployment target,
 and `VALID_ARCHS`. No compilation, linking, build, or runtime check was run.
+
+## Superseded current target
+
+This note records the initial PPC32-only restoration. The canonical current 10.6 architecture state is documented in `docs/provenance/JavaScriptGlue-7533.19.1-ppc64.md`, which retains PPC32 and adds the already-valid PPC64 slice after JavaScriptCore's PPC64 dependency path was restored. The original one-line patch remains historical provenance.
