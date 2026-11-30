@@ -7,7 +7,7 @@ This layer recovers the exact public Apple source available for the CMD646 PCI A
 | drvAppleCMD646Root | `drvAppleCMD646Root-104.2.2` | `70365470c5b80a569584c8998c2e74923ede10e4` | `270875f3babaed99d15f944dbd508330f27fe69d` | 4 |
 | CMD646ATA | `CMD646ATA-107.3.1` | `044bc62b3ccca29bcdba9c6033450ceee4d251da` | `ab338ff32772b2ab8061700e0f59c56ca439a39b` | 6 |
 
-Both imported subtrees match the listed Apple Git trees exactly, including historical project artifacts preserved as raw Git blobs.
+The materialized root subtree matches the listed Apple Git tree exactly. The controller is not materialized as release source: it is pinned as a historical gitlink at the listed Apple commit, with its upstream tree identity retained here for provenance.
 
 ## Public-source lineage
 
