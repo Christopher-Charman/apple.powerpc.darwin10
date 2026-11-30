@@ -40,6 +40,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleThermal-101.3.2': ('0b6f780f2600ac0fc1048964bc049b27bb5eeb99', 4),
     'src/releases/10.5.8/AppleFan-110.3.1': ('012bd9b905b0540b8f79552166cb8ec69ae37b59', 13),
     'src/releases/10.5.8/AppleGPIO-131.0.0': ('4dbf8e63de70cde797f8af861491dfc80077ff47', 14),
+    'src/releases/10.5.8/AppleGMACEthernet-159.3.1': ('0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500', 23),
     'src/releases/10.5.8/notify-16': ('bdf9bfe291059e6e8d3958b653e88d9da8728407', 24),
     'src/releases/10.6/notify-23': ('38946c7473e54cd68bbe85d8b6c907f835ba9d2c', 22),
     'src/releases/10.6.8/notify-25.1': ('11e89af8448d664497294015b8f128878b16b4de', 21),
