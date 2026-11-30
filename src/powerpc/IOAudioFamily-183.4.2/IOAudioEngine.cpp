@@ -430,7 +430,7 @@ bool IOAudioEngine::init(OSDictionary *properties)
 
 #if __i386__ || __x86_64__
 								setProperty(kIOAudioEngineFlavorKey, (UInt32)kIOAudioStreamByteOrderLittleEndian, sizeof(UInt32)*8);
-#elif __ppc__
+#elif __ppc__ || __ppc64__
 								setProperty(kIOAudioEngineFlavorKey, (unsigned long long)kIOAudioStreamByteOrderBigEndian, sizeof(UInt32)*8);
 #endif
 								result = true;
