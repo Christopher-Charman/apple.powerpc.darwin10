@@ -40,6 +40,22 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC thermal, fan, GPIO and dynamic-power donor source recovery
+
+The exact 10.5.8 source trees for `DynamicPowerStep-1.6.0`, `AppleThermal-101.3.2`, `AppleFan-110.3.1` and `AppleGPIO-131.0.0` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded PowerPC machine-management layer. AppleThermal and AppleFan consume the recovered PPC I²C interface, AppleGPIO exposes I²C/MacIO GPIO platform-function services, and DynamicPowerStep is explicitly PowerPC-only user-space processor-speed policy.
+
+These are donor sources, not accepted Snow Leopard drivers or services. Promotion requires separate 10.6.8 I²C/platform-function/power-management compatibility review. See `docs/provenance/leopard-ppc-thermal-power-donors.md`.
+
+## PowerPC ATA and SATA boot-storage donor source recovery
+
+The exact 10.5.8 source trees for `AppleK2SATA-104.3.2`, `AppleK2SATARoot-105.2.2`, `AppleKauaiATA-121.3.4`, `KeyLargoATA-111.3.1`, `AppleKiwiATA-102.3.2` and `AppleKiwiRoot-105.3.1` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded PPC boot-storage layer. K2 SATA and Kiwi have explicit root/controller pairs; Kauai and KeyLargo subclass the retained IOATA controller interfaces. The projects declare IOATA/IOPCI dependencies and boot/root installation roles in their own source metadata.
+
+These are donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.6.8 IOATA/IOPCI KPI, matching and source-delta review. See `docs/provenance/leopard-ppc-ata-sata-donors.md`.
+
 ## PowerPC ADB and I2C donor source recovery
 
 The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFamily-6`, `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` are now vendored immutably under `src/releases/10.5.8/`.
