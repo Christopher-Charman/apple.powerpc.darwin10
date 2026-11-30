@@ -54,6 +54,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleSym8xx-122.3.1': ('664ce404178bc76400fe72118bc613cddebf6fa7', 14),
     'src/releases/10.5.8/Apple3Com3C90x-10': ('23c37c8869b191fee82ddef3c55bbc66493464d6', 11),
     'src/releases/10.5.8/AppleIntel8255x-19': ('3a9df3846d0a85a01f94c8998e78278f0c8c5135', 12),
+    'src/releases/10.5.1/drvAppleCMD646Root-104.2.2': ('270875f3babaed99d15f944dbd508330f27fe69d', 4),
     'src/releases/10.5.8/notify-16': ('bdf9bfe291059e6e8d3958b653e88d9da8728407', 24),
     'src/releases/10.6/notify-23': ('38946c7473e54cd68bbe85d8b6c907f835ba9d2c', 22),
     'src/releases/10.6.8/notify-25.1': ('11e89af8448d664497294015b8f128878b16b4de', 21),
@@ -403,11 +404,11 @@ def verify():
         raise ValueError('duplicate submodule path')
     entries = run('ls-tree', '-r', 'HEAD').splitlines()
     links = {line.split('\t', 1)[1] for line in entries if line.startswith('160000 commit ')}
-    if set(paths) != links or len(links) != 367:
+    if set(paths) != links or len(links) != 368:
         raise ValueError('gitlink mapping mismatch')
     if sum(path.startswith(SNOW) for path in paths) != 353:
         raise ValueError('10.6.8 component graph mismatch')
-    if sum(path.startswith('historical/') for path in paths) != 14:
+    if sum(path.startswith('historical/') for path in paths) != 15:
         raise ValueError('10.5/10.6 historical graph mismatch')
     for path in EXCLUDED:
         if any(line.split('\t', 1)[1].startswith(path) for line in entries):
@@ -421,7 +422,7 @@ def verify():
     if not pin.startswith('160000 commit 99c11f3f90a18f35d3692ea77444b51fd972a4f4\t'):
         raise ValueError('10.6.8 XNU pin mismatch')
     xnu = sum('/xnu-' in path for path in EXPECTED)
-    print('PASS: 353 Snow Leopard + 14 historical source pins; {} verified XNU snapshots; modern whole-tree exclusions'.format(xnu))
+    print('PASS: 353 Snow Leopard + 15 historical source pins; {} verified XNU snapshots; modern whole-tree exclusions'.format(xnu))
 
 
 if __name__ == '__main__':
