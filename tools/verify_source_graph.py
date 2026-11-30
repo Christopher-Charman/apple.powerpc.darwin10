@@ -25,6 +25,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleMPIC-1.5.3': ('370a2e9ce18a1cc30458ea1120166a42e65e79b6', 4),
     'src/releases/10.5.8/AppleVIA-151.0.1': ('606d2da2eb6b9d61e64a7b474c374ca3effba682', 5),
     'src/releases/10.5.8/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
+    'src/powerpc/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/releases/10.5.8/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
     'src/releases/10.5.8/IOADBFamily-6': ('2a1a5e26636168143bdff3a3def412f004ffea1c', 15),
     'src/releases/10.5.8/AppleADBKeyboard-239.1': ('851143a7adf05b08081bf155eb77beb4ef3e84cd', 14),
@@ -41,6 +42,20 @@ EXPECTED = {
     'src/releases/10.5.8/AppleFan-110.3.1': ('012bd9b905b0540b8f79552166cb8ec69ae37b59', 13),
     'src/releases/10.5.8/AppleGPIO-131.0.0': ('4dbf8e63de70cde797f8af861491dfc80077ff47', 14),
     'src/releases/10.5.8/AppleGMACEthernet-159.3.1': ('0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500', 23),
+    'src/releases/10.5.8/AppleI2S-101.3.1': ('3cb032ae988ea423494ccb629b17bc710ead7fab', 4),
+    'src/releases/10.5.8/AppleOnboardAudio-258.3.1': ('88fd23eb2748bfbdd0899d62fc01358f627c56a7', 202),
+    'src/releases/10.5.8/AppleCore99NVRAM-111.3.1': ('82c89cd715a3dbf3c841d06d9be4fa50f73bc1e4', 3),
+    'src/releases/10.5.8/AppleFlashNVRAM-105.4.0': ('f702567c2520ae867df97e178dbbe544fc90bc7a', 3),
+    'src/releases/10.5.8/AppleMediaBay-102.3.1': ('adc63cb839c28807c76bc06e41515f0f42073d00', 6),
+    'src/releases/10.5.8/AppleRS232Serial-130.2.7': ('b0d39eefbc7332f0ab42d69f692290f6b1971bbd', 16),
+    'src/releases/10.5.8/AppleSCCSerial-132.4.2': ('44bcfc7a47cbbdfcf545fa1279ca5bc9a20f795d', 23),
+    'src/releases/10.5.8/IOPCCardFamily-48': ('01c7f3bab1a4e9e34c44b4cfcbd645c8857e6c0e', 82),
+    'src/releases/10.5.8/ApplePCCardATA-103.3.2': ('4295d2b9b086ee979a29cbb0a87322ec18f390c8', 4),
+    'src/releases/10.5.8/ApplePCCard16ATA-113': ('25becbed83abf4a70c1e9fe734610e8ef755a6a2', 3),
+    'src/releases/10.5.8/AppleSym8xx-122.3.1': ('664ce404178bc76400fe72118bc613cddebf6fa7', 14),
+    'src/releases/10.5.8/Apple3Com3C90x-10': ('23c37c8869b191fee82ddef3c55bbc66493464d6', 11),
+    'src/releases/10.5.8/AppleIntel8255x-19': ('3a9df3846d0a85a01f94c8998e78278f0c8c5135', 12),
+    'src/releases/10.5.1/drvAppleCMD646Root-104.2.2': ('270875f3babaed99d15f944dbd508330f27fe69d', 4),
     'src/releases/10.5.8/notify-16': ('bdf9bfe291059e6e8d3958b653e88d9da8728407', 24),
     'src/releases/10.6/notify-23': ('38946c7473e54cd68bbe85d8b6c907f835ba9d2c', 22),
     'src/releases/10.6.8/notify-25.1': ('11e89af8448d664497294015b8f128878b16b4de', 21),
@@ -390,11 +405,11 @@ def verify():
         raise ValueError('duplicate submodule path')
     entries = run('ls-tree', '-r', 'HEAD').splitlines()
     links = {line.split('\t', 1)[1] for line in entries if line.startswith('160000 commit ')}
-    if set(paths) != links or len(links) != 367:
+    if set(paths) != links or len(links) != 368:
         raise ValueError('gitlink mapping mismatch')
     if sum(path.startswith(SNOW) for path in paths) != 353:
         raise ValueError('10.6.8 component graph mismatch')
-    if sum(path.startswith('historical/') for path in paths) != 14:
+    if sum(path.startswith('historical/') for path in paths) != 15:
         raise ValueError('10.5/10.6 historical graph mismatch')
     for path in EXCLUDED:
         if any(line.split('\t', 1)[1].startswith(path) for line in entries):
@@ -408,7 +423,7 @@ def verify():
     if not pin.startswith('160000 commit 99c11f3f90a18f35d3692ea77444b51fd972a4f4\t'):
         raise ValueError('10.6.8 XNU pin mismatch')
     xnu = sum('/xnu-' in path for path in EXPECTED)
-    print('PASS: 353 Snow Leopard + 14 historical source pins; {} verified XNU snapshots; modern whole-tree exclusions'.format(xnu))
+    print('PASS: 353 Snow Leopard + 15 historical source pins; {} verified XNU snapshots; modern whole-tree exclusions'.format(xnu))
 
 
 if __name__ == '__main__':

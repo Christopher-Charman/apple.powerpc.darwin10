@@ -40,6 +40,70 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## CMD646 ATA donor source recovery
+
+The exact public Apple source for the CMD646 root/controller chain is now recovered with release parity preserved: `drvAppleCMD646Root-104.2.2` is stored under its verified Apple 10.5.1 membership at `src/releases/10.5.1/`, while `CMD646ATA-107.3.1` is stored separately at `historical/10.5/CMD646ATA/` because no first-party release manifest contains that controller tag.
+
+The public tags are not contemporaneous: the root source is a 2007 Leopard update while Apple's final public CMD646ATA tag is from 2005. That version skew is recorded rather than hidden. The dependency edge is explicit in source: CMD646Root publishes `CMD646Device` nubs, and CMD646ATA includes the root header, matches `CMD646Device`, declares the root KEXT, and subclasses `IOPCIATA`.
+
+These remain donor sources, not accepted Snow Leopard KEXTs. Promotion requires explicit root/controller source-delta and 10.6.8 IOATA/IOPCI compatibility review. See `docs/provenance/leopard-cmd646-ata-donors.md`.
+
+## Legacy PCI Ethernet donor source recovery
+
+The exact 10.5.8 source trees for `Apple3Com3C90x-10` and `AppleIntel8255x-19` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded legacy PCI networking layer. Both drivers subclass `IOEthernetController`, consume `IOPCIDevice`, install through IONetworkingFamily and declare IONetworkingFamily/IOPCIFamily dependencies. Their source covers the PCI, DMA, EEPROM, PHY/media and power-management paths for 3Com 3C90x and Intel 8255x hardware.
+
+These remain donor sources, not accepted Snow Leopard networking KEXTs. Promotion requires 10.6.8 IONetworkingFamily/IOPCIFamily KPI, DMA/address-width, matching, endian and power-management review. See `docs/provenance/leopard-legacy-pci-ethernet-donors.md`.
+
+## PowerPC Symbios 8xx SCSI donor source recovery
+
+The exact 10.5.8 source tree for `AppleSym8xx-122.3.1` is now vendored immutably under `src/releases/10.5.8/`.
+
+This is a discrete PCI SCSI storage donor. The KEXT matches Symbios 53C8xx/875 hardware on an `IOPCIDevice`, declares IOPCIFamily and IOSCSIFamily, and implements an `IOSCSIParallelController` with PCI initialization, script-engine, tagged-command, interrupt, completion and bus-reset paths.
+
+It remains donor source, not an accepted Snow Leopard SCSI KEXT. Promotion requires 10.6.8 IOPCIFamily/IOSCSIFamily KPI, DMA/script-address-width, endian, matching and interrupt-path review. See `docs/provenance/AppleSym8xx-122.3.1-ppc-donor.md`.
+
+## PowerPC PCCard ATA donor source recovery
+
+The exact 10.5.8 source trees for `IOPCCardFamily-48`, `ApplePCCard16ATA-113` and `ApplePCCardATA-103.3.2` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded PC Card storage chain. IOPCCardFamily publishes CardBus and 16-bit PC Card nubs/enablers with explicit PowerPC I/O ordering support; ApplePCCard16ATA translates an `IOPCCard16Device` into the `pccard-ata` compatibility provider; ApplePCCardATA consumes that provider as an `IOATAController`.
+
+These remain donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.6.8 IOPCCardFamily/IOATA/IOPCI KPI, matching, CardBus/16-bit resource and power-management review. See `docs/provenance/leopard-pccard-ata-donors.md`.
+
+## PowerPC SCC and RS-232 serial donor source recovery
+
+The exact 10.5.8 source trees for `AppleRS232Serial-130.2.7` and `AppleSCCSerial-132.4.2` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded PowerPC serial hardware layer. Both drivers install as IOSerialFamily plug-ins, consume `AppleMacIODevice`, use PowerPC DBDMA, and expose RS-232/SCC serial streams. AppleSCCSerial explicitly identifies its implementation as Mac OS X IOKit PPC code; AppleRS232Serial additionally contains modem power/reset and power-management paths.
+
+These remain donor sources, not accepted Snow Leopard serial KEXTs. Promotion requires 10.6.8 IOSerialFamily/AppleMacIO/DBDMA, matching and power-management review. See `docs/provenance/leopard-ppc-serial-donors.md`.
+
+## PowerPC MediaBay donor source recovery
+
+The exact 10.5.8 source tree for `AppleMediaBay-102.3.1` is now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded MacIO/ATA platform donor. The controller matches KeyLargo/Heathrow/OHare media-bay hardware, uses the KeyLargo/MacIO platform layer, and coordinates an `AppleMediaBayATANub` that subclasses `AppleMacIODevice` and exposes ATA devices underneath the device-tree media-bay.
+
+It remains donor source, not an accepted Snow Leopard KEXT. Promotion requires 10.6.8 AppleMacIO/IOATA/platform-function, matching and power-management review. See `docs/provenance/AppleMediaBay-102.3.1-ppc-donor.md`.
+
+## PowerPC NVRAM donor source recovery
+
+The exact 10.5.8 source trees for `AppleCore99NVRAM-111.3.1` and `AppleFlashNVRAM-105.4.0` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded boot/platform-state layer. Both projects subclass `IONVRAMController`, map flash-backed BootROM NVRAM storage, maintain shadow copies and alternating NVRAM regions, and expose read/write/sync operations. AppleFlashNVRAM additionally contains Micron/Sharp and AMD flash implementations.
+
+These remain donor sources, not accepted Snow Leopard NVRAM KEXTs. Promotion requires 10.6.8 IONVRAMController/XNU/IOKit and platform-matching review. See `docs/provenance/leopard-ppc-nvram-donors.md`.
+
+## PowerPC onboard-audio and I2S donor source recovery
+
+The exact 10.5.8 source trees for `AppleI2S-101.3.1` and `AppleOnboardAudio-258.3.1` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded machine-audio donor layer. AppleI2S publishes the KeyLargo/K2 I²S platform-function register service. AppleOnboardAudio supplies IOAudioFamily plug-ins/KEXTs, DBDMA engines, I²S transports, GPIO platform interfaces and IOI2C codec paths that explicitly consume the recovered KeyLargo/K2, GPIO and I²C platform layers.
+
+These are donor sources, not accepted Snow Leopard audio KEXTs. Promotion requires separate 10.6.8 IOAudioFamily/IOI2C/IOPlatformFunction/KEXT contract review. See `docs/provenance/leopard-ppc-onboard-audio-donors.md`.
+
 ## PowerPC GMAC Ethernet donor source recovery
 
 The exact 10.5.8 source tree for `AppleGMACEthernet-159.3.1` is now vendored immutably under `src/releases/10.5.8/`.
@@ -64,13 +128,19 @@ This is a bounded PPC boot-storage layer. K2 SATA and Kiwi have explicit root/co
 
 These are donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.6.8 IOATA/IOPCI KPI, matching and source-delta review. See `docs/provenance/leopard-ppc-ata-sata-donors.md`.
 
+## Snow Leopard IOI2CFamily source materialization
+
+`IOI2CFamily-111.0.2` is now materialized under `src/powerpc/` as active Snow Leopard source. This is not a Leopard backport: the Darwin 10.6.8 superproject itself pins the exact Apple commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, and the active tree is byte/mode-identical to that commit's recovered tree `fd6506dace2f0886ec3e83d994fc3e44bba7e3c8`.
+
+All concrete IOI2CFamily products already declare `VALID_ARCHS = ppc`, so promotion requires no architecture mutation. The active-tree materialization is guarded independently from the preserved comparison/dependency snapshot. See `docs/provenance/IOI2CFamily-111.0.2-snow-source.md`.
+
 ## PowerPC ADB and I2C donor source recovery
 
 The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFamily-6`, `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` are now vendored immutably under `src/releases/10.5.8/`.
 
 This layer has explicit source dependency edges: the ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`; AppleI2C provides the PPC I²C interface/user client. In addition, the existing Darwin 10.6.8 superproject gitlink for `IOI2CFamily` is commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, exactly the recovered IOI2CFamily tag commit, providing direct Snow Leopard source continuity.
 
-These are source donors/materializations, not accepted 10.6.8 KEXT builds. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`.
+The ADB/AppleI2C projects remain donor sources. IOI2CFamily is separately materialized as active Snow Leopard source because its exact commit is pinned by the 10.6.8 superproject; source identity does not itself claim a built or loaded KEXT. See `docs/provenance/leopard-ppc-adb-i2c-donors.md` and `docs/provenance/IOI2CFamily-111.0.2-snow-source.md`.
 
 ## PowerPC platform-foundation donor source recovery
 

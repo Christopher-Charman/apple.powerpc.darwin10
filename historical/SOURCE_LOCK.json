@@ -57,6 +57,15 @@
       "evidence": "Apple OSS upstream tag, not validated image/build membership"
     },
     {
+      "path": "historical/10.5/CMD646ATA/CMD646ATA-107.3.1",
+      "release_family": "10.5",
+      "component": "CMD646ATA",
+      "tag": "CMD646ATA-107.3.1",
+      "commit": "044bc62b3ccca29bcdba9c6033450ceee4d251da",
+      "url": "https://github.com/apple-oss-distributions/CMD646ATA.git",
+      "evidence": "Apple OSS upstream tag; companion controller for Leopard CMD646Root; not present in first-party release manifests"
+    },
+    {
       "path": "historical/10.6/Libc/Libc-594.9.5",
       "release_family": "10.6",
       "component": "Libc",
