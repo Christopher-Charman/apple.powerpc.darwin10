@@ -26,6 +26,7 @@ EXPECTED = {
     'src/releases/10.6/kext_tools-177': ('0de81839fd993341ff03e412969f47ff72fa9936', 76),
     'src/releases/10.6.8/kext_tools-180.2.1': ('191e8d87a847864dde821469ffd23b10315e31c2', 77),
     'src/releases/10.6/DirectoryService-621': ('bd53241aacad6a7e39e953a02f8663508bab9ce5', 391),
+    'src/releases/10.6/libauto-141': ('af6613690cde12aba7da82927ba2c694045f5339', 114),
     'src/releases/10.6.8/libgcc-13': ('1b8d9722b0aebee3a8f250015e147d5138219677', 2),
     'src/releases/10.6.8/libedit-13': ('13615e39a599110aad2a4306cdfa2eb58cb744b9', 69),
     'src/releases/10.6.8/expat-9': ('4eb08fafdc775ee7a6a8664ebde11252cc7622e8', 136),
