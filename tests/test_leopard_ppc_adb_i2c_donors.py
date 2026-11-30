@@ -50,7 +50,7 @@ class LeopardPPCADBI2CDonorTests(unittest.TestCase):
         project = (BASE / "AppleI2C-400.0.3/AppleI2C.pbproj/project.pbxproj").read_text()
 
         self.assertIn("class PPCI2CInterface", interface)
-        self.assertIn("KeyLargo", interface)
+        self.assertIn("keylargo I2C interface", interface)
         self.assertIn("PPCI2CInterface", project)
         self.assertIn("I2CUserClient", project)
 
