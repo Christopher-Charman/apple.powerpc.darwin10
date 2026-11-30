@@ -108,6 +108,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_ioplatformfunction_dependency_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_keylargo_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_via_snow_source.py" -v
+          python3 -m unittest discover -s tests -p "test_apple_macriscpci_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_adb_i2c_donors.py" -v
           python3 -m unittest discover -s tests -p "test_ioi2cfamily_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_ata_sata_donors.py" -v

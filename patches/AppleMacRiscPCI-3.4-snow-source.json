@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleMacRiscPCI-3.4",
+  "source_tree_sha": "66b304681d00e10789b6df51e97ce9d548144236",
+  "recovered_source": "src/releases/10.5.8/AppleMacRiscPCI-3.4",
+  "recovered_source_tree_sha": "66b304681d00e10789b6df51e97ce9d548144236",
+  "upstream_tag": "AppleMacRiscPCI-3.4",
+  "upstream_commit": "3d82b8fa94ea285ecd88fc81b1497c669c5d2664",
+  "mutation": "none",
+  "architecture": "ppc",
+  "snow_dependencies": {
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "bridge_superclass": "IOPCIBridge",
+    "agp_device": "IOAGPDevice",
+    "mapper_superclass": "IOMapper",
+    "pmap_export": "_pmap_find_phys"
+  },
+  "personalities": [
+    "AppleMacDART",
+    "AppleMacRiscAGP",
+    "AppleMacRiscHT",
+    "AppleMacRiscPCI",
+    "AppleMacRiscPCIE",
+    "AppleMacRiscVCI"
+  ],
+  "rationale": "The donor is PPC-only and its PCI bridge config, power, AGP/GART and DART mapper virtual contracts retain matching signatures in Snow IOPCIFamily/XNU. The direct pmap_find_phys kernel dependency is exported by Snow System6.0.",
+  "validation_boundary": "source/API/export compatibility only; no compile, link, KEXT load, PCI config, AGP/GART/DART programming or hardware validation",
+  "reviewer": "pending independent source review"
+}
