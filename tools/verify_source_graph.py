@@ -45,6 +45,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleOnboardAudio-258.3.1': ('88fd23eb2748bfbdd0899d62fc01358f627c56a7', 202),
     'src/releases/10.5.8/AppleCore99NVRAM-111.3.1': ('82c89cd715a3dbf3c841d06d9be4fa50f73bc1e4', 3),
     'src/releases/10.5.8/AppleFlashNVRAM-105.4.0': ('f702567c2520ae867df97e178dbbe544fc90bc7a', 3),
+    'src/releases/10.5.8/AppleMediaBay-102.3.1': ('adc63cb839c28807c76bc06e41515f0f42073d00', 6),
     'src/releases/10.5.8/notify-16': ('bdf9bfe291059e6e8d3958b653e88d9da8728407', 24),
     'src/releases/10.6/notify-23': ('38946c7473e54cd68bbe85d8b6c907f835ba9d2c', 22),
     'src/releases/10.6.8/notify-25.1': ('11e89af8448d664497294015b8f128878b16b4de', 21),
