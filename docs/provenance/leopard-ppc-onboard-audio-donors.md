@@ -19,8 +19,10 @@ These projects are grouped by machine function rather than by a claimed link-tim
 
 This connects the audio donor layer to the already recovered KeyLargo/K2, GPIO and I²C platform sources and to the accepted Snow Leopard IOAudioFamily PPC/PPC64 restoration.
 
-## Scope boundary
+## Promotion state and scope boundary
 
-The donor sources are not copied into `src/powerpc/` by this admission. Snow Leopard already contains later IOAudioFamily and platform APIs; each audio target must be reconciled against 10.6.8 IOAudio/IOI2C/IOPlatformFunction/KEXT contracts before promotion.
+`AppleI2S-101.3.1` has now been promoted unchanged into `src/powerpc/` after direct reconciliation with Snow Leopard's `IOService`, `AppleMacIODevice`, device-tree and `callPlatformFunction` contracts. Its immutable donor remains the comparison baseline; see `docs/provenance/AppleI2S-101.3.1-snow-source.md`.
+
+`AppleOnboardAudio-258.3.1` remains donor-only. The recovered tree contains both Snow-compatible IOAudio/IOI2C platform-function paths and legacy code that still references `PPCI2CInterface`, the older AppleI2C API superseded by Snow Leopard's `IOI2CFamily` controller stack. Promoting the whole audio tree unchanged would therefore blur an actual adaptation boundary. It requires per-target reconciliation of IOAudioFamily, IOI2CFamily, GPIO/platform-function and legacy-code paths before active-tree materialization.
 
 No compilation, audio-device initialization, codec I²C transaction, GPIO write, DMA activation, KEXT loading or hardware validation is performed on PowerPC-Darwin.org.
