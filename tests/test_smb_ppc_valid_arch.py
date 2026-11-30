@@ -39,6 +39,24 @@ class SMBPowerPCValidArchitectureTests(unittest.TestCase):
         original = UPSTREAM.read_text()
         self.assertEqual(original.count('VALID_ARCHS = "i386 x86_64";'), 16)
         expected = original.replace('VALID_ARCHS = "i386 x86_64";', 'VALID_ARCHS = "ppc i386 x86_64";')
+        for config_id in ('45329CD609E23B4200B4975E', '45329CD709E23B4200B4975E'):
+            pattern = re.compile(
+                r'(^\\t\\t' + config_id + r'\\b.*?^\\t\\t};$)',
+                re.M | re.S,
+            )
+            match = pattern.search(expected)
+            self.assertIsNotNone(match, config_id)
+            block = match.group(1)
+            self.assertEqual(block.count('VALID_ARCHS = "i386 ppc x86_64";'), 1)
+            expected = (
+                expected[:match.start(1)]
+                + block.replace(
+                    'VALID_ARCHS = "i386 ppc x86_64";',
+                    'VALID_ARCHS = "i386 ppc ppc64 x86_64";',
+                    1,
+                )
+                + expected[match.end(1):]
+            )
         self.assertEqual(WORKING.read_text(), expected)
 
 
