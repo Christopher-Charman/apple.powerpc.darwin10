@@ -1058,6 +1058,10 @@
 	path = src/apple-darwin-10.6.8/libstdcxx_40
 	url = https://github.com/apple-oss-distributions/libstdcxx_40
 
+[submodule "historical/10.5/CMD646ATA/CMD646ATA-107.3.1"]
+	path = historical/10.5/CMD646ATA/CMD646ATA-107.3.1
+	url = https://github.com/apple-oss-distributions/CMD646ATA.git
+
 [submodule "historical/10.5/Libc/Libc-498.1.7"]
 	path = historical/10.5/Libc/Libc-498.1.7
 	url = https://github.com/apple-oss-distributions/Libc.git
