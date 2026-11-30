@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC ADB and I2C donor source recovery
+
+The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFamily-6`, `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` are now vendored immutably under `src/releases/10.5.8/`.
+
+This layer has explicit source dependency edges: the ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`; AppleI2C provides the PPC I²C interface/user client. In addition, the existing Darwin 10.6.8 superproject gitlink for `IOI2CFamily` is commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, exactly the recovered IOI2CFamily tag commit, providing direct Snow Leopard source continuity.
+
+These are source donors/materializations, not accepted 10.6.8 KEXT builds. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`.
+
 ## PowerPC platform-foundation donor source recovery
 
 Six official Mac OS X 10.5.8 PPC platform sources are now vendored immutably under `src/releases/10.5.8/`: `AppleMacRISC2PE-187.0.5`, `AppleMacRISC4PE-204.0.9`, `AppleMacRiscPCI-3.4`, `AppleKeyLargo-172.3.1`, `AppleMPIC-1.5.3` and `AppleVIA-151.0.1`.
