@@ -1,0 +1,43 @@
+{
+  "target": "10.6.8 PowerPC reconstruction dependency closure",
+  "source_tree": "src/powerpc/AppleI2C-400.0.3",
+  "source_tree_sha": "1ec00cff53444fce1999e382be93bfa66eddf607",
+  "recovered_source": "src/releases/10.5.8/AppleI2C-400.0.3",
+  "recovered_source_tree_sha": "1ec00cff53444fce1999e382be93bfa66eddf607",
+  "upstream_tag": "AppleI2C-400.0.3",
+  "upstream_commit": "24566fc9341f8ea6e7a7b77e1e3552e567814d2e",
+  "mutation": "none",
+  "bundle": {
+    "id": "com.apple.driver.AppleI2C",
+    "version": "4.0.0d2",
+    "class": "PPCI2CInterface",
+    "user_client": "I2CUserClient",
+    "required": "Root"
+  },
+  "snow_consumers": [
+    "src/powerpc/IOGraphics-392.1",
+    "src/powerpc/IOI2CFamily-111.0.2/IOI2CUser",
+    "src/powerpc/AppleHWSensor-193",
+    "src/releases/10.5.8/AppleMacRISC4PE-204.0.9"
+  ],
+  "snow_api_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "provider_classes": [
+      "AppleMacIODevice",
+      "IOPlatformDevice"
+    ],
+    "kernel_compat_ids": [
+      "com.apple.kernel.iokit",
+      "com.apple.kernel.libkern",
+      "com.apple.kernel.mach"
+    ]
+  },
+  "external_runtime_provider_boundary": [
+    "ApplePMU",
+    "AppleSMUDevice"
+  ],
+  "rationale": "Snow public source still includes and/or discovers PPCI2CInterface and its PPCI2CInterface.* resources. IOI2CFamily-111.0.2 does not implement PPCI2CInterface; AppleI2C is therefore a missing companion provider rather than a replacement for IOI2CFamily.",
+  "architecture_boundary": "The legacy project inherits architecture selection rather than declaring target-local ARCHS. This promotion does not claim PPC64 KEXT safety or alter architecture settings.",
+  "validation_boundary": "source/API/dependency compatibility only; no compile, link, KEXT load, I2C transaction or hardware validation",
+  "reviewer": "pending independent source review"
+}
