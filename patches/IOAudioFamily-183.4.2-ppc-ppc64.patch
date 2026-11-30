@@ -1,0 +1,121 @@
+--- a/src/powerpc/IOAudioFamily-183.4.2/IOAudioFamily.xcodeproj/project.pbxproj
++++ b/src/powerpc/IOAudioFamily-183.4.2/IOAudioFamily.xcodeproj/project.pbxproj
+@@ -519,7 +519,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1)";
+-				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc";
++				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc ppc64";
+ 				COPY_PHASE_STRIP = NO;
+ 				DEBUG_CFLAGS = "-DDEBUG";
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+@@ -551,7 +551,7 @@
+ 				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.6.sdk";
+ 				SECTORDER_FLAGS = "";
+ 				UNSTRIPPED_PRODUCT = YES;
+-				VALID_ARCHS = "x86_64 i386";
++				VALID_ARCHS = "x86_64 i386 ppc ppc64";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -566,7 +566,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1)";
+-				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc";
++				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc ppc64";
+ 				COPY_PHASE_STRIP = YES;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				FRAMEWORK_SEARCH_PATHS = "";
+@@ -596,7 +596,7 @@
+ 				PRODUCT_NAME = IOAudioFamily;
+ 				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.6.sdk";
+ 				SECTORDER_FLAGS = "";
+-				VALID_ARCHS = "x86_64 i386";
++				VALID_ARCHS = "x86_64 i386 ppc ppc64";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -611,7 +611,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1)";
+-				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc";
++				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc ppc64";
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_OPTIMIZATION_LEVEL = s;
+@@ -637,7 +637,7 @@
+ 				PRODUCT_NAME = IOAudioFamily;
+ 				SDKROOT = "";
+ 				SECTORDER_FLAGS = "";
+-				VALID_ARCHS = "x86_64 i386";
++				VALID_ARCHS = "x86_64 i386 ppc ppc64";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -651,7 +651,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1)";
+-				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc";
++				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc ppc64";
+ 				COPY_PHASE_STRIP = NO;
+ 				DEBUG_CFLAGS = "-DDEBUG";
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+@@ -698,7 +698,7 @@
+ 				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.6.sdk";
+ 				SECTORDER_FLAGS = "";
+ 				UNSTRIPPED_PRODUCT = YES;
+-				VALID_ARCHS = "x86_64 ppc i386";
++				VALID_ARCHS = "x86_64 ppc ppc64 i386";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -712,7 +712,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1)";
+-				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc";
++				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc ppc64";
+ 				COPY_PHASE_STRIP = YES;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DYLIB_COMPATIBILITY_VERSION = 1;
+@@ -755,7 +755,7 @@
+ 				REZ_EXECUTABLE = YES;
+ 				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.6.sdk";
+ 				SECTORDER_FLAGS = "";
+-				VALID_ARCHS = "x86_64 ppc i386";
++				VALID_ARCHS = "x86_64 ppc ppc64 i386";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -769,7 +769,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ARCHS = "$(ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1)";
+-				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc";
++				ARCHS_STANDARD_32_64_BIT_PRE_XCODE_3_1 = "x86_64 i386 ppc ppc64";
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				DYLIB_COMPATIBILITY_VERSION = 1;
+ 				DYLIB_CURRENT_VERSION = 1;
+@@ -810,7 +810,7 @@
+ 				REZ_EXECUTABLE = YES;
+ 				SDKROOT = "";
+ 				SECTORDER_FLAGS = "";
+-				VALID_ARCHS = "x86_64 ppc i386";
++				VALID_ARCHS = "x86_64 ppc ppc64 i386";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+--- a/src/powerpc/IOAudioFamily-183.4.2/IOAudioEngine.cpp
++++ b/src/powerpc/IOAudioFamily-183.4.2/IOAudioEngine.cpp
+@@ -430,7 +430,7 @@
+ 
+ #if __i386__ || __x86_64__
+ 								setProperty(kIOAudioEngineFlavorKey, (UInt32)kIOAudioStreamByteOrderLittleEndian, sizeof(UInt32)*8);
+-#elif __ppc__
++#elif __ppc__ || __ppc64__
+ 								setProperty(kIOAudioEngineFlavorKey, (unsigned long long)kIOAudioStreamByteOrderBigEndian, sizeof(UInt32)*8);
+ #endif
+ 								result = true;

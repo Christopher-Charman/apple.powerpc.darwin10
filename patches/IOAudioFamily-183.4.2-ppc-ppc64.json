@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/IOAudioFamily-183.4.2",
+  "source_tree_sha": "703741f7622df17bb30d594ce9035d28910ee9f5",
+  "upstream_tag": "IOAudioFamily-183.4.2",
+  "upstream_commit": "fc14055f617b5cb305463906b4fa6af210d7793f",
+  "predecessor_tag": "IOAudioFamily-169.4.5",
+  "predecessor_commit": "1025b1047a70d406dbc67e8601cc5ac56391de7b",
+  "patch": "patches/IOAudioFamily-183.4.2-ppc-ppc64.patch",
+  "supersedes_patch": "patches/IOAudioFamily-183.4.2-ppc-valid-archs.patch",
+  "rationale": "Restore PPC64 to IOAudioFamily and IOAudioFloatLib architecture sets using Leopard's explicit PPC64 target lineage, and classify __ppc64__ as big-endian in the engine flavor path. The patch is the complete pristine-10.6.8 to current PowerPC delta for these files.",
+  "reviewer": "pending independent source review"
+}
