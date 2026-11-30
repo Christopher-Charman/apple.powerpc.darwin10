@@ -64,7 +64,7 @@ class AppleGMACEthernetSnowSourceTests(unittest.TestCase):
         self.assertEqual(manifest["recovered_source_tree_sha"], TREE)
         self.assertEqual(manifest["upstream_commit"], COMMIT)
         self.assertEqual(manifest["mutation"], "none")
-        self.assertIn("Leopard donor", manifest["provenance"])
+        self.assertIn("10.5.8 donor", manifest["provenance"])
 
 
 if __name__ == "__main__":
