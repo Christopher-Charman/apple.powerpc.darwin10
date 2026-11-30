@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC SCC and RS-232 serial donor source recovery
+
+The exact 10.5.8 source trees for `AppleRS232Serial-130.2.7` and `AppleSCCSerial-132.4.2` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded PowerPC serial hardware layer. Both drivers install as IOSerialFamily plug-ins, consume `AppleMacIODevice`, use PowerPC DBDMA, and expose RS-232/SCC serial streams. AppleSCCSerial explicitly identifies its implementation as Mac OS X IOKit PPC code; AppleRS232Serial additionally contains modem power/reset and power-management paths.
+
+These remain donor sources, not accepted Snow Leopard serial KEXTs. Promotion requires 10.6.8 IOSerialFamily/AppleMacIO/DBDMA, matching and power-management review. See `docs/provenance/leopard-ppc-serial-donors.md`.
+
 ## PowerPC MediaBay donor source recovery
 
 The exact 10.5.8 source tree for `AppleMediaBay-102.3.1` is now vendored immutably under `src/releases/10.5.8/`.
