@@ -27,8 +27,10 @@ The relationships above are present in the donor source itself; they are not inf
 
 ## Promotion state and scope boundary
 
-`AppleMPIC-1.5.3` is now also materialized unchanged at `src/powerpc/AppleMPIC-1.5.3/` after direct reconciliation with Snow Leopard XNU's `IOInterruptController`, `IOPlatformExpert`, `AppleMacIODevice` and PowerPC interrupt contracts. Its immutable Leopard donor remains the comparison baseline; see `docs/provenance/AppleMPIC-1.5.3-snow-source.md`.
+`AppleMPIC-1.5.3` is materialized unchanged at `src/powerpc/AppleMPIC-1.5.3/` after direct reconciliation with Snow Leopard XNU's `IOInterruptController`, `IOPlatformExpert`, `AppleMacIODevice` and PowerPC interrupt contracts. Its immutable Leopard donor remains the comparison baseline; see `docs/provenance/AppleMPIC-1.5.3-snow-source.md`.
 
-`AppleMacRISC2PE`, `AppleMacRISC4PE`, `AppleMacRiscPCI`, `AppleKeyLargo` and `AppleVIA` remain donor-only. Recovery establishes a reproducible source corpus for dependency closure; it does **not** establish that those Leopard sources can be installed unchanged into 10.6.8. Each still requires its own XNU/IOKit KPI, matching, platform-function and dependency review before active-tree promotion.
+`AppleMacRISC2PE-187.0.5` is also materialized unchanged under `src/powerpc/`, but for a narrower reason: its embedded `IOPlatformFunction` target closes a verified source dependency for Snow Leopard `AppleHWSensor-193` and `IOI2CFamily-111.0.2`. Only the IOPlatformFunction target is source/API-reviewed by that promotion. The MacRISC2 platform-expert, PFParse and platform-monitor targets contained in the same Apple OSS project remain unaccepted. See `docs/provenance/AppleMacRISC2PE-187.0.5-ioplatformfunction-snow-source.md`.
 
-No compilation, KEXT linking/loading, interrupt manipulation, platform mutation or hardware validation is performed on PowerPC-Darwin.org.
+`AppleMacRISC4PE`, `AppleMacRiscPCI`, `AppleKeyLargo` and `AppleVIA` remain donor-only. Recovery establishes a reproducible source corpus for dependency closure; it does **not** establish that those Leopard sources can be installed unchanged into 10.6.8. Each still requires its own XNU/IOKit KPI, matching, platform-function and dependency review before active-tree promotion.
+
+No compilation, KEXT linking/loading, platform-function execution, interrupt manipulation, platform mutation or hardware validation is performed on PowerPC-Darwin.org.

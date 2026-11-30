@@ -1,0 +1,31 @@
+{
+  "target": "10.6.8 PowerPC reconstruction dependency closure",
+  "source_tree": "src/powerpc/AppleMacRISC2PE-187.0.5",
+  "source_tree_sha": "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8",
+  "recovered_source": "src/releases/10.5.8/AppleMacRISC2PE-187.0.5",
+  "recovered_source_tree_sha": "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8",
+  "upstream_tag": "AppleMacRISC2PE-187.0.5",
+  "upstream_commit": "a47009027ed6522bf20bf0c367519bfd0450d251",
+  "mutation": "none",
+  "reviewed_target": {
+    "name": "IOPlatformFunction",
+    "bundle_id": "com.apple.driver.IOPlatformFunction",
+    "version": "1.8.7d5",
+    "valid_archs": [
+      "ppc"
+    ],
+    "source_files": [
+      "IOPlatformFunction/IOPlatformFunction.cpp",
+      "IOPlatformFunction/IOPlatformFunctionDriver.cpp",
+      "IOPlatformFunction/IOPlatformFunction.h"
+    ]
+  },
+  "snow_consumers": [
+    "src/powerpc/AppleHWSensor-193",
+    "src/powerpc/IOI2CFamily-111.0.2"
+  ],
+  "project_scope_boundary": "Only the IOPlatformFunction target is source/API-reviewed by this promotion. AppleMacRISC2PE, PFParse and Portable/PB platform-monitor targets remain unaccepted donor-derived targets in the active project.",
+  "rationale": "Snow Leopard consumers declare com.apple.driver.IOPlatformFunction but the active source graph had no implementation. The recovered target is PPC-only, version-compatible and exposes the command/parser API consumed by current Snow source.",
+  "validation_boundary": "source/dependency/API compatibility only; no compile, link, KEXT load, platform-function execution or hardware validation",
+  "reviewer": "pending independent source review"
+}
