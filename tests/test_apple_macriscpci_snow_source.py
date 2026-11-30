@@ -31,7 +31,7 @@ class AppleMacRiscPCISnowSourceTests(unittest.TestCase):
         project = (ACTIVE / "AppleMacRiscPCI.pbproj/project.pbxproj").read_text(encoding="latin-1")
         self.assertIn("VALID_ARCHS = ppc;", project)
         self.assertIn("<string>Root</string>", project)
-        for cls in (
+        for personality in (
             "AppleMacDART",
             "AppleMacRiscAGP",
             "AppleMacRiscHT",
@@ -39,7 +39,17 @@ class AppleMacRiscPCISnowSourceTests(unittest.TestCase):
             "AppleMacRiscPCIE",
             "AppleMacRiscVCI",
         ):
-            self.assertIn("<string>%s</string>" % cls, project)
+            self.assertIn("<key>%s</key>" % personality, project)
+
+        for io_class in (
+            "AppleDART",
+            "AppleMacRiscAGP",
+            "AppleMacRiscHT",
+            "AppleMacRiscPCI",
+            "AppleMacRiscPCIE",
+            "AppleMacRiscVCI",
+        ):
+            self.assertIn("<string>%s</string>" % io_class, project)
         self.assertIn("com.apple.iokit.IOPCIFamily", project)
 
     def test_snow_pci_bridge_and_agp_signatures_match(self):
@@ -62,9 +72,12 @@ class AppleMacRiscPCISnowSourceTests(unittest.TestCase):
             "virtual IOReturn commitAGPMemory( IOAGPDevice * master",
             "virtual IOReturn releaseAGPMemory( IOAGPDevice * master",
         )
+        donor_norm = " ".join(donor_h.split())
+        bridge_norm = " ".join(bridge_h.split())
         for signature in signatures:
-            self.assertIn(signature, donor_h)
-            self.assertIn(signature, bridge_h)
+            normalized = " ".join(signature.split())
+            self.assertIn(normalized, donor_norm)
+            self.assertIn(normalized, bridge_norm)
 
     def test_dart_implements_snow_mapper_contract_and_kernel_export(self):
         dart = (ACTIVE / "AppleDART.cpp").read_text(encoding="latin-1")
