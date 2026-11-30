@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleI2S-101.3.1",
+  "source_tree_sha": "3cb032ae988ea423494ccb629b17bc710ead7fab",
+  "recovered_source": "src/releases/10.5.8/AppleI2S-101.3.1",
+  "recovered_source_tree_sha": "3cb032ae988ea423494ccb629b17bc710ead7fab",
+  "upstream_tag": "AppleI2S-101.3.1",
+  "upstream_commit": "83ef7c9e83f99508661ccc40ebd89304b48f9e19",
+  "provenance": "Mac OS X 10.5.8 donor promoted unchanged after Snow Leopard IOService/platform-provider compatibility review",
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "provider_class": "AppleMacIODevice",
+    "platform_function_contract": "IOService::callPlatformFunction",
+    "platform_layer": "recovered KeyLargo/K2/MacRISC donor sources"
+  },
+  "mutation": "none",
+  "rationale": "AppleI2S is a small PPC machine-platform service whose IOService provider, AppleMacIODevice matching, device-tree traversal and callPlatformFunction contracts are present in the Snow Leopard source tree.",
+  "validation_boundary": "source/API compatibility only; no compile, link, KEXT load, audio or hardware validation",
+  "reviewer": "pending independent source review"
+}
