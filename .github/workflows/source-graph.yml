@@ -107,6 +107,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_leopard_ppc_adb_i2c_donors.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_ata_sata_donors.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_thermal_power_donors.py" -v
+          python3 -m unittest discover -s tests -p "test_apple_gmac_ethernet_donor.py" -v
           python3 -m unittest discover -s tests -p "test_tcl_universal_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_iographics_ppc_boot_ndrv_fallback.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
