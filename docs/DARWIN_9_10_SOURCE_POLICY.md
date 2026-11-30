@@ -102,7 +102,7 @@ The exact 10.5.8 source trees for `AppleI2S-101.3.1` and `AppleOnboardAudio-258.
 
 This is a bounded machine-audio donor layer. AppleI2S publishes the KeyLargo/K2 I²S platform-function register service. AppleOnboardAudio supplies IOAudioFamily plug-ins/KEXTs, DBDMA engines, I²S transports, GPIO platform interfaces and IOI2C codec paths that explicitly consume the recovered KeyLargo/K2, GPIO and I²C platform layers.
 
-These are donor sources, not accepted Snow Leopard audio KEXTs. Promotion requires separate 10.6.8 IOAudioFamily/IOI2C/IOPlatformFunction/KEXT contract review. See `docs/provenance/leopard-ppc-onboard-audio-donors.md`.
+`AppleI2S-101.3.1` is now also materialized unchanged at `src/powerpc/AppleI2S-101.3.1/` after direct review of Snow Leopard `IOService`, `AppleMacIODevice`, device-tree and platform-function contracts. `AppleOnboardAudio-258.3.1` remains donor-only because its recovered tree still contains legacy `PPCI2CInterface` paths alongside newer IOI2C/platform-function code; it requires target-by-target adaptation to the Snow Leopard IOI2CFamily/IOAudio stack rather than blind promotion. See `docs/provenance/leopard-ppc-onboard-audio-donors.md` and `docs/provenance/AppleI2S-101.3.1-snow-source.md`.
 
 ## PowerPC GMAC Ethernet donor source recovery
 

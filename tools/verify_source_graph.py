@@ -44,6 +44,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleGMACEthernet-159.3.1': ('0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500', 23),
     'src/powerpc/AppleGMACEthernet-159.3.1': ('0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500', 23),
     'src/releases/10.5.8/AppleI2S-101.3.1': ('3cb032ae988ea423494ccb629b17bc710ead7fab', 4),
+    'src/powerpc/AppleI2S-101.3.1': ('3cb032ae988ea423494ccb629b17bc710ead7fab', 4),
     'src/releases/10.5.8/AppleOnboardAudio-258.3.1': ('88fd23eb2748bfbdd0899d62fc01358f627c56a7', 202),
     'src/releases/10.5.8/AppleCore99NVRAM-111.3.1': ('82c89cd715a3dbf3c841d06d9be4fa50f73bc1e4', 3),
     'src/releases/10.5.8/AppleFlashNVRAM-105.4.0': ('f702567c2520ae867df97e178dbbe544fc90bc7a', 3),
