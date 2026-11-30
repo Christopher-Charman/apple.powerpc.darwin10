@@ -1,0 +1,11 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/Libcpp_kext-8",
+  "source_tree_sha": "f2a3d7d3b443cfe055c40d4ba0f765c59ef8e046",
+  "upstream_tag": "Libcpp_kext-8",
+  "upstream_commit": "03e204fc796ae1324ef992942a6339c110e48e11",
+  "patch": "patches/Libcpp_kext-8-ppc64-deployment.patch",
+  "related_existing_patch": "patches/Libcpp_kext-8-ppc-zero-array.patch",
+  "rationale": "Add the missing PPC64 Deployment archive slice. Snow Leopard already builds x86_64 while excluding the same operator bodies on 64-bit architectures because XNU exports those C++ allocation symbols; PPC64 has the same kernel-side exports.",
+  "reviewer": "pending independent source review"
+}
