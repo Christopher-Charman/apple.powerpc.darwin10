@@ -1,0 +1,19 @@
+{
+  "target": "10.6.8 PowerPC working tree",
+  "source_tree": "src/powerpc/AppleMPIC-1.5.3",
+  "source_tree_sha": "370a2e9ce18a1cc30458ea1120166a42e65e79b6",
+  "donor_tree": "src/releases/10.5.8/AppleMPIC-1.5.3",
+  "donor_tree_sha": "370a2e9ce18a1cc30458ea1120166a42e65e79b6",
+  "upstream_tag": "AppleMPIC-1.5.3",
+  "upstream_commit": "2bb5e8d7c30f9a7bc078df493eaa99c992c06a38",
+  "mutation": "none",
+  "architecture": "ppc",
+  "snow_leopard_contracts": [
+    "IOInterruptController PPC32 vector-number ABI",
+    "IOPlatformExpertDevice::registerInterruptController",
+    "IOPCIDevice::extendedFindPCICapability",
+    "IOPCIDevice::configRead32/configWrite32"
+  ],
+  "rationale": "Promote the exact Leopard AppleMPIC source after source-level confirmation that its PPC-only build target and required Snow Leopard XNU/IOPCI contracts remain compatible.",
+  "reviewer": "pending independent source review"
+}
