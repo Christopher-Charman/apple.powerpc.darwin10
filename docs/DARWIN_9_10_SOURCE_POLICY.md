@@ -42,7 +42,7 @@ Additional complete official XNU snapshots are available at `src/releases/10.6.2
 
 ## CMD646 ATA donor source recovery
 
-The exact public Apple source for the CMD646 root/controller chain is now vendored immutably under `src/releases/10.5.8/`: Leopard-era `drvAppleCMD646Root-104.2.2` plus the latest public controller `CMD646ATA-107.3.1`.
+The exact public Apple source for the CMD646 root/controller chain is now recovered with release parity preserved: `drvAppleCMD646Root-104.2.2` is stored under its verified Apple 10.5.1 membership at `src/releases/10.5.1/`, while `CMD646ATA-107.3.1` is stored separately at `historical/10.5/CMD646ATA/` because no first-party release manifest contains that controller tag.
 
 The public tags are not contemporaneous: the root source is a 2007 Leopard update while Apple's final public CMD646ATA tag is from 2005. That version skew is recorded rather than hidden. The dependency edge is explicit in source: CMD646Root publishes `CMD646Device` nubs, and CMD646ATA includes the root header, matches `CMD646Device`, declares the root KEXT, and subclasses `IOPCIATA`.
 
