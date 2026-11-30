@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC onboard-audio and I2S donor source recovery
+
+The exact 10.5.8 source trees for `AppleI2S-101.3.1` and `AppleOnboardAudio-258.3.1` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded machine-audio donor layer. AppleI2S publishes the KeyLargo/K2 I²S platform-function register service. AppleOnboardAudio supplies IOAudioFamily plug-ins/KEXTs, DBDMA engines, I²S transports, GPIO platform interfaces and IOI2C codec paths that explicitly consume the recovered KeyLargo/K2, GPIO and I²C platform layers.
+
+These are donor sources, not accepted Snow Leopard audio KEXTs. Promotion requires separate 10.6.8 IOAudioFamily/IOI2C/IOPlatformFunction/KEXT contract review. See `docs/provenance/leopard-ppc-onboard-audio-donors.md`.
+
 ## PowerPC GMAC Ethernet donor source recovery
 
 The exact 10.5.8 source tree for `AppleGMACEthernet-159.3.1` is now vendored immutably under `src/releases/10.5.8/`.
