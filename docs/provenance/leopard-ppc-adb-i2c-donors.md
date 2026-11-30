@@ -31,8 +31,12 @@ The ADB device drivers explicitly consume `IOADBFamily`:
 
 `AppleI2C` provides the PowerPC `PPCI2CInterface`, an I²C user client and KeyLargo/PMU/SMU/Uni-N I²C matches. The recovered `IOI2CFamily` supplies the corresponding family/controller/user-space source layer.
 
-## Scope boundary
+## Promotion state and scope boundary
 
-This is source recovery, not automatic KEXT promotion. Before a donor becomes active Snow Leopard working source, its IOKit KPI use, Info.plist matching, architecture settings and dependencies must be reconciled against the 10.6.8 working tree.
+`IOI2CFamily-111.0.2` is materialized unchanged under `src/powerpc/` because the exact commit is already pinned by the Darwin 10.6.8 superproject.
 
-No compilation, KEXT loading, input-device mutation, I²C transactions or hardware validation is performed on PowerPC-Darwin.org.
+`AppleI2C-400.0.3` is now also materialized unchanged under `src/powerpc/` after Snow public-source consumers established that its `PPCI2CInterface` class/header/resource contract remains required alongside IOI2CFamily. Snow IOGraphics, AppleHWSensor and IOI2C user code still consume that interface, while IOI2CFamily itself does not implement it. See `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
+
+The ADB family and keyboard/mouse/button projects remain donor-only pending their own Snow KPI/matching review.
+
+The AppleI2C promotion does not claim PMU/SMU provider-source closure, PPC64 KEXT safety, compilation or hardware operation. No compilation, KEXT loading, input-device mutation, I²C transactions or hardware validation is performed on PowerPC-Darwin.org.
