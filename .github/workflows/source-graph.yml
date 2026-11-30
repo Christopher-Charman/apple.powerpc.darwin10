@@ -115,6 +115,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_leopard_pccard_ata_donors.py" -v
           python3 -m unittest discover -s tests -p "test_apple_sym8xx_donor.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_legacy_pci_ethernet_donors.py" -v
+          python3 -m unittest discover -s tests -p "test_leopard_cmd646_ata_donors.py" -v
           python3 -m unittest discover -s tests -p "test_tcl_universal_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_iographics_ppc_boot_ndrv_fallback.py" -v
           python3 -m unittest discover -s tests -p "test_webkit_ppc_debugrelease_arch.py" -v
