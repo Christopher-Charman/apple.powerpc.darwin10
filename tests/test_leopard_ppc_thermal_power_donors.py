@@ -24,9 +24,9 @@ class LeopardPPCThermalPowerDonorTests(unittest.TestCase):
             self.assertEqual(actual, expected, name)
 
     def test_thermal_and_fan_consume_ppc_i2c(self):
-        thermal_h = (BASE / "AppleThermal-101.3.2/AppleThermal.h").read_text()
-        thermal_cpp = (BASE / "AppleThermal-101.3.2/AppleThermal.cpp").read_text()
-        fan_h = (BASE / "AppleFan-110.3.1/AppleFan.h").read_text()
+        thermal_h = (BASE / "AppleThermal-101.3.2/AppleThermal.h").read_text(encoding="latin-1")
+        thermal_cpp = (BASE / "AppleThermal-101.3.2/AppleThermal.cpp").read_text(encoding="latin-1")
+        fan_h = (BASE / "AppleFan-110.3.1/AppleFan.h").read_text(encoding="latin-1")
 
         self.assertIn("PPCI2CInterface.h", thermal_h)
         self.assertIn("PPCI2CInterface.i2c-uni-n", thermal_cpp)
