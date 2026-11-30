@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleKeyLargo-172.3.1",
+  "source_tree_sha": "68d7bb218f901a84316ca96561a2a1b11e6a6732",
+  "recovered_source": "src/releases/10.5.8/AppleKeyLargo-172.3.1",
+  "recovered_source_tree_sha": "68d7bb218f901a84316ca96561a2a1b11e6a6732",
+  "upstream_tag": "AppleKeyLargo-172.3.1",
+  "upstream_commit": "d53ef3af164ee7f3323a46f1db01846e233b0f33",
+  "mutation": "none",
+  "targets": [
+    "AppleKeyLargo",
+    "AppleK2",
+    "IOKeyLargo",
+    "AppleK2Driver"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "IOPlatformFunction": "src/powerpc/AppleMacRISC2PE-187.0.5 target IOPlatformFunction",
+    "provider_classes": [
+      "AppleMacIO",
+      "AppleMacIODevice",
+      "IOPCIDevice",
+      "IOPlatformDevice"
+    ]
+  },
+  "rationale": "All four project targets are PPC-only. Snow XNU retains AppleMacIO/AppleMacIODevice, DBDMA, IOService power/platform-function, and PCI contracts. The external IOPlatformFunction implementation is restored separately from the exact MacRISC2 donor project.",
+  "validation_boundary": "source/API/dependency compatibility only; no compile, link, KEXT load, clock/reset/platform-function execution or hardware validation",
+  "reviewer": "pending independent source review"
+}
