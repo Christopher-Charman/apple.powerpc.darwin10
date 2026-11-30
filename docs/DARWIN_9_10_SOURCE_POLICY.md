@@ -102,7 +102,7 @@ The exact 10.5.8 source trees for `AppleI2S-101.3.1` and `AppleOnboardAudio-258.
 
 This is a bounded machine-audio donor layer. AppleI2S publishes the KeyLargo/K2 I²S platform-function register service. AppleOnboardAudio supplies IOAudioFamily plug-ins/KEXTs, DBDMA engines, I²S transports, GPIO platform interfaces and IOI2C codec paths that explicitly consume the recovered KeyLargo/K2, GPIO and I²C platform layers.
 
-`AppleI2S-101.3.1` is now also materialized unchanged at `src/powerpc/AppleI2S-101.3.1/` after direct review of Snow Leopard `IOService`, `AppleMacIODevice`, device-tree and platform-function contracts. `AppleOnboardAudio-258.3.1` remains donor-only because its recovered tree still contains legacy `PPCI2CInterface` paths alongside newer IOI2C/platform-function code; it requires target-by-target adaptation to the Snow Leopard IOI2CFamily/IOAudio stack rather than blind promotion. See `docs/provenance/leopard-ppc-onboard-audio-donors.md` and `docs/provenance/AppleI2S-101.3.1-snow-source.md`.
+`AppleI2S-101.3.1` is materialized unchanged at `src/powerpc/AppleI2S-101.3.1/` after direct review of Snow Leopard `IOService`, `AppleMacIODevice`, device-tree and platform-function contracts. `AppleOnboardAudio-258.3.1` remains donor-only pending target-by-target IOAudioFamily, I²C, GPIO/platform-function and DMA review. Its legacy `PPCI2CInterface` paths are no longer classified as obsolete: the companion AppleI2C provider is now restored because Snow IOGraphics/AppleHWSensor/IOI2C source still consumes that interface. See `docs/provenance/leopard-ppc-onboard-audio-donors.md`, `docs/provenance/AppleI2S-101.3.1-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
 ## PowerPC GMAC Ethernet donor source recovery
 
@@ -140,7 +140,7 @@ The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFa
 
 This layer has explicit source dependency edges: the ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`; AppleI2C provides the PPC I²C interface/user client. In addition, the existing Darwin 10.6.8 superproject gitlink for `IOI2CFamily` is commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, exactly the recovered IOI2CFamily tag commit, providing direct Snow Leopard source continuity.
 
-The ADB/AppleI2C projects remain donor sources. IOI2CFamily is separately materialized as active Snow Leopard source because its exact commit is pinned by the 10.6.8 superproject; source identity does not itself claim a built or loaded KEXT. See `docs/provenance/leopard-ppc-adb-i2c-donors.md` and `docs/provenance/IOI2CFamily-111.0.2-snow-source.md`.
+IOI2CFamily is materialized as active Snow Leopard source because its exact commit is pinned by the 10.6.8 superproject. AppleI2C is now also materialized unchanged as the companion `PPCI2CInterface` provider required by Snow IOGraphics, AppleHWSensor and IOI2C user code; IOI2CFamily does not replace that provider. The ADB family/device projects remain donor-only. Neither active source identity claims a built or loaded KEXT. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
 ## PowerPC platform-foundation donor source recovery
 
