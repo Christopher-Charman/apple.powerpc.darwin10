@@ -1,0 +1,38 @@
+--- a/src/powerpc/bless-71.3/bless.xcodeproj/project.pbxproj
++++ b/src/powerpc/bless-71.3/bless.xcodeproj/project.pbxproj
+@@ -1227,6 +1227,11 @@
+ 		BA4E13EC0C19B1D60049A1EA /* Embedded */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = (
++					ppc,
++					ppc64,
++					i386,
++				);
+ 				CURRENT_PROJECT_VERSION = 71.3;
+ 				GCC_C_LANGUAGE_STANDARD = c99;
+ 				GCC_DEBUGGING_SYMBOLS = default;
+@@ -1353,6 +1358,11 @@
+ 		BA7EB3E5086BD01A000A41C1 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = (
++					ppc,
++					ppc64,
++					i386,
++				);
+ 				CURRENT_PROJECT_VERSION = 71.3;
+ 				GCC_C_LANGUAGE_STANDARD = c99;
+ 				GCC_DEBUGGING_SYMBOLS = default;
+@@ -1488,6 +1498,11 @@
+ 		BA7EB489086BDDED000A41C1 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = (
++					ppc,
++					ppc64,
++					i386,
++				);
+ 				CURRENT_PROJECT_VERSION = 71.3;
+ 				GCC_C_LANGUAGE_STANDARD = c99;
+ 				GCC_DEBUGGING_SYMBOLS = default;
