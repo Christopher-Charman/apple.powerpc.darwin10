@@ -40,6 +40,14 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC MediaBay donor source recovery
+
+The exact 10.5.8 source tree for `AppleMediaBay-102.3.1` is now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded MacIO/ATA platform donor. The controller matches KeyLargo/Heathrow/OHare media-bay hardware, uses the KeyLargo/MacIO platform layer, and coordinates an `AppleMediaBayATANub` that subclasses `AppleMacIODevice` and exposes ATA devices underneath the device-tree media-bay.
+
+It remains donor source, not an accepted Snow Leopard KEXT. Promotion requires 10.6.8 AppleMacIO/IOATA/platform-function, matching and power-management review. See `docs/provenance/AppleMediaBay-102.3.1-ppc-donor.md`.
+
 ## PowerPC NVRAM donor source recovery
 
 The exact 10.5.8 source trees for `AppleCore99NVRAM-111.3.1` and `AppleFlashNVRAM-105.4.0` are now vendored immutably under `src/releases/10.5.8/`.
