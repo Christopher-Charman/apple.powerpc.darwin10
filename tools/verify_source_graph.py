@@ -52,6 +52,8 @@ EXPECTED = {
     'src/releases/10.5.8/ApplePCCardATA-103.3.2': ('4295d2b9b086ee979a29cbb0a87322ec18f390c8', 4),
     'src/releases/10.5.8/ApplePCCard16ATA-113': ('25becbed83abf4a70c1e9fe734610e8ef755a6a2', 3),
     'src/releases/10.5.8/AppleSym8xx-122.3.1': ('664ce404178bc76400fe72118bc613cddebf6fa7', 14),
+    'src/releases/10.5.8/Apple3Com3C90x-10': ('23c37c8869b191fee82ddef3c55bbc66493464d6', 11),
+    'src/releases/10.5.8/AppleIntel8255x-19': ('3a9df3846d0a85a01f94c8998e78278f0c8c5135', 12),
     'src/releases/10.5.8/notify-16': ('bdf9bfe291059e6e8d3958b653e88d9da8728407', 24),
     'src/releases/10.6/notify-23': ('38946c7473e54cd68bbe85d8b6c907f835ba9d2c', 22),
     'src/releases/10.6.8/notify-25.1': ('11e89af8448d664497294015b8f128878b16b4de', 21),
