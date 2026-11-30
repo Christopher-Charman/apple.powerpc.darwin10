@@ -40,6 +40,22 @@ The `source-releases/` directory contains Apple's first-party `release.json` rec
 
 Additional complete official XNU snapshots are available at `src/releases/10.6.2/xnu-1486.2.11/` and `src/releases/10.6.3/xnu-1504.3.12/`. These permit direct, release-specific source comparison of the early Snow Leopard XNU transition before the 10.6.8 A5-associated baseline. A source delta alone is not evidence of PPC runtime regression or a justified reversion.
 
+## PowerPC GMAC Ethernet donor source recovery
+
+The exact 10.5.8 source tree for `AppleGMACEthernet-159.3.1` is now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded built-in PowerMac Ethernet donor. The driver installs as an `IONetworkingFamily.kext` plug-in, declares IONetworkingFamily/IOPCIFamily dependencies, matches Uni-N/K2 GMAC hardware, and uses the recovered KeyLargo platform service for PHY reset. Its source therefore joins the already recovered MacRISC/KeyLargo platform layer rather than a generic networking sample.
+
+It remains donor source, not an accepted Snow Leopard KEXT. Promotion requires 10.6.8 IONetworkingFamily/IOPCI KPI and matching review. See `docs/provenance/AppleGMACEthernet-159.3.1-ppc-donor.md`.
+
+## PowerPC thermal, fan, GPIO and dynamic-power donor source recovery
+
+The exact 10.5.8 source trees for `DynamicPowerStep-1.6.0`, `AppleThermal-101.3.2`, `AppleFan-110.3.1` and `AppleGPIO-131.0.0` are now vendored immutably under `src/releases/10.5.8/`.
+
+This is a bounded PowerPC machine-management layer. AppleThermal and AppleFan consume the recovered PPC I²C interface, AppleGPIO exposes I²C/MacIO GPIO platform-function services, and DynamicPowerStep is explicitly PowerPC-only user-space processor-speed policy.
+
+These are donor sources, not accepted Snow Leopard drivers or services. Promotion requires separate 10.6.8 I²C/platform-function/power-management compatibility review. See `docs/provenance/leopard-ppc-thermal-power-donors.md`.
+
 ## PowerPC ATA and SATA boot-storage donor source recovery
 
 The exact 10.5.8 source trees for `AppleK2SATA-104.3.2`, `AppleK2SATARoot-105.2.2`, `AppleKauaiATA-121.3.4`, `KeyLargoATA-111.3.1`, `AppleKiwiATA-102.3.2` and `AppleKiwiRoot-105.3.1` are now vendored immutably under `src/releases/10.5.8/`.
