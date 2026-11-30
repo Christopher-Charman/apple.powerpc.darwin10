@@ -40,10 +40,12 @@ class SMBPowerPCValidArchitectureTests(unittest.TestCase):
         self.assertEqual(original.count('VALID_ARCHS = "i386 x86_64";'), 16)
         expected = original.replace('VALID_ARCHS = "i386 x86_64";', 'VALID_ARCHS = "ppc i386 x86_64";')
         for config_id in ('45329CD609E23B4200B4975E', '45329CD709E23B4200B4975E'):
-            pattern = re.compile(
-                r'(^\\t\\t' + config_id + r'\\b.*?^\\t\\t};$)',
-                re.M | re.S,
-            )
+            marker = "\t\t" + config_id + " "
+            start = expected.find(marker)
+            self.assertNotEqual(start, -1, config_id)
+            end = expected.find("\n\t\t};", start)
+            self.assertNotEqual(end, -1, config_id)
+            end += len("\n\t\t};")
             match = pattern.search(expected)
             self.assertIsNotNone(match, config_id)
             block = match.group(1)
