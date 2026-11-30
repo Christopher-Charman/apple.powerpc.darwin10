@@ -1,6 +1,6 @@
 # Leopard CMD646 ATA donor layer
 
-This layer recovers the exact public Apple source available for the CMD646 PCI ATA root/controller chain:
+This layer recovers the exact public Apple source available for the CMD646 PCI ATA root/controller chain. The root is stored under its verified 10.5.1 release membership; the controller, absent from Apple release manifests, is stored as a separately labelled historical candidate:
 
 | Project | Apple tag | Commit | Exact tree | Blobs |
 | --- | --- | --- | --- | ---: |
@@ -24,6 +24,6 @@ The pair therefore captures the complete public CMD646 root/controller source pa
 
 ## Scope boundary
 
-These remain immutable donor sources under `src/releases/10.5.8/`. The controller/root version skew makes promotion especially dependent on source-delta review. Before any active working-tree copy is created, the root/controller interface plus Snow Leopard IOATA/IOPCI KPI, timing, DMA, endian, matching and power-management paths must be reconciled.
+The root remains immutable release source at `src/releases/10.5.1/drvAppleCMD646Root-104.2.2/`; the controller remains separately labelled at `historical/10.5/CMD646ATA/CMD646ATA-107.3.1/`. The controller/root version skew makes promotion especially dependent on source-delta review. Before any active working-tree copy is created, the root/controller interface plus Snow Leopard IOATA/IOPCI KPI, timing, DMA, endian, matching and power-management paths must be reconciled.
 
 No compilation, ATA I/O, PCI configuration, KEXT loading or hardware validation is performed on PowerPC-Darwin.org.
