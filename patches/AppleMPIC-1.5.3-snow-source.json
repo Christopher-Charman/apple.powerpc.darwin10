@@ -1,0 +1,23 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleMPIC-1.5.3",
+  "source_tree_sha": "370a2e9ce18a1cc30458ea1120166a42e65e79b6",
+  "recovered_source": "src/releases/10.5.8/AppleMPIC-1.5.3",
+  "recovered_source_tree_sha": "370a2e9ce18a1cc30458ea1120166a42e65e79b6",
+  "upstream_tag": "AppleMPIC-1.5.3",
+  "upstream_commit": "2bb5e8d7c30f9a7bc078df493eaa99c992c06a38",
+  "provenance": "Mac OS X 10.5.8 PowerPC interrupt-controller donor promoted unchanged after Snow Leopard XNU API review",
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "superclass": "IOInterruptController",
+    "platform_expert": "IOPlatformExpert",
+    "providers": [
+      "AppleMacIODevice",
+      "IOPlatformDevice"
+    ]
+  },
+  "mutation": "none",
+  "rationale": "AppleMPIC is explicitly PPC-only and its IOInterruptController overrides plus IOPlatformExpert registration/CPU-interrupt calls retain matching signatures in Snow Leopard XNU.",
+  "validation_boundary": "source/API compatibility only; no compile, link, KEXT load, interrupt delivery or hardware validation",
+  "reviewer": "pending independent source review"
+}
