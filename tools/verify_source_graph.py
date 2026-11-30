@@ -32,6 +32,7 @@ EXPECTED = {
     'src/releases/10.5.8/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/powerpc/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/releases/10.5.8/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
+    'src/powerpc/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
     'src/releases/10.5.8/IOADBFamily-6': ('2a1a5e26636168143bdff3a3def412f004ffea1c', 15),
     'src/releases/10.5.8/AppleADBKeyboard-239.1': ('851143a7adf05b08081bf155eb77beb4ef3e84cd', 14),
     'src/releases/10.5.8/AppleADBMouse-212': ('1c1bd6d9dcc0161540bd165f2340b98c67075188', 14),
