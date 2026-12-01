@@ -1,0 +1,35 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleKiwiRoot-105.3.1",
+  "source_tree_sha": "6ded1c6d0b6e892973642fed5eface7e8fd20679",
+  "recovered_source": "src/releases/10.5.8/AppleKiwiRoot-105.3.1",
+  "recovered_source_tree_sha": "6ded1c6d0b6e892973642fed5eface7e8fd20679",
+  "upstream_tag": "AppleKiwiRoot-105.3.1",
+  "upstream_commit": "f7fb7c98552b21abd7bb25ab5fff23d6e823897d",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "existing_flags": [
+    "-D_BIG_ENDIAN"
+  ],
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "provider": "IOPCIDevice",
+    "publishes": [
+      "AppleKiwiDevice",
+      "AppleKiwiIC"
+    ],
+    "platform_calls": "IOService::callPlatformFunction"
+  },
+  "runtime_boundaries": [
+    "device-tree platform functions for tray presence and switch events",
+    "bay LED platform functions",
+    "bay power platform functions"
+  ],
+  "rationale": "Promote the exact PPC-only Kiwi root after confirming PCI, interrupt-controller, power and IOService platform-function interfaces remain present in the active Snow Leopard source.",
+  "validation_boundary": "source/API only; platform-do-function data and machine behavior remain unverified; no compile/KEXT/hardware validation",
+  "reviewer": "pending independent source review"
+}
