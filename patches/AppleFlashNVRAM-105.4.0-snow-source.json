@@ -1,0 +1,26 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleFlashNVRAM-105.4.0",
+  "source_tree_sha": "f702567c2520ae867df97e178dbbe544fc90bc7a",
+  "recovered_source": "src/releases/10.5.8/AppleFlashNVRAM-105.4.0",
+  "recovered_source_tree_sha": "f702567c2520ae867df97e178dbbe544fc90bc7a",
+  "upstream_tag": "AppleFlashNVRAM-105.4.0",
+  "upstream_commit": "47a637cbd7e13ae9129cfd9644cc4e06c293bd55",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "superclass": "IONVRAMController",
+    "provider": "IOPlatformDevice",
+    "memory_mapping": "IOService::mapDeviceMemoryWithIndex"
+  },
+  "concrete_drivers": [
+    "AppleFlashNVRAMMicronSharp",
+    "AppleFlashNVRAMAMD"
+  ],
+  "rationale": "Promote the exact PPC-only flash NVRAM source after confirming its IONVRAMController and device-memory interfaces remain present in Snow Leopard XNU.",
+  "validation_boundary": "source/API compatibility only; no compile, KEXT load, NVRAM access, erase/program operation or hardware validation",
+  "reviewer": "pending independent source review"
+}

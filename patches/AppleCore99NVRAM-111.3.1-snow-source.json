@@ -1,0 +1,22 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleCore99NVRAM-111.3.1",
+  "source_tree_sha": "82c89cd715a3dbf3c841d06d9be4fa50f73bc1e4",
+  "recovered_source": "src/releases/10.5.8/AppleCore99NVRAM-111.3.1",
+  "recovered_source_tree_sha": "82c89cd715a3dbf3c841d06d9be4fa50f73bc1e4",
+  "upstream_tag": "AppleCore99NVRAM-111.3.1",
+  "upstream_commit": "ca05d4d280817c2d097a4b24762076a57c601d8d",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "superclass": "IONVRAMController",
+    "provider": "IOPlatformDevice",
+    "memory_mapping": "IOService::mapDeviceMemoryWithIndex"
+  },
+  "rationale": "Promote the exact PPC-only Core99 NVRAM source after confirming its IONVRAMController and device-memory interfaces remain present in Snow Leopard XNU.",
+  "validation_boundary": "source/API compatibility only; no compile, KEXT load, NVRAM access, flash operation or hardware validation",
+  "reviewer": "pending independent source review"
+}
