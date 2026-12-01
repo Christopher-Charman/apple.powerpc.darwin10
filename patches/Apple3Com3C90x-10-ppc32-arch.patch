@@ -1,0 +1,10 @@
+--- a/src/powerpc/Apple3Com3C90x-10/Apple3Com3C90x.pbproj/project.pbxproj
++++ b/src/powerpc/Apple3Com3C90x-10/Apple3Com3C90x.pbproj/project.pbxproj
+@@ -108,6 +108,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = Apple3Com3C90x;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = kext;
+ 			};
