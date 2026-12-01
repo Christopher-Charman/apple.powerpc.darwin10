@@ -80,6 +80,20 @@ This is a bounded PowerPC serial hardware layer. Both drivers install as IOSeria
 
 These remain donor sources, not accepted Snow Leopard serial KEXTs. Promotion requires 10.6.8 IOSerialFamily/AppleMacIO/DBDMA, matching and power-management review. See `docs/provenance/leopard-ppc-serial-donors.md`.
 
+## PowerPC MediaBay working source
+
+`AppleMediaBay-102.3.1` is now promoted into `src/powerpc/` after review
+against active Snow Leopard AppleMacIO/AppleMacIODevice, IOService power
+management, IOATA media-bay event constants and the active KeyLargo
+`powerMediaBay` platform function.
+
+All implementation source remains byte-identical to the immutable 10.5.8 donor.
+Only the Xcode target metadata changes: Development, Deployment and Default now
+explicitly set `ARCHS = ppc` and `VALID_ARCHS = ppc`.
+
+See `docs/provenance/AppleMediaBay-102.3.1-snow-source.md` and
+`patches/AppleMediaBay-102.3.1-ppc-arch.patch`.
+
 ## PowerPC MediaBay donor source recovery
 
 The exact 10.5.8 source tree for `AppleMediaBay-102.3.1` is now vendored immutably under `src/releases/10.5.8/`.
