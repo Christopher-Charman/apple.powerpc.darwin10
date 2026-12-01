@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/X11libs-40.3",
+  "source_tree_sha": "0a3bd1ecdabae1d06e1a9f64ac817584d062d88e",
+  "upstream_tag": "X11libs-40.3",
+  "upstream_commit": "24471465297e852d16b6dd95d8138b7a7a3c10c2",
+  "patch": "patches/X11libs-40.3-ppc32-helper-arch.patch",
+  "rationale": "Keep PPC32 slices of X11libs helper executables in the ordinary release path; remove ppc64 instead of ppc while retaining the existing Intel selection. See docs/provenance/x11libs-40.3-ppc32-helper-arch.md.",
+  "reviewer": "pending independent source review"
+}
