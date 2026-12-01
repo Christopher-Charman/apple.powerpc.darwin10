@@ -1,0 +1,29 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleKauaiATA-121.3.4",
+  "source_tree_sha": "77de893402fa465d39036a59b8fc79aaa629fb87",
+  "recovered_source": "src/releases/10.5.8/AppleKauaiATA-121.3.4",
+  "recovered_source_tree_sha": "77de893402fa465d39036a59b8fc79aaa629fb87",
+  "upstream_tag": "AppleKauaiATA-121.3.4",
+  "upstream_commit": "4e72d7a82339a5f45cf91adf478b98f2721b3ec7",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "snow_dependencies": {
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "provider": "IOPCIDevice",
+    "DMA": "IODBDMA",
+    "polled_interface": "IOPolledInterface"
+  },
+  "matching": [
+    "kauai-ata",
+    "K2-UATA",
+    "shasta-ata"
+  ],
+  "rationale": "Promote the exact PPC-only Kauai ATA source after confirming MacIOATA, IOPCI, PPC DBDMA and IOPolledInterface contracts remain in the active Snow Leopard source.",
+  "validation_boundary": "source/API only; no compile, KEXT load, ATA/DMA/polled I/O or hardware validation",
+  "reviewer": "pending independent source review"
+}
