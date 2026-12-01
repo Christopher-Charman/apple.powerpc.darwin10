@@ -1,0 +1,26 @@
+--- a/src/powerpc/AppleSCCSerial-132.4.2/AppleSCCSerial.xcode/project.pbxproj
++++ b/src/powerpc/AppleSCCSerial-132.4.2/AppleSCCSerial.xcode/project.pbxproj
+@@ -304,6 +304,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleSCCSerial;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -333,6 +334,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleSCCSerial;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -360,6 +362,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleSCCSerial;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",

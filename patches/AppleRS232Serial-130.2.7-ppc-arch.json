@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleRS232Serial-130.2.7",
+  "source_tree_sha": "149f0d2e097f16392c663c9e41146065dd00a83f",
+  "recovered_source": "src/releases/10.5.8/AppleRS232Serial-130.2.7",
+  "recovered_source_tree_sha": "b0d39eefbc7332f0ab42d69f692290f6b1971bbd",
+  "upstream_tag": "AppleRS232Serial-130.2.7",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "AppleRS232Serial.xcode/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "corrected_target": "AppleRS574Serial",
+    "valid_archs": [
+      "ppc"
+    ],
+    "constraint_count": 1
+  },
+  "snow_dependencies": {
+    "IOSerialFamily": "src/powerpc/IOSerialFamily-56",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "provider": "AppleMacIODevice",
+    "dma": "IODBDMA"
+  },
+  "validation_boundary": "source/API/build-policy only; no compile, KEXT load, serial I/O, DMA execution, modem control, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review",
+  "upstream_commit": "591caa0bb7dc4b3e1752b72afbea27254c7474e1",
+  "rationale": "Materialize the Leopard PowerPC serial donor after source-level review against active Snow Leopard IOSerialFamily, AppleMacIODevice, IODBDMA and IOService power-management contracts; constrain the serial KEXT target/configurations to PPC while preserving implementation blobs unchanged."
+}

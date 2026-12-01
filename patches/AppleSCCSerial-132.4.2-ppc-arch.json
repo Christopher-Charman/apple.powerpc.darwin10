@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleSCCSerial-132.4.2",
+  "source_tree_sha": "5d06f87062c1d8020d872981c2a07d4de8f3c9ff",
+  "recovered_source": "src/releases/10.5.8/AppleSCCSerial-132.4.2",
+  "recovered_source_tree_sha": "44bcfc7a47cbbdfcf545fa1279ca5bc9a20f795d",
+  "upstream_tag": "AppleSCCSerial-132.4.2",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "AppleSCCSerial.xcode/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "corrected_target": "AppleSCCSerial",
+    "valid_archs": [
+      "ppc"
+    ],
+    "constraint_count": 3
+  },
+  "snow_dependencies": {
+    "IOSerialFamily": "src/powerpc/IOSerialFamily-56",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "provider": "AppleMacIODevice",
+    "dma": "IODBDMA"
+  },
+  "validation_boundary": "source/API/build-policy only; no compile, KEXT load, serial I/O, DMA execution, modem control, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review",
+  "upstream_commit": "fbf8664a4eea907c391f5178726d3967909513b8",
+  "rationale": "Materialize the Leopard PowerPC serial donor after source-level review against active Snow Leopard IOSerialFamily, AppleMacIODevice, IODBDMA and IOService power-management contracts; constrain the serial KEXT target/configurations to PPC while preserving implementation blobs unchanged."
+}
