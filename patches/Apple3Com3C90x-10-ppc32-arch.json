@@ -1,0 +1,31 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/Apple3Com3C90x-10",
+  "source_tree_sha": "2b64a3b29f098cff42025ebf08ea5cb93993fd7c",
+  "recovered_source": "src/releases/10.5.8/Apple3Com3C90x-10",
+  "recovered_source_tree_sha": "23c37c8869b191fee82ddef3c55bbc66493464d6",
+  "upstream_tag": "Apple3Com3C90x-10",
+  "upstream_commit": "f3ef70f352afc4e3a8efd01eec888efe8e5166b2",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "Apple3Com3C90x.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "abi": "PPC32 only",
+    "valid_archs_constraint_count": 1,
+    "accepted_configurations": [
+      "shared target build settings"
+    ],
+    "excluded_configurations": []
+  },
+  "snow_dependencies": {
+    "IONetworkingFamily": "src/powerpc/IONetworkingFamily-65.2.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3"
+  },
+  "rationale": "Promote the exact Leopard legacy PCI Ethernet donor after source-level review against Snow Leopard IOEthernetController/IONetworkController, IOMbufLittleMemoryCursor, IOPCIDevice and IOService power-management contracts. Restrict accepted configurations to PPC32 because the hardware DMA descriptor paths consume 32-bit physical addresses while retaining explicit little-endian device conversions.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, PCI access, DMA execution, PHY/EEPROM programming, network traffic, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}

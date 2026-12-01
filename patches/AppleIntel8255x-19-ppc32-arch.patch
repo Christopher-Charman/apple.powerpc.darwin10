@@ -1,0 +1,18 @@
+--- a/src/powerpc/AppleIntel8255x-19/AppleIntel8255x.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleIntel8255x-19/AppleIntel8255x.xcodeproj/project.pbxproj
+@@ -281,6 +281,7 @@
+ 				PPC = YES;
+ 				PRODUCT_NAME = AppleIntel8255x;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",
+@@ -314,6 +315,7 @@
+ 				PPC = YES;
+ 				PRODUCT_NAME = AppleIntel8255x;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+ 					"-Wno-four-char-constants",

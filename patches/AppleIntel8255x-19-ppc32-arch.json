@@ -1,0 +1,34 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleIntel8255x-19",
+  "source_tree_sha": "65d79e5aa063e8489d33a2046a421c5f6dca7317",
+  "recovered_source": "src/releases/10.5.8/AppleIntel8255x-19",
+  "recovered_source_tree_sha": "3a9df3846d0a85a01f94c8998e78278f0c8c5135",
+  "upstream_tag": "AppleIntel8255x-19",
+  "upstream_commit": "ec82c86b01ce7fb5a0f6f023575c955cb0587901",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "AppleIntel8255x.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "abi": "PPC32 only",
+    "valid_archs_constraint_count": 2,
+    "accepted_configurations": [
+      "Development",
+      "Deployment"
+    ],
+    "excluded_configurations": [
+      "Deployment-Embedded (retains VALID_ARCHS = i386)"
+    ]
+  },
+  "snow_dependencies": {
+    "IONetworkingFamily": "src/powerpc/IONetworkingFamily-65.2.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3"
+  },
+  "rationale": "Promote the exact Leopard legacy PCI Ethernet donor after source-level review against Snow Leopard IOEthernetController/IONetworkController, IOMbufLittleMemoryCursor, IOPCIDevice and IOService power-management contracts. Restrict accepted configurations to PPC32 because the hardware DMA descriptor paths consume 32-bit physical addresses while retaining explicit little-endian device conversions.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, PCI access, DMA execution, PHY/EEPROM programming, network traffic, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
