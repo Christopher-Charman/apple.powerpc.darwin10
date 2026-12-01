@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleGPIO-131.0.0",
+  "source_tree_sha": "d0521926a837174b367ce32684124a1420174de0",
+  "recovered_source": "src/releases/10.5.8/AppleGPIO-131.0.0",
+  "recovered_source_tree_sha": "4dbf8e63de70cde797f8af861491dfc80077ff47",
+  "upstream_tag": "AppleGPIO-131.0.0",
+  "upstream_commit": "fb16319de8da7619f9e3d88a58453684d4328233",
+  "mutation": "target-build-settings-only",
+  "changed_files": [
+    "AppleGPIO.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": [
+    "com.apple.driver.AppleGPIO",
+    "com.apple.driver.MacIOGPIO",
+    "com.apple.driver.I2CGPIO"
+  ],
+  "accepted_target_change": "VALID_ARCHS = ppc",
+  "unaccepted_targets": {
+    "com.apple.driver.IOI2CDriveBayGPIO": "materialized but not accepted; IOI2CDriveBayMGPIO requires ApplePMU runtime interrupt service that is not active"
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOPlatformFunction": "src/powerpc/AppleMacRISC2PE-187.0.5/IOPlatformFunction",
+    "IOI2CFamily": "src/powerpc/IOI2CFamily-111.0.2",
+    "AppleI2C": "src/powerpc/AppleI2C-400.0.3",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1"
+  },
+  "rationale": "Materialize the exact AppleGPIO project source and accept the three targets whose platform/I2C/KeyLargo dependencies are already active. Make only those targets explicitly PPC-valid; retain the DriveBay target without acceptance until ApplePMU is available.",
+  "validation_boundary": "source/API/build-policy for AppleGPIO/MacIOGPIO/I2CGPIO only; DriveBay target excluded; no compile, KEXT load, GPIO/I2C access, interrupt or hardware validation",
+  "reviewer": "pending independent source review"
+}
