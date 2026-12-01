@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/X11misc-10.1",
+  "source_tree_sha": "872181c04b70bacb1fdf590ff26cc78477d7ca6e",
+  "upstream_tag": "X11misc-10.1",
+  "upstream_commit": "783125bb8977157c29e65e17b6ee209bd7d75b1c",
+  "patch": "patches/X11misc-10.1-ppc32-exec-arch.patch",
+  "rationale": "Restore ppc in ordinary X11misc executable architecture selection while excluding ppc64 and retaining Intel selections; see docs/provenance/x11misc-10.1-ppc32-exec-arch.md.",
+  "reviewer": "pending independent source review"
+}
