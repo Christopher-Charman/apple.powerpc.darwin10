@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/X11proto-40.5",
+  "source_tree_sha": "28806cc1040dbb12513661ba2c8c5eda292bf091",
+  "upstream_tag": "X11proto-40.5",
+  "upstream_commit": "9d047a918fc92fd94f44ebe866c3416039ab3483",
+  "predecessor_tag": "X11proto-15.5",
+  "predecessor_commit": "3c247d4e6126a8c2b2f0ac160b0cb3bc09f563d4",
+  "patch": "patches/X11proto-40.5-ppc32-exec-arch.patch",
+  "rationale": "Retain PPC32 executable flags and fc-* helper slices in the ordinary Snow Leopard X11proto source path while still excluding ppc64. See docs/provenance/x11proto-40.5-ppc32-exec-arch.md.",
+  "reviewer": "pending independent source review"
+}
