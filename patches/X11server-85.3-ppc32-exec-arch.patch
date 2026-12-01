@@ -1,0 +1,23 @@
+--- a/src/powerpc/X11server-85.3/build
++++ b/src/powerpc/X11server-85.3/build
+@@ -78,7 +78,7 @@
+         if($ENV{MACOSFORGE_LEO} eq "YES") {
+ 	    $arch_flags_exec .= " -arch $arch " unless $arch =~ /64/;
+         } else {
+-            $arch_flags_exec .= " -arch $arch " unless $arch =~ /ppc/;
++            $arch_flags_exec .= " -arch $arch " unless $arch =~ /ppc64/;
+         }
+     }
+     
+@@ -259,7 +259,7 @@
+         sys_print_nodie("lipo $fname -verify_arch x86_64 && lipo -remove x86_64 -output $fname $fname");
+         sys_print_nodie("lipo $fname -verify_arch ppc64 && lipo -remove ppc64 -output $fname $fname");
+     } else {
+-        sys_print_nodie("lipo $fname -verify_arch ppc && lipo -remove ppc -output $fname $fname");
+-    }
+-}
+-
++        sys_print_nodie("lipo $fname -verify_arch ppc64 && lipo -remove ppc64 -output $fname $fname");
++    }
++}
++

@@ -1,0 +1,37 @@
+name: X11server PPC32 source guard
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/X11server-85.3/build
+      - src/releases/10.6.8/X11server-85.3/build
+      - patches/X11server-85.3-ppc32-exec-arch.patch
+      - patches/X11server-85.3-ppc32-exec-arch.json
+      - tests/test_x11server_ppc32_exec_arch.py
+      - .github/workflows/x11server-ppc32-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/X11server-85.3/build
+      - src/releases/10.6.8/X11server-85.3/build
+      - patches/X11server-85.3-ppc32-exec-arch.patch
+      - patches/X11server-85.3-ppc32-exec-arch.json
+      - tests/test_x11server_ppc32_exec_arch.py
+      - .github/workflows/x11server-ppc32-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Check exact X11server patch and PPC32 source policy
+        run: python3 -m unittest discover -s tests -p "test_x11server_ppc32_exec_arch.py" -v
