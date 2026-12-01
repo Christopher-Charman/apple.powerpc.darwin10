@@ -1,0 +1,37 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleThermal-101.3.2",
+  "source_tree_sha": "02a1b90074b66735e3e5931ac0a0c06c485f8a16",
+  "recovered_source": "src/releases/10.5.8/AppleThermal-101.3.2",
+  "recovered_source_tree_sha": "0b6f780f2600ac0fc1048964bc049b27bb5eeb99",
+  "upstream_tag": "AppleThermal-101.3.2",
+  "upstream_commit": "6b1e76608d130a1a9da3e6f500e1f6f35148195f",
+  "mutation": "xcode-build-settings-only",
+  "changed_files": [
+    "AppleThermal.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "configurations": [
+      "Development",
+      "Deployment",
+      "Default"
+    ]
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "AppleI2C": "src/powerpc/AppleI2C-400.0.3",
+    "provider": "AppleMacIODevice",
+    "i2c_interface": "PPCI2CInterface",
+    "i2c_resource": "PPCI2CInterface.i2c-uni-n"
+  },
+  "rationale": "Promote the donor-identical AppleThermal implementation after confirming its PPCI2CInterface, AppleMacIODevice, device-tree/service-matching and IOService power-management contracts remain represented by the active Snow Leopard sources. Only Xcode target architecture selection is changed.",
+  "validation_boundary": "source/API/build-policy only; no compile, KEXT load, I2C transaction, thermostat programming, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
