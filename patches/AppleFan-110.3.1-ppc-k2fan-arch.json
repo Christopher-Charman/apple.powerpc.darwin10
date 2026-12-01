@@ -1,0 +1,37 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleFan-110.3.1",
+  "source_tree_sha": "0f4490f2c6edae86aae78c42056f25a029e1fbf4",
+  "recovered_source": "src/releases/10.5.8/AppleFan-110.3.1",
+  "recovered_source_tree_sha": "012bd9b905b0540b8f79552166cb8ec69ae37b59",
+  "upstream_tag": "AppleFan-110.3.1",
+  "upstream_commit": "ea2710edf4c5f53bb98a9f4022982a5d2f9f299e",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "AppleFan.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "existing_ppc_targets": [
+      "AppleFan",
+      "IOI2CADT746x",
+      "AppleADM103x",
+      "AppleADT746x"
+    ],
+    "corrected_target": "AppleK2Fan",
+    "valid_archs": [
+      "ppc"
+    ]
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "AppleI2C": "src/powerpc/AppleI2C-400.0.3",
+    "IOI2CFamily": "src/powerpc/IOI2CFamily-111.0.2",
+    "i2c_interface": "PPCI2CInterface",
+    "i2c_device": "IOI2CDevice",
+    "platform_plugin_resource": "IOPlatformPlugin"
+  },
+  "rationale": "Materialize the AppleFan donor after source-level review against active Snow Leopard I2C and IOService power-management contracts; constrain the one unconstrained AppleK2Fan KEXT target to PPC, while preserving every implementation source blob unchanged.",
+  "validation_boundary": "source/API/build-policy only; no compile, KEXT load, fan control, thermal control, I2C transaction, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
