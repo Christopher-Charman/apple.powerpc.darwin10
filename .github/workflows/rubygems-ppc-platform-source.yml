@@ -14,6 +14,11 @@ on:
       - 'tests/test_rubygems_ppc_legacy_spec.py'
       - 'docs/provenance/rubygems-17.1-ppc-darwin10-platform.md'
       - 'docs/provenance/rubygems-17.1-ppc-legacy-spec-platform.md'
+      - 'src/powerpc/RubyGems-17.1/Makefile'
+      - 'src/powerpc/RubyGems-17.1/patches/ppc-darwin10-platform.diff'
+      - 'patches/RubyGems-17.1-ppc-extraction.patch'
+      - 'tests/test_rubygems_ppc_extraction.py'
+      - 'docs/provenance/rubygems-17.1-ppc-extraction.md'
       - '.github/workflows/rubygems-ppc-platform-source.yml'
   push:
     branches:
@@ -28,6 +33,11 @@ on:
       - 'tests/test_rubygems_ppc_legacy_spec.py'
       - 'docs/provenance/rubygems-17.1-ppc-darwin10-platform.md'
       - 'docs/provenance/rubygems-17.1-ppc-legacy-spec-platform.md'
+      - 'src/powerpc/RubyGems-17.1/Makefile'
+      - 'src/powerpc/RubyGems-17.1/patches/ppc-darwin10-platform.diff'
+      - 'patches/RubyGems-17.1-ppc-extraction.patch'
+      - 'tests/test_rubygems_ppc_extraction.py'
+      - 'docs/provenance/rubygems-17.1-ppc-extraction.md'
       - '.github/workflows/rubygems-ppc-platform-source.yml'
 
 permissions:
