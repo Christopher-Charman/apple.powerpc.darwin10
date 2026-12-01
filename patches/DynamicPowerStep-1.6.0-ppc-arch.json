@@ -1,0 +1,43 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/DynamicPowerStep-1.6.0",
+  "source_tree_sha": "eac21b919113fa6b62096b3cb02e486be70a6929",
+  "recovered_source": "src/releases/10.5.8/DynamicPowerStep-1.6.0",
+  "recovered_source_tree_sha": "19caaba7efe55b28c0c9e0f06a411afb83659206",
+  "upstream_tag": "DynamicPowerStep-1.6.0",
+  "upstream_commit": "24811419030c3cc6bb092802ecabb43b6e540989",
+  "mutation": "legacy-project-build-settings-only",
+  "changed_files": [
+    "DynamicPowerStep.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "source_guard": "#ifndef __ppc__ returns immediately on non-PowerPC"
+  },
+  "snow_dependencies": {
+    "SystemConfiguration": "src/releases/10.6.8/configd-293.8",
+    "IOKitUser": "src/releases/10.6.8/IOKitUser-514.16.50",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "plugin_entry": "SCDynamicStoreBundleLoadFunction",
+    "power_keys": [
+      "kIOPMDynamicPowerStepKey",
+      "kIOPMReduceSpeedKey",
+      "kIOPMDynamicStoreSettingsKey"
+    ],
+    "power_calls": [
+      "IOPMFeatureIsAvailable",
+      "IOPMFindPowerManagement",
+      "IOPMSetAggressiveness"
+    ],
+    "aggressiveness_type": "kPMSetProcessorSpeed"
+  },
+  "rationale": "Promote the donor-identical DynamicPowerStep configd bundle after confirming its private SystemConfiguration plugin/validation headers and legacy PPC IOPM keys/APIs remain present in Snow Leopard. Make the one-target legacy PBX project explicitly select and validate PPC.",
+  "validation_boundary": "source/API/build-policy only; no compile, configd load, processor-speed transition, power-management mutation or hardware validation",
+  "reviewer": "pending independent source review"
+}
