@@ -1,0 +1,25 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleK2SATA-104.3.2",
+  "source_tree_sha": "4e26e27091a0ebc97ec754a5215bb4a59014b290",
+  "recovered_source": "src/releases/10.5.8/AppleK2SATA-104.3.2",
+  "recovered_source_tree_sha": "4e26e27091a0ebc97ec754a5215bb4a59014b290",
+  "upstream_tag": "AppleK2SATA-104.3.2",
+  "upstream_commit": "bc2cc26b253a632989d39bd11f7aad08c1395cae",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "existing_flags": [
+    "-mno-string"
+  ],
+  "snow_dependencies": {
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "provider": "AppleK2SATADevice",
+    "root": "src/powerpc/AppleK2SATARoot-105.2.2"
+  },
+  "rationale": "Promote the exact PPC-only K2 SATA controller after confirming its IOATA/IOPCI/DMA/power interfaces remain represented by the active Snow Leopard storage stack.",
+  "validation_boundary": "source/API only; no compile, KEXT load, SATA I/O, DMA, hot-swap or hardware validation",
+  "reviewer": "pending independent source review"
+}
