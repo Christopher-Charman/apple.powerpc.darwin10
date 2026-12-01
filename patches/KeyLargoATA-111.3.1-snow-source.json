@@ -1,0 +1,26 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/KeyLargoATA-111.3.1",
+  "source_tree_sha": "0ee9fd8cfc0b3542bdb1cf73f65d410098eebbab",
+  "recovered_source": "src/releases/10.5.8/KeyLargoATA-111.3.1",
+  "recovered_source_tree_sha": "0ee9fd8cfc0b3542bdb1cf73f65d410098eebbab",
+  "upstream_tag": "KeyLargoATA-111.3.1",
+  "upstream_commit": "0a95c1c8ef4fb85ad9223c844520f62024bcf42e",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "snow_dependencies": {
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "provider": "AppleMacIODevice",
+    "DMA": "IODBDMA"
+  },
+  "matching": [
+    "keylargo-ata"
+  ],
+  "rationale": "Promote the exact PPC-only KeyLargo ATA source after confirming MacIOATA, AppleMacIODevice and PPC DBDMA contracts remain in the active Snow Leopard source.",
+  "validation_boundary": "source/API only; no compile, KEXT load, ATA/DMA I/O or hardware validation",
+  "reviewer": "pending independent source review"
+}
