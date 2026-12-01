@@ -655,10 +655,11 @@ static void getTitle( char* inSiteFolder, char* outTitle, cmd_parms* cmd ) {
     int dirIndexNameCount;
     
     module* dir_mod = ap_find_linked_module( "mod_dir.c" );
+    /* An absent title must be an empty string for registerUser's fallback. */
+    outTitle[0] = '\0';
     if (!dir_mod) {
 	ap_log_error(APLOG_MARK, APLOG_NOERRNO|APLOG_INFO, 0, cmd->server,
             "%s Mod_dir not loaded", MSG_PREFIX);
-        outTitle = NULL;
         return;
     }
 
@@ -666,7 +667,6 @@ static void getTitle( char* inSiteFolder, char* outTitle, cmd_parms* cmd ) {
     if (!dir_cfg) {
 		ap_log_error( APLOG_MARK, APLOG_NOERRNO|APLOG_INFO, 0, cmd->server,
             "%s Mod_dir config not present", MSG_PREFIX );
-        outTitle = NULL;
         return;
     }
 
@@ -695,16 +695,14 @@ static void getTitle( char* inSiteFolder, char* outTitle, cmd_parms* cmd ) {
                 ap_log_error( APLOG_MARK, APLOG_NOERRNO|APLOG_NOTICE, 0, cmd->server,
                     "%s Index file %s has no title.",
                     MSG_PREFIX, fullSitePath );
-                outTitle = NULL;
                 return;
             }
             // Title found by extractHTMLTitle could be way longer than what we want to use for Bonjour; truncate.
-            strncpy( outTitle, titleStr, TITLE_MAX );
+            strlcpy( outTitle, titleStr, TITLE_MAX + 1 );
             return;
         }
     }
 
-    outTitle = NULL;
 }
 
 /* Compute checksum with same result as cksum(1)

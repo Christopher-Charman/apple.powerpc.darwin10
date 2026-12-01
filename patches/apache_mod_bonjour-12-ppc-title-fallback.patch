@@ -1,0 +1,41 @@
+--- a/src/powerpc/apache_mod_bonjour-12/mod_bonjour2.c
++++ b/src/powerpc/apache_mod_bonjour-12/mod_bonjour2.c
+@@ -655,10 +655,11 @@
+     int dirIndexNameCount;
+     
+     module* dir_mod = ap_find_linked_module( "mod_dir.c" );
++    /* An absent title must be an empty string for registerUser's fallback. */
++    outTitle[0] = '\0';
+     if (!dir_mod) {
+ 	ap_log_error(APLOG_MARK, APLOG_NOERRNO|APLOG_INFO, 0, cmd->server,
+             "%s Mod_dir not loaded", MSG_PREFIX);
+-        outTitle = NULL;
+         return;
+     }
+ 
+@@ -666,7 +667,6 @@
+     if (!dir_cfg) {
+ 		ap_log_error( APLOG_MARK, APLOG_NOERRNO|APLOG_INFO, 0, cmd->server,
+             "%s Mod_dir config not present", MSG_PREFIX );
+-        outTitle = NULL;
+         return;
+     }
+ 
+@@ -695,16 +695,14 @@
+                 ap_log_error( APLOG_MARK, APLOG_NOERRNO|APLOG_NOTICE, 0, cmd->server,
+                     "%s Index file %s has no title.",
+                     MSG_PREFIX, fullSitePath );
+-                outTitle = NULL;
+                 return;
+             }
+             // Title found by extractHTMLTitle could be way longer than what we want to use for Bonjour; truncate.
+-            strncpy( outTitle, titleStr, TITLE_MAX );
++            strlcpy( outTitle, titleStr, TITLE_MAX + 1 );
+             return;
+         }
+     }
+ 
+-    outTitle = NULL;
+ }
+ 
+ /* Compute checksum with same result as cksum(1)
