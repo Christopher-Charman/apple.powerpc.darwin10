@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleKiwiATA-102.3.2",
+  "source_tree_sha": "5c121d7eba9493f155e736d2659240c7e8c05899",
+  "recovered_source": "src/releases/10.5.8/AppleKiwiATA-102.3.2",
+  "recovered_source_tree_sha": "5c121d7eba9493f155e736d2659240c7e8c05899",
+  "upstream_tag": "AppleKiwiATA-102.3.2",
+  "upstream_commit": "55c011d577064d14019c493b0571195fe196aa53",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "snow_dependencies": {
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "provider": "AppleKiwiDevice",
+    "root": "src/powerpc/AppleKiwiRoot-105.3.1",
+    "root_interface_used": [
+      "getLock(bool)"
+    ]
+  },
+  "embedded_root_header": {
+    "source": "AppleKiwiRoot.h",
+    "compatibility": "controller-consumed AppleKiwiRoot getLock(bool) interface is unchanged in AppleKiwiRoot-105.3.1",
+    "newer_private_difference": "AppleKiwiIC adds IOService *myProvider"
+  },
+  "rationale": "Promote the exact PPC-only Kiwi ATA controller after confirming its IOPCIATA/IOATA contract and the only directly consumed AppleKiwiRoot interface remain compatible.",
+  "validation_boundary": "source/API only; no compile, KEXT load, ATA/DMA/bay I/O or hardware validation",
+  "reviewer": "pending independent source review"
+}
