@@ -1,0 +1,22 @@
+--- a/src/powerpc/RubyGems-17.1/rubygems/lib/rubygems/specification.rb
++++ b/src/powerpc/RubyGems-17.1/rubygems/lib/rubygems/specification.rb
+@@ -1344,7 +1344,7 @@
+     when 'i586-linux' then # was Gem::Platform::LINUX_586
+       @new_platform = Gem::Platform.new 'x86-linux'
+     when 'powerpc-darwin' then # was Gem::Platform::DARWIN
+-      @new_platform = Gem::Platform.new 'ppc-darwin'
++      @new_platform = Gem::Platform.new 'powerpc-darwin'
+     else
+       @new_platform = Gem::Platform.new platform
+     end
+--- a/src/powerpc/RubyGems-17.1/rubygems/test/test_gem_specification.rb
++++ b/src/powerpc/RubyGems-17.1/rubygems/test/test_gem_specification.rb
+@@ -672,7 +672,7 @@
+     assert_equal Gem::Platform.new('x86-linux'), @a1.platform
+ 
+     @a1.platform = 'powerpc-darwin'
+-    assert_equal Gem::Platform.new('ppc-darwin'), @a1.platform
++    assert_equal Gem::Platform.new('powerpc-darwin'), @a1.platform
+   end
+ 
+   def test_prerelease_spec_adds_required_rubygems_version

@@ -6,18 +6,28 @@ on:
       - PowerPC
     paths:
       - 'src/powerpc/RubyGems-17.1/rubygems/lib/rubygems/platform.rb'
+      - 'src/powerpc/RubyGems-17.1/rubygems/lib/rubygems/specification.rb'
+      - 'src/powerpc/RubyGems-17.1/rubygems/test/test_gem_specification.rb'
       - 'patches/RubyGems-17.1-ppc-darwin10-platform.patch'
+      - 'patches/RubyGems-17.1-ppc-legacy-spec-platform.patch'
       - 'tests/test_rubygems_ppc_platform.py'
+      - 'tests/test_rubygems_ppc_legacy_spec.py'
       - 'docs/provenance/rubygems-17.1-ppc-darwin10-platform.md'
+      - 'docs/provenance/rubygems-17.1-ppc-legacy-spec-platform.md'
       - '.github/workflows/rubygems-ppc-platform-source.yml'
   push:
     branches:
       - PowerPC
     paths:
       - 'src/powerpc/RubyGems-17.1/rubygems/lib/rubygems/platform.rb'
+      - 'src/powerpc/RubyGems-17.1/rubygems/lib/rubygems/specification.rb'
+      - 'src/powerpc/RubyGems-17.1/rubygems/test/test_gem_specification.rb'
       - 'patches/RubyGems-17.1-ppc-darwin10-platform.patch'
+      - 'patches/RubyGems-17.1-ppc-legacy-spec-platform.patch'
       - 'tests/test_rubygems_ppc_platform.py'
+      - 'tests/test_rubygems_ppc_legacy_spec.py'
       - 'docs/provenance/rubygems-17.1-ppc-darwin10-platform.md'
+      - 'docs/provenance/rubygems-17.1-ppc-legacy-spec-platform.md'
       - '.github/workflows/rubygems-ppc-platform-source.yml'
 
 permissions:
@@ -32,4 +42,4 @@ jobs:
         with:
           submodules: false
       - name: Verify exact patch and Ruby platform matching without a build
-        run: python3 -m unittest discover -s tests -p 'test_rubygems_ppc_platform.py' -v
+        run: python3 -m unittest discover -s tests -p 'test_rubygems_ppc_*.py' -v
