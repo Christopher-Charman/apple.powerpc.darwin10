@@ -167,6 +167,21 @@ project mutation is introduced.
 
 See `docs/provenance/K2-SATA-snow-source.md`.
 
+## Built-in PowerPC parallel ATA working sources
+
+`AppleKauaiATA-121.3.4` and `KeyLargoATA-111.3.1` are now
+materialized unchanged under `src/powerpc/` after review against the active
+Snow Leopard MacIOATA/IOATA, AppleMacIODevice, PPC DBDMA, IOPCI and
+IOPolledInterface contracts.
+
+Both KEXT projects already constrain the relevant target/configurations to PPC,
+so no source or project mutation is introduced. Kauai's optional polled-I/O
+adapter uses the same `IOPolledInterface` signatures retained by Snow
+Leopard; this establishes source compatibility only, not hibernation
+acceptance.
+
+See `docs/provenance/Builtin-Parallel-ATA-snow-source.md`.
+
 ## PowerPC ATA and SATA boot-storage donor source recovery
 
 The exact 10.5.8 source trees for `AppleK2SATA-104.3.2`, `AppleK2SATARoot-105.2.2`, `AppleKauaiATA-121.3.4`, `KeyLargoATA-111.3.1`, `AppleKiwiATA-102.3.2` and `AppleKiwiRoot-105.3.1` are now vendored immutably under `src/releases/10.5.8/`.
