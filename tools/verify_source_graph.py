@@ -40,6 +40,8 @@ EXPECTED = {
     'src/releases/10.5.8/AppleADBButtons-300': ('ddc1d80742f119469e93fb230ef19044e520ed08', 3),
     'src/releases/10.5.8/AppleK2SATA-104.3.2': ('4e26e27091a0ebc97ec754a5215bb4a59014b290', 5),
     'src/releases/10.5.8/AppleK2SATARoot-105.2.2': ('bd6f18082295edfd7ce13ece9a6c4af9c01409e8', 4),
+    'src/powerpc/AppleK2SATA-104.3.2': ('4e26e27091a0ebc97ec754a5215bb4a59014b290', 5),
+    'src/powerpc/AppleK2SATARoot-105.2.2': ('bd6f18082295edfd7ce13ece9a6c4af9c01409e8', 4),
     'src/releases/10.5.8/AppleKauaiATA-121.3.4': ('77de893402fa465d39036a59b8fc79aaa629fb87', 9),
     'src/releases/10.5.8/KeyLargoATA-111.3.1': ('0ee9fd8cfc0b3542bdb1cf73f65d410098eebbab', 6),
     'src/releases/10.5.8/AppleKiwiATA-102.3.2': ('5c121d7eba9493f155e736d2659240c7e8c05899', 6),
