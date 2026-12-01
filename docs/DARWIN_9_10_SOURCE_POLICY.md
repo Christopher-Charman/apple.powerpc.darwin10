@@ -144,6 +144,19 @@ This is a bounded built-in PowerMac Ethernet donor. The driver installs as an `I
 
 The exact donor tree is now also materialized unchanged at `src/powerpc/AppleGMACEthernet-159.3.1/` after source-level reconciliation with Snow Leopard `IONetworkingFamily-65.2.1` and `IOPCIFamily-144`. This is a reviewed working-source promotion, not a claim of successful KEXT build or hardware operation. The immutable donor remains the comparison baseline. See `docs/provenance/AppleGMACEthernet-159.3.1-ppc-donor.md` and `docs/provenance/AppleGMACEthernet-159.3.1-snow-source.md`.
 
+## PowerPC AppleThermal working source
+
+`AppleThermal-101.3.2` is now promoted under `src/powerpc/` after review
+against the active AppleI2C/PPCI2CInterface, AppleMacIODevice, device-tree and
+Snow IOService power-management contracts.
+
+Its implementation source remains byte-identical to the immutable 10.5.8 donor.
+Only the Xcode target metadata changes: Development, Deployment and Default now
+explicitly set `ARCHS = ppc` and `VALID_ARCHS = ppc`.
+
+See `docs/provenance/AppleThermal-101.3.2-snow-source.md` and
+`patches/AppleThermal-101.3.2-ppc-arch.patch`.
+
 ## PowerPC thermal, fan, GPIO and dynamic-power donor source recovery
 
 The exact 10.5.8 source trees for `DynamicPowerStep-1.6.0`, `AppleThermal-101.3.2`, `AppleFan-110.3.1` and `AppleGPIO-131.0.0` are now vendored immutably under `src/releases/10.5.8/`.
