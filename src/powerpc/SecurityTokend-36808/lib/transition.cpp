@@ -157,10 +157,14 @@ kern_return_t tokend_server_modifyRecord(TOKEND_ARGS, CSSM_DB_RECORDTYPE recordT
 	BEGIN_IPC
 	relocate(attributes, attributesBase);
 	const CssmData dataBlob(DATA(data));
-    CSSM_HANDLE recordHandle;
+	CSSM_HANDLE recordHandle = TokendHandleObject::findTDHandle(*hRecord);
+	const CSSM_HANDLE inputRecordHandle = recordHandle;
 	CALL(modifyRecord, (recordType, &recordHandle, attributes,
 		setData ? &dataBlob : NULL, modifyMode));
-    *hRecord = TokendHandleObject::make(recordHandle)->ipcHandle();
+	if (!recordHandle)
+		*hRecord = 0;
+	else if (recordHandle != inputRecordHandle)
+		*hRecord = TokendHandleObject::make(recordHandle)->ipcHandle();
 	END_IPC(DL)
 }
 

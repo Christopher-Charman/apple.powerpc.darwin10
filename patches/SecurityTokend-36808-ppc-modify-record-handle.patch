@@ -1,0 +1,19 @@
+--- a/src/powerpc/SecurityTokend-36808/lib/transition.cpp
++++ b/src/powerpc/SecurityTokend-36808/lib/transition.cpp
+@@ -157,10 +157,14 @@
+ 	BEGIN_IPC
+ 	relocate(attributes, attributesBase);
+ 	const CssmData dataBlob(DATA(data));
+-    CSSM_HANDLE recordHandle;
++	CSSM_HANDLE recordHandle = TokendHandleObject::findTDHandle(*hRecord);
++	const CSSM_HANDLE inputRecordHandle = recordHandle;
+ 	CALL(modifyRecord, (recordType, &recordHandle, attributes,
+ 		setData ? &dataBlob : NULL, modifyMode));
+-    *hRecord = TokendHandleObject::make(recordHandle)->ipcHandle();
++	if (!recordHandle)
++		*hRecord = 0;
++	else if (recordHandle != inputRecordHandle)
++		*hRecord = TokendHandleObject::make(recordHandle)->ipcHandle();
+ 	END_IPC(DL)
+ }
+ 
