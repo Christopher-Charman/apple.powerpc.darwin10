@@ -7,24 +7,26 @@
 AMAVISD_TMP_DIR="/var/amavis/tmp"
 
 #####################
-# get the size of the temp directory
-SIZE=`du -d 0 -h /var/amavis/tmp/ | sed -n -e "s/[^0-9]*\([0-9]*\).*/\1/p"`
+# measure in KiB so the thresholds have one fixed unit
+if [ -d "$AMAVISD_TMP_DIR" ]; then
+  SIZE_KB=`du -sk "$AMAVISD_TMP_DIR" | sed -n 's/^[[:space:]]*\([0-9][0-9]*\)[[:space:]].*/\1/p'`
 
-#####################
-# determine how may days to clean up based on size
+  # A failed size query keeps the longest retention period.
+  case "$SIZE_KB" in
+    ''|*[!0-9]*) DAYS="+14" ;;
+    *)
+      if [ "$SIZE_KB" -gt 51200 ]; then
+        DAYS="+1"
+      elif [ "$SIZE_KB" -gt 10240 ]; then
+        DAYS="+7"
+      else
+        DAYS="+14"
+      fi ;;
+  esac
 
-if [ $SIZE -gt 50 ]; then
-  DAYS="+1"
-elif [ $SIZE -gt 10 ]; then
-  DAYS="+7"
-else
-  DAYS="+14"
-fi
-
-if [ -d $AMAVISD_TMP_DIR ]; then
-	cd $AMAVISD_TMP_DIR
-	find $AMAVISD_TMP_DIR -type d -atime $DAYS -exec rm -r {} \;
-	find $AMAVISD_TMP_DIR -type f -atime $DAYS -exec rm -r {} \;
+  cd "$AMAVISD_TMP_DIR" || exit 1
+  find "$AMAVISD_TMP_DIR" -type d -atime "$DAYS" -exec rm -r {} \;
+  find "$AMAVISD_TMP_DIR" -type f -atime "$DAYS" -exec rm -r {} \;
 fi
 
 #####################

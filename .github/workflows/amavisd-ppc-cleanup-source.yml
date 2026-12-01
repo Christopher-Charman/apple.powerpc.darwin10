@@ -1,0 +1,33 @@
+name: amavisd PPC cleanup source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
+      - src/releases/10.6.8/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
+      - patches/amavisd-114.1-ppc-cleanup-size.patch
+      - tests/test_amavisd_ppc_cleanup_size.py
+      - .github/workflows/amavisd-ppc-cleanup-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
+      - src/releases/10.6.8/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
+      - patches/amavisd-114.1-ppc-cleanup-size.patch
+      - tests/test_amavisd_ppc_cleanup_size.py
+      - .github/workflows/amavisd-ppc-cleanup-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Check exact patch and cleanup retention with fake commands
+        run: python3 -m unittest discover -s tests -p 'test_amavisd_ppc_cleanup_size.py' -v
