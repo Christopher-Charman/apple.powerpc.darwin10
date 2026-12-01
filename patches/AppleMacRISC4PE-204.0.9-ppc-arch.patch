@@ -1,0 +1,42 @@
+--- a/src/powerpc/AppleMacRISC4PE-204.0.9/AppleMacRISC4PE.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleMacRISC4PE-204.0.9/AppleMacRISC4PE.xcodeproj/project.pbxproj
+@@ -730,6 +730,7 @@
+ 		171ABEA50B583D89007922CB /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_SETTING = "";
+ 				COPY_PHASE_STRIP = NO;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+@@ -767,6 +768,7 @@
+ 		171ABEA60B583D89007922CB /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_SETTING = "";
+ 				COPY_PHASE_STRIP = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+@@ -785,6 +787,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PER_ARCH_CPLUSPLUSFLAGS_ppc = "-mno-string";
+ 				PRODUCT_NAME = AppleMacRISC4PE;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -799,6 +802,7 @@
+ 		171ABEA70B583D89007922CB /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_SETTING = "";
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				HEADER_SEARCH_PATHS = "";
+@@ -815,6 +819,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PER_ARCH_CPLUSPLUSFLAGS_ppc = "-mno-string";
+ 				PRODUCT_NAME = AppleMacRISC4PE;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
