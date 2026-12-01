@@ -1344,7 +1344,7 @@ class Gem::Specification
     when 'i586-linux' then # was Gem::Platform::LINUX_586
       @new_platform = Gem::Platform.new 'x86-linux'
     when 'powerpc-darwin' then # was Gem::Platform::DARWIN
-      @new_platform = Gem::Platform.new 'ppc-darwin'
+      @new_platform = Gem::Platform.new 'powerpc-darwin'
     else
       @new_platform = Gem::Platform.new platform
     end

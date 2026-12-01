@@ -672,7 +672,7 @@ end
     assert_equal Gem::Platform.new('x86-linux'), @a1.platform
 
     @a1.platform = 'powerpc-darwin'
-    assert_equal Gem::Platform.new('ppc-darwin'), @a1.platform
+    assert_equal Gem::Platform.new('powerpc-darwin'), @a1.platform
   end
 
   def test_prerelease_spec_adds_required_rubygems_version
