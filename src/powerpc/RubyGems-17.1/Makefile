@@ -38,7 +38,7 @@ AEP_Version    = 1.3.5
 AEP_ProjVers   = $(AEP_Project)-$(AEP_Version)
 AEP_Filename   = $(AEP_ProjVers).tgz
 AEP_ExtractDir = $(AEP_ProjVers)
-AEP_Patches    = 
+AEP_Patches    = ppc-darwin10-platform.diff
 
 # Extract the source.
 install_source::
