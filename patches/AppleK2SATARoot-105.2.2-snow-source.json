@@ -1,0 +1,28 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleK2SATARoot-105.2.2",
+  "source_tree_sha": "bd6f18082295edfd7ce13ece9a6c4af9c01409e8",
+  "recovered_source": "src/releases/10.5.8/AppleK2SATARoot-105.2.2",
+  "recovered_source_tree_sha": "bd6f18082295edfd7ce13ece9a6c4af9c01409e8",
+  "upstream_tag": "AppleK2SATARoot-105.2.2",
+  "upstream_commit": "de21aee7b3ae37e2d9c86ff4c2fcbd53496f682d",
+  "mutation": "none",
+  "valid_archs": [
+    "ppc"
+  ],
+  "existing_flags": [
+    "-D_BIG_ENDIAN"
+  ],
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "provider": "IOPCIDevice",
+    "publishes": [
+      "AppleK2SATADevice",
+      "AppleK2SATAIC"
+    ]
+  },
+  "rationale": "Promote the exact PPC-only K2 SATA root after confirming its PCI, device-memory, power and interrupt-controller contracts remain present in the active Snow Leopard sources.",
+  "validation_boundary": "source/API only; no compile, KEXT load, PCI/SATA register access, interrupt routing or hardware validation",
+  "reviewer": "pending independent source review"
+}
