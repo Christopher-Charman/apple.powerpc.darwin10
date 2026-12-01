@@ -1,0 +1,50 @@
+--- a/src/powerpc/AppleThermal-101.3.2/AppleThermal.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleThermal-101.3.2/AppleThermal.xcodeproj/project.pbxproj
+@@ -213,6 +213,7 @@
+ 		172DAB5D0B4C7D0800ABE581 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_DYNAMIC_NO_PIC = NO;
+@@ -231,6 +232,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleThermal;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -245,6 +247,7 @@
+ 		172DAB5E0B4C7D0800ABE581 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+@@ -259,6 +262,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleThermal;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -273,6 +277,7 @@
+ 		172DAB5F0B4C7D0800ABE581 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				HEADER_SEARCH_PATHS = "";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/Extensions";
+@@ -285,6 +290,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleThermal;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
