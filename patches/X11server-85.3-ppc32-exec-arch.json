@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/X11server-85.3",
+  "source_tree_sha": "e60eee41aeee7024eb997b799288b91c0b0e7f7a",
+  "upstream_tag": "X11server-85.3",
+  "upstream_commit": "4d3a4675e5087baa15ce380323516e60894cc04c",
+  "patch": "patches/X11server-85.3-ppc32-exec-arch.patch",
+  "rationale": "Retain the ppc slice in the ordinary X11 server executable and Mesa demo paths while excluding ppc64; see docs/provenance/x11server-85.3-ppc32-exec-arch.md.",
+  "reviewer": "pending independent source review"
+}
