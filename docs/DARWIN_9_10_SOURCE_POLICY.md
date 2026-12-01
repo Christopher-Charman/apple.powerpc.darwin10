@@ -174,6 +174,21 @@ same project tree.
 See `docs/provenance/AppleGPIO-131.0.0-core-snow-source.md` and
 `patches/AppleGPIO-131.0.0-core-ppc.patch`.
 
+## PowerPC DynamicPowerStep working source
+
+`DynamicPowerStep-1.6.0` is now promoted under `src/powerpc/` after review
+against Snow Leopard's configd/SystemConfiguration private plugin headers and
+10.6.8 IOKit power-management APIs.
+
+The C implementation remains byte-identical to the immutable 10.5.8 donor and
+already returns immediately when `__ppc__` is not defined. The legacy
+one-target PBX metadata is made deterministic for this PowerPC reconstruction
+with project-level `ARCHS = ppc` and target-level
+`VALID_ARCHS = ppc`.
+
+See `docs/provenance/DynamicPowerStep-1.6.0-snow-source.md` and
+`patches/DynamicPowerStep-1.6.0-ppc-arch.patch`.
+
 ## PowerPC thermal, fan, GPIO and dynamic-power donor source recovery
 
 The exact 10.5.8 source trees for `DynamicPowerStep-1.6.0`, `AppleThermal-101.3.2`, `AppleFan-110.3.1` and `AppleGPIO-131.0.0` are now vendored immutably under `src/releases/10.5.8/`.
