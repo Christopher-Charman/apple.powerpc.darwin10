@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/X11fonts-10.2",
+  "source_tree_sha": "c5f3252a064147dc443d70eae26e7262cd1dd811",
+  "upstream_tag": "X11fonts-10.2",
+  "upstream_commit": "9de5daa6717670ada90f1a33b91fb56f7a332fa3",
+  "patch": "patches/X11fonts-10.2-ppc32-exec-arch.patch",
+  "rationale": "Restore ppc in ordinary X11 font executable architecture selection while excluding ppc64 and retaining Intel selections; see docs/provenance/x11fonts-10.2-ppc32-exec-arch.md.",
+  "reviewer": "pending independent source review"
+}
