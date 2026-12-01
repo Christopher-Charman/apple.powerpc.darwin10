@@ -88,6 +88,24 @@ This is a bounded MacIO/ATA platform donor. The controller matches KeyLargo/Heat
 
 It remains donor source, not an accepted Snow Leopard KEXT. Promotion requires 10.6.8 AppleMacIO/IOATA/platform-function, matching and power-management review. See `docs/provenance/AppleMediaBay-102.3.1-ppc-donor.md`.
 
+## PowerPC NVRAM working sources
+
+`AppleCore99NVRAM-111.3.1` and `AppleFlashNVRAM-105.4.0` are now
+materialized unchanged under `src/powerpc/` after Snow Leopard
+`IONVRAMController`, platform-registration and device-memory API review.
+
+Both active trees are byte/mode-identical to their immutable 10.5.8 donors.
+Core99 explicitly validates PPC across its target configurations; the older
+FlashNVRAM project sets `VALID_ARCHS = ppc` on its KEXT target. Both are
+root-required.
+
+The sources represent alternative PowerPC BootROM/NVRAM hardware
+implementations. Promotion establishes editable working source and API
+continuity; it does not establish attachment priority, flash safety or hardware
+acceptance.
+
+See `docs/provenance/PowerPC-NVRAM-snow-source.md`.
+
 ## PowerPC NVRAM donor source recovery
 
 The exact 10.5.8 source trees for `AppleCore99NVRAM-111.3.1` and `AppleFlashNVRAM-105.4.0` are now vendored immutably under `src/releases/10.5.8/`.
