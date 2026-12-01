@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/Tokend-40596",
+  "source_tree_sha": "08d3d13e82e365fec902e12259d4e0af39930716",
+  "upstream_tag": "Tokend-40596",
+  "upstream_commit": "28359f69a7f3c4be10effddcf83e62b360504451",
+  "predecessor_tag": "Tokend-37563",
+  "predecessor_commit": "78516aaec9e1f533a1dbd7bf6504560fac62789c",
+  "patch": "patches/Tokend-40596-ppc32-project.patch",
+  "rationale": "Select and validate PPC32 in both project configurations inherited by libtokend, tokend, and the five smart-card bundles. See docs/provenance/Tokend-40596-ppc32-project.md.",
+  "reviewer": "pending independent source review"
+}
