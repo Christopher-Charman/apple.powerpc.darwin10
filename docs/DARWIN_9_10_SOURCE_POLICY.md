@@ -142,6 +142,16 @@ This layer has explicit source dependency edges: the ADB device drivers consume 
 
 IOI2CFamily is materialized as active Snow Leopard source because its exact commit is pinned by the 10.6.8 superproject. AppleI2C is now also materialized unchanged as the companion `PPCI2CInterface` provider required by Snow IOGraphics, AppleHWSensor and IOI2C user code; IOI2CFamily does not replace that provider. The ADB family/device projects remain donor-only. Neither active source identity claims a built or loaded KEXT. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
+## PowerPC MacRISC4 platform-expert working source
+
+`AppleMacRISC4PE-204.0.9` is now promoted into `src/powerpc/` after Snow Leopard XNU/IOPCI/IOPlatformFunction review.
+
+The implementation source remains byte-identical to the immutable 10.5.8 donor. The only active-tree mutation is the Xcode project build policy: Development, Deployment and Default now each explicitly set `ARCHS = ppc` and `VALID_ARCHS = ppc`. This removes host/default architecture ambiguity while preserving the donor's big-endian and PPC compiler settings.
+
+The source depends on the already active MacRISC2 IOPlatformFunction implementation, AppleMPIC, AppleKeyLargo/K2, AppleMacRiscPCI, AppleVIA, IOI2CFamily and AppleI2C sources. Its reviewed ApplePlatformExpert, IOCPU, IOPM, PPC machine-routine and IOPCIFamily interfaces remain present in the active Snow Leopard source.
+
+See `docs/provenance/AppleMacRISC4PE-204.0.9-ppc-promotion.md` and `patches/AppleMacRISC4PE-204.0.9-ppc-arch.patch`.
+
 ## PowerPC platform-foundation donor source recovery
 
 Six official Mac OS X 10.5.8 PPC platform sources are now vendored immutably under `src/releases/10.5.8/`: `AppleMacRISC2PE-187.0.5`, `AppleMacRISC4PE-204.0.9`, `AppleMacRiscPCI-3.4`, `AppleKeyLargo-172.3.1`, `AppleMPIC-1.5.3` and `AppleVIA-151.0.1`.
