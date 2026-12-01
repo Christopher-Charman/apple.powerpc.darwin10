@@ -1,0 +1,35 @@
+name: RubyCocoa PPC32 framework source contract
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/RubyCocoa-67.1/RubyCocoa/framework/RubyCocoa.xcodeproj/project.pbxproj'
+      - 'patches/RubyCocoa-67.1-ppc32-framework-arch.patch'
+      - 'tests/test_rubycocoa_ppc32_framework_arch.py'
+      - 'docs/provenance/rubycocoa-67.1-ppc32-framework-arch.md'
+      - '.github/workflows/rubycocoa-ppc32-framework-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/RubyCocoa-67.1/RubyCocoa/framework/RubyCocoa.xcodeproj/project.pbxproj'
+      - 'patches/RubyCocoa-67.1-ppc32-framework-arch.patch'
+      - 'tests/test_rubycocoa_ppc32_framework_arch.py'
+      - 'docs/provenance/rubycocoa-67.1-ppc32-framework-arch.md'
+      - '.github/workflows/rubycocoa-ppc32-framework-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  rubycocoa-ppc32-framework-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact PPC32 Xcode source patch without a build
+        run: python3 -m unittest discover -s tests -p 'test_rubycocoa_ppc32_framework_arch.py' -v
