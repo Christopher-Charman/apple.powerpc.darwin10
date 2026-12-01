@@ -114,6 +114,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_ioi2cfamily_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_i2c_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_ata_sata_donors.py" -v
+          python3 -m unittest discover -s tests -p "test_k2_sata_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_thermal_power_donors.py" -v
           python3 -m unittest discover -s tests -p "test_apple_gmac_ethernet_donor.py" -v
           python3 -m unittest discover -s tests -p "test_apple_gmac_ethernet_snow_source.py" -v
