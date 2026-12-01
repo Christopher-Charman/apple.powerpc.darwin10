@@ -52,6 +52,7 @@ EXPECTED = {
     'src/powerpc/AppleKiwiRoot-105.3.1': ('6ded1c6d0b6e892973642fed5eface7e8fd20679', 4),
     'src/releases/10.5.8/DynamicPowerStep-1.6.0': ('19caaba7efe55b28c0c9e0f06a411afb83659206', 2),
     'src/releases/10.5.8/AppleThermal-101.3.2': ('0b6f780f2600ac0fc1048964bc049b27bb5eeb99', 4),
+    'src/powerpc/AppleThermal-101.3.2': ('02a1b90074b66735e3e5931ac0a0c06c485f8a16', 4),
     'src/releases/10.5.8/AppleFan-110.3.1': ('012bd9b905b0540b8f79552166cb8ec69ae37b59', 13),
     'src/releases/10.5.8/AppleGPIO-131.0.0': ('4dbf8e63de70cde797f8af861491dfc80077ff47', 14),
     'src/releases/10.5.8/AppleGMACEthernet-159.3.1': ('0d6971c5cc48e9e4aee5c742e9f2c02ac9b3c500', 23),
