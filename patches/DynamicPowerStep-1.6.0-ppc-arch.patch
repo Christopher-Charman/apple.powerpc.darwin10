@@ -1,0 +1,18 @@
+--- a/src/powerpc/DynamicPowerStep-1.6.0/DynamicPowerStep.pbproj/project.pbxproj
++++ b/src/powerpc/DynamicPowerStep-1.6.0/DynamicPowerStep.pbproj/project.pbxproj
+@@ -15,6 +15,7 @@
+ 		};
+ 		495F242301E393D003CA295E = {
+ 			buildSettings = {
++				ARCHS = ppc;
+ 			};
+ 			buildStyles = (
+ 				495F242501E393D003CA295E,
+@@ -145,6 +146,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = DynamicPowerStep;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = "-Wall -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = bundle;
