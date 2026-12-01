@@ -122,6 +122,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_leopard_ppc_nvram_donors.py" -v
           python3 -m unittest discover -s tests -p "test_ppc_nvram_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_mediabay_donor.py" -v
+          python3 -m unittest discover -s tests -p "test_apple_mediabay_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_serial_donors.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_pccard_ata_donors.py" -v
           python3 -m unittest discover -s tests -p "test_apple_sym8xx_donor.py" -v
