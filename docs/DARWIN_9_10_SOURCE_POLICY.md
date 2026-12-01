@@ -152,6 +152,21 @@ This is a bounded PowerPC machine-management layer. AppleThermal and AppleFan co
 
 These are donor sources, not accepted Snow Leopard drivers or services. Promotion requires separate 10.6.8 I²C/platform-function/power-management compatibility review. See `docs/provenance/leopard-ppc-thermal-power-donors.md`.
 
+## PowerPC K2 SATA working sources
+
+`AppleK2SATARoot-105.2.2` and `AppleK2SATA-104.3.2` are now
+materialized unchanged under `src/powerpc/` after review against the active
+Snow Leopard IOPCIFamily, IOATAFamily/IOPCIATA, IOInterruptController and
+power-management contracts.
+
+The root attaches to K2 SATA PCI hardware, publishes `AppleK2SATADevice`
+nubs and its local interrupt controller; the controller consumes those nubs as
+an `IOPCIATA` subclass. Both projects already set `VALID_ARCHS = ppc`
+and retain their original PPC/big-endian compiler settings, so no source or
+project mutation is introduced.
+
+See `docs/provenance/K2-SATA-snow-source.md`.
+
 ## PowerPC ATA and SATA boot-storage donor source recovery
 
 The exact 10.5.8 source trees for `AppleK2SATA-104.3.2`, `AppleK2SATARoot-105.2.2`, `AppleKauaiATA-121.3.4`, `KeyLargoATA-111.3.1`, `AppleKiwiATA-102.3.2` and `AppleKiwiRoot-105.3.1` are now vendored immutably under `src/releases/10.5.8/`.
