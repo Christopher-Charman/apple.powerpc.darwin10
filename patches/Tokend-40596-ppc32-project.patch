@@ -1,0 +1,20 @@
+--- a/src/powerpc/Tokend-40596/Tokend.xcodeproj/project.pbxproj
++++ b/src/powerpc/Tokend-40596/Tokend.xcodeproj/project.pbxproj
+@@ -1927,6 +1927,8 @@
+ 		C27AD2230987FCDC001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)";
+ 				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)";
+ 			};
+@@ -1935,6 +1937,8 @@
+ 		C27AD2240987FCDC001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)";
+ 				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)";
+ 			};
