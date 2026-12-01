@@ -18,3 +18,19 @@
  				BUILD_VARIANTS = (
  					normal,
  					debug,
+@@ -483,6 +483,7 @@
+ 		AACD2CBC0E12D81D00D485EA /* normal with debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = normal;
+ 				CURRENT_PROJECT_VERSION = 40596;
+ 				FRAMEWORK_SEARCH_PATHS = (
+@@ -520,6 +521,7 @@
+ 		AACD2CBD0E12D81D00D485EA /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
