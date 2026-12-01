@@ -1,0 +1,42 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/AppleMediaBay-102.3.1",
+  "source_tree_sha": "dd2817150531846230775bd012e99a9fe3d8abe5",
+  "recovered_source": "src/releases/10.5.8/AppleMediaBay-102.3.1",
+  "recovered_source_tree_sha": "adc63cb839c28807c76bc06e41515f0f42073d00",
+  "upstream_tag": "AppleMediaBay-102.3.1",
+  "upstream_commit": "2f18caea5c4999ff19e6ffeabba697673a938823",
+  "mutation": "xcode-build-settings-only",
+  "changed_files": [
+    "AppleMediaBay.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "configurations": [
+      "Development",
+      "Deployment",
+      "Default"
+    ]
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "provider_classes": [
+      "AppleMacIODevice",
+      "AppleMacIO"
+    ],
+    "platform_function": "powerMediaBay",
+    "ata_event": "kATARemovedEvent",
+    "ata_socket": "kATAMediaBaySocketString"
+  },
+  "rationale": "Promote the donor-identical MediaBay implementation after confirming Snow AppleMacIODevice/IOService PM/IOATA interfaces and the active KeyLargo powerMediaBay platform function. Only Xcode architecture selection is changed.",
+  "validation_boundary": "source/API/build-policy only; no compile, KEXT load, bay insertion/ejection, ATA I/O, platform-function execution or hardware validation",
+  "reviewer": "pending independent source review"
+}

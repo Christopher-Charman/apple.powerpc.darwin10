@@ -58,6 +58,7 @@ EXPECTED = {
     'src/powerpc/AppleCore99NVRAM-111.3.1': ('82c89cd715a3dbf3c841d06d9be4fa50f73bc1e4', 3),
     'src/powerpc/AppleFlashNVRAM-105.4.0': ('f702567c2520ae867df97e178dbbe544fc90bc7a', 3),
     'src/releases/10.5.8/AppleMediaBay-102.3.1': ('adc63cb839c28807c76bc06e41515f0f42073d00', 6),
+    'src/powerpc/AppleMediaBay-102.3.1': ('dd2817150531846230775bd012e99a9fe3d8abe5', 6),
     'src/releases/10.5.8/AppleRS232Serial-130.2.7': ('b0d39eefbc7332f0ab42d69f692290f6b1971bbd', 16),
     'src/releases/10.5.8/AppleSCCSerial-132.4.2': ('44bcfc7a47cbbdfcf545fa1279ca5bc9a20f795d', 23),
     'src/releases/10.5.8/IOPCCardFamily-48': ('01c7f3bab1a4e9e34c44b4cfcbd645c8857e6c0e', 82),

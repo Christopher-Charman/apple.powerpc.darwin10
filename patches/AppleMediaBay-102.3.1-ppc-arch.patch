@@ -1,0 +1,50 @@
+--- a/src/powerpc/AppleMediaBay-102.3.1/AppleMediaBay.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleMediaBay-102.3.1/AppleMediaBay.xcodeproj/project.pbxproj
+@@ -289,6 +289,7 @@
+ 		17910C9D0B4C546900A054DF /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_DYNAMIC_NO_PIC = NO;
+@@ -307,6 +308,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleMediaBay;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -321,6 +323,7 @@
+ 		17910C9E0B4C546900A054DF /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+@@ -335,6 +338,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleMediaBay;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -349,6 +353,7 @@
+ 		17910C9F0B4C546900A054DF /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				HEADER_SEARCH_PATHS = "";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/Extensions";
+@@ -361,6 +366,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleMediaBay;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
