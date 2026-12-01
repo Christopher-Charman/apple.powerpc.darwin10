@@ -182,6 +182,24 @@ acceptance.
 
 See `docs/provenance/Builtin-Parallel-ATA-snow-source.md`.
 
+## PowerPC Kiwi ATA working sources
+
+`AppleKiwiRoot-105.3.1` and `AppleKiwiATA-102.3.2` are now
+materialized unchanged under `src/powerpc/` after Snow Leopard
+IOPCI/IOATA/IOInterruptController/IOService platform-function review.
+
+Both legacy targets already set `VALID_ARCHS = ppc`; the root also retains
+its big-endian compiler flag. The controller's embedded older
+`AppleKiwiRoot.h` differs from the newer root header only by a private
+`AppleKiwiIC::myProvider` member relevant to the root implementation. The
+controller calls only the unchanged `AppleKiwiRoot::getLock(bool)`
+interface, so no source merge or header substitution is introduced.
+
+The named removable-bay platform functions are device-tree/runtime contracts
+and remain outside source-only acceptance.
+
+See `docs/provenance/Kiwi-ATA-snow-source.md`.
+
 ## PowerPC ATA and SATA boot-storage donor source recovery
 
 The exact 10.5.8 source trees for `AppleK2SATA-104.3.2`, `AppleK2SATARoot-105.2.2`, `AppleKauaiATA-121.3.4`, `KeyLargoATA-111.3.1`, `AppleKiwiATA-102.3.2` and `AppleKiwiRoot-105.3.1` are now vendored immutably under `src/releases/10.5.8/`.
