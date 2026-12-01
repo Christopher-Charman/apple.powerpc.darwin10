@@ -27,3 +27,9 @@ The pair therefore captures the complete public CMD646 root/controller source pa
 The root remains immutable release source at `src/releases/10.5.1/drvAppleCMD646Root-104.2.2/`; the controller remains separately labelled at `historical/10.5/CMD646ATA/CMD646ATA-107.3.1/`. The controller/root version skew makes promotion especially dependent on source-delta review. Before any active working-tree copy is created, the root/controller interface plus Snow Leopard IOATA/IOPCI KPI, timing, DMA, endian, matching and power-management paths must be reconciled.
 
 No compilation, ATA I/O, PCI configuration, KEXT loading or hardware validation is performed on PowerPC-Darwin.org.
+
+## Promoted working source
+
+The immutable donor identities remain unchanged. Reviewed active copies are now materialized at `src/powerpc/drvAppleCMD646Root-104.2.2/` and `src/powerpc/CMD646ATA-107.3.1/`. The root tree remains exact to the 10.5.1 release source; the controller tree remains exact to Apple commit `044bc62b3ccca29bcdba9c6033450ceee4d251da`. No source or project mutation is introduced, and the controller is not relabelled as a release member.
+
+See `docs/provenance/CMD646-ATA-snow-source.md`.

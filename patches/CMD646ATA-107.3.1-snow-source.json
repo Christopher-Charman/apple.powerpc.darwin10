@@ -1,0 +1,23 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/CMD646ATA-107.3.1",
+  "source_tree_sha": "ab338ff32772b2ab8061700e0f59c56ca439a39b",
+  "recovered_source": "historical/10.5/CMD646ATA/CMD646ATA-107.3.1",
+  "recovered_source_gitlink": "044bc62b3ccca29bcdba9c6033450ceee4d251da",
+  "recovered_source_tree_sha": "ab338ff32772b2ab8061700e0f59c56ca439a39b",
+  "upstream_tag": "CMD646ATA-107.3.1",
+  "upstream_commit": "044bc62b3ccca29bcdba9c6033450ceee4d251da",
+  "mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "existing_valid_archs": "ppc"
+  },
+  "snow_dependencies": {
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "root": "src/powerpc/drvAppleCMD646Root-104.2.2"
+  },
+  "rationale": "Identity-preserving promotion of the latest public Apple CMD646 controller after verifying the embedded root header interface matches the later Leopard root except copyright year and Snow IOATA/IOPCI APIs retain the consumed contracts.",
+  "validation_boundary": "source/API only; controller/root public-version skew remains explicit; no compile, link, KEXT load, PCI access, ATA I/O, DMA execution or hardware validation"
+}
