@@ -118,33 +118,41 @@ class AppleGPIOPromotionTests(unittest.TestCase):
 
     def test_active_keylargo_covers_maciogpio_functions(self):
         macio = (ACTIVE / "MacIOGPIO.cpp").read_text(encoding="latin-1")
+        macio_header = (ACTIVE / "MacIOGPIO.h").read_text(encoding="latin-1")
         keylargo = (KEYLARGO / "AppleKeyLargo.cpp").read_text(
             encoding="latin-1"
         )
 
-        for symbol in (
-            "keyLargo_safeWriteRegUInt8",
-            "keyLargo_safeReadRegUInt8",
-            "mac-io-publishChild",
+        for macro, symbol in (
+            ("kKeyLargoSafeWriteRegUInt8", "keyLargo_safeWriteRegUInt8"),
+            ("kKeyLargoSafeReadRegUInt8", "keyLargo_safeReadRegUInt8"),
         ):
-            self.assertIn(symbol, macio)
+            self.assertIn(macro, macio)
+            self.assertIn(macro, macio_header)
+            self.assertIn(symbol, macio_header)
             self.assertIn(symbol, keylargo)
+
+        self.assertIn("mac-io-publishChild", macio)
+        self.assertIn("mac-io-publishChild", keylargo)
 
     def test_active_i2c_covers_i2cgpio_platform_calls(self):
         gpio = (ACTIVE / "I2CGPIO.cpp").read_text(encoding="latin-1")
+        gpio_header = (ACTIVE / "I2CGPIO.h").read_text(encoding="latin-1")
         interface = (I2C / "PPCI2CInterface.cpp").read_text(
             encoding="latin-1"
         )
 
-        for symbol in (
-            "openI2CBus",
-            "closeI2CBus",
-            "readI2CBus",
-            "writeI2CBus",
-            "setStandardSubMode",
-            "setCombinedMode",
+        for macro, symbol in (
+            ("kOpenI2CBus", "openI2CBus"),
+            ("kCloseI2CBus", "closeI2CBus"),
+            ("kReadI2CBus", "readI2CBus"),
+            ("kWriteI2CBus", "writeI2CBus"),
+            ("kSetStandardSubMode", "setStandardSubMode"),
+            ("kSetCombinedMode", "setCombinedMode"),
         ):
-            self.assertIn(symbol, gpio)
+            self.assertIn(macro, gpio)
+            self.assertIn(macro, gpio_header)
+            self.assertIn(symbol, gpio_header)
             self.assertIn(symbol, interface)
 
     def test_active_ioi2c_service_sources_exist(self):
