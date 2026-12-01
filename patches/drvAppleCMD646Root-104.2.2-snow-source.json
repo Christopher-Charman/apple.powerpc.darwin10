@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/drvAppleCMD646Root-104.2.2",
+  "source_tree_sha": "270875f3babaed99d15f944dbd508330f27fe69d",
+  "recovered_source": "src/releases/10.5.1/drvAppleCMD646Root-104.2.2",
+  "recovered_source_tree_sha": "270875f3babaed99d15f944dbd508330f27fe69d",
+  "upstream_tag": "drvAppleCMD646Root-104.2.2",
+  "upstream_commit": "70365470c5b80a569584c8998c2e74923ede10e4",
+  "mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "existing_valid_archs": "ppc"
+  },
+  "snow_dependencies": {
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3"
+  },
+  "rationale": "Identity-preserving promotion after source-level review of the CMD646Device provider interface, Snow IOPCIDevice bus-master/configuration API and controller/root compatibility.",
+  "validation_boundary": "source/API only; no compile, link, KEXT load, PCI access, ATA I/O, DMA execution or hardware validation"
+}
