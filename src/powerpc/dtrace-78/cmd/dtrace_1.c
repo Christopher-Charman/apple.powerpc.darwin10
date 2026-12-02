@@ -191,7 +191,7 @@ usage(FILE *fp)
 	static const char predact[] = "[[ predicate ] action ]";
 
 	(void) fprintf(fp, "Usage: %s [-aACeFHlqSvVwZ] "
-	    "[-arch i386|x86_64] "
+	    "[-arch ppc|ppc64|i386|x86_64] "
 	    "[-b bufsz] [-c cmd] [-D name[=def]]\n\t[-I path] [-L path] "
 	    "[-o output] [-p pid] [-s script] [-U name]\n\t"
 	    "[-x opt[=val]]\n\n"
@@ -1940,7 +1940,7 @@ main(int argc, char *argv[])
 
 #if defined(__APPLE__)
 	(void) dtrace_setopt(g_dtp, "stacksymbols", "enabled");
-	(void) dtrace_setopt(g_dtp, "arch", string_for_arch(target_arch));
+	(void) dtrace_setopt(g_dtp, "arch", string_for_arch(compiler_arch));
 #endif
 
 	/*

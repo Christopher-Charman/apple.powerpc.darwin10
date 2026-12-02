@@ -1,0 +1,24 @@
+{
+  "component": "dtrace-78",
+  "target": "PowerPC Darwin 10.6.8",
+  "source_class": "exact_10.6.8_release_member",
+  "upstream_repository": "https://github.com/apple-oss-distributions/dtrace",
+  "upstream_tag": "dtrace-78",
+  "upstream_commit": "c8b7c37bb70a599d0f5d4ef7c839eed256dabd1b",
+  "release_tree_sha": "d527587ed4a94eae4ecce9ad005d5cbeab3b9f20",
+  "modified_paths": [
+    "dtrace-78/cmd/dtrace_1.c"
+  ],
+  "behavior": {
+    "accepted_cli_architectures": [
+      "ppc",
+      "ppc64",
+      "i386",
+      "x86_64"
+    ],
+    "default_architecture_source": "current_kernel_arch()",
+    "libdtrace_architecture_source": "compiler_arch"
+  },
+  "rationale": "The CLI already resolves target_arch into compiler_arch, defaulting to the running kernel architecture. Passing target_arch to dtrace_setopt sent CPU_TYPE_ANY when -arch was omitted; libdtrace rejects ANY and dt_arch is subsequently consumed by Pcreate as the preferred executable architecture. Propagate compiler_arch instead and advertise the PowerPC names already accepted by arch_for_string/dt_opt_arch.",
+  "validation": "source-only; no compile, link, DTrace execution, process spawn, kernel tracing, PID probe, or hardware validation"
+}
