@@ -1,0 +1,52 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "d206c601e7c8726350d4914de8d0507115400470",
+  "baseline_active_tree_sha": "a3b1bafb8c40897b55d000857b85aa0c88c8d8f5",
+  "baseline_powerpc_commit": "4984e8c1ae5871ffc125638e92c91b5f0113d98c",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "acceptance_class": "Snow SDK-bound source/build target",
+  "accepted_target": {
+    "name": "AOAHALPlugin",
+    "configurations": [
+      "Debug",
+      "Debug_KPrintf",
+      "Release",
+      "Default"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "project_dependencies": [],
+    "source_file": "HALPlugin/AOAHALPlugin.c",
+    "product_type": "MH_BUNDLE"
+  },
+  "represented_oss_dependencies": {
+    "CoreFoundation": "src/powerpc/CF-550.43/CoreFoundation.h",
+    "IOKitUser": "src/powerpc/IOKitUser-514.16.50/IOKitLib.h"
+  },
+  "external_snow_sdk_boundary": {
+    "CoreAudio": [
+      "CoreAudio.framework",
+      "CoreAudio/AudioDriverPlugIn.h"
+    ],
+    "source_graph_status": "CoreAudio public SDK headers/framework ABI are not represented in this OSS repository"
+  },
+  "framework_links": [
+    "CoreFoundation.framework",
+    "CoreAudio.framework",
+    "IOKit.framework"
+  ],
+  "rationale": "AOAHALPlugin is a one-source, zero-target-dependency user-space Mach-O bundle with no architecture-specific source branches. Its CoreFoundation and IOKit user interfaces are represented by exact Snow OSS sources, while the donor's CoreAudio/AudioDriverPlugIn.h interface is a Snow SDK/framework boundary not represented in the OSS graph. Constrain the four bundle configurations to PPC and record CoreAudio as an external SDK dependency rather than fabricating source closure.",
+  "validation_boundary": "source/build-policy and represented-OSS dependency review only; CoreAudio framework ABI/runtime is SDK-bound and not source-validated; no compile, link, plug-in load, HAL interaction, CoreAudio call, device enumeration, audio I/O or hardware validation",
+  "reviewer": "pending independent source review"
+}
