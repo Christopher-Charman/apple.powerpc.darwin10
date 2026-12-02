@@ -1,0 +1,11 @@
+--- a/src/powerpc/cctools-750/as/ppc-check.c
++++ b/src/powerpc/cctools-750/as/ppc-check.c
+@@ -144,7 +144,7 @@
+ 		    printf("0");
+ 		    break;
+ 		case JBSR:
+-		    printf("_mong_branch_stub");
++		    printf("_long_branch_stub");
+ 		    doing_jbsr = 1;
+ 		    break;
+ 		case FXM:

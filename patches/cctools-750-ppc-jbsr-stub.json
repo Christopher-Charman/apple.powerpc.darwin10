@@ -1,0 +1,34 @@
+{
+  "target": "Darwin 10.6.8 PowerPC source restoration",
+  "component": "cctools-750",
+  "provenance_class": "exact official Apple 10.6.8 release member",
+  "upstream_url": "https://github.com/apple-oss-distributions/cctools",
+  "upstream_tag": "cctools-750",
+  "upstream_commit": "2bd91c74d4aad9642260e9ce7006e44beb817aa0",
+  "upstream_tree_sha": "fd5088e19976086ee468e14f7ac9d99aea9feb67",
+  "baseline_source_blob_sha": "03e9953dff1feb774098347fff15be36af52bf92",
+  "pristine_snapshot": "src/releases/10.6.8/cctools-750",
+  "predecessors": {
+    "cctools-698.1": {
+      "commit": "129ee70b891008cc93d02facbbd74dfe720fa3ff",
+      "tree_sha": "97cc1da688d1f9689339b0b850fa5e9b8a584be1",
+      "ppc_check_blob_sha": "2d785ef3441b56083c48e115636c85c8cde5c75b"
+    },
+    "cctools-667.8.0": {
+      "commit": "878eed75d31257235bfcabda5357130eaa63f41e",
+      "tree_sha": "ef857ef492d48edb6f66bf2ff7f2339879b01e25",
+      "ppc_check_blob_sha": "2d785ef3441b56083c48e115636c85c8cde5c75b"
+    }
+  },
+  "license": "Apple Public Source License 2.0 (APPLE_LICENSE in upstream tree)",
+  "changed_files": [
+    "as/ppc-check.c"
+  ],
+  "mutation": "restore _long_branch_stub symbol in generated PowerPC JBSR/jmp assembler check input",
+  "consumers": [
+    "as/ppc-check.c generated PowerPC assembly fixture",
+    "as/ppc.c PPC_RELOC_JBSR parser",
+    "ld/ppc_reloc.c PPC_RELOC_JBSR consumer"
+  ],
+  "validation_boundary": "static source, exact patch and regression test only; no compilation, linking, assembly, binary or hardware validation"
+}

@@ -144,7 +144,7 @@ char *envp[])
 		    printf("0");
 		    break;
 		case JBSR:
-		    printf("_mong_branch_stub");
+		    printf("_long_branch_stub");
 		    doing_jbsr = 1;
 		    break;
 		case FXM:
