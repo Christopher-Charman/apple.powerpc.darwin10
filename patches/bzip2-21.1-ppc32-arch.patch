@@ -1,0 +1,11 @@
+--- a/src/powerpc/bzip2-21.1/bzip2.xcodeproj/project.pbxproj
++++ b/src/powerpc/bzip2-21.1/bzip2.xcodeproj/project.pbxproj
+@@ -593,6 +593,8 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = YES;
+ 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";
