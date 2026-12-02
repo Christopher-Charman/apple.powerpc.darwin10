@@ -1,0 +1,9 @@
+# awk-15: select PPC32 for the Snow Leopard executable
+
+Apple's 10.6.8 release inventory names `awk-15`. Its official tag resolves to commit `2be8bcdd5673a4b25b1a4c31365894faf84530d2` and tree `c27440abf91bfadf7ff1ecb7191d2ad01a96ccd3`. The active `src/powerpc/awk-15/` tree matched the immutable `src/releases/10.6.8/awk-15/` snapshot before this correction.
+
+The 10.6 release inventory names predecessor `awk-14` (commit `1eb46da412d5f378a953d9ff8662d55c9b7db9e0`). Apple moved awk from its Makefile source layout into a single-target Xcode project in `awk-15`; the `main.c` and `run.c` blobs are identical across these tags. The new project's sole Release configuration has no `ARCHS` setting. Apple's archived Xcode Build Setting Reference documents the default `ARCHS` as `$NATIVE_ARCH`; on an Intel build host, the unmodified project therefore selects that host architecture instead of the required PPC32 userland slice. The same reference lists `ppc` among valid architectures. The older Makefile path did not impose an Intel-only architecture selector. See https://developer.apple.com/library/archive/documentation/DeveloperTools/Reference/XcodeBuildSettingRef/1-Build_Setting_Reference/build_setting_ref.html.
+
+The working-source correction adds `ARCHS = ppc` to the project Release configuration. Its only target has no target-level `ARCHS` override, so the setting reaches the executable. This is limited to PPC32; no PPC64 runtime claim is made. The exact release-to-working diff is `patches/awk-15-ppc32-arch.patch`, with pinned provenance in `patches/awk-15-ppc32-arch.json`. The pristine release snapshot and all awk C sources remain unchanged.
+
+`tests/test_awk_15_ppc32_arch.py` checks the exact one-line delta, patch bytes, pinned source identity and selected architecture. It is run in the source-graph workflow. This is source-only evidence; compilation, linking and runtime behavior are unverified.
