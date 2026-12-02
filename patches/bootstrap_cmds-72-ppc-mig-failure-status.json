@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8 PowerPC MIG interface generation",
+  "source_tree": "src/releases/10.6.8/bootstrap_cmds-72",
+  "source_tree_sha": "dc3e678ebd2950cbced29edbb5a0d544a6c42908",
+  "upstream_tag": "bootstrap_cmds-72",
+  "upstream_commit": "46504af5bfee6086d69d889c07bd5ca865b29fd1",
+  "leopard_reference_tag": "bootstrap_cmds-60.1",
+  "leopard_reference_commit": "70e4c527732ee04799e0fa3cbc5c075b535269a2",
+  "immediate_predecessor_tag": "bootstrap_cmds-68",
+  "immediate_predecessor_commit": "271c5d3ed3639b35e2e4bd03fa942e6562f972de",
+  "patch": "patches/bootstrap_cmds-72-ppc-mig-failure-status.patch",
+  "rationale": "A failed migcom leaves the wrapper reporting success because the piped exit runs in a child shell. Exit from a brace group in the wrapper shell with migcom's nonzero status.",
+  "reviewer": "pending independent source review"
+}
