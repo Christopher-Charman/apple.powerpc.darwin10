@@ -1,0 +1,11 @@
+--- a/src/powerpc/ApplePCCardATA-103.3.2/ApplePCCardATA.pbproj/project.pbxproj
++++ b/src/powerpc/ApplePCCardATA-103.3.2/ApplePCCardATA.pbproj/project.pbxproj
+@@ -106,7 +106,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = ApplePCCardATA;
+ 				SECTORDER_FLAGS = "";
+-				VALID_ARCHS = "ppc i386";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = kext;
+ 			};

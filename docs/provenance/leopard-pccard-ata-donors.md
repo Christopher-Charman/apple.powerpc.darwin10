@@ -25,3 +25,18 @@ Together these sources form a bounded PC Card storage path rather than three unr
 These are immutable Leopard donors under `src/releases/10.5.8/`. Promotion into `src/powerpc/` requires explicit Snow Leopard IOPCCardFamily/IOATA/IOPCI KPI, matching, power-management and CardBus/16-bit resource-allocation review.
 
 No compilation, card insertion/ejection, ATA I/O, CardBus configuration, KEXT loading or hardware validation is performed on PowerPC-Darwin.org.
+
+## Promoted PowerPC working source
+
+The immutable donor snapshots remain unchanged. Reviewed active copies are now
+materialized at `src/powerpc/IOPCCardFamily-48/`,
+`src/powerpc/ApplePCCard16ATA-113/` and
+`src/powerpc/ApplePCCardATA-103.3.2/`.
+
+Implementation blobs remain donor-identical. Project metadata constrains the
+accepted core family KEXT and ATA targets to PPC. The separate
+`ApplePMUPCCardEject` target remains unaccepted and unchanged because it waits
+for an `ApplePMU` service and consumes PMU platform functions not represented
+by active source.
+
+See `docs/provenance/PCCard-ATA-snow-source.md`.

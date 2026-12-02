@@ -1,0 +1,31 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/ApplePCCard16ATA-113",
+  "source_tree_sha": "9973e3d79e05eb688f819a628c73fd7ec1e18429",
+  "recovered_source": "src/releases/10.5.8/ApplePCCard16ATA-113",
+  "recovered_source_tree_sha": "25becbed83abf4a70c1e9fe734610e8ef755a6a2",
+  "upstream_tag": "ApplePCCard16ATA-113",
+  "upstream_commit": "d8d6fc57aa1c3516643e75128eaf0e4c934a4dc4",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "ApplePCCard16ATA.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "valid_archs_constraint_count": 1,
+    "accepted_targets_or_configurations": [
+      "ApplePCCard16ATA"
+    ],
+    "excluded_targets_or_configurations": []
+  },
+  "snow_dependencies": {
+    "IOPCCardFamily": "src/powerpc/IOPCCardFamily-48",
+    "IOATAFamily": "src/powerpc/IOATAFamily-251.0.1",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "XNU": "src/powerpc/xnu-1504.15.3"
+  },
+  "rationale": "Promote the exact Leopard PC Card / ATA donor after source-level review of the consumed Snow Leopard IOPCI, IOService, IOPCCard provider and IOATA contracts; constrain only accepted runtime targets to PowerPC while preserving implementation blobs unchanged.",
+  "validation_boundary": "source/API/build-policy only; ApplePMUPCCardEject remains unaccepted pending ApplePMU provider closure; no compile, link, KEXT load, card insertion/ejection, CardBus configuration, ATA I/O or hardware validation",
+  "reviewer": "pending independent source review"
+}

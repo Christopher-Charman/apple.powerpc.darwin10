@@ -1,0 +1,26 @@
+--- a/src/powerpc/IOPCCardFamily-48/IOPCCardFamily.xcodeproj/project.pbxproj
++++ b/src/powerpc/IOPCCardFamily-48/IOPCCardFamily.xcodeproj/project.pbxproj
+@@ -838,6 +838,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = IOPCCardFamily;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -874,6 +875,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = IOPCCardFamily;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -905,6 +907,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = IOPCCardFamily;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
