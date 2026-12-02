@@ -1,0 +1,11 @@
+--- a/src/powerpc/cups-218.30/getldarchflags.sh
++++ b/src/powerpc/cups-218.30/getldarchflags.sh
+@@ -18,7 +18,7 @@
+ 	shift
+ 
+ 	case $arch in
+-		i386 | x86_64)
++		i386 | ppc | x86_64)
+ 			ldarchflags="$ldarchflags -arch $arch"
+ 			;;
+ 	esac

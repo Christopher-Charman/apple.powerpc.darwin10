@@ -1,0 +1,17 @@
+{
+  "target": "Darwin 10.6.8 PowerPC32",
+  "source_tree": "src/releases/10.6.8/cups-218.30",
+  "source_tree_sha": "3b98029a6dbb9b9820f4b0e4f8c8092da2e255d0",
+  "upstream_url": "https://github.com/apple-oss-distributions/cups",
+  "upstream_tag": "cups-218.30",
+  "upstream_commit": "b6626b4c97835bef293050f1b2ca6732d6eadc57",
+  "ppc_predecessor_release": "Mac OS X 10.5.8",
+  "ppc_predecessor_tag": "cups-136.18",
+  "ppc_predecessor_commit": "8827e5db66586a3b4623d92c905d771d63709770",
+  "immediate_predecessor_tag": "cups-218",
+  "immediate_predecessor_commit": "254894616d00a03a51a36e2873c2928be4d050ed",
+  "changed_paths": ["src/powerpc/cups-218.30/getldarchflags.sh"],
+  "patch": "patches/cups-218.30-ppc-link-arch.patch",
+  "rationale": "Preserve the 32-bit PowerPC -arch flag when selecting program link architectures from RC_CFLAGS. The top-level Makefile explicitly passes this selector through --with-ldarchflags; the helper's upstream case statement omitted ppc despite its stated intent.",
+  "validation": "source-only Python regression; compilation, linking, printing, and hardware runtime unverified"
+}
