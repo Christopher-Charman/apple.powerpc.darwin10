@@ -1,0 +1,54 @@
+--- a/src/powerpc/BootX-81/bootx.tproj/include.subproj/boot_args.h
++++ b/src/powerpc/BootX-81/bootx.tproj/include.subproj/boot_args.h
+@@ -55,7 +55,7 @@
+ 
+ // Boot argument structure - passed into kernel at boot time.
+ 
+-#define kBootArgsRevision (1)
++#define kBootArgsRevision (2)
+ #define kBootArgsVersion1 (1)
+ #define kBootArgsVersion2 (2)
+ 
+@@ -71,6 +71,8 @@
+   void           *deviceTreeP;            /* Base of flattened device tree */
+   unsigned long  deviceTreeLength;        /* Length of flattened tree */
+   unsigned long  topOfKernelData;         /* Last address of kernel data area*/
++  void           *exdata;                  /* Additional boot data */
++  unsigned long  exdatalen;                /* Length of additional boot data */
+ };
+ typedef struct boot_args boot_args, *boot_args_ptr;
+ 
+--- a/src/powerpc/BootX-81/bootx.tproj/sl.subproj/drivers.c
++++ b/src/powerpc/BootX-81/bootx.tproj/sl.subproj/drivers.c
+@@ -123,6 +123,20 @@
+   char *name;
+   
+   if (!plugin) {
++    // Snow Leopard stores its format-2 startup mkext under the kext cache tree.
++    // Use it on a normal boot, then retain the Leopard Extensions.mkext path
++    // and loose Extensions directory as fallbacks.
++    if ((gBootMode & kBootModeSafe) == 0) {
++      sprintf(gDriverSpec,
++              "%sCaches\\com.apple.kext.caches\\Startup\\Extensions.mkext",
++              dirSpec);
++      ret = GetFileInfo(NULL, gDriverSpec, &flags, &time);
++      if ((ret == 0) && ((flags & kFileTypeMask) == kFileTypeFlat)) {
++        printf("FileLoadDrivers: Loading Snow mkext from [%s]\n", gDriverSpec);
++        if (LoadDriverMKext(gDriverSpec) == 0) return 0;
++      }
++    }
++
+     ret = GetFileInfo(dirSpec, "Extensions.mkext", &flags, &time);
+     if ((ret == 0) && ((flags & kFileTypeMask) == kFileTypeFlat)) {
+       ret = GetFileInfo(dirSpec, "Extensions", &flags, &time2);
+--- a/src/powerpc/BootX-81/bootx.tproj/sl.subproj/main.c
++++ b/src/powerpc/BootX-81/bootx.tproj/sl.subproj/main.c
+@@ -854,6 +854,8 @@
+   args->Revision = kBootArgsRevision;
+   args->Version = kBootArgsVersion1;
+   args->machineType = 0;
++  args->exdata = 0;
++  args->exdatalen = 0;
+   
+   // Check the Keyboard for 'cmd-s' and 'cmd-v'
+   UpdateKeyMap();

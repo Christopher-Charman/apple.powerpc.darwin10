@@ -1,0 +1,21 @@
+diff --git a/src/powerpc/kext_tools-180.2.1/bootcaches.plist b/src/powerpc/kext_tools-180.2.1/bootcaches.plist
+index 6fe4481a..eef34fb4 100644
+--- a/src/powerpc/kext_tools-180.2.1/bootcaches.plist
++++ b/src/powerpc/kext_tools-180.2.1/bootcaches.plist
+@@ -18,6 +18,8 @@
+ 	<dict>
+ 	    <key>EFIBooter</key>    <!-- finderinfo[1] -> file -->
+ 	    <string>/System/Library/CoreServices/boot.efi</string>
++	    <key>OFBooter</key>     <!-- type/creator in finderinfo[0] -->
++	    <string>/System/Library/CoreServices/BootX</string>
+ 	</dict>
+ 
+ 	<key>PostBootPaths</key>   <!-- in RPS directories known to booter -->
+@@ -33,6 +35,7 @@
+ 	    <dict>
+ 		    <key>Archs</key>
+ 		    <array>
++				<string>ppc</string>
+ 				<string>i386</string>
+ 				<string>x86_64</string>
+ 		    </array>

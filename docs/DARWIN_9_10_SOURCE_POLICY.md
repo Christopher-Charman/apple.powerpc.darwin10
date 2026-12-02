@@ -289,7 +289,7 @@ They are treated as one bounded donor layer because the platform-expert source i
 
 The last Leopard release member `BootX-81` is now vendored at `src/releases/10.5.8/BootX-81/` from Apple OSS commit `814114e6a6cf10dfa512c520f5a1c1fb9c58a432`, exact tree `bbdabe9d297a565705316039581861f438791389`. BootX is absent from Apple's 10.6.x OSS manifests, so it remains explicitly classified as a Leopard PowerPC boot donor.
 
-This donor has a direct restoration role rather than merely chronological interest: its build contract is `INCLUDED_ARCHS=ppc` and its install rules produce `/usr/standalone/ppc/bootx.bootinfo` and `bootx.xcoff`. Source recovery does not authorize blind reversion into Snow Leopard; kernel/booter interfaces must be reviewed before any working-tree promotion. See `docs/provenance/BootX-81-ppc-boot-donor.md`.
+This donor has a direct restoration role rather than merely chronological interest: its build contract is `INCLUDED_ARCHS=ppc` and its install rules produce `/usr/standalone/ppc/bootx.bootinfo` and `bootx.xcoff`. The donor remains immutable and is not relabelled as Snow source. A reviewed working copy is now admitted under `src/powerpc/BootX-81/` after reconciling Snow XNU boot-args revision 2, Snow MKext2 startup-cache transport, Snow `bless` bootinfo handling, and the active `kext_tools-180.2.1` OF/PPC cache policy. Acceptance is PPC32/Open Firmware source continuity only, not build or boot validation. See `docs/provenance/BootX-81-ppc-boot-donor.md` and `docs/provenance/BootX-81-snow-source.md`.
 
 ## Objective-C GC dependency source recovery
 
