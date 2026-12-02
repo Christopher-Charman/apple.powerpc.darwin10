@@ -9,7 +9,11 @@ AMAVISD_TMP_DIR="/var/amavis/tmp"
 #####################
 # measure in KiB so the thresholds have one fixed unit
 if [ -d "$AMAVISD_TMP_DIR" ]; then
-  SIZE_KB=`du -sk "$AMAVISD_TMP_DIR" | sed -n 's/^[[:space:]]*\([0-9][0-9]*\)[[:space:]].*/\1/p'`
+  if SIZE_OUTPUT=`du -sk "$AMAVISD_TMP_DIR"`; then
+    SIZE_KB=`printf '%s\n' "$SIZE_OUTPUT" | sed -n 's/^[[:space:]]*\([0-9][0-9]*\)[[:space:]].*/\1/p'`
+  else
+    SIZE_KB=
+  fi
 
   # A failed size query keeps the longest retention period.
   case "$SIZE_KB" in
