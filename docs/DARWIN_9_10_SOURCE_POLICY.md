@@ -128,6 +128,12 @@ This is a bounded boot/platform-state layer. Both projects subclass `IONVRAMCont
 
 These remain donor sources, not accepted Snow Leopard NVRAM KEXTs. Promotion requires 10.6.8 IONVRAMController/XNU/IOKit and platform-matching review. See `docs/provenance/leopard-ppc-nvram-donors.md`.
 
+## PowerPC Heathrow platform dependency source recovery
+
+The last public AppleHeathrow source, `AppleHeathrow-122.0.3` (Apple commit `0b31bd35d3e94029d7fc0d6fbf21ac1859c22e18`, exact tree `0e659c956a8461d098f0b1ae31e5e53757e458f7`), is now materialized unchanged under `src/powerpc/` as a separately published historical PowerPC platform dependency. It is not relabelled as a Mac OS X 10.5.8 or 10.6.8 release member.
+
+The promotion is dependency-driven: active legacy Apple02Audio source calls Heathrow register platform functions that were previously unrepresented in the working source graph. AppleHeathrow provides those exact selectors and remains source-compatible with the reviewed Snow XNU AppleMacIO/IOPlatformExpert/IOInterruptController/DBDMA contracts for PPC32. See `docs/provenance/AppleHeathrow-122.0.3-snow-source.md`.
+
 ## PowerPC onboard-audio and I2S donor source recovery
 
 The exact 10.5.8 source trees for `AppleI2S-101.3.1` and `AppleOnboardAudio-258.3.1` are now vendored immutably under `src/releases/10.5.8/`.

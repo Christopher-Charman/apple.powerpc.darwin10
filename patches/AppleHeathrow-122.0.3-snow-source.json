@@ -1,0 +1,41 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleHeathrow-122.0.3",
+  "source_tree": "src/powerpc/AppleHeathrow-122.0.3",
+  "source_tree_sha": "0e659c956a8461d098f0b1ae31e5e53757e458f7",
+  "source_class": "separately-published historical PowerPC platform dependency",
+  "upstream_repository": "https://github.com/apple-oss-distributions/AppleHeathrow",
+  "upstream_tag": "AppleHeathrow-122.0.3",
+  "upstream_commit": "0b31bd35d3e94029d7fc0d6fbf21ac1859c22e18",
+  "upstream_tree_sha": "0e659c956a8461d098f0b1ae31e5e53757e458f7",
+  "upstream_date": "2005-07-22",
+  "mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "existing_valid_archs": "ppc",
+    "abi": "PPC32"
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "superclass": "AppleMacIO",
+    "interrupt_controller": "IOInterruptController",
+    "dbdma": "IOKit/ppc/IODBDMA.h"
+  },
+  "provided_platform_functions": [
+    "heathrow_writeRegUInt8",
+    "heathrow_safeWriteRegUInt8",
+    "heathrow_safeReadRegUInt8",
+    "heathrow_safeWriteRegUInt32",
+    "heathrow_safeReadRegUInt32"
+  ],
+  "verified_consumer": {
+    "component": "AppleOnboardAudio-258.3.1",
+    "paths": [
+      "AppleLegacyAudio/AudioHardwareMux.cpp",
+      "AppleLegacyAudio/AudioHardwarePower.cpp"
+    ]
+  },
+  "rationale": "Restore the last published AppleHeathrow source unchanged as the missing Heathrow platform-function provider required by legacy Apple02Audio paths. Snow XNU retains the AppleMacIO, IOPlatformExpert, IOService power-management, IOInterruptController vector layout, IOLogicalAddress, device-tree, AppleNMI and PowerPC IODBDMA contracts consumed by the source. The driver already constrains VALID_ARCHS to ppc.",
+  "validation_boundary": "source/API/dependency closure only; not a 10.5.8 or 10.6.8 release-membership claim; no compile, link, KEXT load, interrupt delivery, MMIO, power transition, media-bay/modem/SCC control, audio mux access or hardware validation",
+  "reviewer": "pending independent source review"
+}
