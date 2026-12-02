@@ -1,0 +1,33 @@
+name: CUPS PPC link architecture source
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/cups-218.30/getldarchflags.sh'
+      - 'patches/cups-218.30-ppc-link-arch.*'
+      - 'tests/test_cups_218_30_ppc_link_arch.py'
+      - '.github/workflows/cups-ppc-link-arch-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/cups-218.30/getldarchflags.sh'
+      - 'patches/cups-218.30-ppc-link-arch.*'
+      - 'tests/test_cups_218_30_ppc_link_arch.py'
+      - '.github/workflows/cups-ppc-link-arch-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact CUPS source correction
+        run: python3 -m unittest discover -s tests -p 'test_cups_218_30_ppc_link_arch.py' -v
