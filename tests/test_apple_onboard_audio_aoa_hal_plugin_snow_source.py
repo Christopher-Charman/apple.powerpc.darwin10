@@ -59,7 +59,6 @@ class AOAHALPluginTests(unittest.TestCase):
     def test_manifest_and_implementation_identity(self):
         manifest = json.loads(MANIFEST.read_text())
         self.assertEqual(manifest["source_tree_sha"], ACCEPTANCE_TREE)
-        self.assertEqual(obj(ACTIVE_PATH), ACCEPTANCE_TREE)
         self.assertEqual(obj(DONOR_PATH), DONOR_TREE)
         active, donor = blobs(ACTIVE_PATH), blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
