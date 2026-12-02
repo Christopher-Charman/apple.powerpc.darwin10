@@ -1,0 +1,63 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "3c249de2277f500f8d960a9a6fc1fcfeff4b1469",
+  "baseline_active_tree_sha": "a27aac0066897b6c97a3df271f6f53e705b3579d",
+  "baseline_powerpc_commit": "571214abae69c70d475007f7c1ae456b28afa230",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "Apple02DBDMAAudio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "project_dependency": "Apple02DBDMAAudioFloatLib",
+      "source_file": "AppleLegacyAudio/AppleDBDMAAudio/Apple02DBDMAAudioDMAEngine.cpp",
+      "runtime_provider_boundary": "Apple02Audio remains unaccepted"
+    },
+    "Apple02DBDMAAudioFloatLib": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "project_dependencies": [],
+      "source_file": "AppleLegacyAudio/AppleDBDMAAudio/Apple02DBDMAAudioClip.c",
+      "architecture_evidence": "contains explicit __ppc__ assembly and 32-bit long sample paths"
+    }
+  },
+  "snow_dependencies": {
+    "IOAudioFamily": "src/powerpc/IOAudioFamily-183.4.2",
+    "XNU_DBDMA": "src/powerpc/xnu-1504.15.3/iokit/IOKit/ppc/IODBDMA.h",
+    "XNU_IOMemoryDescriptor": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOMemoryDescriptor.h",
+    "XNU_IOFilterInterruptEventSource": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOFilterInterruptEventSource.h",
+    "XNU_IOWorkLoop": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOWorkLoop.h"
+  },
+  "optional_runtime_boundary": {
+    "AppleiSubEngine": "header/interface is present in donor tree; implementation is not represented in active source graph and the engine discovers it dynamically via gIOPublishNotification"
+  },
+  "ppc32_boundary": "The private clip library has explicit __ppc__ assembly and 32-bit long data paths; the engine also contains descriptor/pointer-size assumptions. No PPC64 acceptance is claimed.",
+  "rationale": "Promote the legacy DBDMA engine and its private float library as a PPC32 pair. Snow IOAudioEngine and XNU DBDMA/memory/event APIs retain the consumed contracts. Apple02Audio remains the runtime provider boundary, while optional AppleiSubEngine support is notification-driven and source implementation remains unrepresented.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, DMA execution, audio I/O, Apple02Audio provider attachment, iSub attachment, USB audio, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
