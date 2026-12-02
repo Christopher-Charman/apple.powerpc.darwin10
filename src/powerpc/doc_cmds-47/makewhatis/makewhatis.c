@@ -824,7 +824,8 @@ pagesort(const void *a, const void *b)
 	const struct page_info *p2 = *(struct page_info * const *) b;
 	if (p1->inode == p2->inode)
 		return strcmp(p1->name, p2->name);
-	return p1->inode - p2->inode;
+	/* ino_t may be wider than the int returned by qsort comparators. */
+	return (p1->inode < p2->inode) ? -1 : 1;
 }
 
 /*

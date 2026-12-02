@@ -1,0 +1,41 @@
+name: doc_cmds-47 PPC inode source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/doc_cmds-47/**
+      - src/powerpc/xnu-1504.15.3/bsd/sys/_types.h
+      - src/powerpc/xnu-1504.15.3/bsd/sys/cdefs.h
+      - src/releases/10.6.8/doc_cmds-47/**
+      - patches/doc_cmds-47-ppc-inode-order.patch
+      - patches/doc_cmds-47-ppc-inode-order.json
+      - docs/provenance/doc_cmds-47-ppc-inode-order.md
+      - tests/test_doc_cmds_47_ppc_inode_order.py
+      - .github/workflows/doc-cmds-ppc-inode-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/doc_cmds-47/**
+      - src/powerpc/xnu-1504.15.3/bsd/sys/_types.h
+      - src/powerpc/xnu-1504.15.3/bsd/sys/cdefs.h
+      - src/releases/10.6.8/doc_cmds-47/**
+      - patches/doc_cmds-47-ppc-inode-order.patch
+      - patches/doc_cmds-47-ppc-inode-order.json
+      - docs/provenance/doc_cmds-47-ppc-inode-order.md
+      - tests/test_doc_cmds_47_ppc_inode_order.py
+      - .github/workflows/doc-cmds-ppc-inode-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact patch and Darwin inode source contract
+        run: python3 -m unittest discover -s tests -p 'test_doc_cmds_47_ppc_inode_order.py' -v
