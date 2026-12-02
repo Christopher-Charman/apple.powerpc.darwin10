@@ -1,0 +1,51 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "c4b14e45eb40dd8bb5637f41fae0c51e21ec0999",
+  "baseline_active_tree_sha": "843351543f720c81c61f272783babc472328f53c",
+  "baseline_powerpc_commit": "2d8ab6646ee4caf806c619526b06a93f5995bc56",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_target": {
+    "name": "AudioDeviceTreeUpdater",
+    "configurations": [
+      "Debug",
+      "Debug_KPrintf",
+      "Release",
+      "Default"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "project_dependencies": [],
+    "source_file": "AppleLegacyAudio/AppleDeviceTreeUpdater/AppleDTUpdater.cpp",
+    "personalities": [
+      "Power Macintosh",
+      "PowerBook and specific PowerBook models"
+    ]
+  },
+  "snow_dependencies": {
+    "XNU_IOService": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOService.h",
+    "XNU_IORegistryEntry": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IORegistryEntry.h",
+    "XNU_IODeviceTreeSupport": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IODeviceTreeSupport.h"
+  },
+  "required_apis": [
+    "IOService::start",
+    "IORegistryEntry::fromPath",
+    "IORegistryEntry::attachToParent",
+    "IORegistryEntry::getPropertyTable",
+    "IORegistryEntry::setName",
+    "gIODTPlane"
+  ],
+  "rationale": "AudioDeviceTreeUpdater is a one-source, zero-target-dependency KEXT whose personalities target Power Macintosh/PowerBook hardware. Its source only merges configured properties into the IODeviceTree plane using IOService/IORegistryEntry APIs retained by Snow XNU. Constrain the four executable configurations to PPC without widening the main audio provider or codec targets.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, device-tree mutation, audio initialization, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
