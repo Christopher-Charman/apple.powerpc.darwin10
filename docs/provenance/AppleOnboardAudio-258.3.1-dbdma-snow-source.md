@@ -55,3 +55,7 @@ Manifest: `patches/AppleOnboardAudio-258.3.1-dbdma-ppc.json`.
 ## Subsequent target-level project updates
 
 The active AppleOnboardAudio tree may advance beyond the DBDMA acceptance tree `227dafa86672fd60bc026047b4dadc4689e791c4` as additional targets in the same Xcode project are reconciled. The DBDMA guard therefore pins that historical acceptance hash in its manifest while continuing to require donor-identical implementation blobs and the accepted DBDMA KEXT/library build settings in the current active tree.
+
+## Provider boundary superseded by separate review
+
+The DBDMA acceptance intentionally left the modern `AppleOnboardAudio` runtime provider unaccepted at that time. A later independent provider review now accepts the provider implementation and PPC32 build policy while preserving unresolved Onyx/Toonie package/runtime coverage. The DBDMA manifest keeps its original boundary as historical evidence; current acceptance is recorded separately in `docs/provenance/AppleOnboardAudio-258.3.1-modern-provider-snow-source.md`.

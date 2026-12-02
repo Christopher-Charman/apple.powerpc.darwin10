@@ -1,0 +1,34 @@
+--- a/src/powerpc/AppleOnboardAudio-258.3.1/AppleOnboardAudio.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleOnboardAudio-258.3.1/AppleOnboardAudio.xcodeproj/project.pbxproj
+@@ -22994,6 +22994,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleOnboardAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -23025,6 +23026,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleOnboardAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -23052,6 +23054,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleOnboardAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -23078,6 +23081,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleOnboardAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
