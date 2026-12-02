@@ -1,12 +1,15 @@
 /* This file is used by autoheader to add items to expat_config.h.in */
 
-#ifdef WORDS_BIGENDIAN
+@BOTTOM@
+
+/* Evaluate after configure's endian macros, including universal slices. */
+#if defined(WORDS_BIGENDIAN) || defined(__BIG_ENDIAN__)
 #define XML_BYTE_ORDER 21
+#elif defined(AP_UNKNOWN_BYTE_ORDER)
+#define XML_BYTE_ORDER 0
 #else
 #define XML_BYTE_ORDER 12
 #endif
-
-@BOTTOM@
 
 #define XML_NS
 #define XML_DTD
