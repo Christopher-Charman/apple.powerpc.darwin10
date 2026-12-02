@@ -4964,10 +4964,9 @@ mac_get_system_locale ()
       if (data) {
 	const UInt8 *sdata = CFDataGetBytePtr(data);
 	if (sdata)
-	  object = build_string(sdata);
+	  object = make_string ((const char *) sdata, CFDataGetLength (data));
 	CFRelease(data);
       }
-      CFRelease(string);
     }
     CFRelease(locale);
   }

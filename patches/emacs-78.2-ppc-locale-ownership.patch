@@ -1,0 +1,14 @@
+--- a/src/powerpc/emacs-78.2/emacs/src/mac.c
++++ b/src/powerpc/emacs-78.2/emacs/src/mac.c
+@@ -4968,10 +4968,9 @@
+       if (data) {
+ 	const UInt8 *sdata = CFDataGetBytePtr(data);
+ 	if (sdata)
+-	  object = build_string(sdata);
++	  object = make_string ((const char *) sdata, CFDataGetLength (data));
+ 	CFRelease(data);
+       }
+-      CFRelease(string);
+     }
+     CFRelease(locale);
+   }
