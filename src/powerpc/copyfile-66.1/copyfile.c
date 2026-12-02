@@ -1324,7 +1324,7 @@ static int copyfile_open(copyfile_state_t s)
 	{
 	    case S_IFLNK:
 		islnk = 1;
-		if ((size_t)s->sb.st_size > SIZE_T_MAX) {
+		if (s->sb.st_size < 0 || (uint64_t)s->sb.st_size >= (uint64_t)SIZE_T_MAX) {
 			s->err = ENOMEM;	/* too big for us to copy */
 			return -1;
 		}
