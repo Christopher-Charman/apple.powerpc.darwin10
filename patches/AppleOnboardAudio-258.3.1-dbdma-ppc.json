@@ -1,0 +1,52 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "227dafa86672fd60bc026047b4dadc4689e791c4",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "AppleDBDMAAudio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "project_dependency": "AppleDBDMAAudioLib"
+    },
+    "AppleDBDMAAudioLib": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "mutation": "none (donor already PPC constrained)"
+    }
+  },
+  "unaccepted_targets": {
+    "AppleOnboardAudio": "runtime provider remains pending platform/codec target reconciliation",
+    "codec_and_transport_plugins": "AppleOnyxAudio, AppleTopazAudio, AppleTAS3004Audio, AppleToonieAudio, AppleIOI2CAudioCodec and other project targets remain outside this acceptance"
+  },
+  "snow_dependencies": {
+    "IOAudioFamily": "src/powerpc/IOAudioFamily-183.4.2",
+    "XNU_DBDMA": "src/powerpc/xnu-1504.15.3/iokit/IOKit/ppc/IODBDMA.h"
+  },
+  "rationale": "Promote the exact Leopard onboard-audio tree as editable working source while accepting only the DBDMA audio-engine layer. Snow IOAudioEngine retains the donor override signatures and Snow XNU retains the DBDMA descriptor/register API. The engine target has one build dependency, the already-PPC AppleDBDMAAudioLib. The main AppleOnboardAudio runtime provider and codec/platform targets remain explicitly unaccepted.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, provider attachment, DMA activation, audio I/O, codec I2C, GPIO access, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
