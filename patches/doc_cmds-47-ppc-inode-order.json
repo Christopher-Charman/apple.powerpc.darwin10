@@ -1,0 +1,17 @@
+{
+  "target": "10.6.8",
+  "component": "doc_cmds-47",
+  "release_tree_sha": "af2553944c6dc2a8766d533471a0b4535755b26a",
+  "upstream_tag": "doc_cmds-47",
+  "upstream_commit": "1342e0f6ab12754344fe2b272e024ac8d15a1156",
+  "predecessor_tag": "doc_cmds-44",
+  "predecessor_commit": "4d1dd002b475f74cc3f18bd64ff2e85b449d0a5d",
+  "base_file_shas": {
+    "makewhatis/makewhatis.c": "9a8ece4638b68a4d070052f6219b203dbece1c65"
+  },
+  "patch": "patches/doc_cmds-47-ppc-inode-order.patch",
+  "rationale": "Keep makewhatis page sorting a total order when Darwin 10 uses unsigned 64-bit ino_t on PPC32; qsort comparator returns int and must not narrow inode subtraction.",
+  "validation": "source-only; no compilation or hardware execution",
+  "reviewer": "pending independent source review",
+  "ppc_predecessor_release": "10.5.8 (same doc_cmds-47 source tag; 32-bit inode default)"
+}

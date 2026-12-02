@@ -1,0 +1,12 @@
+--- a/src/powerpc/doc_cmds-47/makewhatis/makewhatis.c
++++ b/src/powerpc/doc_cmds-47/makewhatis/makewhatis.c
+@@ -824,7 +824,8 @@
+ 	const struct page_info *p2 = *(struct page_info * const *) b;
+ 	if (p1->inode == p2->inode)
+ 		return strcmp(p1->name, p2->name);
+-	return p1->inode - p2->inode;
++	/* ino_t may be wider than the int returned by qsort comparators. */
++	return (p1->inode < p2->inode) ? -1 : 1;
+ }
+ 
+ /*
