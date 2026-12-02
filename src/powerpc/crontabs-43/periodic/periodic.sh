@@ -99,7 +99,7 @@ do
         done
         if [ $empty = TRUE ]
         then
-          if [ $empty_output = TRUE ]
+          if [ "$empty_output" = YES ]
           then
             [ $processed = 1 ] && plural= || plural=s
             echo "No output from the $processed file$plural processed"

@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8 PowerPC working source",
+  "source_tree": "src/releases/10.6.8/crontabs-43",
+  "source_tree_sha": "a1a0f7dba71eb908343e729d74b9734efa26e74d",
+  "upstream_tag": "crontabs-43",
+  "upstream_commit": "c75a21b541f047e6b82bb7c4d4afe06c4cd573e2",
+  "predecessor_tag": "crontabs-34",
+  "predecessor_commit": "80b71c1013777450c0cf88220b03d042e3dd2809",
+  "patch": "patches/crontabs-43-ppc-periodic-empty-output.patch",
+  "rationale": "Use the YES/NO value assigned to empty_output so periodic reports an empty run when configured to show it; see docs/provenance/crontabs-43-ppc-periodic-empty-output.md.",
+  "reviewer": "pending independent source review"
+}
