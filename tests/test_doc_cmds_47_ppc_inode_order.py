@@ -54,6 +54,15 @@ class DocCmdsInodeOrderTests(unittest.TestCase):
         self.assertEqual(metadata["base_file_shas"][str(RELATIVE)], BASE_BLOB)
         self.assertEqual(metadata["patch"], str(PATCH.relative_to(ROOT)))
 
+    def test_leopard_and_snow_release_membership(self):
+        for version in ("10.5.8", "10.6.8"):
+            record = json.loads((ROOT / "source-releases" / (version + ".json")).read_text(encoding="utf-8"))
+            members = {(item["project"], item["tag"]) for item in record["projects"]}
+            self.assertIn(("doc_cmds", "doc_cmds-47"), members)
+        makefile = (ACTIVE / "makewhatis/GNUmakefile").read_text(encoding="latin-1")
+        self.assertIn("MACHINE=", makefile)
+        self.assertIn("powerpc", makefile)
+
     def test_darwin_10_inode_abi_and_narrowing_counterexample(self):
         xnu = ROOT / "src/powerpc/xnu-1504.15.3/bsd/sys"
         types = (xnu / "_types.h").read_text(encoding="latin-1")

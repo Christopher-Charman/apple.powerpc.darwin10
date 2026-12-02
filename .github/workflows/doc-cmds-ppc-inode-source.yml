@@ -8,6 +8,8 @@ on:
       - src/powerpc/xnu-1504.15.3/bsd/sys/_types.h
       - src/powerpc/xnu-1504.15.3/bsd/sys/cdefs.h
       - src/releases/10.6.8/doc_cmds-47/**
+      - source-releases/10.5.8.json
+      - source-releases/10.6.8.json
       - patches/doc_cmds-47-ppc-inode-order.patch
       - patches/doc_cmds-47-ppc-inode-order.json
       - docs/provenance/doc_cmds-47-ppc-inode-order.md
@@ -20,6 +22,8 @@ on:
       - src/powerpc/xnu-1504.15.3/bsd/sys/_types.h
       - src/powerpc/xnu-1504.15.3/bsd/sys/cdefs.h
       - src/releases/10.6.8/doc_cmds-47/**
+      - source-releases/10.5.8.json
+      - source-releases/10.6.8.json
       - patches/doc_cmds-47-ppc-inode-order.patch
       - patches/doc_cmds-47-ppc-inode-order.json
       - docs/provenance/doc_cmds-47-ppc-inode-order.md
