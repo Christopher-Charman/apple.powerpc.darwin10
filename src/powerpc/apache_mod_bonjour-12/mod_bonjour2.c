@@ -918,27 +918,27 @@ static void registerUser( const char* inUserName, const char* inRegNameFormat,
 
 	if (!strcasecmp( regNameFormat, "longname" ))
         // On X, pw_gecos always contains the long name.
-        strncpy( regName, pw->pw_gecos, sizeof(regName) );
+        strlcpy( regName, pw->pw_gecos, sizeof(regName) );
 	else if (!strcasecmp( regNameFormat, "title" )) {
         getTitle( site_path, (char*)&title, cmd );
         if (*title && strcmp( title, ""  ))
-            strncpy( regName, title, sizeof(regName) );
+            strlcpy( regName, title, sizeof(regName) );
         else
-            strncpy( regName, pw->pw_gecos, sizeof(regName) );
+            strlcpy( regName, pw->pw_gecos, sizeof(regName) );
     }
 	else if (!strcasecmp( regNameFormat, "longname-title" )) {
         getTitle( site_path, (char*)&title, cmd );
         if (*title && strcmp( title, ""  ))
             snprintf( regName, sizeof(regName), "%s - %s", pw->pw_gecos, title );
         else
-            strncpy( regName, pw->pw_gecos, sizeof(regName) );
+            strlcpy( regName, pw->pw_gecos, sizeof(regName) );
     }
 	else {
         // Format string
         int len = strlen(regNameFormat);
         int i;
         int j = 0;
-        char uidStr[8];
+        char uidStr[16];
         CFStringRef hostRef;
         char hostStr[65];
 
@@ -949,39 +949,44 @@ static void registerUser( const char* inUserName, const char* inRegNameFormat,
                     case 't':	// %t - HTML title
                         getTitle( site_path, (char*)&title, cmd );
                         if (*title && strcmp( title, "" )) {
-                            strncat( regName, title, sizeof(regName) );
-                            j = j + strlen( title );
+                            strlcat( regName, title, sizeof(regName) );
+                            j = strlen( regName );
                         }
                         i++;
                         break;
                     case 'l':	// %l - long name
-                        strncat( regName, pw->pw_gecos, sizeof(regName) );
-                        j = j + strlen( pw->pw_gecos );
+                        strlcat( regName, pw->pw_gecos, sizeof(regName) );
+                        j = strlen( regName );
                         i++;
                         break;
                     case 'n':	// %n - short name
-                        strncat( regName, pw->pw_name, sizeof(regName) );
-                        j = j + strlen( pw->pw_name );
+                        strlcat( regName, pw->pw_name, sizeof(regName) );
+                        j = strlen( regName );
                         i++;
                         break;
                     case 'u':	// %u - uid
                         snprintf( uidStr, sizeof(uidStr), "%d", pw->pw_uid );
-                        strncat( regName, uidStr, sizeof(regName) );
-                        j = j + strlen( uidStr );
+                        strlcat( regName, uidStr, sizeof(regName) );
+                        j = strlen( regName );
                         i++;
                         break;
                     case 'c':	// %c - computer name
                         hostRef = SCDynamicStoreCopyComputerName( NULL, NULL );
-                        CFStringGetCString( hostRef, hostStr, sizeof(hostStr), kCFStringEncodingMacRoman ); 
-                        strncat( regName, hostStr, sizeof(regName) );
-                        j = j + strlen( hostStr );
+                        if (hostRef) {
+                            if (CFStringGetCString( hostRef, hostStr, sizeof(hostStr), kCFStringEncodingMacRoman )) {
+                                strlcat( regName, hostStr, sizeof(regName) );
+                                j = strlen( regName );
+                            }
+                            CFRelease( hostRef );
+                        }
                         i++;
                         break;
                     default:
-                        regName[j++] = regNameFormat[i];
+                        if (j < sizeof(regName) - 1)
+                            regName[j++] = regNameFormat[i];
                 }
             }
-            else
+            else if (j < sizeof(regName) - 1)
                 regName[j++] = regNameFormat[i];
         }
     }
