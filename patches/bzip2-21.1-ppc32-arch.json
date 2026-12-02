@@ -1,0 +1,18 @@
+{
+  "target": "Darwin 10.6.8 PowerPC32",
+  "source_tree": "src/releases/10.6.8/bzip2-21.1",
+  "source_tree_sha": "7b2c76c69513b83eb8eb23b3843d5fc1a92881ef",
+  "upstream_url": "https://github.com/apple-oss-distributions/bzip2",
+  "upstream_tag": "bzip2-21.1",
+  "upstream_commit": "a015929f76dd0d2135fd52a86b186ac7c32d4d0f",
+  "ppc_predecessor_release": "Mac OS X 10.5.8",
+  "ppc_predecessor_tag": "bzip2-16.5",
+  "immediate_predecessor_tag": "bzip2-21",
+  "immediate_predecessor_commit": "11b9ce78f554d5298fb095f2fefb79c52a056c7b",
+  "changed_paths": [
+    "src/powerpc/bzip2-21.1/bzip2.xcodeproj/project.pbxproj"
+  ],
+  "patch": "patches/bzip2-21.1-ppc32-arch.patch",
+  "rationale": "Pin PPC32 as both selected and valid architecture in the sole project Release configuration inherited by libbz2.dylib, libbz2.a, bzip2, and bzip2recover; preserve the 21.1 decompressor overflow guard and the immutable snapshot.",
+  "validation": "source-only Python regression; compilation, linking and runtime unverified"
+}

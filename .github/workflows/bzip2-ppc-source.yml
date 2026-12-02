@@ -1,0 +1,33 @@
+name: bzip2 PPC32 source
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/bzip2-21.1/bzip2.xcodeproj/project.pbxproj'
+      - 'patches/bzip2-21.1-ppc32-arch.*'
+      - 'tests/test_bzip2_ppc32_arch.py'
+      - '.github/workflows/bzip2-ppc-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/bzip2-21.1/bzip2.xcodeproj/project.pbxproj'
+      - 'patches/bzip2-21.1-ppc32-arch.*'
+      - 'tests/test_bzip2_ppc32_arch.py'
+      - '.github/workflows/bzip2-ppc-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact bzip2 source patch and PPC32 project policy
+        run: python3 -m unittest discover -s tests -p 'test_bzip2_ppc32_arch.py' -v
