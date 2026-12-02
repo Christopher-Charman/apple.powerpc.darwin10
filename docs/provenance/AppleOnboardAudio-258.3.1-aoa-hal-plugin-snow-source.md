@@ -35,3 +35,7 @@ No compilation, linking, plug-in loading, CoreAudio execution, device enumeratio
 
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-aoa-hal-plugin-ppc.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-aoa-hal-plugin-ppc.json`.
+
+## Subsequent target-level project updates
+
+The aggregate AppleOnboardAudio working-tree hash advances as later targets in the same Xcode project are reconciled. AOAHALPlugin therefore retains `d206c601e7c8726350d4914de8d0507115400470` as its historical acceptance tree in the manifest while the regression continues to require donor-identical implementation blobs and the accepted HAL target settings in the current active tree.

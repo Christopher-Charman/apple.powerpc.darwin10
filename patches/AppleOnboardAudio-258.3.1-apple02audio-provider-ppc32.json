@@ -1,0 +1,93 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "7d5f6e70ea877aacf897614a8fd664bcca8faf48",
+  "baseline_active_tree_sha": "d206c601e7c8726350d4914de8d0507115400470",
+  "acceptance_base_powerpc_commit": "f61843ac2482d5eee288d946a160283fc00c9a30",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "acceptance_class": "PPC32 kernel provider with SDK-bound PBX dependency",
+  "accepted_target": {
+    "name": "Apple02Audio",
+    "target_id": "089C1673FE841209C02AAC07",
+    "configurations": [
+      "Debug",
+      "Debug_KPrintf",
+      "Release",
+      "Default"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "abi": "PPC32 only",
+    "source_phase_id": "089C1676FE841209C02AAC07",
+    "source_files": [
+      "AppleLegacyAudio/Apple02Audio.cpp",
+      "AppleLegacyAudio/AudioDeviceTreeParser.cpp",
+      "AppleLegacyAudio/AudioHardwareDetect.cpp",
+      "AppleLegacyAudio/AudioHardwareOutput.cpp",
+      "AppleLegacyAudio/AudioHardwareInput.cpp",
+      "AppleLegacyAudio/AudioHardwareMux.cpp",
+      "AppleLegacyAudio/AudioHardwarePower.cpp"
+    ],
+    "superclass": "IOAudioDevice",
+    "pbx_dependencies": [
+      "Apple02DBDMAAudio",
+      "AppleBurgundyAudio",
+      "AppleDACAAudio",
+      "AppleScreamerAudio",
+      "AppleTexasAudio",
+      "AppleTexas2Audio",
+      "AOAHALPlugin"
+    ]
+  },
+  "accepted_dependency_status": {
+    "Apple02DBDMAAudio": "accepted PPC32 target",
+    "AppleBurgundyAudio": "accepted PPC32 target",
+    "AppleDACAAudio": "accepted PPC32 target",
+    "AppleScreamerAudio": "accepted PPC32 target",
+    "AppleTexasAudio": "accepted PPC32 target",
+    "AppleTexas2Audio": "accepted PPC32 target",
+    "AOAHALPlugin": "accepted PPC Snow-SDK-bound target; CoreAudio remains external SDK ABI"
+  },
+  "embedded_osbundle_libraries": [
+    "com.apple.driver.Apple02DBDMAAudio",
+    "com.apple.iokit.IOAudioFamily",
+    "com.apple.iokit.IOUSBFamily",
+    "com.apple.kernel.iokit",
+    "com.apple.kernel.libkern",
+    "com.apple.kernel.mach"
+  ],
+  "represented_runtime_dependencies": {
+    "IOAudioFamily": "src/powerpc/IOAudioFamily-183.4.2",
+    "IOUSBFamily": "src/powerpc/IOUSBFamily-424.4.1",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "AppleHeathrow": "src/powerpc/AppleHeathrow-122.0.3",
+    "AudioI2SControl": "accepted target in src/powerpc/AppleOnboardAudio-258.3.1"
+  },
+  "platform_function_closure": {
+    "KeyLargo": [
+      "keyLargo_writeRegUInt8"
+    ],
+    "Heathrow": [
+      "heathrow_safeReadRegUInt8",
+      "heathrow_writeRegUInt8",
+      "heathrow_safeWriteRegUInt32"
+    ]
+  },
+  "optional_boundary": {
+    "AppleiSubEngine": "interface/header remains in donor tree; no independent runtime acceptance is inferred"
+  },
+  "rationale": "Accept Apple02Audio only after its seven PBX dependencies and real runtime provider edges are represented. The provider source phase contains seven donor-identical legacy audio sources. Its embedded KEXT contract requires Apple02DBDMAAudio, IOAudioFamily, IOUSBFamily and standard XNU kernel bundles; KeyLargo and the restored AppleHeathrow source provide the platform selectors used by the compiled power/mux paths. AOAHALPlugin is an accepted PBX dependency with an explicit external Snow CoreAudio SDK boundary. Add VALID_ARCHS = ppc to the four Apple02Audio configurations without changing implementation source.",
+  "validation_boundary": "source/API/build-policy and dependency-graph review only; AOAHAL/CoreAudio remains SDK-bound; no compile, link, KEXT load, provider matching, device-tree mutation, KeyLargo/Heathrow MMIO, audio I/O, DMA, codec operation, power transition or hardware validation",
+  "reviewer": "pending independent source review"
+}
