@@ -1,0 +1,19 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/dyld-132.13",
+  "source_tree_sha": "24bbd98dada6742b194fbf0b9f236ce93e80ee69",
+  "upstream_tag": "dyld-132.13",
+  "upstream_commit": "aa1d7f7a6fb257f393648940bfc32c06fa886458",
+  "powerpc_base_commit": "e0370afb7cc84aba54a5d371c5f80823efdce36e",
+  "powerpc_base_blob": "453e4b39457ab564638bdf224ae3d1017ca2241d",
+  "donor_tag": "dyld-97.1",
+  "donor_commit": "038de1519d13a9bd83d8580aa41d84031a754a04",
+  "license": "Apple Public Source License 2.0",
+  "patch": "patches/dyld-132.13-ppc64-cache-slice-selection.patch",
+  "modified_source": [
+    "src/powerpc/dyld-132.13/launch-cache/MachOLayout.hpp"
+  ],
+  "regression_test": "tests/test_dyld_ppc64_shared_cache.py::test_ppc64_cache_slice_selection_reaches_fat_and_thin_images",
+  "adaptation": "Carry PPC64 through getSlice, bestSliceForArch, and compatibleSubtype using Snow ArchPair and existing CPU-type matching policy",
+  "verification": "source-only regression; no compilation, linking, cache generation, or hardware execution"
+}

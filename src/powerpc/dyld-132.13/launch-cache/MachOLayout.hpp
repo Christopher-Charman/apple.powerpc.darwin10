@@ -286,6 +286,7 @@ const MachOLayoutAbstraction* UniversalMachOLayout::getSlice(ArchPair ap) const
 {
 	switch ( ap.arch ) {
 		case CPU_TYPE_POWERPC:
+		case CPU_TYPE_POWERPC64:
 		case CPU_TYPE_I386:
 		case CPU_TYPE_X86_64:
 			// use first matching cputype
@@ -340,6 +341,7 @@ bool UniversalMachOLayout::bestSliceForArch(uint32_t sliceCount, const struct fa
 {
 	switch ( ap.arch ) {
 		case CPU_TYPE_POWERPC:
+		case CPU_TYPE_POWERPC64:
 		case CPU_TYPE_I386:
 		case CPU_TYPE_X86_64:
 			// use first matching cputype
@@ -382,6 +384,7 @@ bool UniversalMachOLayout::compatibleSubtype(const std::set<ArchPair>* onlyArchs
 		if ( cpuType == it->arch ) {
 			switch ( it->arch ) {
 				case CPU_TYPE_POWERPC:
+				case CPU_TYPE_POWERPC64:
 				case CPU_TYPE_I386:
 				case CPU_TYPE_X86_64:
 					// just match cpu type

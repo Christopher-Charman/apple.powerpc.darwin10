@@ -114,5 +114,27 @@ class DyldPPC64SharedCacheTests(unittest.TestCase):
             self.assertIn("src/powerpc/dyld-132.13/" + relative, patch)
 
 
+    def test_ppc64_cache_slice_selection_reaches_fat_and_thin_images(self):
+        layout = (BASE / "launch-cache/MachOLayout.hpp").read_text()
+        pristine = (PRISTINE / "launch-cache/MachOLayout.hpp").read_text()
+        # A cache root and each dependency call getSlice(); filtered fat and
+        # thin files also pass through the other two switches below.
+        boundaries = (
+            ("const MachOLayoutAbstraction* UniversalMachOLayout::getSlice(",
+             "const UniversalMachOLayout& UniversalMachOLayout::find("),
+            ("bool UniversalMachOLayout::bestSliceForArch(",
+             "bool UniversalMachOLayout::compatibleSubtype("),
+            ("bool UniversalMachOLayout::compatibleSubtype(",
+             "UniversalMachOLayout::UniversalMachOLayout("),
+        )
+        for start, end in boundaries:
+            with self.subTest(function=start):
+                active_body = layout.split(start, 1)[1].split(end, 1)[0]
+                original_body = pristine.split(start, 1)[1].split(end, 1)[0]
+                self.assertRegex(active_body,
+                                 r"case CPU_TYPE_POWERPC:\s*case CPU_TYPE_POWERPC64:\s*case CPU_TYPE_I386:")
+                self.assertNotIn("case CPU_TYPE_POWERPC64:", original_body)
+
+
 if __name__ == "__main__":
     unittest.main()
