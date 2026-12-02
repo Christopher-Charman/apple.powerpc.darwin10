@@ -214,36 +214,36 @@ int tdata ( TFILE *f, int t )
     return TDATA_MODEMADDED;
   }
 
-  timeout.tv_sec  = t / 10 ; 
-  timeout.tv_usec = ( t % 10 ) * 100000 ;
-
-  FD_ZERO (&fds);
-
-  if (f->fd != -1)
-    FD_SET(f->fd, &fds);
-
-  maxfd = f->fd;
-
-#ifdef __APPLE__
-  if ( sysEventPipes[0] != -1)
-  {
-    FD_SET(sysEventPipes[0], &fds);
-
-    if (sysEventPipes[0] > maxfd)
-      maxfd = sysEventPipes[0];
-  }
-
-  if ( clientEventFd != -1)
-  {
-    FD_SET(clientEventFd, &fds);
-
-    if (clientEventFd > maxfd)
-      maxfd = clientEventFd;
-  }
-#endif
-
   for (;;)
   {
+    /* select() replaces fds with the ready subset; re-arm all inputs. */
+    FD_ZERO (&fds);
+
+    if (f->fd != -1)
+      FD_SET(f->fd, &fds);
+
+    maxfd = f->fd;
+
+#ifdef __APPLE__
+    if ( sysEventPipes[0] != -1)
+    {
+      FD_SET(sysEventPipes[0], &fds);
+
+      if (sysEventPipes[0] > maxfd)
+        maxfd = sysEventPipes[0];
+    }
+
+    if ( clientEventFd != -1)
+    {
+      FD_SET(clientEventFd, &fds);
+
+      if (clientEventFd > maxfd)
+        maxfd = clientEventFd;
+    }
+#endif
+
+    timeout.tv_sec  = t / 10 ;
+    timeout.tv_usec = ( t % 10 ) * 100000 ;
     n = select ( maxfd + 1, &fds, 0, 0, t<0 ? 0 : &timeout ) ;
 
     if (n == 0)

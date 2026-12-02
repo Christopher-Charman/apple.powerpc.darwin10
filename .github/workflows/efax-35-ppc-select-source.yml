@@ -1,0 +1,37 @@
+name: efax-35 PPC select source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/efax-35/efax/efaxos.c
+      - patches/efax-35-ppc-select-rearm.patch
+      - patches/efax-35-ppc-select-rearm.json
+      - docs/provenance/efax-35-ppc-select-rearm.md
+      - tests/test_efax_35_ppc_select_rearm.py
+      - .github/workflows/efax-35-ppc-select-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/efax-35/efax/efaxos.c
+      - patches/efax-35-ppc-select-rearm.patch
+      - patches/efax-35-ppc-select-rearm.json
+      - docs/provenance/efax-35-ppc-select-rearm.md
+      - tests/test_efax_35_ppc_select_rearm.py
+      - .github/workflows/efax-35-ppc-select-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact efax source delta and select re-arming
+        run: python3 -m unittest discover -s tests -p 'test_efax_35_ppc_select_rearm.py' -v

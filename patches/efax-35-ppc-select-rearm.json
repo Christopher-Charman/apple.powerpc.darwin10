@@ -1,0 +1,8 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/efax-35",
+  "source_tree_sha": "6cc65b009d062c9e320b8d74725310c7676bd353",
+  "patch": "patches/efax-35-ppc-select-rearm.patch",
+  "rationale": "Re-arm the modem, system-event, and client descriptor set on every select retry so a handled Darwin notification cannot remove the modem from future waits; see docs/provenance/efax-35-ppc-select-rearm.md.",
+  "reviewer": "pending independent source review"
+}
