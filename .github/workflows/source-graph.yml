@@ -82,6 +82,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_libedit_ppc_release_arch.py" -v
           python3 -m unittest discover -s tests -p "test_file_39_ppc_release_arch.py" -v
           python3 -m unittest discover -s tests -p "test_awk_15_ppc32_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_bison1_ppc_bitmasks.py" -v
           python3 -m unittest discover -s tests -p "test_screen_19_ppc_release_arch.py" -v
           python3 -m unittest discover -s tests -p "test_rsync_40_ppc_release_arch.py" -v
           python3 -m unittest discover -s tests -p "test_top_67_ppc_target_arch.py" -v
