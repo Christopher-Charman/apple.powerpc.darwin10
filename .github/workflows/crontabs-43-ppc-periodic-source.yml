@@ -1,0 +1,35 @@
+name: crontabs-43 PPC periodic source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/crontabs-43/periodic/periodic.sh
+      - patches/crontabs-43-ppc-periodic-empty-output.patch
+      - patches/crontabs-43-ppc-periodic-empty-output.json
+      - docs/provenance/crontabs-43-ppc-periodic-empty-output.md
+      - tests/test_crontabs_43_ppc_periodic_empty_output.py
+      - .github/workflows/crontabs-43-ppc-periodic-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/crontabs-43/periodic/periodic.sh
+      - patches/crontabs-43-ppc-periodic-empty-output.patch
+      - patches/crontabs-43-ppc-periodic-empty-output.json
+      - docs/provenance/crontabs-43-ppc-periodic-empty-output.md
+      - tests/test_crontabs_43_ppc_periodic_empty_output.py
+      - .github/workflows/crontabs-43-ppc-periodic-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact patch and periodic script behavior
+        run: python3 -m unittest discover -s tests -p 'test_crontabs_43_ppc_periodic_empty_output.py' -v
