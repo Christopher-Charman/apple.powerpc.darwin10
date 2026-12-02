@@ -1,0 +1,35 @@
+name: clang-23 PPC LLVM target source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/clang-23/Makefile
+      - src/releases/10.6.8/clang-23/Makefile
+      - patches/clang-23-ppc-llvm-target.patch
+      - docs/provenance/clang-23-ppc-llvm-target.md
+      - tests/test_clang_23_ppc_llvm_target.py
+      - .github/workflows/clang-23-ppc-llvm-target-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/clang-23/Makefile
+      - src/releases/10.6.8/clang-23/Makefile
+      - patches/clang-23-ppc-llvm-target.patch
+      - docs/provenance/clang-23-ppc-llvm-target.md
+      - tests/test_clang_23_ppc_llvm_target.py
+      - .github/workflows/clang-23-ppc-llvm-target-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact patch and PPC target source
+        run: python3 -m unittest discover -s tests -p 'test_clang_23_ppc_llvm_target.py' -v
