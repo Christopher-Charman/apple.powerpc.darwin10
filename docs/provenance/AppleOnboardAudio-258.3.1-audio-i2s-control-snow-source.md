@@ -37,3 +37,7 @@ No compilation, linking, KEXT loading, I2S clock/register access, audio I/O, pro
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-audio-i2s-control-ppc.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-audio-i2s-control-ppc.json`.
 Regression: `tests/test_apple_onboard_audio_i2s_control_snow_source.py`.
+
+## Subsequent target-level project updates
+
+The AudioI2SControl acceptance tree `843351543f720c81c61f272783babc472328f53c` is a historical target checkpoint. Later target-specific project metadata may advance the aggregate AppleOnboardAudio tree; the guard preserves this acceptance hash in the manifest, verifies the stored incremental patch against the reconstructed DBDMA baseline, and requires the accepted AudioI2SControl PPC settings in the current tree.

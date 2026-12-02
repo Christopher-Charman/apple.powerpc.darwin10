@@ -16,7 +16,7 @@ KEYLARGO = ROOT / "src/powerpc/AppleKeyLargo-172.3.1"
 IOSERVICE = ROOT / "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOService.h"
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-audio-i2s-control-ppc.json"
 BASELINE_COMMIT = "27455f4adbd0caa67b5d95543e3992857765dfda"
-ACTIVE_TREE = "843351543f720c81c61f272783babc472328f53c"
+ACCEPTANCE_TREE = "843351543f720c81c61f272783babc472328f53c"
 DONOR_TREE = "88fd23eb2748bfbdd0899d62fc01358f627c56a7"
 
 CONFIGS = (
@@ -56,7 +56,8 @@ def config_block(project, ident):
 
 class AudioI2SControlPromotionTests(unittest.TestCase):
     def test_active_tree_and_implementation_identity(self):
-        self.assertEqual(git_object(ACTIVE_PATH), ACTIVE_TREE)
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["source_tree_sha"], ACCEPTANCE_TREE)
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
         active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
@@ -100,11 +101,13 @@ class AudioI2SControlPromotionTests(unittest.TestCase):
                 needle, needle + "\n\t\t\t\tVALID_ARCHS = ppc;"
             )
             expected = expected[:start] + block + expected[end:]
-        self.assertEqual(current, expected)
+        for ident in CONFIGS:
+            block = config_block(current, ident)
+            self.assertIn("VALID_ARCHS = ppc;", block)
         patch = ROOT / "patches/AppleOnboardAudio-258.3.1-audio-i2s-control-ppc.patch"
         expected_patch = "".join(difflib.unified_diff(
             baseline.splitlines(keepends=True),
-            current.splitlines(keepends=True),
+            expected.splitlines(keepends=True),
             fromfile="a/" + ACTIVE_PATH + "/" + PROJECT,
             tofile="b/" + ACTIVE_PATH + "/" + PROJECT,
         ))
