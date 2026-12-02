@@ -1,0 +1,118 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "a3b1bafb8c40897b55d000857b85aa0c88c8d8f5",
+  "baseline_active_tree_sha": "396e0c65be580c4ca738b9cf1b6c638ebfd806b5",
+  "baseline_powerpc_commit": "e57dc266a763ccd03468980ed7a19cf79b8e18bb",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "AppleDACAAudio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "source_file": "AppleLegacyAudio/AppleDACAAudioII/AppleDACAAudio.cpp",
+      "superclass": "Apple02Audio",
+      "pbx_dependency": "AudioI2SControl",
+      "runtime_dependencies": [
+        "Apple02Audio",
+        "Apple02DBDMAAudio",
+        "AudioI2SControl"
+      ],
+      "i2c": [
+        "PPCI2CInterface",
+        "openI2CBus",
+        "setPollingMode",
+        "writeI2CBus",
+        "closeI2CBus"
+      ]
+    },
+    "AppleTexasAudio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "source_file": "AppleLegacyAudio/AppleTexasAudio/AppleTexasAudio.cpp",
+      "superclass": "Apple02Audio",
+      "pbx_dependency": "AudioI2SControl",
+      "runtime_dependencies": [
+        "Apple02Audio",
+        "Apple02DBDMAAudio",
+        "AudioI2SControl",
+        "AppleDallasDriver"
+      ],
+      "i2c": [
+        "PPCI2CInterface",
+        "openI2CBus",
+        "setPollingMode",
+        "writeI2CBus",
+        "closeI2CBus"
+      ],
+      "notification_api": "KUNCUserNotificationDisplayNotice"
+    },
+    "AppleTexas2Audio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "source_file": "AppleLegacyAudio/AppleTexas2Audio/AppleTexas2Audio.cpp",
+      "superclass": "Apple02Audio",
+      "pbx_dependency": "AudioI2SControl",
+      "runtime_dependencies": [
+        "Apple02Audio",
+        "Apple02DBDMAAudio",
+        "AudioI2SControl",
+        "AppleDallasDriver"
+      ],
+      "i2c": [
+        "PPCI2CInterface",
+        "openI2CBus",
+        "setPollingMode",
+        "writeI2CBus",
+        "closeI2CBus"
+      ],
+      "notification_api": "KUNCUserNotificationDisplayNotice"
+    }
+  },
+  "snow_dependencies": {
+    "AppleI2C": "src/powerpc/AppleI2C-400.0.3",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "IOAudioFamily": "src/powerpc/IOAudioFamily-183.4.2",
+    "KUNC": "src/powerpc/xnu-1504.15.3/osfmk/UserNotification/KUNCUserNotifications.h",
+    "AudioI2SControl": "accepted target in the same active tree",
+    "AppleDallasDriver": "accepted PPC32 target in the same active tree",
+    "Apple02DBDMAAudio": "accepted PPC32 target in the same active tree",
+    "Apple02Audio": "source/interface present but runtime provider target remains unaccepted"
+  },
+  "provider_boundary": "All three KEXTs subclass and declare a bundle dependency on Apple02Audio. They are accepted for PPC32 source/build-policy coverage only; runtime loading remains dependent on later Apple02Audio provider acceptance.",
+  "rationale": "Promote the DACA and Texas-family codec KEXTs as one coherent PPC32 batch. Their sole PBX dependency is the already-accepted AudioI2SControl target; active AppleI2C retains the PPCI2CInterface methods they call, active KeyLargo retains the I2S power platform function, Texas variants dynamically discover the accepted Dallas service, and Snow XNU retains KUNCUserNotificationDisplayNotice. Apple02Audio remains the explicit runtime superclass/provider boundary.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, Apple02Audio attachment, codec I2C transaction, Dallas EEPROM access, I2S register access, user notification display, audio I/O, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
