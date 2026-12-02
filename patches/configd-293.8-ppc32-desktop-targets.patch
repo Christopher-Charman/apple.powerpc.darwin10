@@ -1,0 +1,416 @@
+--- a/src/powerpc/configd-293.8/configd.xcodeproj/project.pbxproj
++++ b/src/powerpc/configd-293.8/configd.xcodeproj/project.pbxproj
+@@ -4690,6 +4690,8 @@
+ 		151F5D9C0CCE98E60093AC3B /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				DYLIB_COMPATIBILITY_VERSION = 1;
+ 				DYLIB_CURRENT_VERSION = "$(RC_ProjectSourceVersion)";
+@@ -4706,6 +4708,8 @@
+ 		151F5D9D0CCE98E60093AC3B /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				DYLIB_COMPATIBILITY_VERSION = 1;
+ 				DYLIB_CURRENT_VERSION = "$(RC_ProjectSourceVersion)";
+@@ -4722,6 +4726,8 @@
+ 		151F63DD09328A3C0096DCC9 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				INSTALLHDRS_SCRIPT_PHASE = YES;
+ 				PRODUCT_NAME = genSCPreferences;
+@@ -4736,6 +4742,8 @@
+ 		151F63DE09328A3C0096DCC9 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				INSTALLHDRS_SCRIPT_PHASE = YES;
+ 				PRODUCT_NAME = genSCPreferences;
+@@ -4766,6 +4774,8 @@
+ 		15213FFC0E93E9F600DACD2C /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/Logger/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -4776,6 +4786,8 @@
+ 		15213FFD0E93E9F600DACD2C /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/Logger/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -4806,6 +4818,8 @@
+ 		156EB5DB0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -4830,6 +4844,8 @@
+ 		156EB5DC0905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -4855,6 +4871,8 @@
+ 		156EB5DF0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				FRAMEWORK_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks";
+ 				HEADER_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/Frameworks/System.framework/PrivateHeaders";
+@@ -4877,6 +4895,8 @@
+ 		156EB5E00905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/PrivateFrameworks";
+ 				HEADER_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/Frameworks/System.framework/PrivateHeaders";
+@@ -4899,6 +4919,8 @@
+ 		156EB5E30905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = NO;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -4914,6 +4936,8 @@
+ 		156EB5E40905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = YES;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -4943,6 +4967,8 @@
+ 		156EB5EB0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				HEADER_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/Frameworks/System.framework/PrivateHeaders";
+ 				INFOPLIST_FILE = Plugins/ATconfig/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -4954,6 +4980,8 @@
+ 		156EB5EC0905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				HEADER_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/Frameworks/System.framework/PrivateHeaders";
+ 				INFOPLIST_FILE = Plugins/ATconfig/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -4965,6 +4993,8 @@
+ 		156EB5EF0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -4977,6 +5007,8 @@
+ 		156EB5F00905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -4989,6 +5021,8 @@
+ 		156EB5F30905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/IPMonitor/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -4999,6 +5033,8 @@
+ 		156EB5F40905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/IPMonitor/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5009,6 +5045,8 @@
+ 		156EB5F70905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -5025,6 +5063,8 @@
+ 		156EB5F80905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -5041,6 +5081,8 @@
+ 		156EB5FB0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/InterfaceNamer/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5051,6 +5093,8 @@
+ 		156EB5FC0905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/InterfaceNamer/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5061,6 +5105,8 @@
+ 		156EB5FF0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/KernelEventMonitor/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5071,6 +5117,8 @@
+ 		156EB6000905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/KernelEventMonitor/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5081,6 +5129,8 @@
+ 		156EB6030905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				HEADER_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/Frameworks/System.framework/PrivateHeaders";
+@@ -5094,6 +5144,8 @@
+ 		156EB6040905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				HEADER_SEARCH_PATHS = "$(SYSTEM_LIBRARY_DIR)/Frameworks/System.framework/PrivateHeaders";
+@@ -5107,6 +5159,8 @@
+ 		156EB60B0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/Kicker/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5117,6 +5171,8 @@
+ 		156EB60C0905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/Kicker/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5127,6 +5183,8 @@
+ 		156EB60F0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -5139,6 +5197,8 @@
+ 		156EB6100905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				GCC_WARN_FOUR_CHARACTER_CONSTANTS = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+@@ -5151,6 +5211,8 @@
+ 		156EB6130905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/LinkConfiguration/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5161,6 +5223,8 @@
+ 		156EB6140905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/LinkConfiguration/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5171,6 +5235,8 @@
+ 		156EB6170905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = /usr/local/lib/SystemConfiguration;
+@@ -5182,6 +5248,8 @@
+ 		156EB6180905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = /usr/local/lib/SystemConfiguration;
+@@ -5193,6 +5261,8 @@
+ 		156EB61B0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/PreferencesMonitor/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5203,6 +5273,8 @@
+ 		156EB61C0905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/PreferencesMonitor/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -5227,6 +5299,8 @@
+ 		156EB6230905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = NO;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -5245,6 +5319,8 @@
+ 		156EB6240905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				DEAD_CODE_STRIPPING = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "$(SYMROOT)";
+@@ -5262,6 +5338,8 @@
+ 		156EB6270905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = NO;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -5277,6 +5355,8 @@
+ 		156EB6280905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = YES;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -5292,6 +5372,8 @@
+ 		156EB62B0905594A00EEF749 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = NO;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -5311,6 +5393,8 @@
+ 		156EB62C0905594A00EEF749 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = YES;
+ 				DEAD_CODE_STRIPPING = YES;
+@@ -6047,6 +6131,8 @@
+ 		F95B8A620B03F83200993BA3 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = /usr/local/lib/SystemConfiguration;
+@@ -6058,6 +6144,8 @@
+ 		F95B8A630B03F83200993BA3 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = /usr/local/lib/SystemConfiguration;
+@@ -6069,6 +6157,8 @@
+ 		F95B8A6D0B03F9D100993BA3 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/NetworkIdentification/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
+@@ -6079,6 +6169,8 @@
+ 		F95B8A6E0B03F9D100993BA3 /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				INFOPLIST_FILE = Plugins/NetworkIdentification/Info.plist;
+ 				INSTALL_MODE_FLAG = "a-w,a+rX";
+ 				INSTALL_PATH = "$(SYSTEM_LIBRARY_DIR)/SystemConfiguration";
