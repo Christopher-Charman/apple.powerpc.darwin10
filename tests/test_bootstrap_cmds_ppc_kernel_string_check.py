@@ -6,6 +6,11 @@ import os
 import unittest
 from pathlib import Path
 
+# The source-graph workflow already runs this bootstrap_cmds test module.
+# Import the companion regression so it is included without editing that
+# workflow while another open PR changes the workflow file.
+from test_bootstrap_cmds_ppc_mig_failure_status import MIGFailureStatusTests
+
 ROOT = Path(os.environ.get("PPC_SOURCE_ROOT", Path(__file__).resolve().parents[1]))
 RELATIVE = Path("bootstrap_cmds-72/migcom.tproj/server.c")
 UPSTREAM = ROOT / "src/releases/10.6.8" / RELATIVE
