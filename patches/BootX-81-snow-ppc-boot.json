@@ -1,0 +1,40 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/BootX-81",
+  "source_tree_sha": "02d999f120006e11e4174b8d07aa166d5249f95d",
+  "recovered_source": "src/releases/10.5.8/BootX-81",
+  "recovered_source_tree_sha": "bbdabe9d297a565705316039581861f438791389",
+  "upstream_tag": "BootX-81",
+  "upstream_commit": "814114e6a6cf10dfa512c520f5a1c1fb9c58a432",
+  "mutation": "snow-boot-interface-and-cache-path",
+  "changed_files": [
+    "bootx.tproj/include.subproj/boot_args.h",
+    "bootx.tproj/sl.subproj/drivers.c",
+    "bootx.tproj/sl.subproj/main.c"
+  ],
+  "architecture": {
+    "accepted_arch": "ppc",
+    "abi": "PPC32/Open Firmware",
+    "upstream_build_contract": "INCLUDED_ARCHS=ppc",
+    "ppc64_boot_claim": false
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "kext_tools": "src/powerpc/kext_tools-180.2.1",
+    "bless": "src/powerpc/bless-71.3",
+    "IOKitUser": "src/powerpc/IOKitUser-514.16.50"
+  },
+  "compatibility": {
+    "boot_args_revision": 2,
+    "boot_args_added_fields": [
+      "exdata",
+      "exdatalen"
+    ],
+    "snow_mkext2_path": "/System/Library/Caches/com.apple.kext.caches/Startup/Extensions.mkext",
+    "legacy_mkext_fallback": "/System/Library/Extensions.mkext",
+    "safe_boot_uses_snow_mkext2": false
+  },
+  "rationale": "Promote the last Apple PowerPC Open Firmware BootX donor only after reconciling Snow's PPC boot_args revision/layout and Snow's MKext2 startup-cache path. Preserve the Leopard Extensions.mkext and loose-extension paths as fallbacks, and retain BootX's PPC32-only FAT slice selection.",
+  "validation_boundary": "source/API/cache-policy only; no compile, link, image assembly, bless mutation, Open Firmware mutation, boot, kext execution or hardware validation",
+  "reviewer": "pending independent source review"
+}

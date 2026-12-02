@@ -1,0 +1,35 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "source_tree": "src/powerpc/kext_tools-180.2.1",
+  "source_tree_sha": "45439a6bc35af1b23f44101b39fd1e21f2008c86",
+  "previous_active_tree_sha": "a1a85b5819c634628372b847653d71384d573fe5",
+  "release_source": "src/releases/10.6.8/kext_tools-180.2.1",
+  "release_source_tree_sha": "191e8d87a847864dde821469ffd23b10315e31c2",
+  "upstream_tag": "kext_tools-180.2.1",
+  "upstream_commit": "02f62e8e0ee729ceca91f359a2d818a49938cb63",
+  "mutation": "boot-cache-policy-only",
+  "changed_files": [
+    "bootcaches.plist"
+  ],
+  "cumulative_changed_files_from_release": [
+    "bootcaches.plist",
+    "kext_tools.xcodeproj/project.pbxproj",
+    "kextcache_main.c"
+  ],
+  "architecture": {
+    "added_mkext2_arch": "ppc",
+    "preserved_mkext2_arches": [
+      "i386",
+      "x86_64"
+    ],
+    "ppc64_boot_cache_claim": false
+  },
+  "booters": {
+    "added": "OFBooter",
+    "path": "/System/Library/CoreServices/BootX",
+    "preserved": "EFIBooter"
+  },
+  "rationale": "Extend the already-PPC-capable Snow kext_tools working source with the Open Firmware booter and PPC MKext2 cache metadata required by the promoted BootX path, without altering the prior #41 kextcache implementation or Intel boot-cache policy.",
+  "validation_boundary": "source/cache-policy only; no kextcache execution, image assembly, bless mutation, boot or hardware validation",
+  "reviewer": "pending independent source review"
+}
