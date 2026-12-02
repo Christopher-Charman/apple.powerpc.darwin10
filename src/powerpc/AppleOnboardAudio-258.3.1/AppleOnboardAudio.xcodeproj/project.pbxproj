@@ -21992,6 +21992,7 @@
 				);
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = AOAHALPlugin;
+				VALID_ARCHS = ppc;
 				SECTORDER_FLAGS = "";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -22019,6 +22020,7 @@
 				);
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = AOAHALPlugin;
+				VALID_ARCHS = ppc;
 				SECTORDER_FLAGS = "";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -22042,6 +22044,7 @@
 				);
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = AOAHALPlugin;
+				VALID_ARCHS = ppc;
 				SECTORDER_FLAGS = "";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -22064,6 +22067,7 @@
 				);
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = AOAHALPlugin;
+				VALID_ARCHS = ppc;
 				SECTORDER_FLAGS = "";
 				WARNING_CFLAGS = (
 					"-Wmost",
