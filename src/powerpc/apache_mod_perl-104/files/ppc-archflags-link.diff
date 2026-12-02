@@ -1,0 +1,14 @@
+--- lib/Apache2/Build.pm
++++ lib/Apache2/Build.pm
+@@ -678,6 +678,11 @@
+ 
+ sub perl_config_lddlflags {
+     my ($self, $val) = @_;
++
++    # Keep the selected Darwin architecture when linking mod_perl and XS bundles.
++    if (DARWIN && $ENV{ARCHFLAGS}) {
++        $val = "$ENV{ARCHFLAGS} $val";
++    }
+ 
+     if ($self->{MP_DEBUG}) {
+         if (MSVC) {

@@ -1,0 +1,33 @@
+name: apache mod_perl PPC link source
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/apache_mod_perl-104/**
+      - src/releases/10.6.8/apache_mod_perl-104/**
+      - tests/test_apache_mod_perl_ppc_link_flags.py
+      - .github/workflows/apache-mod-perl-ppc-link-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/apache_mod_perl-104/**
+      - src/releases/10.6.8/apache_mod_perl-104/**
+      - tests/test_apache_mod_perl_ppc_link_flags.py
+      - .github/workflows/apache-mod-perl-ppc-link-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact archive patch and link-flag paths
+        run: python3 -m unittest discover -s tests -p "test_apache_mod_perl_ppc_link_flags.py" -v
