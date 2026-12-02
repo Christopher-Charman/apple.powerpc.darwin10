@@ -24,7 +24,7 @@ class CleanupSourceTest(unittest.TestCase):
                 fromfile='a/' + path, tofile='b/' + path)))
         self.assertEqual(PATCH.read_text(), expected)
 
-    def run_cleanup(self, source, size_kb, human='1.0G'):
+    def run_cleanup(self, source, size_kb, human='1.0G', du_status=0):
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)
             tempdir = work / 'amavis' / 'tmp'
@@ -37,6 +37,7 @@ class CleanupSourceTest(unittest.TestCase):
                 'if [ "$1" = "-sk" ]; then\n'
                 '  [ "$FAKE_DU_KB" = error ] && exit 1\n'
                 '  printf "%s\\t%s\\n" "$FAKE_DU_KB" "$2"\n'
+                '  exit "$FAKE_DU_STATUS"\n'
                 'else\n'
                 '  printf "%s\\t%s\\n" "$FAKE_DU_HUMAN" "$4"\n'
                 'fi\n')
@@ -48,7 +49,8 @@ class CleanupSourceTest(unittest.TestCase):
                                     .replace('/var/virusmails', str(work / 'absent-virusmails')))
             env = os.environ.copy()
             env.update(PATH=str(bindir) + os.pathsep + env['PATH'],
-                       FAKE_DU_KB=str(size_kb), FAKE_DU_HUMAN=human, FIND_LOG=str(log))
+                       FAKE_DU_KB=str(size_kb), FAKE_DU_HUMAN=human,
+                       FAKE_DU_STATUS=str(du_status), FIND_LOG=str(log))
             result = subprocess.run(['/bin/sh', str(script)], env=env, cwd=work,
                                     capture_output=True, text=True, check=False)
             self.assertEqual(result.returncode, 0, result.stderr)
@@ -62,6 +64,11 @@ class CleanupSourceTest(unittest.TestCase):
             with self.subTest(size_kb=size):
                 calls = self.run_cleanup(source, size)
                 self.assertEqual(calls.count('-atime ' + expected), 2)
+
+    def test_failed_partial_size_query_keeps_longest_retention(self):
+        source = (ROOT / REL).read_text()
+        calls = self.run_cleanup(source, 1048576, du_status=1)
+        self.assertEqual(calls.count('-atime +14'), 2)
 
     def test_apple_human_readable_control_misclassifies_one_gib(self):
         calls = self.run_cleanup(ORIGINAL.read_text(), 1048576)

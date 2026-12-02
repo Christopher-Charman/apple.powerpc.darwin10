@@ -1,7 +1,7 @@
 diff --git a/src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup b/src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
 --- a/src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
 +++ b/src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup
-@@ -7,24 +7,26 @@
+@@ -7,24 +7,30 @@
  AMAVISD_TMP_DIR="/var/amavis/tmp"
  
  #####################
@@ -9,7 +9,11 @@ diff --git a/src/powerpc/amavisd-114.1/amavisd.SetupExtras/amavisd_cleanup b/src
 -SIZE=`du -d 0 -h /var/amavis/tmp/ | sed -n -e "s/[^0-9]*\([0-9]*\).*/\1/p"`
 +# measure in KiB so the thresholds have one fixed unit
 +if [ -d "$AMAVISD_TMP_DIR" ]; then
-+  SIZE_KB=`du -sk "$AMAVISD_TMP_DIR" | sed -n 's/^[[:space:]]*\([0-9][0-9]*\)[[:space:]].*/\1/p'`
++  if SIZE_OUTPUT=`du -sk "$AMAVISD_TMP_DIR"`; then
++    SIZE_KB=`printf '%s\n' "$SIZE_OUTPUT" | sed -n 's/^[[:space:]]*\([0-9][0-9]*\)[[:space:]].*/\1/p'`
++  else
++    SIZE_KB=
++  fi
  
 -#####################
 -# determine how may days to clean up based on size
