@@ -140,5 +140,48 @@ class BootpUnalignedOptionsTests(unittest.TestCase):
         self.assertNotIn('*((uint32_t *)option)', formatter)
 
 
+class CopyfilePPC32SymlinkSizeTests(unittest.TestCase):
+    """Source-only guard for off_t to size_t narrowing in symlink copy."""
+
+    def test_pristine_apple_blob_and_exact_working_patch(self):
+        import difflib
+        import hashlib
+
+        relative = Path('copyfile-66.1/copyfile.c')
+        pristine = (ROOT / 'src/releases/10.6.8' / relative).read_bytes()
+        working = (ROOT / 'src/powerpc' / relative).read_bytes()
+        blob = b'blob ' + str(len(pristine)).encode() + b'\0' + pristine
+        self.assertEqual(hashlib.sha1(blob).hexdigest(),
+                         '6834f59d809f5e8989510fb96a683abc927e1008')
+        old = b'if ((size_t)s->sb.st_size > SIZE_T_MAX) {'
+        new = (b'if (s->sb.st_size < 0 || '
+               b'(uint64_t)s->sb.st_size >= (uint64_t)SIZE_T_MAX) {')
+        self.assertEqual(pristine.count(old), 1)
+        self.assertEqual(working, pristine.replace(old, new))
+        path = 'src/powerpc/' + str(relative)
+        expected = ''.join(difflib.unified_diff(
+            pristine.decode().splitlines(keepends=True),
+            working.decode().splitlines(keepends=True),
+            fromfile='a/' + path, tofile='b/' + path))
+        self.assertEqual((ROOT / 'patches/copyfile-66.1-ppc32-symlink-size.patch').read_text(),
+                         expected)
+        self.assertEqual(expected.count('@@ -'), 1)
+
+    def test_ppc32_size_boundary_and_ppc64_preservation(self):
+        source = (ROOT / 'src/powerpc/copyfile-66.1/copyfile.c').read_text()
+        guard = ('s->sb.st_size < 0 || '
+                 '(uint64_t)s->sb.st_size >= (uint64_t)SIZE_T_MAX')
+        self.assertIn('if (' + guard + ') {', source)
+        self.assertLess(source.index(guard),
+                        source.index('size_t sz = (size_t)s->sb.st_size + 1;'))
+        size32_max = (1 << 32) - 1
+        self.assertFalse(size32_max - 1 >= size32_max)
+        self.assertTrue(size32_max >= size32_max)
+        self.assertTrue(size32_max + 1 >= size32_max)
+        self.assertFalse(((size32_max + 1) & size32_max) > size32_max)
+        size64_max = (1 << 64) - 1
+        self.assertFalse(((1 << 63) - 1) >= size64_max)
+
+
 if __name__ == '__main__':
     unittest.main()
