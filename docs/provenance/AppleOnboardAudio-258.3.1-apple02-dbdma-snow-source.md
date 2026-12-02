@@ -34,3 +34,7 @@ No compilation, linking, KEXT loading, DMA execution, audio I/O, Apple02Audio pr
 
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-apple02-dbdma-ppc32.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-apple02-dbdma-ppc32.json`.
+
+## Subsequent target-level project updates
+
+The legacy DBDMA acceptance tree `3c249de2277f500f8d960a9a6fc1fcfeff4b1469` is a historical PPC32 checkpoint. Later codec/provider-target project metadata may advance the aggregate AppleOnboardAudio tree; the regression preserves this acceptance hash in its manifest, reconstructs the stored incremental patch from prior accepted targets, and requires the legacy engine/float-library PPC settings plus donor-identical implementation in the current tree.
