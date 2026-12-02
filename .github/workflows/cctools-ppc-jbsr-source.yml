@@ -1,0 +1,33 @@
+name: cctools PPC JBSR source contract
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/cctools-750/as/ppc-check.c'
+      - 'patches/cctools-750-ppc-jbsr-stub.*'
+      - 'tests/test_cctools_ppc_jbsr_stub.py'
+      - '.github/workflows/cctools-ppc-jbsr-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/cctools-750/as/ppc-check.c'
+      - 'patches/cctools-750-ppc-jbsr-stub.*'
+      - 'tests/test_cctools_ppc_jbsr_stub.py'
+      - '.github/workflows/cctools-ppc-jbsr-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cctools-ppc-jbsr-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify PPC JBSR source and exact patch
+        run: python3 -m unittest discover -s tests -p 'test_cctools_ppc_jbsr_stub.py' -v
