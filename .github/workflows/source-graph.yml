@@ -132,6 +132,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_apple_onboard_audio_dbdma_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_onboard_audio_i2s_control_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_onboard_audio_device_tree_updater_snow_source.py" -v
+          python3 -m unittest discover -s tests -p "test_apple_onboard_audio_dallas_driver_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_i2s_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_nvram_donors.py" -v
           python3 -m unittest discover -s tests -p "test_ppc_nvram_snow_source.py" -v

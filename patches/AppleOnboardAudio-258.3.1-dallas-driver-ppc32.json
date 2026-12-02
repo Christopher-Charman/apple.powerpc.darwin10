@@ -1,0 +1,56 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "a27aac0066897b6c97a3df271f6f53e705b3579d",
+  "baseline_active_tree_sha": "c4b14e45eb40dd8bb5637f41fae0c51e21ec0999",
+  "baseline_powerpc_commit": "9f2c75f3e9096275d17f11e0e27c7753217bc0f4",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_target": {
+    "name": "AppleDallasDriver",
+    "configurations": [
+      "Debug",
+      "Debug_KPrintf",
+      "Release",
+      "Default"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "abi": "PPC32 only",
+    "project_dependencies": [],
+    "source_file": "AppleLegacyAudio/AppleDallasDriver/AppleDallasDriver.cpp",
+    "provider_class": "AppleMacIODevice",
+    "io_name_matches": [
+      "extint-gpio3",
+      "extint-gpio16"
+    ]
+  },
+  "snow_dependencies": {
+    "XNU_IOService": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOService.h",
+    "XNU_IORegistryEntry": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IORegistryEntry.h",
+    "XNU_IODeviceMemory": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IODeviceMemory.h",
+    "XNU_IOMemoryDescriptor": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOMemoryDescriptor.h",
+    "XNU_IOLib": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOLib.h",
+    "XNU_clock": "src/powerpc/xnu-1504.15.3/osfmk/kern/clock.h",
+    "XNU_AppleMacIODevice": "src/powerpc/xnu-1504.15.3/iokit/IOKit/platform/AppleMacIODevice.h"
+  },
+  "ppc32_boundary": "The donor reads the device-tree AAPL,address property through a UInt32 pointer and maps the physical GPIO byte with IODeviceMemory::withRange. Snow IOPhysicalAddress is 32-bit outside the LP64 kernel path; no PPC64 address-width adaptation is claimed.",
+  "timing_contract": [
+    "OSSynchronizeIO",
+    "IODelay",
+    "IOSleep",
+    "clock_get_uptime"
+  ],
+  "rationale": "AppleDallasDriver is a one-source, zero-target-dependency PowerMac helper matching AppleMacIODevice GPIO nodes. Snow XNU retains its registry, physical-memory mapping, timing and I/O synchronization APIs. Constrain the four executable configurations to PPC32 while leaving physical Dallas 1-Wire timing and GPIO behaviour outside source-level validation.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, GPIO register access, Dallas 1-Wire transaction, EEPROM read, timing validation, speaker-ID validation, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
