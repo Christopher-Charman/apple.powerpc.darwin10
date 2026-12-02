@@ -1,0 +1,10 @@
+--- a/src/powerpc/awk-15/awk.xcodeproj/project.pbxproj
++++ b/src/powerpc/awk-15/awk.xcodeproj/project.pbxproj
+@@ -171,6 +171,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
++				ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				COPY_PHASE_STRIP = YES;
+ 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";

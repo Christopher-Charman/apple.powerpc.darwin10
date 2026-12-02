@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/awk-15",
+  "source_tree_sha": "c27440abf91bfadf7ff1ecb7191d2ad01a96ccd3",
+  "upstream_tag": "awk-15",
+  "upstream_commit": "2be8bcdd5673a4b25b1a4c31365894faf84530d2",
+  "patch": "patches/awk-15-ppc32-arch.patch",
+  "rationale": "Pin the sole awk Xcode Release executable target to PPC32; see docs/provenance/awk-15-ppc32-arch.md.",
+  "reviewer": "pending independent source review"
+}
