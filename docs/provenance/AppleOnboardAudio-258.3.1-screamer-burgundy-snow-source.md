@@ -36,3 +36,7 @@ No compilation, linking, KEXT loading, Apple02Audio provider attachment, codec r
 
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-screamer-burgundy-ppc32.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-screamer-burgundy-ppc32.json`.
+
+## Subsequent target-level project updates
+
+The Screamer/Burgundy acceptance tree `396e0c65be580c4ca738b9cf1b6c638ebfd806b5` is a historical PPC32 checkpoint. Later codec/provider-target project metadata may advance the aggregate AppleOnboardAudio tree; the regression preserves this acceptance hash in its manifest, reconstructs the stored incremental patch from prior accepted targets, and requires the accepted codec PPC settings plus donor-identical implementation in the current tree.
