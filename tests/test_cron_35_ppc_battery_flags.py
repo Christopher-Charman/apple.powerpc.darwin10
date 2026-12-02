@@ -27,6 +27,7 @@ class CronBatteryFlagsSourceTest(unittest.TestCase):
         active = (ROOT / REL).read_text()
         body = active.split('void\ndo_command(e, u)', 1)[1].split('switch (fork())', 1)[0]
         self.assertIn('if( e->flags & NOT_BATTERY )', body)
+        self.assertIn('CFGetTypeID(cfarray) == CFArrayGetTypeID()', body)
         self.assertIn('CFArrayGetCount(cfarray) > 0', body)
         self.assertIn('CFGetTypeID(battery) == CFDictionaryGetTypeID()', body)
         self.assertIn('value && CFGetTypeID(value) == CFNumberGetTypeID()', body)
