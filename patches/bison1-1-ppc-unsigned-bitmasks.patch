@@ -1,0 +1,32 @@
+--- a/src/powerpc/bison1-1/bison/src/machine.h
++++ b/src/powerpc/bison1-1/bison/src/machine.h
+@@ -35,6 +35,6 @@
+ #endif
+ 
+ #define	WORDSIZE(n)	(((n) + BITS_PER_WORD - 1) / BITS_PER_WORD)
+-#define	SETBIT(x, i)	((x)[(i)/BITS_PER_WORD] |= (1<<((i) % BITS_PER_WORD)))
+-#define RESETBIT(x, i)	((x)[(i)/BITS_PER_WORD] &= ~(1<<((i) % BITS_PER_WORD)))
+-#define BITISSET(x, i)	(((x)[(i)/BITS_PER_WORD] & (1<<((i) % BITS_PER_WORD))) != 0)
++#define	SETBIT(x, i)	((x)[(i)/BITS_PER_WORD] |= (1U<<((i) % BITS_PER_WORD)))
++#define RESETBIT(x, i)	((x)[(i)/BITS_PER_WORD] &= ~(1U<<((i) % BITS_PER_WORD)))
++#define BITISSET(x, i)	(((x)[(i)/BITS_PER_WORD] & (1U<<((i) % BITS_PER_WORD))) != 0)
+--- a/src/powerpc/bison1-1/bison/src/closure.c
++++ b/src/powerpc/bison1-1/bison/src/closure.c
+@@ -126,7 +126,7 @@
+       b = 0;
+       for (j = ntokens; j < nsyms; j++)
+ 	{
+-	  if (cword & (1 << b))
++	  if (cword & (1U << b))
+ 	    {
+ 	      rp = derives[j];
+ 	      while ((ruleno = *rp++) > 0)
+@@ -260,7 +260,7 @@
+ 
+ 	  for (b = 0; b < BITS_PER_WORD; b++)
+ 	    {
+-	      if (word & (1 << b))
++	      if (word & (1U << b))
+ 		{
+ 		  itemno = rrhs[ruleno];
+ 		  while (csp < csend && *csp < itemno)

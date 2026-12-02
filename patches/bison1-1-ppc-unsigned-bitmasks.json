@@ -1,0 +1,14 @@
+{
+  "component": "bison1-1",
+  "target": "PowerPC Darwin 10.6.8",
+  "source_class": "exact_10.6.8_release_member",
+  "upstream_repository": "https://github.com/apple-oss-distributions/bison1",
+  "upstream_tag": "bison1-1",
+  "upstream_commit": "e31e1bcdfe846299bd924ca6535701534396e11d",
+  "release_tree_sha": "b9ac0e7d2cf327bb0be77e0bc205ed112e1e17d6",
+  "modified_paths": [
+    "bison1-1/bison/src/machine.h",
+    "bison1-1/bison/src/closure.c"
+  ],
+  "validation": "source-only; no compile, link, build, or runtime test"
+}
