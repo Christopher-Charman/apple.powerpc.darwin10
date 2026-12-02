@@ -1,0 +1,22 @@
+--- a/src/powerpc/architecture-258/ppc/asm_help.h
++++ b/src/powerpc/architecture-258/ppc/asm_help.h
+@@ -20,6 +20,10 @@
+  * 
+  * @APPLE_LICENSE_HEADER_END@
+  */
++/*
++ * Modified 2026-12-02 for PowerPC Darwin 10.6.8 restoration:
++ * Correct P_NESTED's local frame-size argument.
++ */
+ /* Copyright (c) 1996 NeXT Software, Inc.  All rights reserved.
+  *
+  *	File:	architecture/ppc/asm_help.h
+@@ -284,7 +288,7 @@
+ #define	P_NESTED(name, localvarsize, maxargsout, grfsaved, fpfsaved)\
+ 	.align 2					@\
+ name:							@\
+-	BUILD_FRAME(locavarsize, maxargsout, grfsaved, fpfsaved)
++	BUILD_FRAME(localvarsize, maxargsout, grfsaved, fpfsaved)
+ 
+ /*
+  * HANDLER -- declare procedure with exception frame rather than
