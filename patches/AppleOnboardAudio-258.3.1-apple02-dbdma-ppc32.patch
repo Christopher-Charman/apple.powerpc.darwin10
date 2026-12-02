@@ -1,0 +1,66 @@
+--- a/src/powerpc/AppleOnboardAudio-258.3.1/AppleOnboardAudio.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleOnboardAudio-258.3.1/AppleOnboardAudio.xcodeproj/project.pbxproj
+@@ -21149,6 +21149,7 @@
+ 				OTHER_LIBTOOL_FLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = libApple02DBDMAAudioFloatLib.a;
++				VALID_ARCHS = ppc;
+ 				REZ_EXECUTABLE = YES;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+@@ -21189,6 +21190,7 @@
+ 				OTHER_LIBTOOL_FLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = libApple02DBDMAAudioFloatLib.a;
++				VALID_ARCHS = ppc;
+ 				REZ_EXECUTABLE = YES;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+@@ -21227,6 +21229,7 @@
+ 				OTHER_LIBTOOL_FLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = libApple02DBDMAAudioFloatLib.a;
++				VALID_ARCHS = ppc;
+ 				REZ_EXECUTABLE = YES;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+@@ -21264,6 +21267,7 @@
+ 				OTHER_LIBTOOL_FLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = libApple02DBDMAAudioFloatLib.a;
++				VALID_ARCHS = ppc;
+ 				REZ_EXECUTABLE = YES;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+@@ -21288,6 +21292,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = Apple02DBDMAAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -21315,6 +21320,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = Apple02DBDMAAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -21339,6 +21345,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = Apple02DBDMAAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -21362,6 +21369,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = Apple02DBDMAAudio;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",

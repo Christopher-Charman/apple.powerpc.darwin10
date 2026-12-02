@@ -41,3 +41,7 @@ No compilation, linking, KEXT loading, GPIO register access, Dallas 1-Wire trans
 
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-dallas-driver-ppc32.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-dallas-driver-ppc32.json`.
+
+## Subsequent target-level project updates
+
+The AppleDallasDriver acceptance tree `a27aac0066897b6c97a3df271f6f53e705b3579d` is a historical PPC32 target checkpoint. Later target-specific project metadata may advance the aggregate AppleOnboardAudio tree; the Dallas guard preserves this acceptance hash in its manifest, verifies the stored incremental patch against the reconstructed prior accepted targets, and requires the Dallas PPC settings and donor-identical implementation in the current tree.
