@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/eap8021x-100.1",
+  "source_tree_sha": "d95d98704bcd94c938a4cfbf522eca0537076150",
+  "upstream": "apple-oss-distributions/eap8021x",
+  "upstream_tag": "eap8021x-100.1",
+  "upstream_commit": "852cf3e68ba52882913db7034280ccd9e1056530",
+  "powerpc_predecessor_tag": "eap8021x-49.9",
+  "powerpc_predecessor_commit": "021f3912c92d4b790059e468d409a3fd69817c84",
+  "patch": "patches/eap8021x-100.1-ppc-wireless-test.patch",
+  "rationale": "Restore the Leopard PPC slice of the standalone wireless diagnostic recipe while retaining its Intel slice; the 10.6.8 recipe selected i386 alone. No production target or embedded recipe changes.",
+  "reviewer": "pending independent source review"
+}

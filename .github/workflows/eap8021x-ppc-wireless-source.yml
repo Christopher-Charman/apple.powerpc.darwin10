@@ -1,0 +1,35 @@
+name: EAP8021X PPC wireless source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/eap8021x-100.1/eapolclient.tproj/Makefile'
+      - 'patches/eap8021x-100.1-ppc-wireless-test.patch'
+      - 'patches/eap8021x-100.1-ppc-wireless-test.json'
+      - 'tests/test_eap8021x_ppc_wireless_source.py'
+      - '.github/workflows/eap8021x-ppc-wireless-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/eap8021x-100.1/eapolclient.tproj/Makefile'
+      - 'patches/eap8021x-100.1-ppc-wireless-test.patch'
+      - 'patches/eap8021x-100.1-ppc-wireless-test.json'
+      - 'tests/test_eap8021x_ppc_wireless_source.py'
+      - '.github/workflows/eap8021x-ppc-wireless-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  eap8021x-ppc-wireless-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact Apple source delta and PPC diagnostic architecture
+        run: python3 -m unittest discover -s tests -p 'test_eap8021x_ppc_wireless_source.py' -v
