@@ -79,7 +79,8 @@ do_command(e, u)
 		if (IOPMCopyBatteryInfo(master, &cfarray) == kIOReturnSuccess && cfarray) {
 			int on_battery = 0;
 
-			if (CFArrayGetCount(cfarray) > 0) {
+			if (CFGetTypeID(cfarray) == CFArrayGetTypeID() &&
+			    CFArrayGetCount(cfarray) > 0) {
 				CFTypeRef battery = CFArrayGetValueAtIndex(cfarray, 0);
 
 				if (CFGetTypeID(battery) == CFDictionaryGetTypeID()) {
