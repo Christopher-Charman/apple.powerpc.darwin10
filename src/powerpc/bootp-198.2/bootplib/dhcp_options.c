@@ -48,6 +48,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <strings.h>
+#include <string.h>
 
 #include "rfc_options.h"
 #include "gen_dhcp_types.h"
@@ -340,14 +341,26 @@ dhcptype_fprint_simple(FILE * f, dhcptype_t type,
 	fprintf(f, "0x%x", *option);
 	break;
 
-      case dhcptype_uint16_e:
-	fprintf(f, "0x%x", ntohs(*((uint16_t *)option)));
+      case dhcptype_uint16_e: {
+	uint16_t value;
+
+	if (option_len < sizeof(value))
+	    break;
+	memcpy(&value, option, sizeof(value));
+	fprintf(f, "0x%x", ntohs(value));
 	break;
+      }
 
       case dhcptype_int32_e:
-      case dhcptype_uint32_e:
-	fprintf(f, "0x%x", (unsigned int)ntohl(*((uint32_t *)option)));
+      case dhcptype_uint32_e: {
+	uint32_t value;
+
+	if (option_len < sizeof(value))
+	    break;
+	memcpy(&value, option, sizeof(value));
+	fprintf(f, "0x%x", (unsigned int)ntohl(value));
 	break;
+      }
 
       case dhcptype_dns_namelist_e: {
 	  int			i;

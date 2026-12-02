@@ -103,5 +103,42 @@ class IOGraphicsClamshellTests(unittest.TestCase):
         self.assertIn('gIOFBLastClamshellState = bootEnvIntData[0];', ppc)
 
 
+class BootpUnalignedOptionsTests(unittest.TestCase):
+    """Source-only guard for byte-packed DHCP option reads on PowerPC."""
+
+    def test_pristine_apple_blob_and_exact_working_patch(self):
+        import difflib
+        import hashlib
+
+        relative = Path('bootp-198.2/bootplib/dhcp_options.c')
+        pristine = (ROOT / 'src/releases/10.6.8' / relative).read_bytes()
+        working = (ROOT / 'src/powerpc' / relative).read_bytes()
+        blob = b'blob ' + str(len(pristine)).encode() + b'\0' + pristine
+        self.assertEqual(hashlib.sha1(blob).hexdigest(),
+                         '87b80efeb0a89ed156f0358ee53b45c847da466b')
+        path = 'src/powerpc/' + str(relative)
+        expected = ''.join(difflib.unified_diff(
+            pristine.decode().splitlines(keepends=True),
+            working.decode().splitlines(keepends=True),
+            fromfile='a/' + path, tofile='b/' + path))
+        patch = (ROOT / 'patches/bootp-198.2-ppc-unaligned-options.patch')
+        self.assertEqual(patch.read_text(), expected)
+        self.assertEqual(expected.count('@@ -'), 2)
+
+    def test_numeric_wire_reads_use_aligned_locals_and_length_checks(self):
+        source = (ROOT / 'src/powerpc/bootp-198.2/bootplib/dhcp_options.c').read_text()
+        formatter = source.split('dhcptype_fprint_simple(FILE * f,', 1)[1].split(
+            '\nvoid\ndhcptype_print_simple(', 1)[0]
+        self.assertIn('return (option + OPTION_OFFSET);', source)
+        self.assertIn('option = opt + OPTION_OFFSET;', source)
+        self.assertIn('#include <string.h>', source)
+        self.assertEqual(formatter.count('if (option_len < sizeof(value))'), 2)
+        self.assertEqual(formatter.count('memcpy(&value, option, sizeof(value));'), 2)
+        self.assertIn('ntohs(value)', formatter)
+        self.assertIn('ntohl(value)', formatter)
+        self.assertNotIn('*((uint16_t *)option)', formatter)
+        self.assertNotIn('*((uint32_t *)option)', formatter)
+
+
 if __name__ == '__main__':
     unittest.main()
