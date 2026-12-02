@@ -3,7 +3,7 @@ SYSROOT = /Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS3.0.Inte
 PF_INC = -F$(SYSROOT)/System/Library/PrivateFrameworks
 
 wireless: wireless.c
-	cc -arch i386 -I../EAP8021X.fproj -DTEST_WIRELESS -g -o wireless wireless.c -F/System/Library/PrivateFrameworks -framework Apple80211 -framework CoreFoundation -framework EAP8021X
+	cc -arch i386 -arch ppc -I../EAP8021X.fproj -DTEST_WIRELESS -g -o wireless wireless.c -F/System/Library/PrivateFrameworks -framework Apple80211 -framework CoreFoundation -framework EAP8021X
 
 wireless_p: wireless.c
 	$(CC) -arch armv6 -isysroot $(SYSROOT) -I../EAP8021X.fproj -DTEST_WIRELESS -g -o wireless_p wireless.c $(PF_INC) -framework CoreFoundation -framework EAP8021X -lio80211
