@@ -76,18 +76,26 @@ do_command(e, u)
 			pmcon = IOPMFindPowerManagement(master);
 		}
 
-		if( IOPMCopyBatteryInfo(master, &cfarray) == kIOReturnSuccess) {
-			CFDictionaryRef dict;
-			CFNumberRef cfnum;
-			int flags;
-	
-			dict = CFArrayGetValueAtIndex(cfarray, 0);
-			cfnum = CFDictionaryGetValue(dict, CFSTR(kIOBatteryFlagsKey));
-			CFNumberGetValue(cfnum, kCFNumberLongType, &flags);
-	
-			if( !(flags & kIOBatteryChargerConnect) ) {
+		if (IOPMCopyBatteryInfo(master, &cfarray) == kIOReturnSuccess && cfarray) {
+			int on_battery = 0;
+
+			if (CFArrayGetCount(cfarray) > 0) {
+				CFTypeRef battery = CFArrayGetValueAtIndex(cfarray, 0);
+
+				if (CFGetTypeID(battery) == CFDictionaryGetTypeID()) {
+					CFTypeRef value = CFDictionaryGetValue((CFDictionaryRef)battery,
+						CFSTR(kIOBatteryFlagsKey));
+					int flags;
+
+					/* flags is an int on both PPC32 and PPC64. */
+					if (value && CFGetTypeID(value) == CFNumberGetTypeID() &&
+					    CFNumberGetValue((CFNumberRef)value, kCFNumberIntType, &flags))
+						on_battery = !(flags & kIOBatteryChargerConnect);
+				}
+			}
+			CFRelease(cfarray);
+			if (on_battery)
 				return;
-			} 
 		}
 	}
 #else
