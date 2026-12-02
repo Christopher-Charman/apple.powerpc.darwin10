@@ -1,0 +1,37 @@
+name: emacs-78.2 PPC locale source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/emacs-78.2/emacs/src/mac.c
+      - patches/emacs-78.2-ppc-locale-ownership.patch
+      - patches/emacs-78.2-ppc-locale-ownership.json
+      - docs/provenance/emacs-78.2-ppc-locale-ownership.md
+      - tests/test_emacs_78_2_ppc_locale_ownership.py
+      - .github/workflows/emacs-78-2-ppc-locale-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/emacs-78.2/emacs/src/mac.c
+      - patches/emacs-78.2-ppc-locale-ownership.patch
+      - patches/emacs-78.2-ppc-locale-ownership.json
+      - docs/provenance/emacs-78.2-ppc-locale-ownership.md
+      - tests/test_emacs_78_2_ppc_locale_ownership.py
+      - .github/workflows/emacs-78-2-ppc-locale-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact Emacs locale source delta
+        run: python3 -m unittest discover -s tests -p 'test_emacs_78_2_ppc_locale_ownership.py' -v

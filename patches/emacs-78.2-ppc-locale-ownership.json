@@ -1,0 +1,8 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/emacs-78.2",
+  "source_tree_sha": "1d5728ae702eb32a2c6377500244d32f5e1fdaad",
+  "patch": "patches/emacs-78.2-ppc-locale-ownership.patch",
+  "rationale": "Use the Core Foundation data length and preserve the borrowed CFLocaleGetValue result in the PowerPC Emacs Mac locale path; see docs/provenance/emacs-78.2-ppc-locale-ownership.md.",
+  "reviewer": "pending independent source review"
+}
