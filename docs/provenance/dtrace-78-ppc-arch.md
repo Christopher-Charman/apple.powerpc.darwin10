@@ -13,3 +13,9 @@ Patch: `patches/dtrace-78-ppc-arch.patch`. Regression: `tests/test_dtrace_ppc_ar
 This note records the initial architecture-selection restoration. Subsequent source review established that Snow Leopard `dtrace-78` had also removed the Leopard PowerPC ISA-dependent libdtrace implementation and its `libscanalyzer.a` dependency, even though the Snow project retained `-lscanalyzer` in its PPC link flags.
 
 The implementation closure is documented in `docs/provenance/dtrace-78-ppc-scanalyzer.md`. That restoration reintroduces the exact Apple 10.5.8 `dtrace-48.1` PPC ISA/Scanalyzer donor closure while retaining the Snow Leopard core target boundary. This architecture-only note therefore remains historical provenance, not the complete current PPC libdtrace restoration.
+
+## CLI architecture propagation follow-up
+
+A later source review found that the CLI computed the resolved `compiler_arch` correctly but passed the unresolved `target_arch` to libdtrace. When `-arch` was omitted, that value was `CPU_TYPE_ANY`; the libdtrace architecture option rejects `ANY`, while `dtp->dt_arch` is later used as the `Pcreate()` binary preference. The working source now propagates `compiler_arch` and advertises the already-supported `ppc`/`ppc64` CLI names.
+
+See `docs/provenance/dtrace-78-ppc-cli-arch.md` and `patches/dtrace-78-ppc-cli-arch.patch`.
