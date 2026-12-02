@@ -1171,7 +1171,13 @@ alloc:
 	}
 #endif
 #else  /* is Apple Mac OS X */
-#if defined(__i386__)
+#if defined(__ppc64__)
+	if (dt_cpp_add_arg(dtp, "-D__ppc64__") == NULL)
+		return (set_open_errno(dtp, errp, EDT_NOMEM));
+#elif defined(__ppc__)
+	if (dt_cpp_add_arg(dtp, "-D__ppc__") == NULL)
+		return (set_open_errno(dtp, errp, EDT_NOMEM));
+#elif defined(__i386__)
 	if (dt_cpp_add_arg(dtp, "-D__i386__") == NULL)
 		return (set_open_errno(dtp, errp, EDT_NOMEM));
 #elif defined(__x86_64__)

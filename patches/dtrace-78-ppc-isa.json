@@ -1,0 +1,25 @@
+{
+  "component": "dtrace-78",
+  "target": "PowerPC Darwin 10.6.8",
+  "source_class": "exact_10.6.8_release_member",
+  "upstream_repository": "https://github.com/apple-oss-distributions/dtrace",
+  "upstream_tag": "dtrace-78",
+  "upstream_commit": "c8b7c37bb70a599d0f5d4ef7c839eed256dabd1b",
+  "release_tree_sha": "d527587ed4a94eae4ecce9ad005d5cbeab3b9f20",
+  "donor_tag": "dtrace-48.1",
+  "donor_commit": "cbd060d9143f5f9164b4d1fc772a900ad3b5342d",
+  "donor_blobs": {
+    "darwin_shim.c": "679168c87c1bb5bd24429e0ca299e5a527dde678",
+    "libdtrace/dt_open.c": "f02f768d0a422a4520cf4e2a89e5735147b891aa"
+  },
+  "release_blobs": {
+    "darwin_shim.c": "a25376458482c968a5e471b6cccb0fec08de5c6f",
+    "libdtrace/dt_open.c": "86e34edd99364f20c59241f8603eff6cd43707f4"
+  },
+  "modified_paths": [
+    "src/powerpc/dtrace-78/darwin_shim.c",
+    "src/powerpc/dtrace-78/libdtrace/dt_open.c"
+  ],
+  "rationale": "Restore the PowerPC ISA cases removed between Apple dtrace-48.1 and dtrace-78. The Snow Leopard files otherwise select #error Unknown ISA on PowerPC. Keep PPC64 before PPC so a toolchain defining both selects the 64-bit case. Preserve Intel branches and all unrelated Snow Leopard code.",
+  "validation": "source-only static regression; no compile, link, build, execution of DTrace, or hardware validation"
+}

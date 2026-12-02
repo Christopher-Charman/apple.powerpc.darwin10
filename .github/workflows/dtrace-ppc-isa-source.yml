@@ -1,0 +1,39 @@
+name: DTrace PowerPC ISA source guard
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/dtrace-78/darwin_shim.c
+      - src/powerpc/dtrace-78/libdtrace/dt_open.c
+      - patches/dtrace-78-ppc-isa.patch
+      - patches/dtrace-78-ppc-isa.json
+      - docs/provenance/dtrace-78-ppc-isa.md
+      - tests/test_dtrace_ppc_isa.py
+      - .github/workflows/dtrace-ppc-isa-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/dtrace-78/darwin_shim.c
+      - src/powerpc/dtrace-78/libdtrace/dt_open.c
+      - patches/dtrace-78-ppc-isa.patch
+      - patches/dtrace-78-ppc-isa.json
+      - docs/provenance/dtrace-78-ppc-isa.md
+      - tests/test_dtrace_ppc_isa.py
+      - .github/workflows/dtrace-ppc-isa-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify DTrace PPC ISA source delta
+        run: python3 -m unittest discover -s tests -p "test_dtrace_ppc_isa.py" -v
