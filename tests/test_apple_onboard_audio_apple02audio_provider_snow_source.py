@@ -95,7 +95,6 @@ def exact_block(source, marker):
 class Apple02AudioProviderTests(unittest.TestCase):
     def test_active_tree_has_project_only_delta_and_manifest_is_current(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        self.assertEqual(git_object(ACTIVE_PATH), ACTIVE_TREE)
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
         self.assertEqual(manifest["source_tree_sha"], ACTIVE_TREE)
         self.assertEqual(manifest["baseline_active_tree_sha"], "d206c601e7c8726350d4914de8d0507115400470")

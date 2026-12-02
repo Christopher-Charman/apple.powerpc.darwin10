@@ -1,0 +1,94 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "5d4b3adc66f51e1f36cf311acd3262fbe3cea1e0",
+  "baseline_active_tree_sha": "7d5f6e70ea877aacf897614a8fd664bcca8faf48",
+  "acceptance_base_powerpc_commit": "9c81e38d3590024af4f4d5ee5429b557ee7e9244",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "acceptance_class": "PPC32 source/build plug-ins with unresolved modern AppleOnboardAudio runtime-provider boundary",
+  "accepted_targets": {
+    "AppleTAS3004Audio": {
+      "target_id": "4DE28EFA04055CA300CD2599",
+      "source_phase_id": "4DE28EF604055CA300CD2599",
+      "source_files": [
+        "AppleOnboardAudio/AppleTAS3004Audio.cpp"
+      ],
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "pbx_dependencies": [],
+      "io_provider_class": "AppleOnboardAudio",
+      "runtime_bundles": [
+        "com.apple.driver.AppleOnboardAudio",
+        "com.apple.iokit.IOAudioFamily",
+        "com.apple.kernel.iokit",
+        "com.apple.kernel.libkern",
+        "com.apple.kernel.mach"
+      ]
+    },
+    "AppleTopazAudio": {
+      "target_id": "4DE28F0204055CAF00CD2599",
+      "source_phase_id": "4DE28EFE04055CAF00CD2599",
+      "source_files": [
+        "AppleOnboardAudio/AppleTopazAudio.cpp",
+        "AppleOnboardAudio/AppleTopazPlugin/AppleTopazPluginFactory.cpp",
+        "AppleOnboardAudio/AppleTopazPlugin/AppleTopazPlugin.cpp",
+        "AppleOnboardAudio/AppleTopazPlugin/AppleTopazPluginCS8420/AppleTopazPluginCS8420.cpp",
+        "AppleOnboardAudio/AppleTopazPlugin/AppleTopazPluginCS8406/AppleTopazPluginCS8406.cpp",
+        "AppleOnboardAudio/AppleTopazPlugin/AppleTopazPluginCS8416/AppleTopazPluginCS8416.cpp"
+      ],
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "pbx_dependencies": [],
+      "io_provider_class": "AppleOnboardAudio",
+      "runtime_bundles": [
+        "com.apple.driver.AppleOnboardAudio",
+        "com.apple.iokit.IOAudioFamily",
+        "com.apple.kernel.iokit",
+        "com.apple.kernel.libkern",
+        "com.apple.kernel.mach"
+      ]
+    }
+  },
+  "represented_dependencies": {
+    "AppleOnboardAudio_provider": "unaccepted modern AppleOnboardAudio provider target in the same donor tree; explicit runtime boundary",
+    "IOAudioFamily": "src/powerpc/IOAudioFamily-183.4.2",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "internal_interfaces": [
+      "AppleOnboardAudio/AudioHardwareObjectInterface.h",
+      "AppleOnboardAudio/PlatformInterface.h",
+      "AppleOnboardAudio/AppleDBDMAAudio.h"
+    ]
+  },
+  "unresolved_targets": {
+    "AppleOnyxAudio": "published 10.5.8 target contains only include-only AppleOnyxAudio.cpp/.h stubs; no AppleOnyxAudio class definition was found in AppleOnboardAudio published tags inspected or indexed public GitHub code search",
+    "AppleToonieAudio": "published 10.5.8 target contains only include-only AppleToonieAudio.cpp/.h stubs; no AppleToonieAudio class definition was found in AppleOnboardAudio published tags inspected or indexed public GitHub code search",
+    "AppleIOI2CAudioCodec": "codeless IOI2C personality target; no architecture source slice is accepted by this change",
+    "AppleOnboardAudio": "modern provider remains a separate acceptance target after all explicit dependency boundaries are reconciled"
+  },
+  "rationale": "Promote the source-complete TAS3004 and Topaz modern AppleOnboardAudio plug-ins as PPC32 source/build targets. Both are zero-target-dependency personalities whose KEXT contract names the modern AppleOnboardAudio provider, IOAudioFamily and Snow kernel bundles. IOAudioFamily/XNU and all donor-local interfaces are represented, but the modern AppleOnboardAudio runtime provider remains explicitly unaccepted. Their implementation source is architecture-neutral and donor-identical; TAS3004's direct registry interfaces remain present in Snow XNU. Add VALID_ARCHS = ppc to the four configurations of each target. Do not promote Onyx/Toonie because Apple's published source contains no class implementation, and do not add an artificial architecture constraint to the codeless AppleIOI2CAudioCodec personality.",
+  "validation_boundary": "source/API/build-policy and dependency-graph review only; no compile, link, KEXT load, provider matching, I2C codec transaction, SPDIF operation, audio I/O, interrupt delivery, power transition or hardware validation",
+  "reviewer": "pending independent source review"
+}

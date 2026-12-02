@@ -58,3 +58,8 @@ No compilation, linking, KEXT loading, provider matching, register access, audio
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-apple02audio-provider-ppc32.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-apple02audio-provider-ppc32.json`.
 Regression: `tests/test_apple_onboard_audio_apple02audio_provider_snow_source.py`.
+
+
+## Subsequent target-level project updates
+
+The aggregate AppleOnboardAudio working-tree hash can advance after this provider acceptance as additional targets in the same Xcode project are reconciled. The Apple02Audio manifest therefore retains `7d5f6e70ea877aacf897614a8fd664bcca8faf48` as its historical acceptance tree while the regression continues to require donor-identical implementation blobs, the exact provider source/dependency graph, and Apple02Audio's accepted PPC32 build settings in the current active tree.
