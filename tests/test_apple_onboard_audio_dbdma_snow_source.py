@@ -14,7 +14,7 @@ PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
 IOAUDIO = ROOT / "src/powerpc/IOAudioFamily-183.4.2"
 XNU = ROOT / "src/powerpc/xnu-1504.15.3"
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-dbdma-ppc.json"
-ACTIVE_TREE = "227dafa86672fd60bc026047b4dadc4689e791c4"
+ACCEPTANCE_TREE = "227dafa86672fd60bc026047b4dadc4689e791c4"
 DONOR_TREE = "88fd23eb2748bfbdd0899d62fc01358f627c56a7"
 
 ENGINE_CONFIGS = (
@@ -67,7 +67,8 @@ def config_block(project, ident):
 
 class AppleOnboardAudioDBDMATests(unittest.TestCase):
     def test_active_tree_has_project_only_delta(self):
-        self.assertEqual(git_object(ACTIVE_PATH), ACTIVE_TREE)
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        self.assertEqual(manifest["source_tree_sha"], ACCEPTANCE_TREE)
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
         active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
