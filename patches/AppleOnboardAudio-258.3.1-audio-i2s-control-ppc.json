@@ -1,0 +1,49 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "843351543f720c81c61f272783babc472328f53c",
+  "baseline_active_tree_sha": "227dafa86672fd60bc026047b4dadc4689e791c4",
+  "baseline_powerpc_commit": "27455f4adbd0caa67b5d95543e3992857765dfda",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_target": {
+    "name": "AudioI2SControl",
+    "configurations": [
+      "Debug",
+      "Debug_KPrintf",
+      "Release",
+      "Default"
+    ],
+    "valid_archs": [
+      "ppc"
+    ],
+    "project_dependencies": [],
+    "source_file": "AppleLegacyAudio/AudioI2SControl.cpp"
+  },
+  "snow_dependencies": {
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "XNU_IOService": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOService.h",
+    "in_tree_header": "AppleLegacyAudio/Apple02Audio.h"
+  },
+  "platform_functions": [
+    "keyLargo_powerI2S",
+    "keyLargo_safeWriteRegUInt32",
+    "keyLargo_safeReadRegUInt32"
+  ],
+  "unaccepted_targets": [
+    "Apple02Audio KEXT",
+    "AppleOnboardAudio provider",
+    "codec/transport/platform targets not already accepted"
+  ],
+  "rationale": "AudioI2SControl is a zero-target-dependency PowerPC I2S register helper. Its KeyLargo platform-function names are implemented by the active AppleKeyLargo/K2 source and Snow IOService retains serviceMatching, waitForService and callPlatformFunction. The target is constrained to PPC without accepting the legacy Apple02Audio KEXT whose header remains an in-tree compile-time dependency.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, I2S clock/register access, audio I/O, provider attachment, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}

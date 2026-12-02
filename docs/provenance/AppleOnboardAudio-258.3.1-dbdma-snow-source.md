@@ -51,3 +51,7 @@ No compilation, linking, KEXT loading, provider attachment, DMA activation, audi
 
 Exact project delta: `patches/AppleOnboardAudio-258.3.1-dbdma-ppc.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-dbdma-ppc.json`.
+
+## Subsequent target-level project updates
+
+The active AppleOnboardAudio tree may advance beyond the DBDMA acceptance tree `227dafa86672fd60bc026047b4dadc4689e791c4` as additional targets in the same Xcode project are reconciled. The DBDMA guard therefore pins that historical acceptance hash in its manifest while continuing to require donor-identical implementation blobs and the accepted DBDMA KEXT/library build settings in the current active tree.
