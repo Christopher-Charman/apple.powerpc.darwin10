@@ -1,0 +1,57 @@
+--- a/src/powerpc/apache_mod_bonjour-12/mod_bonjour2.c
++++ b/src/powerpc/apache_mod_bonjour-12/mod_bonjour2.c
+@@ -93,6 +93,8 @@
+ 
+ #define TITLE_MAX 127
+ #define TXT_MAX 511
++/* One length byte plus "path=" and its value must fit in one TXT string. */
++#define TXT_PATH_MAX (UINT8_MAX - sizeof("path="))
+ #define REGNAME_MAX 255
+ #define PORT_MAX 65535
+ #define MAX_NAME_FORMAT 64
+@@ -201,8 +203,16 @@
+     
+ 	char regName[MAX_NAME_FORMAT];
+     registrationRec** 	saveRegistrationRec;
++    size_t txtLen = strlen(inTxt);
+ 	server_cfg_rec *server_cfg = ap_get_module_config(serverData->module_config, &bonjour_module);
+     module_cfg_rec *module_cfg = server_cfg->module_cfg;
++
++    if (txtLen > TXT_PATH_MAX) {
++        ap_log_error( APLOG_MARK, APLOG_NOERRNO|APLOG_ERR, 0, serverData,
++            "%s Cannot register '%s': TXT path exceeds %lu bytes.",
++            MSG_PREFIX, inName, (unsigned long)TXT_PATH_MAX );
++        return;
++    }
+ 
+     // Allocate a registrationRec structure; this will be used for deregistration.
+     registrationRec* registrationRecPtr = (registrationRec*) malloc( sizeof(registrationRec) );
+@@ -225,10 +235,17 @@
+ 		
+     registrationRecPtr->serverData = serverData;
+         
+-	uint8_t txtLen = (uint8_t)strlen(inTxt);
+ 	TXTRecordRef txtRecord;
+ 	TXTRecordCreate(&txtRecord, 0, NULL);
+-	TXTRecordSetValue(&txtRecord, "path", txtLen, inTxt);
++    DNSServiceErrorType txtErr = TXTRecordSetValue(&txtRecord, "path", (uint8_t)txtLen, inTxt);
++    if (txtErr != kDNSServiceErr_NoError) {
++        ap_log_error( APLOG_MARK, APLOG_NOERRNO|APLOG_ERR, 0, serverData,
++            "%s Error %d creating TXT path for '%s'.",
++            MSG_PREFIX, txtErr, regName );
++        TXTRecordDeallocate(&txtRecord);
++        free(registrationRecPtr);
++        return;
++    }
+ 
+ 	DNSServiceErrorType regErr = DNSServiceRegister(&(registrationRecPtr->serviceRef), 0, 0, regName, "_http._tcp", NULL, NULL, htons( *inPort ), TXTRecordGetLength(&txtRecord), TXTRecordGetBytesPtr(&txtRecord), NULL, NULL);
+ 
+@@ -1168,7 +1185,7 @@
+     if (inPath && strcmp(inPath, "" )) {
+         if (strlen( inPath ) > PATH_MAX)
+             return apr_pstrcat( cmd->pool, MSG_PREFIX, "Path argument too long to be a path", NULL );
+-        if (strlen( inPath ) > TXT_MAX - 6) // allow space for "path="
++        if (strlen( inPath ) > TXT_PATH_MAX)
+             return apr_pstrcat( cmd->pool, MSG_PREFIX, "Path argument too long to use with Bonjour", NULL );
+     }
+     
