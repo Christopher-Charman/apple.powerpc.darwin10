@@ -14,6 +14,7 @@ PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
 IOAUDIO = ROOT / "src/powerpc/IOAudioFamily-183.4.2"
 XNU = ROOT / "src/powerpc/xnu-1504.15.3"
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-dbdma-ppc.json"
+MODERN_PROVIDER_MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-modern-provider-ppc32.json"
 ACCEPTANCE_TREE = "227dafa86672fd60bc026047b4dadc4689e791c4"
 DONOR_TREE = "88fd23eb2748bfbdd0899d62fc01358f627c56a7"
 
@@ -91,15 +92,19 @@ class AppleOnboardAudioDBDMATests(unittest.TestCase):
             self.assertIn("PRODUCT_NAME = libAppleDBDMAAudioLib.a;", block)
             self.assertEqual(block.count("VALID_ARCHS = ppc;"), 1)
 
-    def test_main_provider_remains_outside_target_acceptance(self):
+    def test_provider_was_outside_dbdma_acceptance_and_is_now_separate(self):
         project = (ACTIVE / PROJECT).read_text(encoding="latin-1")
         for ident in PROVIDER_CONFIGS:
             block = config_block(project, ident)
             self.assertIn("MODULE_NAME = com.apple.driver.AppleOnboardAudio;", block)
             self.assertIn("PRODUCT_NAME = AppleOnboardAudio;", block)
-            self.assertNotIn("VALID_ARCHS =", block)
+            self.assertEqual(block.count("VALID_ARCHS = ppc;"), 1)
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertIn("AppleOnboardAudio", manifest["unaccepted_targets"])
+        provider = json.loads(MODERN_PROVIDER_MANIFEST.read_text(encoding="utf-8"))
+        self.assertEqual(provider["accepted_target"]["name"], "AppleOnboardAudio")
+        self.assertEqual(provider["accepted_target"]["valid_archs"], ["ppc"])
+        self.assertIn("provider implementation/build-policy accepted", provider["acceptance_class"])
 
     def test_engine_target_depends_only_on_ppc_static_library(self):
         project = (ACTIVE / PROJECT).read_text(encoding="latin-1")
@@ -159,7 +164,7 @@ class AppleOnboardAudioDBDMATests(unittest.TestCase):
         self.assertIn("OSWriteSwapInt32", dbdma)
         self.assertIn("OSReadSwapInt32", dbdma)
 
-    def test_provider_dependency_is_explicit_but_not_promoted(self):
+    def test_provider_dependency_was_explicit_in_dbdma_acceptance(self):
         source = (ACTIVE / "AppleOnboardAudio/AppleDBDMAAudio.cpp").read_text(
             encoding="latin-1"
         )
@@ -172,6 +177,8 @@ class AppleOnboardAudioDBDMATests(unittest.TestCase):
             self.assertIn(call, source)
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertIn("runtime provider", manifest["unaccepted_targets"]["AppleOnboardAudio"])
+        provider = json.loads(MODERN_PROVIDER_MANIFEST.read_text(encoding="utf-8"))
+        self.assertEqual(provider["baseline_active_tree_sha"], "5d4b3adc66f51e1f36cf311acd3262fbe3cea1e0")
 
 
 if __name__ == "__main__":
