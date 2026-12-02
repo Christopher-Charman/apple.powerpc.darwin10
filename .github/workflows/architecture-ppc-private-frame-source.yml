@@ -1,0 +1,35 @@
+name: architecture PPC private frame source
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/architecture-258/ppc/asm_help.h
+      - src/releases/10.6.8/architecture-258/ppc/asm_help.h
+      - patches/architecture-258-ppc-private-frame.patch
+      - tests/test_architecture_ppc_private_frame.py
+      - .github/workflows/architecture-ppc-private-frame-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/architecture-258/ppc/asm_help.h
+      - src/releases/10.6.8/architecture-258/ppc/asm_help.h
+      - patches/architecture-258-ppc-private-frame.patch
+      - tests/test_architecture_ppc_private_frame.py
+      - .github/workflows/architecture-ppc-private-frame-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify Apple delta and PowerPC frame macro parameters
+        run: python3 -m unittest discover -s tests -p 'test_architecture_ppc_private_frame.py' -v
