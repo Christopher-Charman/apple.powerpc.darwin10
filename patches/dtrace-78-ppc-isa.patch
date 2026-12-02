@@ -1,0 +1,32 @@
+--- a/src/powerpc/dtrace-78/darwin_shim.c
++++ b/src/powerpc/dtrace-78/darwin_shim.c
+@@ -111,7 +111,11 @@
+ 		return sysctl(mib, 2, (void *)buf, &len, NULL, 0);
+ 
+ 	case SI_ISALIST:
+-#if defined(__i386__)
++#if defined(__ppc64__)
++		strlcpy( buf, "ppc64", count );
++#elif defined(__ppc__)
++		strlcpy( buf, "ppc", count );
++#elif defined(__i386__)
+ 		strlcpy( buf, "x86", count );
+ #elif defined(__x86_64__)
+ 		strlcpy( buf, "x86_64", count );
+--- a/src/powerpc/dtrace-78/libdtrace/dt_open.c
++++ b/src/powerpc/dtrace-78/libdtrace/dt_open.c
+@@ -1171,7 +1171,13 @@
+ 	}
+ #endif
+ #else  /* is Apple Mac OS X */
+-#if defined(__i386__)
++#if defined(__ppc64__)
++	if (dt_cpp_add_arg(dtp, "-D__ppc64__") == NULL)
++		return (set_open_errno(dtp, errp, EDT_NOMEM));
++#elif defined(__ppc__)
++	if (dt_cpp_add_arg(dtp, "-D__ppc__") == NULL)
++		return (set_open_errno(dtp, errp, EDT_NOMEM));
++#elif defined(__i386__)
+ 	if (dt_cpp_add_arg(dtp, "-D__i386__") == NULL)
+ 		return (set_open_errno(dtp, errp, EDT_NOMEM));
+ #elif defined(__x86_64__)
