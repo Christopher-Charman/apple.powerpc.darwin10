@@ -1,0 +1,10 @@
+--- a/src/powerpc/ApplePCCard16ATA-113/ApplePCCard16ATA.pbproj/project.pbxproj
++++ b/src/powerpc/ApplePCCard16ATA-113/ApplePCCard16ATA.pbproj/project.pbxproj
+@@ -94,6 +94,7 @@
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = ApplePCCard16ATA;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas -fpermissive";
+ 				WRAPPER_EXTENSION = kext;
+ 			};
