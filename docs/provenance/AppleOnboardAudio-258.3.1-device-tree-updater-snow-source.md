@@ -40,3 +40,7 @@ No compilation, linking, KEXT loading, device-tree mutation, audio initializatio
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-device-tree-updater-ppc.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-device-tree-updater-ppc.json`.
 Regression: `tests/test_apple_onboard_audio_device_tree_updater_snow_source.py`.
+
+## Subsequent target-level project updates
+
+The AudioDeviceTreeUpdater acceptance tree `c4b14e45eb40dd8bb5637f41fae0c51e21ec0999` is a historical target checkpoint. Later target-specific project metadata may advance the aggregate AppleOnboardAudio tree; the updater guard preserves this acceptance hash in its manifest, verifies the stored incremental patch against the reconstructed DBDMA + AudioI2SControl baseline, and requires the accepted updater PPC settings in the current tree.
