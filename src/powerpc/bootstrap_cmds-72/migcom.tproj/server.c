@@ -2237,7 +2237,7 @@ static void WriteStringTerminatorCheck(FILE *file, routine_t *rt)
           // pointers must be used to access those strings
           fprintf(file, "In%dP->%s),  %d);" "\n", (variable_length_args_present ? argPtr->argRequestPos : 0), argPtr->argName, argPtr->argType->itNumber);
           fputs("\t\t" "if (", file);
-          fprintf(file, "( strnlen(In%dP->%s, strnlen_limit) >= %d + 1 )", (variable_length_args_present ? argPtr->argRequestPos : 0), argPtr->argName, argPtr->argType->itNumber);
+          fprintf(file, "( strnlen(In%dP->%s, strnlen_limit) >= strnlen_limit )", (variable_length_args_present ? argPtr->argRequestPos : 0), argPtr->argName, argPtr->argType->itNumber);
           fputs(")" "\n" "\t\t\t" "return MIG_BAD_ARGUMENTS; // string length exceeds buffer length!" "\n", file);
           fputs("#else\n", file);
         }

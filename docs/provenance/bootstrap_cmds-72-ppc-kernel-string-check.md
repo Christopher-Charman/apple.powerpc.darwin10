@@ -1,0 +1,11 @@
+# bootstrap_cmds-72: bound kernel MIG string validation
+
+The working `src/powerpc/bootstrap_cmds-72` tree matched pristine Apple 10.6.8 `bootstrap_cmds-72` (tree `dc3e678ebd2950cbced29edbb5a0d544a6c42908`) before this patch. The official release manifest names `bootstrap_cmds-72`; Apple's tag resolves to commit `46504af5bfee6086d69d889c07bd5ca865b29fd1`. Its `APPLE_LICENSE` remains intact. The PPC-compatible 10.5.8 release used `bootstrap_cmds-60.1` (commit `70e4c527732ee04799e0fa3cbc5c075b535269a2`). The immediate Apple predecessor `bootstrap_cmds-68` (commit `271c5d3ed3639b35e2e4bd03fa942e6562f972de`) lacked the string-terminator check; the 68→72 delta added it. Later `bootstrap_cmds-78` retains this comparison, so no later donor fix is copied.
+
+## Defect and correction
+
+`WriteStringTerminatorCheck` generates a request validator for MIG C strings. For kernel server output under `__MigKernelSpecificCode`, it computes `strnlen_limit = min(message bytes remaining, declared string capacity)` and calls `strnlen` with that limit. Apple's check compared the result with `declared capacity + 1`. Since `strnlen` returns at most its limit, that condition is never true. An unterminated request string can therefore reach a PPC kernel MIG server despite `__MigTypeCheck`. The user-space `memchr` path already rejects missing NUL bytes.
+
+The PowerPC working source now compares the result with `strnlen_limit`. A NUL before the bound is accepted; a string lacking NUL within the available message bytes or declared capacity is rejected with `MIG_BAD_ARGUMENTS`. The change is one shared generator expression; it does not alter message layouts, generated interfaces, the user-space branch, the MIG wrapper, or pristine release sources. Existing header and variable-size checks precede this string check.
+
+Exact delta: `patches/bootstrap_cmds-72-ppc-kernel-string-check.patch`. The JSON manifest beside it pins the Apple source and donor revisions. `tests/test_bootstrap_cmds_ppc_kernel_string_check.py` verifies the exact pristine-to-working delta, the emitted comparison, and boundary cases using source-script analysis. Verification is source-only: no MIG generation, compilation, linking, CI build, or PowerPC hardware test was performed.
