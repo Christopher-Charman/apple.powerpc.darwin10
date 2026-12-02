@@ -1,0 +1,82 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleOnboardAudio-258.3.1",
+  "source_tree": "src/powerpc/AppleOnboardAudio-258.3.1",
+  "source_tree_sha": "396e0c65be580c4ca738b9cf1b6c638ebfd806b5",
+  "baseline_active_tree_sha": "3c249de2277f500f8d960a9a6fc1fcfeff4b1469",
+  "baseline_powerpc_commit": "ff238e461ab7e00ddb34c19360e7c30457845da3",
+  "recovered_source": "src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+  "recovered_source_tree_sha": "88fd23eb2748bfbdd0899d62fc01358f627c56a7",
+  "upstream_tag": "AppleOnboardAudio-258.3.1",
+  "upstream_commit": "46f2f8a643cc36e1332feece6e39dd42a37302ab",
+  "mutation": "incremental-project-build-settings-only",
+  "changed_files": [
+    "AppleOnboardAudio.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "AppleScreamerAudio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "project_dependencies": [],
+      "source_file": "AppleLegacyAudio/AppleScreamerAudio/AppleScreamerAudio.cpp",
+      "superclass": "Apple02Audio",
+      "bundle_dependencies": [
+        "com.apple.driver.Apple02Audio",
+        "com.apple.driver.Apple02DBDMAAudio"
+      ],
+      "hardware_access": [
+        "OSReadLittleInt32",
+        "OSWriteLittleInt32",
+        "mapDeviceMemoryWithIndex",
+        "childFromPath",
+        "IOSleep"
+      ]
+    },
+    "AppleBurgundyAudio": {
+      "configurations": [
+        "Debug",
+        "Debug_KPrintf",
+        "Release",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "abi": "PPC32 only",
+      "project_dependencies": [],
+      "source_file": "AppleLegacyAudio/AppleBurgundyAudio/AppleBurgundyAudio.cpp",
+      "superclass": "Apple02Audio",
+      "bundle_dependencies": [
+        "com.apple.driver.Apple02Audio",
+        "com.apple.driver.Apple02DBDMAAudio"
+      ],
+      "hardware_access": [
+        "OSReadLittleInt32",
+        "OSWriteLittleInt32",
+        "mapDeviceMemoryWithIndex",
+        "childFromPath",
+        "IODelay"
+      ]
+    }
+  },
+  "snow_dependencies": {
+    "Apple02DBDMAAudio": "accepted PPC32 target in the same active tree",
+    "Apple02Audio": "source/interface present but runtime provider target remains unaccepted",
+    "XNU_IOService": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOService.h",
+    "XNU_IORegistryEntry": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IORegistryEntry.h",
+    "XNU_IOLib": "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOLib.h"
+  },
+  "provider_boundary": "Both KEXTs subclass and declare an OSBundle dependency on Apple02Audio. They are accepted for PPC32 source/build-policy coverage only; runtime loading remains dependent on later Apple02Audio provider acceptance.",
+  "rationale": "Promote the zero-target-dependency Screamer and Burgundy codec KEXTs as a paired PPC32 source/build slice. Their implementation remains donor-identical, the accepted legacy DBDMA engine is represented, Snow retains their registry/device-memory/delay APIs, and direct codec register access is explicitly little-endian. The Apple02Audio superclass/runtime provider remains the explicit unresolved boundary.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, Apple02Audio provider attachment, codec register access, audio I/O, DMA execution, sleep/wake or hardware validation",
+  "reviewer": "pending independent source review"
+}
