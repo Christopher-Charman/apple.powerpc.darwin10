@@ -1,0 +1,26 @@
+--- a/src/powerpc/modemccl-25/modemccl.xcodeproj/project.pbxproj
++++ b/src/powerpc/modemccl-25/modemccl.xcodeproj/project.pbxproj
+@@ -327,6 +327,7 @@
+ 				ARCHS = (
+ 					i386,
+ 					x86_64,
++					ppc,
+ 				);
+ 				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+ 				GCC_ENABLE_OBJC_EXCEPTIONS = NO;
+@@ -342,6 +343,7 @@
+ 				ARCHS = (
+ 					i386,
+ 					x86_64,
++					ppc,
+ 				);
+ 				GCC_ENABLE_OBJC_GC = YES;
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/include;
+@@ -355,6 +357,7 @@
+ 				ARCHS = (
+ 					i386,
+ 					x86_64,
++					ppc,
+ 				);
+ 				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+ 				GCC_ENABLE_OBJC_GC = YES;
