@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_dotmacdl-36606",
+  "source_tree_sha": "d1948ed2bb9014b42e62ee9e81deadd31fae4827",
+  "upstream_tag": "libsecurity_dotmacdl-36606",
+  "upstream_commit": "770f604b70ba3e6f06dc894f4e469a76e98dcfff",
+  "predecessor_tag": "libsecurity_dotmacdl-29745",
+  "predecessor_commit": "b5475d5da2c3235788d04443c4b347ef52052daf",
+  "predecessor_tree_sha": "025548a265c2a3a06d067e6391f8f05aab6f7556",
+  "upstream_project_blob": "82169bfc2b66ad6f36981b7a870c8e85bb71c791",
+  "patch": "patches/libsecurity_dotmacdl-36606-ppc32-target.patch",
+  "rationale": "Select the PPC32 userland architecture for the dotmacdl bundle in all three native target configurations; inherited host architecture settings do not express the Darwin 10 PowerPC bundle contract.",
+  "reviewer": "pending independent source review"
+}
