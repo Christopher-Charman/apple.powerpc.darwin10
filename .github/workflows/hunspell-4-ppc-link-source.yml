@@ -38,6 +38,7 @@ jobs:
             /src/powerpc/hunspell-4/hunspell-1.2.8.tar.gz
             /src/powerpc/hunspell-4/patches/configure.diff
             /patches/hunspell-4-ppc-only-link-arches.json
+            /patches/hunspell-4-ppc-only-link-arches.patch
             /tests/test_hunspell_4_ppc_link_arch.py
           submodules: false
       - name: Check pinned source and Darwin PPC link templates
