@@ -1,0 +1,11 @@
+--- a/src/powerpc/libfs-9/bpb.h
++++ b/src/powerpc/libfs-9/bpb.h
+@@ -60,7 +60,7 @@
+ #define getushort(x)	(((u_int8_t *)(x))[0] + (((u_int8_t *)(x))[1] << 8))
+ #define getulong(x)	(((u_int8_t *)(x))[0] + (((u_int8_t *)(x))[1] << 8) \
+ 			 + (((u_int8_t *)(x))[2] << 16)	\
+-			 + (((u_int8_t *)(x))[3] << 24))
++			 + ((u_int32_t)((u_int8_t *)(x))[3] << 24))
+ #endif
+ 
+ /*
