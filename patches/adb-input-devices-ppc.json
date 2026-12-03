@@ -1,0 +1,101 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "acceptance_base_powerpc_commit": "258338918d380fce43c1d05193301b3e37694876",
+  "acceptance_class": "PPC32 ADB input-device KEXTs",
+  "components": {
+    "AppleADBKeyboard": {
+      "component": "AppleADBKeyboard-239.1",
+      "source_tree": "src/powerpc/AppleADBKeyboard-239.1",
+      "source_tree_sha": "c22c0d91293563cef2615e4b338a7d95583aadd5",
+      "donor_tree": "src/releases/10.5.8/AppleADBKeyboard-239.1",
+      "donor_tree_sha": "851143a7adf05b08081bf155eb77beb4ef3e84cd",
+      "upstream_tag": "AppleADBKeyboard-239.1",
+      "upstream_commit": "8ded65e596fceeb6f84b6a3295f14990a7850992",
+      "changed_files": [
+        "AppleADBKeyboard.pbproj/project.pbxproj"
+      ],
+      "source_blob_mutation": "none",
+      "build_policy": {
+        "valid_archs": [
+          "ppc"
+        ],
+        "scope": "PBXBundleTarget"
+      },
+      "patch": "patches/AppleADBKeyboard-239.1-ppc-arch.patch"
+    },
+    "AppleADBMouse": {
+      "component": "AppleADBMouse-212",
+      "source_tree": "src/powerpc/AppleADBMouse-212",
+      "source_tree_sha": "fc8eca7073514860946aa63d49524ed46437c90a",
+      "donor_tree": "src/releases/10.5.8/AppleADBMouse-212",
+      "donor_tree_sha": "1c1bd6d9dcc0161540bd165f2340b98c67075188",
+      "upstream_tag": "AppleADBMouse-212",
+      "upstream_commit": "90ca94adbc14a39170fdd8187c4ce32cd43ac71e",
+      "changed_files": [
+        "AppleADBMouse.pbproj/project.pbxproj"
+      ],
+      "source_blob_mutation": "none",
+      "build_policy": {
+        "valid_archs": [
+          "ppc"
+        ],
+        "scope": "PBXBundleTarget"
+      },
+      "patch": "patches/AppleADBMouse-212-ppc-arch.patch"
+    },
+    "AppleADBButtons": {
+      "component": "AppleADBButtons-300",
+      "source_tree": "src/powerpc/AppleADBButtons-300",
+      "source_tree_sha": "c979fa81a8d43ee407daed5ebc2a63c213814efe",
+      "donor_tree": "src/releases/10.5.8/AppleADBButtons-300",
+      "donor_tree_sha": "ddc1d80742f119469e93fb230ef19044e520ed08",
+      "upstream_tag": "AppleADBButtons-300",
+      "upstream_commit": "e4e2a51c35f26354826c3b3e237517e361c4b61d",
+      "changed_files": [
+        "AppleADBButtons.xcodeproj/project.pbxproj"
+      ],
+      "source_blob_mutation": "none",
+      "build_policy": {
+        "valid_archs": [
+          "ppc"
+        ],
+        "configurations": [
+          "Development",
+          "Deployment",
+          "Default"
+        ]
+      },
+      "patch": "patches/AppleADBButtons-300-ppc-arch.patch"
+    }
+  },
+  "represented_dependencies": {
+    "IOADBFamily": {
+      "path": "src/powerpc/IOADBFamily-6",
+      "tree_sha": "42f6b32802beffb62eed375cf25eb519415df19a",
+      "role": "provider-neutral IOADBDevice/IOADBController core"
+    },
+    "AppleCuda": {
+      "path": "src/powerpc/AppleCuda-110.0.2",
+      "tree_sha": "8ddd28d2474a1ac432fe35d31b4e6f4e253d1cb2",
+      "role": "open CUDA-era concrete ADB controller"
+    },
+    "IOHIDFamily": {
+      "path": "src/powerpc/IOHIDFamily-315.7.16",
+      "tree_sha": "9f2b15763d797912ababfac1a60bbce2a177dc9b",
+      "role": "Snow IOHIDSystem, IOHIKeyboard and IOHIPointing contracts"
+    },
+    "XNU": "src/powerpc/xnu-1504.15.3"
+  },
+  "cross_device_edges": {
+    "Mouse_to_Keyboard": "trackpad path waits for AppleADBKeyboard and reads its get_last_keydown platform function",
+    "Buttons_to_Keyboard": "publish/terminate notifications bind AppleADBKeyboard for deviceType/device flags",
+    "all_to_IOADBDevice": "personalities match IOADBDevice and seize the active ADB device for callbacks"
+  },
+  "pmu_boundary": {
+    "accepted": false,
+    "rationale": "Keyboard contains legacy via-pmu device-tree paths and comments describing PMU transport, but compiled device code uses IOADBDevice register I/O and does not service-match ApplePMU or call PMU registration/misc-command APIs. PMU-backed IOADB controller support remains excluded from active IOADBFamily."
+  },
+  "rationale": "Promote the exact Leopard ADB keyboard, mouse and button device sources after direct review against the active Snow IOADB core, IOHIDSystem/IOHIKeyboard/IOHIPointing interfaces, IOService notification/platform-function APIs, device-tree APIs and time/thread-call facilities. Keep all implementation/header blobs donor-identical and constrain only the KEXT build policy to PPC, preserving the donor's native big-endian ADB packet/register assumptions.",
+  "validation_boundary": "source/API/build-policy only; no compilation, linking, KEXT loading, ADB transaction, HID event injection, LED/F-key register write, trackpad input, button/eject activity, suspend/resume or hardware validation",
+  "reviewer": "pending independent source review"
+}

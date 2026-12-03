@@ -119,6 +119,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_leopard_ppc_adb_i2c_donors.py" -v
           python3 -m unittest discover -s tests -p "test_ioadb_core_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_cuda_snow_source.py" -v
+          python3 -m unittest discover -s tests -p "test_adb_input_devices_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_ioi2cfamily_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_apple_i2c_snow_source.py" -v
           python3 -m unittest discover -s tests -p "test_leopard_ppc_ata_sata_donors.py" -v
