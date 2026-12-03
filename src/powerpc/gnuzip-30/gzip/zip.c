@@ -104,7 +104,7 @@ int zip(in, out)
     /* Write the crc and uncompressed size */
     put_long(crc);
     put_long((ulg)bytes_in);
-    header_bytes += 2*sizeof(long);
+    header_bytes += 8; /* CRC32 and ISIZE are four bytes each, also on PPC64. */
 
     flush_outbuf();
     return OK;

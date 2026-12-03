@@ -1,0 +1,37 @@
+name: gnuzip PPC64 trailer source
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/gnuzip-30/gzip/zip.c'
+      - 'src/releases/10.6.8/gnuzip-30/gzip/zip.c'
+      - 'src/powerpc/gnuzip-30/gzip/gzip.h'
+      - 'patches/gnuzip-30-ppc64-trailer-accounting.patch'
+      - 'tests/test_gnuzip_ppc64_trailer_accounting.py'
+      - '.github/workflows/gnuzip-ppc64-trailer-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/gnuzip-30/gzip/zip.c'
+      - 'src/releases/10.6.8/gnuzip-30/gzip/zip.c'
+      - 'src/powerpc/gnuzip-30/gzip/gzip.h'
+      - 'patches/gnuzip-30-ppc64-trailer-accounting.patch'
+      - 'tests/test_gnuzip_ppc64_trailer_accounting.py'
+      - '.github/workflows/gnuzip-ppc64-trailer-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact gnuzip source correction
+        run: python3 -m unittest discover -s tests -p 'test_gnuzip_ppc64_trailer_accounting.py' -v

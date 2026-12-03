@@ -1,0 +1,11 @@
+--- a/src/powerpc/gnuzip-30/gzip/zip.c
++++ b/src/powerpc/gnuzip-30/gzip/zip.c
+@@ -104,7 +104,7 @@
+     /* Write the crc and uncompressed size */
+     put_long(crc);
+     put_long((ulg)bytes_in);
+-    header_bytes += 2*sizeof(long);
++    header_bytes += 8; /* CRC32 and ISIZE are four bytes each, also on PPC64. */
+ 
+     flush_outbuf();
+     return OK;
