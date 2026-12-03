@@ -1,0 +1,13 @@
+--- a/src/powerpc/ld64-95.2.12/src/ld/MachOReaderRelocatable.hpp
++++ b/src/powerpc/ld64-95.2.12/src/ld/MachOReaderRelocatable.hpp
+@@ -3262,6 +3262,10 @@
+             return fCpuConstraint;
+         break;
+     case CPU_SUBTYPE_POWERPC_7400:
++        if ( fCpuConstraint == CPU_SUBTYPE_POWERPC_7450 ||
++             fCpuConstraint == CPU_SUBTYPE_POWERPC_970 )
++            return fCpuConstraint;
++        break;
+     case CPU_SUBTYPE_POWERPC_7450:
+         if ( fCpuConstraint == CPU_SUBTYPE_POWERPC_970 )
+             return fCpuConstraint;

@@ -3262,6 +3262,10 @@ uint32_t Reader<ppc>::updateCpuConstraint(uint32_t previous)
             return fCpuConstraint;
         break;
     case CPU_SUBTYPE_POWERPC_7400:
+        if ( fCpuConstraint == CPU_SUBTYPE_POWERPC_7450 ||
+             fCpuConstraint == CPU_SUBTYPE_POWERPC_970 )
+            return fCpuConstraint;
+        break;
     case CPU_SUBTYPE_POWERPC_7450:
         if ( fCpuConstraint == CPU_SUBTYPE_POWERPC_970 )
             return fCpuConstraint;
