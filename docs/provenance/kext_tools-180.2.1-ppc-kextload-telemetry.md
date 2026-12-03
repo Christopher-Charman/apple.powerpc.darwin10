@@ -10,7 +10,7 @@
 
 Apple's 180.2.1 `kextload_main.h` defines `LOG_32BIT_KEXT_LOAD_INFO_8980953` for every nonembedded architecture. Its guarded code in `kextload_main.c` classifies a KEXT as K32-only when its architecture list lacks `x86_64`, then writes to `com.apple.kextload.32bitkext.path`. A PPC or PPC64 KEXT naturally lacks `x86_64`, so desktop PPC `kextload` reports it as an Intel K32-only KEXT. The source comment explicitly describes K64-only systems and an `x86_64` probe.
 
-The active header now defines that flag only for nonembedded `__i386__` and `__x86_64__` builds. The Intel path and KEXT load behavior are unchanged. The exact incremental edit is `patches/kext_tools-180.2.1-ppc-kextload-telemetry.patch`; the official release snapshot remains untouched.
+The active header now defines that flag only for nonembedded `__i386__` and `__x86_64__` builds. The Intel path and KEXT load behavior are unchanged. The exact incremental edit is `patches/kext_tools-180.2.1-ppc-kextload-telemetry.patch`; the official release snapshot remains untouched. The prior OF Boot cache integration tree `45439a6bc35af1b23f44101b39fd1e21f2008c86` is preserved in its historical manifest; the new active component tree is `2474b66f7a0592b0eb0f46ae62d370f3712d4b26`, differing from that prior tree only in `kextload_main.h`.
 
 ## Source-only verification and limits
 
