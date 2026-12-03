@@ -1,0 +1,11 @@
+--- a/src/powerpc/hfs-183.1/hfs_util/hfsutil_jnl.c
++++ b/src/powerpc/hfs-183.1/hfs_util/hfsutil_jnl.c
+@@ -204,7 +204,7 @@
+ 
+ #define SWAP_BE16(x) ntohs(x)
+ #define SWAP_BE32(x) ntohl(x)
+-#define SWAP_BE64(x) OSSwapConstInt64(x)
++#define SWAP_BE64(x) OSSwapBigToHostInt64(x)
+ 
+ 
+ off_t
