@@ -52,16 +52,31 @@ writeExtent(struct IOWrapper *context, DeviceInfo_t *devp, off_t start, off_t le
 	if (debug) printf("Writing extent <%lld, %lld> to device %s", start, len, ctx->pathname);
 
 	while (total < len) {
-		ssize_t nread;
+		ssize_t nread, nwritten;
+		size_t written = 0;
 		size_t amt = MIN(bufSize, len - total);
 		nread = pread(devp->fd, buffer, amt, start + total);
-		if (nread == -1) {
-			warn("Cannot read from device at offset %lld", start + total);
+		if (nread <= 0) {
+			if (nread == -1)
+				warn("Cannot read from device at offset %lld", start + total);
+			else
+				warnx("Unexpected EOF on source device at offset %lld", start + total);
 			return -1;
 		}
-		(void)pwrite(ctx->fd, (char*)buffer + total, amt, start + total);
-		bp(amt);
-		total += amt;
+		while (written < (size_t)nread) {
+			nwritten = pwrite(ctx->fd, buffer + written,
+				(size_t)nread - written, start + total + written);
+			if (nwritten <= 0) {
+				if (nwritten == -1)
+					warn("Cannot write to device at offset %lld", start + total + written);
+				else
+					warnx("No write progress on device at offset %lld", start + total + written);
+				return -1;
+			}
+			written += nwritten;
+		}
+		bp(nread);
+		total += nread;
 	}
 	return 0;
 }
