@@ -1,0 +1,35 @@
+name: HFS CopyHFSMeta PowerPC source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/hfs-183.1/CopyHFSMeta/DeviceWrapper.c
+      - src/releases/10.6.8/hfs-183.1/CopyHFSMeta/DeviceWrapper.c
+      - patches/hfs-183.1-ppc-device-copy-io.patch
+      - tests/test_hfs_183_1_ppc_device_copy_io.py
+      - .github/workflows/hfs-183-ppc-device-copy-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/hfs-183.1/CopyHFSMeta/DeviceWrapper.c
+      - src/releases/10.6.8/hfs-183.1/CopyHFSMeta/DeviceWrapper.c
+      - patches/hfs-183.1-ppc-device-copy-io.patch
+      - tests/test_hfs_183_1_ppc_device_copy_io.py
+      - .github/workflows/hfs-183-ppc-device-copy-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact HFS source patch and bounded device copying
+        run: python3 -m unittest discover -s tests -p 'test_hfs_183_1_ppc_device_copy_io.py' -v
