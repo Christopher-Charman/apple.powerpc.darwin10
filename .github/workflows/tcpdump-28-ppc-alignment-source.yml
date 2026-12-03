@@ -1,0 +1,33 @@
+name: tcpdump-28 PowerPC alignment source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/tcpdump-28/tcpdump/config.h
+      - patches/tcpdump-28-ppc-alignment.patch
+      - tests/test_tcpdump_28_ppc_alignment.py
+      - .github/workflows/tcpdump-28-ppc-alignment-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/tcpdump-28/tcpdump/config.h
+      - patches/tcpdump-28-ppc-alignment.patch
+      - tests/test_tcpdump_28_ppc_alignment.py
+      - .github/workflows/tcpdump-28-ppc-alignment-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify PowerPC alignment source and exact patch
+        run: python3 -m unittest discover -s tests -p 'test_tcpdump_28_ppc_alignment.py' -v

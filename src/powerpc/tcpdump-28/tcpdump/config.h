@@ -94,6 +94,10 @@
 
 /* define if unaligned memory accesses fail */
 /* #undef LBL_ALIGN */
+/* PowerPC packet fields can be unaligned; use the safe extractors. */
+#if defined(__ppc__) || defined(__ppc64__) || defined(__POWERPC__)
+#define LBL_ALIGN 1
+#endif
 
 /* The successful return value from signal (?)XXX */
 #define RETSIGVAL 
