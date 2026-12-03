@@ -253,8 +253,6 @@
 				INSTALL_PATH = "";
 				OTHER_CFLAGS = (
 					"-DMACOSX",
-					"-arch",
-					ppc64,
 				);
 				PREBINDING = NO;
 			};
