@@ -1,0 +1,37 @@
+name: kext_tools PPC kextload telemetry source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/kext_tools-180.2.1/kextload_main.h
+      - src/powerpc/kext_tools-180.2.1/kextload_main.c
+      - src/releases/10.6.8/kext_tools-180.2.1/kextload_main.h
+      - src/releases/10.6/kext_tools-177/kextload_main.h
+      - patches/kext_tools-180.2.1-ppc-kextload-telemetry.patch
+      - tests/test_kext_tools_ppc_kextload_telemetry.py
+      - .github/workflows/kext-tools-ppc-kextload-telemetry-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/kext_tools-180.2.1/kextload_main.h
+      - src/powerpc/kext_tools-180.2.1/kextload_main.c
+      - src/releases/10.6.8/kext_tools-180.2.1/kextload_main.h
+      - src/releases/10.6/kext_tools-177/kextload_main.h
+      - patches/kext_tools-180.2.1-ppc-kextload-telemetry.patch
+      - tests/test_kext_tools_ppc_kextload_telemetry.py
+      - .github/workflows/kext-tools-ppc-kextload-telemetry-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact patch and PowerPC telemetry guard
+        run: python3 -m unittest discover -s tests -p 'test_kext_tools_ppc_kextload_telemetry.py' -v

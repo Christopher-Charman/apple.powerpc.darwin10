@@ -22,7 +22,8 @@ BOOTX_DONOR_TREE = "bbdabe9d297a565705316039581861f438791389"
 BOOTX_ACTIVE_TREE = "02d999f120006e11e4174b8d07aa166d5249f95d"
 KEXT_RELEASE_TREE = "191e8d87a847864dde821469ffd23b10315e31c2"
 KEXT_PREVIOUS_TREE = "a1a85b5819c634628372b847653d71384d573fe5"
-KEXT_ACTIVE_TREE = "45439a6bc35af1b23f44101b39fd1e21f2008c86"
+KEXT_OFBOOT_TREE = "45439a6bc35af1b23f44101b39fd1e21f2008c86"
+KEXT_ACTIVE_TREE = "2474b66f7a0592b0eb0f46ae62d370f3712d4b26"
 
 
 def index_tree():
@@ -152,7 +153,7 @@ class BootXSnowPromotionTests(unittest.TestCase):
         self.assertIn("MKEXT_VERS_2", mkext)
         self.assertIn("mkext2_header", mkext)
 
-    def test_kext_tools_new_delta_is_only_boot_cache_policy(self):
+    def test_kext_tools_layered_deltas_preserve_boot_cache_policy(self):
         manifest = json.loads(KEXT_MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(
             git_object("src/powerpc/kext_tools-180.2.1"),
@@ -162,7 +163,7 @@ class BootXSnowPromotionTests(unittest.TestCase):
             git_object("src/releases/10.6.8/kext_tools-180.2.1"),
             KEXT_RELEASE_TREE,
         )
-        self.assertEqual(manifest["source_tree_sha"], KEXT_ACTIVE_TREE)
+        self.assertEqual(manifest["source_tree_sha"], KEXT_OFBOOT_TREE)
         self.assertEqual(
             manifest["previous_active_tree_sha"],
             KEXT_PREVIOUS_TREE,
@@ -194,6 +195,7 @@ class BootXSnowPromotionTests(unittest.TestCase):
                 "bootcaches.plist",
                 "kext_tools.xcodeproj/project.pbxproj",
                 "kextcache_main.c",
+                "kextload_main.h",
             },
         )
 
