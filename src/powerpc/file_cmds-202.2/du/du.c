@@ -107,6 +107,7 @@ struct ignentry {
 	SLIST_ENTRY(ignentry)	next;
 };
 
+static off_t	*du_total(FTSENT *);
 static int	linkchk(FTSENT *);
 static int	dirlinkchk(FTSENT *);
 static void	usage(void);
@@ -129,7 +130,7 @@ main(int argc, char *argv[])
 	int		Hflag, Lflag, Pflag, aflag, sflag, dflag, cflag, hflag, ch, notused, rval;
 	char 		**save;
 	static char	dot[] = ".";
-	off_t           *ftsnum, *ftsparnum;
+	off_t		*ftsnum, blocks;
 
 	setlocale(LC_ALL, "");
 
@@ -269,13 +270,16 @@ main(int argc, char *argv[])
 				if (ignorep(p))
 					break;
 
-				ftsparnum = (off_t *)&p->fts_parent->fts_number;
-				ftsnum = (off_t *)&p->fts_number;
-				if (p->fts_statp->st_size < TWO_TB) {
-				    ftsparnum[0] += ftsnum[0] += p->fts_statp->st_blocks;
-				} else {
-				    ftsparnum[0] += ftsnum[0] += howmany(p->fts_statp->st_size, 512LL);
-				}
+				ftsnum = du_total(p);
+				if (p->fts_statp->st_size < TWO_TB)
+					blocks = p->fts_statp->st_blocks;
+				else
+					blocks = howmany(p->fts_statp->st_size, 512LL);
+				*ftsnum += blocks;
+				if (p->fts_level == FTS_ROOTLEVEL)
+					savednumber += *ftsnum;
+				else
+					*du_total(p->fts_parent) += *ftsnum;
 
 				if (p->fts_level <= depth) {
 					if (hflag) {
@@ -287,6 +291,8 @@ main(int argc, char *argv[])
 					    p->fts_path);
 					}
 				}
+				free(p->fts_pointer);
+				p->fts_pointer = NULL;
 				break;
 			case FTS_DC:			/* Ignore. */
 				if (COMPAT_MODE("bin/du", "unix2003")) {
@@ -337,14 +343,15 @@ main(int argc, char *argv[])
 					}
 				}
 
-				ftsparnum = (off_t *)&p->fts_parent->fts_number;
-				if (p->fts_statp->st_size < TWO_TB) {
-				    ftsparnum[0] += p->fts_statp->st_blocks;
-				} else {
-				    ftsparnum[0] += p->fts_statp->st_size / 512LL;
-				}
+				if (p->fts_statp->st_size < TWO_TB)
+					blocks = p->fts_statp->st_blocks;
+				else
+					blocks = p->fts_statp->st_size / 512LL;
+				if (p->fts_level == FTS_ROOTLEVEL)
+					savednumber += blocks;
+				else
+					*du_total(p->fts_parent) += blocks;
 		}
-		savednumber = ((off_t *)&p->fts_parent->fts_number)[0];
 	}
 
 	if (errno)
@@ -361,6 +368,18 @@ main(int argc, char *argv[])
 
 	ignoreclean();
 	exit(rval);
+}
+
+/* fts_number is only a long, while block totals require 64-bit off_t. */
+static off_t *
+du_total(FTSENT *p)
+{
+	if (p->fts_pointer == NULL) {
+		p->fts_pointer = calloc(1, sizeof(off_t));
+		if (p->fts_pointer == NULL)
+			err(1, "calloc");
+	}
+	return (p->fts_pointer);
 }
 
 static int
