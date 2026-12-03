@@ -1,0 +1,45 @@
+name: file_cmds-202.2 PPC32 du FTS source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/file_cmds-202.2/**
+      - src/releases/10.6.8/file_cmds-202.2/**
+      - src/powerpc/Libc-594.9.5/include/fts.h
+      - src/powerpc/xnu-1504.15.3/bsd/sys/_types.h
+      - source-releases/10.5.8.json
+      - source-releases/10.6.8.json
+      - patches/file_cmds-202.2-ppc32-du-fts-total.patch
+      - patches/file_cmds-202.2-ppc32-du-fts-total.json
+      - docs/provenance/file_cmds-202.2-ppc32-du-fts-total.md
+      - tests/test_file_cmds_202_2_ppc32_du_fts_total.py
+      - .github/workflows/file-cmds-ppc32-du-fts-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/file_cmds-202.2/**
+      - src/releases/10.6.8/file_cmds-202.2/**
+      - src/powerpc/Libc-594.9.5/include/fts.h
+      - src/powerpc/xnu-1504.15.3/bsd/sys/_types.h
+      - source-releases/10.5.8.json
+      - source-releases/10.6.8.json
+      - patches/file_cmds-202.2-ppc32-du-fts-total.patch
+      - patches/file_cmds-202.2-ppc32-du-fts-total.json
+      - docs/provenance/file_cmds-202.2-ppc32-du-fts-total.md
+      - tests/test_file_cmds_202_2_ppc32_du_fts_total.py
+      - .github/workflows/file-cmds-ppc32-du-fts-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact patch and PPC32 FTS source contract
+        run: python3 -m unittest discover -s tests -p 'test_file_cmds_202_2_ppc32_du_fts_total.py' -v
