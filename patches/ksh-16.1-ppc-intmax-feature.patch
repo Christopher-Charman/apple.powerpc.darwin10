@@ -1,0 +1,22 @@
+--- a/src/powerpc/ksh-16.1/ksh/src/lib/libast/features/common
++++ b/src/powerpc/ksh-16.1/ksh/src/lib/libast/features/common
+@@ -265,7 +265,7 @@
+ 			}
+ 		}
+ 		printf("#define _ast_intmax_t		_ast_int%d_t\n", m);
+-		printf("#if sizeof(intmax_t) == sizeof(long)\n"
++		printf("#if defined(__LP64__)\n");
+ 		printf("#define _ast_intmax_long		1\n");
+ 		printf("#endif\n");
+ 		printf("#if __LITTLE_ENDIAN__\n");
+--- a/src/powerpc/ksh-16.1/patches/src__lib__libast__features__common-3.diff
++++ b/src/powerpc/ksh-16.1/patches/src__lib__libast__features__common-3.diff
+@@ -6,7 +6,7 @@
+  		printf("#define _ast_intmax_t		_ast_int%d_t\n", m);
+ -		if (m == sizeof(long))
+ -			printf("#define _ast_intmax_long		1\n");
+-+		printf("#if sizeof(intmax_t) == sizeof(long)\n"
+++		printf("#if defined(__LP64__)\n");
+ +		printf("#define _ast_intmax_long		1\n");
+ +		printf("#endif\n");
+  		printf("#if __LITTLE_ENDIAN__\n");
