@@ -1,0 +1,39 @@
+name: fetchmail-31 PPC getaddrinfo source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/fetchmail-31/fetchmail/configure.ac
+      - src/powerpc/fetchmail-31/patches/getaddrinfo_signal_unsafe.diff
+      - patches/fetchmail-31-ppc-getaddrinfo-configure-source.patch
+      - patches/fetchmail-31-ppc-getaddrinfo-configure-source.json
+      - docs/provenance/fetchmail-31-ppc-getaddrinfo-configure-source.md
+      - tests/test_fetchmail_31_ppc_getaddrinfo_configure_source.py
+      - .github/workflows/fetchmail-31-ppc-getaddrinfo-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/fetchmail-31/fetchmail/configure.ac
+      - src/powerpc/fetchmail-31/patches/getaddrinfo_signal_unsafe.diff
+      - patches/fetchmail-31-ppc-getaddrinfo-configure-source.patch
+      - patches/fetchmail-31-ppc-getaddrinfo-configure-source.json
+      - docs/provenance/fetchmail-31-ppc-getaddrinfo-configure-source.md
+      - tests/test_fetchmail_31_ppc_getaddrinfo_configure_source.py
+      - .github/workflows/fetchmail-31-ppc-getaddrinfo-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact fetchmail source delta
+        run: python3 -m unittest discover -s tests -p 'test_fetchmail_31_ppc_getaddrinfo_configure_source.py' -v

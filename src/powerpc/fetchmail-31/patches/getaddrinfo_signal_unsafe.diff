@@ -9,3 +9,13 @@ diff -r -u -N --exclude='*.orig' fetchmail-6.3.11.orig/configure fetchmail-6.3.1
  	linux*)					gai_ts=yes ;;
  	freebsd5.5|freebsd6*|freebsd7*)		gai_ts=yes ;;
  	solaris2.8|solaris2.9|solaris2.10)	gai_ts=yes ;;
+--- fetchmail-6.3.11.orig/configure.ac
++++ fetchmail-6.3.11/configure.ac
+@@ -496,7 +496,6 @@
+     gai_ts=no
+     dnl we have getaddrinfo() - check if the OS is known to have a async-signal-safe implementation
+     case $host_os in
+-	darwin9*)				gai_ts=yes ;;
+ 	linux*)					gai_ts=yes ;;
+ 	freebsd5.5|freebsd6*|freebsd7*)		gai_ts=yes ;;
+ 	solaris2.8|solaris2.9|solaris2.10)	gai_ts=yes ;;
