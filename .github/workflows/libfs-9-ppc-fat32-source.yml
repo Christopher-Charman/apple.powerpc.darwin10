@@ -1,0 +1,33 @@
+name: libfs-9 PPC FAT32 source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/libfs-9/bpb.h
+      - patches/libfs-9-ppc-fat32-word-decode.patch
+      - tests/test_libfs_9_ppc_fat32_word_decode.py
+      - .github/workflows/libfs-9-ppc-fat32-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/libfs-9/bpb.h
+      - patches/libfs-9-ppc-fat32-word-decode.patch
+      - tests/test_libfs_9_ppc_fat32_word_decode.py
+      - .github/workflows/libfs-9-ppc-fat32-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify FAT32 word decoder source and exact patch
+        run: python3 -m unittest discover -s tests -p 'test_libfs_9_ppc_fat32_word_decode.py' -v
