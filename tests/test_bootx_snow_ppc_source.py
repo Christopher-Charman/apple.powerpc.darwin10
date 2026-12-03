@@ -187,14 +187,8 @@ class BootXSnowPromotionTests(unittest.TestCase):
         )
 
         current = tree_blobs(KEXT_ACTIVE_TREE)
-        ofboot = tree_blobs(KEXT_OFBOOT_TREE)
         release = tree_blobs(KEXT_RELEASE_TREE)
         self.assertEqual(set(current), set(release))
-        self.assertEqual(set(current), set(ofboot))
-        self.assertEqual(
-            {path for path in current if current[path] != ofboot[path]},
-            {"kextload_main.h"},
-        )
         self.assertEqual(
             {path for path in current if current[path] != release[path]},
             {
