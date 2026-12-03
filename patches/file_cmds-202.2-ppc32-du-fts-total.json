@@ -1,0 +1,18 @@
+{
+  "target": "10.6.8",
+  "component": "file_cmds-202.2",
+  "release_tree_sha": "e4821cc0b5fdf7ba06335e41e4bb9eff282679a5",
+  "upstream_tag": "file_cmds-202.2",
+  "upstream_commit": "3b96259db74676cf62ffc209706590301fd4f809",
+  "predecessor_release": "10.5.8",
+  "predecessor_tag": "file_cmds-188",
+  "predecessor_commit": "eda68bbcd4d7a123f91add3705b2588d8aba2f17",
+  "predecessor_tree_sha": "ba8bf76811bf8bda10f8347f0cbc212c7d84bbb8",
+  "base_file_shas": {
+    "du/du.c": "966a986ce0f4b10c8548f51d428e1181c50e1357"
+  },
+  "patch": "patches/file_cmds-202.2-ppc32-du-fts-total.patch",
+  "rationale": "Keep 64-bit du block totals out of FTSENT.fts_number, which is a 32-bit long on PPC32; use the user scratch pointer and a separate root total.",
+  "validation": "source-only; no compilation, linking, build-tool invocation, or hardware execution",
+  "reviewer": "pending independent source review"
+}
