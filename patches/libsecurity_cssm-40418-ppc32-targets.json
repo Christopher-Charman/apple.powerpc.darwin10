@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_cssm-40418",
+  "source_tree_sha": "f91e7e4c293d1639899da8d8a2d540730f4434cb",
+  "upstream_tag": "libsecurity_cssm-40418",
+  "upstream_commit": "e6d113cf46212894ad2d6bebb1100912abbb028b",
+  "predecessor_tag": "libsecurity_cssm-36064",
+  "predecessor_commit": "5429ffaf7854cbc515ad5aeef25540f6c0a036c2",
+  "predecessor_tree_sha": "be48dca0ff44a6b2c6e24541eb1572eae414e1d8",
+  "upstream_project_blob": "a90987f6b4c8755ffe3b484137526049c6b66b84",
+  "patch": "patches/libsecurity_cssm-40418-ppc32-targets.patch",
+  "rationale": "Select the 32-bit PowerPC userland ABI for the CSSM framework and static library in all three native target configurations; inherited host architecture selection is not an explicit PowerPC target contract.",
+  "reviewer": "pending independent source review"
+}
