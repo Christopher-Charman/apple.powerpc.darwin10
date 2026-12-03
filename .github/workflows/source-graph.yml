@@ -177,3 +177,4 @@ jobs:
           python3 -m unittest discover -s tests -p "test_spamassassin_ppc_make_sa.py" -v
           python3 -m unittest discover -s tests -p "test_apache_mod_bonjour_ppc_title.py" -v
           python3 -m unittest discover -s tests -p "test_gnumake_ppc_posix_spawn_fds.py" -v
+          python3 -m unittest discover -s tests -p "test_gpt7_ppc32_target.py" -v

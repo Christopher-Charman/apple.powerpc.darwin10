@@ -1,0 +1,29 @@
+--- a/src/powerpc/gpt-7/gpt.xcodeproj/project.pbxproj
++++ b/src/powerpc/gpt-7/gpt.xcodeproj/project.pbxproj
+@@ -216,6 +216,8 @@
+ 		60E856EF0B5D518E00817AFD /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				DEBUGGING_SYMBOLS = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+@@ -242,6 +244,8 @@
+ 		60E856F00B5D518E00817AFD /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+@@ -263,6 +267,8 @@
+ 		60E856F10B5D518E00817AFD /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				FRAMEWORK_SEARCH_PATHS = "";
+ 				GCC_PREPROCESSOR_DEFINITIONS = "__FBSDID=__RCSID";
+ 				HEADER_SEARCH_PATHS = "";
