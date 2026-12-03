@@ -204,7 +204,7 @@ get_start_block(const char *file, uint32_t fs_block_size)
 
 #define SWAP_BE16(x) ntohs(x)
 #define SWAP_BE32(x) ntohl(x)
-#define SWAP_BE64(x) OSSwapConstInt64(x)
+#define SWAP_BE64(x) OSSwapBigToHostInt64(x)
 
 
 off_t
