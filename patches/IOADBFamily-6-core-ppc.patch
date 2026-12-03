@@ -1,0 +1,47 @@
+--- a/src/powerpc/IOADBFamily-6/IOADBFamily.pbproj/project.pbxproj
++++ b/src/powerpc/IOADBFamily-6/IOADBFamily.pbproj/project.pbxproj
+@@ -97,6 +97,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = IOADBFamily;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = kext;
+@@ -135,20 +136,6 @@
+ 	<string>????</string>
+ 	<key>CFBundleVersion</key>
+ 	<string>9.0.0</string>
+-	<key>IOKitPersonalities</key>
+-	<dict>
+-		<key>IOPMUADBController</key>
+-		<dict>
+-			<key>CFBundleIdentifier</key>
+-			<string>com.apple.iokit.IOADBFamily</string>
+-			<key>IOClass</key>
+-			<string>IOPMUADBController</string>
+-			<key>IONameMatch</key>
+-			<string>adb</string>
+-			<key>IOProviderClass</key>
+-			<string>AppleMacIODevice</string>
+-		</dict>
+-	</dict>
+ 	<key>OSBundleCompatibleVersion</key>
+ 	<string>1.0.0b1</string>
+ 	<key>OSBundleLibraries</key>
+@@ -180,7 +167,6 @@
+ 				58531EE5035E0DC804CA2A11,
+ 				58531EE6035E0DC804CA2A11,
+ 				58531EE7035E0DC804CA2A11,
+-				58531EEE035E0DCE04CA2A11,
+ 			);
+ 			isa = PBXHeadersBuildPhase;
+ 			runOnlyForDeploymentPostprocessing = 0;
+@@ -192,7 +178,6 @@
+ 				58531ED7035E0DBE04CA2A11,
+ 				58531ED8035E0DBE04CA2A11,
+ 				58531EDA035E0DBE04CA2A11,
+-				58531EED035E0DCE04CA2A11,
+ 			);
+ 			isa = PBXSourcesBuildPhase;
+ 			runOnlyForDeploymentPostprocessing = 0;

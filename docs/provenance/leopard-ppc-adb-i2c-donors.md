@@ -37,6 +37,8 @@ The ADB device drivers explicitly consume `IOADBFamily`:
 
 `AppleI2C-400.0.3` is now also materialized unchanged under `src/powerpc/` after Snow public-source consumers established that its `PPCI2CInterface` class/header/resource contract remains required alongside IOI2CFamily. Snow IOGraphics, AppleHWSensor and IOI2C user code still consume that interface, while IOI2CFamily itself does not implement it. See `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
-The ADB family and keyboard/mouse/button projects remain donor-only pending their own Snow KPI/matching review.
+`IOADBFamily-6` is now materialized under `src/powerpc/` as a provider-neutral PPC core KEXT. Its four core implementation sources remain donor-identical; the PMU-specific `IOPMUADBController` implementation/header remain preserved in the active tree but are excluded from the KEXT source/header phases and its PMU personality is removed because the `ApplePMU` service implementation is not present in Apple's public OSS graph. See `docs/provenance/IOADBFamily-6-core-snow-source.md`.
 
-The AppleI2C promotion does not claim PMU/SMU provider-source closure, PPC64 KEXT safety, compilation or hardware operation. No compilation, KEXT loading, input-device mutation, I²C transactions or hardware validation is performed on PowerPC-Darwin.org.
+The separately published historical `AppleCuda-110.0.2` source is also materialized under `src/powerpc/` as the open CUDA-era concrete ADB controller. `IOCudaADBController` subclasses the active IOADB core and AppleCuda matches the already active `AppleVIADevice`; all implementation/header blobs remain Apple-tag-identical and only project build policy selects PPC. See `docs/provenance/AppleCuda-110.0.2-snow-source.md`.
+
+The keyboard/mouse/button projects remain donor-only pending their own Snow KPI/matching review. PMU-backed ADB remains outside acceptance. The AppleI2C promotion likewise does not claim PMU/SMU provider-source closure, PPC64 KEXT safety, compilation or hardware operation. No compilation, KEXT loading, input-device mutation, ADB/I²C transactions or hardware validation is performed on PowerPC-Darwin.org.

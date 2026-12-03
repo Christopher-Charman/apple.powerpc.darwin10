@@ -1,0 +1,56 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleCuda-110.0.2",
+  "source_tree": "src/powerpc/AppleCuda-110.0.2",
+  "source_tree_sha": "8ddd28d2474a1ac432fe35d31b4e6f4e253d1cb2",
+  "source_class": "separately-published historical PowerPC platform dependency",
+  "upstream_repository": "https://github.com/apple-oss-distributions/AppleCuda",
+  "upstream_tag": "AppleCuda-110.0.2",
+  "upstream_commit": "9ffadd585758abb84d7b2a2c9d722a991d93d29c",
+  "upstream_tree_sha": "33f69b500dece2e7421b669795249076f27b426a",
+  "upstream_date": "2005-10-20",
+  "upstream_blobs": {
+    "AppleCuda.cpp": "e06e6e9a860fde77a69079264313b7e6f75663e8",
+    "AppleCuda.h": "82bdd8b6c4552e10f76f9d608b74050a180da81f",
+    "AppleCuda.pbproj/project.pbxproj": "c3719e35d46ed0f330633b862b64ae118e8195d0",
+    "AppleCudaCommands.h": "e9a76845f0221e2f24c22a9f0cf86b6b15eb2c5f",
+    "AppleCudaHW.h": "e99d706a78536c0ef512793c3b88b687e26ec935",
+    "AppleCudaUserClient.cpp": "e344bd0a1ebac3ffc2309dd542c2dce4aef4ca98",
+    "AppleCudaUserClient.h": "3c60f39c6363861757a13af67215930fd07339a4",
+    "AppleVIA6522.h": "139969dd1f67f240d5ce5a5dc451b532202abe14",
+    "IOCudaADBController.cpp": "9400cf2a5e5302ec955d5f702cd302a2557f7059",
+    "IOCudaADBController.h": "83cef9fa19c226541b148189da7940c6c61375f6"
+  },
+  "mutation": "project-build-policy-only",
+  "changed_files": [
+    "AppleCuda.pbproj/project.pbxproj"
+  ],
+  "implementation_blob_mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "valid_archs": "ppc"
+  },
+  "source_phase": [
+    "AppleCuda.cpp",
+    "AppleCudaUserClient.cpp",
+    "IOCudaADBController.cpp"
+  ],
+  "provider": {
+    "class": "AppleVIADevice",
+    "source": "src/powerpc/AppleVIA-151.0.1"
+  },
+  "adb_controller": {
+    "class": "IOCudaADBController",
+    "superclass": "IOADBController",
+    "dependency": "src/powerpc/IOADBFamily-6"
+  },
+  "snow_dependencies": {
+    "IOADBFamily": "src/powerpc/IOADBFamily-6",
+    "AppleVIA": "src/powerpc/AppleVIA-151.0.1",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "kernel_compatibility_bundle": "com.apple.kernel.6.0"
+  },
+  "rationale": "Promote Apple's last published AppleCuda source as the concrete open ADB controller for CUDA-era PowerMac hardware. Its implementation is unchanged; only the KEXT target is explicitly constrained to PPC. Snow retains the AppleVIADevice provider, IOService/workloop/interrupt/device-memory interfaces, IOUserClient lifecycle/property/notification APIs, RootDomain PM setting callback ABI, legacy PM message/setting keys, and System6.0 kernel compatibility bundle used by the source. IOCudaADBController directly subclasses the active IOADB core and does not require the unavailable ApplePMU service.",
+  "validation_boundary": "source/API/build-policy only; separately published historical dependency, not a 10.5.8/10.6.8 release-membership claim; no compilation, linking, KEXT loading, VIA register access, interrupts, ADB bus traffic, RTC/I2C operation, power transitions or hardware validation",
+  "reviewer": "pending independent source review"
+}

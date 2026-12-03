@@ -269,13 +269,17 @@ These are donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.
 
 All concrete IOI2CFamily products already declare `VALID_ARCHS = ppc`, so promotion requires no architecture mutation. The active-tree materialization is guarded independently from the preserved comparison/dependency snapshot. See `docs/provenance/IOI2CFamily-111.0.2-snow-source.md`.
 
-## PowerPC ADB and I2C donor source recovery
+## PowerPC ADB and I2C source recovery
 
-The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFamily-6`, `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` are now vendored immutably under `src/releases/10.5.8/`.
+The exact 10.5.8 sources for `IOI2CFamily-111.0.2`, `AppleI2C-400.0.3`, `IOADBFamily-6`, `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` remain vendored immutably under `src/releases/10.5.8/`. The separately published historical `AppleCuda-110.0.2` source is additionally pinned from Apple OSS as a PowerPC platform dependency, not relabelled as a 10.5.8/10.6.8 release member.
 
-This layer has explicit source dependency edges: the ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`; AppleI2C provides the PPC I²C interface/user client. In addition, the existing Darwin 10.6.8 superproject gitlink for `IOI2CFamily` is commit `7e0cc3f7e809668d5ec44d360b6e8974348b7537`, exactly the recovered IOI2CFamily tag commit, providing direct Snow Leopard source continuity.
+The ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`. The IOADB donor bundle also compiled `IOPMUADBController` and published a PMU personality, but Apple's public OSS graph contains no `ApplePMU` service implementation. The active `src/powerpc/IOADBFamily-6/` therefore admits only the provider-neutral core: its four core implementation sources remain donor-identical, the PMU subclass is excluded from compilation/public headers/personalities, and the KEXT explicitly selects `ppc`. The PMU source/header remain in-tree for provenance and future dependency work.
 
-IOI2CFamily is materialized as active Snow Leopard source because its exact commit is pinned by the 10.6.8 superproject. AppleI2C is now also materialized unchanged as the companion `PPCI2CInterface` provider required by Snow IOGraphics, AppleHWSensor and IOI2C user code; IOI2CFamily does not replace that provider. The ADB family/device projects remain donor-only. Neither active source identity claims a built or loaded KEXT. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
+`AppleCuda-110.0.2` supplies an independent open hardware controller for CUDA-era machines. `IOCudaADBController` subclasses the active `IOADBController`; AppleCuda matches active `AppleVIADevice`, and Snow retains its IOService/interrupt/device-memory/user-client/RootDomain PM contracts plus the `com.apple.kernel.6.0` compatibility bundle. Its implementation remains Apple-tag-identical and only its project metadata adds `VALID_ARCHS = ppc`.
+
+`IOI2CFamily-111.0.2` remains active from the exact Darwin 10.6.8 superproject pin, and `AppleI2C-400.0.3` remains active as the companion `PPCI2CInterface` provider required by Snow IOGraphics, AppleHWSensor and IOI2C user code. `AppleADBKeyboard-239.1`, `AppleADBMouse-212` and `AppleADBButtons-300` remain donor-only pending their own device-level review. PMU-backed ADB remains outside acceptance until the unavailable ApplePMU provider contract can be satisfied by an authorized source.
+
+These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
 ## PowerPC MacRISC4 platform-expert working source
 

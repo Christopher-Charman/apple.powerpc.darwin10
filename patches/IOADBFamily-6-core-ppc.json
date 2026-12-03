@@ -1,0 +1,43 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "IOADBFamily-6",
+  "source_tree": "src/powerpc/IOADBFamily-6",
+  "source_tree_sha": "42f6b32802beffb62eed375cf25eb519415df19a",
+  "recovered_source": "src/releases/10.5.8/IOADBFamily-6",
+  "recovered_source_tree_sha": "2a1a5e26636168143bdff3a3def412f004ffea1c",
+  "upstream_repository": "https://github.com/apple-oss-distributions/IOADBFamily",
+  "upstream_tag": "IOADBFamily-6",
+  "upstream_commit": "228caa6338975842d71d2bb671c967214c02d83b",
+  "upstream_tree_sha": "2a1a5e26636168143bdff3a3def412f004ffea1c",
+  "upstream_date": "2005-04-22",
+  "mutation": "project-build-policy-and-PMU-exclusion-only",
+  "changed_files": [
+    "IOADBFamily.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "valid_archs": "ppc"
+  },
+  "accepted_core_sources": [
+    "IOADBBus/IOADBBus.cpp",
+    "IOADBBus/IOADBController.cpp",
+    "IOADBBus/IOADBControllerUserClient.cpp",
+    "IOADBBus/IOADBDevice.cpp"
+  ],
+  "excluded_pmu_boundary": {
+    "source": "platform/drvApplePMU/IOPMUADBController.cpp",
+    "header": "platform/drvApplePMU/IOPMUADBController.h",
+    "compiled": false,
+    "exported_header": false,
+    "personality_published": false,
+    "reason": "ApplePMU service implementation is not present in Apple's published OSS source graph"
+  },
+  "runtime_role": "provider-neutral ADB family/core KEXT loaded as a dependency by concrete open controller implementations such as AppleCuda/IOCudaADBController",
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3"
+  },
+  "rationale": "Materialize the exact IOADBFamily-6 donor as the Snow ADB core while excluding the single PMU-specific subclass from compilation, public headers, and personalities. This preserves the four core IOADB implementation files unchanged and avoids advertising an IOPMUADBController whose ApplePMU provider is unavailable in Apple OSS. The core remains loadable as a KEXT dependency for separately published open controllers such as AppleCuda's IOCudaADBController.",
+  "validation_boundary": "source/API/build-policy only; PMU controller source is retained for provenance but unaccepted/uncompiled; no compilation, linking, KEXT loading, ADB bus traffic, input events, power transitions or hardware validation",
+  "reviewer": "pending independent source review"
+}
