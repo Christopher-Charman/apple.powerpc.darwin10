@@ -59,6 +59,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_hfs_183_1_ppc_journal_byte_order.py" -v
           python3 -m unittest discover -s tests -p "test_ipsec_93_15_ppc32_admin_payload.py" -v
           python3 -m unittest discover -s tests -p "test_libarchive_14_ppc32_target.py" -v
+          python3 -m unittest discover -s tests -p "test_modemccl_25_ppc32_project.py" -v
           python3 -m unittest discover -s tests -p "test_dyld_ppc_static_arch.py" -v
           python3 -m unittest discover -s tests -p "test_dyld_ppc64_shared_cache.py" -v
           python3 -m unittest discover -s tests -p "test_dyld_ppc64_main_target.py" -v
