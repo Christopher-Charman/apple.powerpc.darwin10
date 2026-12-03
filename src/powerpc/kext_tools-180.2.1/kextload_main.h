@@ -34,7 +34,7 @@ enum {
 };
 
 #if 1 // <rdar://problem/8980953>
-#if !TARGET_OS_EMBEDDED
+#if !TARGET_OS_EMBEDDED && (defined(__i386__) || defined(__x86_64__))
 
 #define LOG_32BIT_KEXT_LOAD_INFO_8980953
 
