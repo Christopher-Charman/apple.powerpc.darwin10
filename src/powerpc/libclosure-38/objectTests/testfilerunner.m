@@ -342,7 +342,11 @@ bool lookforIn(char *lookfor, const char *format, pid_t child) {
         [pa addPointer:"-fblocks"];
     }
     [pa addPointer:"-arch"];
+#if defined(__ppc__) || defined(__ppc64__)
+    [pa addPointer: (options & Do64) ? "ppc64" : "ppc"];
+#else
     [pa addPointer: (options & Do64) ? "x86_64" : "i386"];
+#endif
     
     if (options & DoOBJC) {
         switch (options & (DoRR|DoGC|DoGCRR|DoRRGC)) {

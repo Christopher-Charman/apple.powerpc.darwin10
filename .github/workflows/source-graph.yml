@@ -99,6 +99,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_directoryservice_membershiptests_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_libdispatch_examples_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_libclosure_examples_tests_ppc_arch.py" -v
+          python3 -m unittest discover -s tests -p "test_libclosure_objecttests_ppc_runner.py" -v
           python3 -m unittest discover -s tests -p "test_xnu_testserialization_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_powermanagement_simonsays_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_powermanagement_ppc_pmu_autowake.py" -v

@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "release_tree_sha": "431a7849ba34cd6526c332fe3fe70d544a405dcb",
+  "upstream_tag": "libclosure-38",
+  "upstream_commit": "bbad697601d83d19ecc2a830103409d00c62cd06",
+  "base_file_shas": {
+    "objectTests/makefile": "2e66770ecc163cfdc0bb6499c5cfb9273c03f03b",
+    "objectTests/testfilerunner.m": "0cac3fefc9810e8d1512307371c835154168d97e"
+  },
+  "patch": "patches/libclosure-38-objecttests-ppc-runner.patch",
+  "rationale": "Select PowerPC slices in the object-test runner and generated test compile commands while retaining existing Intel paths.",
+  "reviewer": "pending independent source review"
+}
