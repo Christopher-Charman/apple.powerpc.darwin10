@@ -1,0 +1,2270 @@
+--- a/src/powerpc/AppleSym8xx-122.3.1/AppleSym8xx.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleSym8xx-122.3.1/AppleSym8xx.xcodeproj/project.pbxproj
+@@ -91,6 +91,8 @@
+ 		<string>1.1</string>
+ 		<key>com.apple.iokit.IOSCSIFamily</key>
+ 		<string>1.0.3</string>
++		<key>com.apple.iokit.IOSCSIParallelFamily</key>
++		<string>2.1.1</string>
+ 		<key>com.apple.kernel.iokit</key>
+ 		<string>1.1</string>
+ 		<key>com.apple.kernel.libkern</key>
+@@ -273,6 +275,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleSym8xx;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wall",
+@@ -301,6 +304,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleSym8xx;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wall",
+@@ -327,6 +331,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleSym8xx;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wall",
+--- a/src/powerpc/AppleSym8xx-122.3.1/Sym8xxClient.cpp
++++ b/src/powerpc/AppleSym8xx-122.3.1/Sym8xxClient.cpp
+@@ -1,481 +1,510 @@
+ /*
+  * Copyright (c) 1999 Apple Computer, Inc. All rights reserved.
+  *
+- * @APPLE_LICENSE_HEADER_START@
+- * 
+- * The contents of this file constitute Original Code as defined in and
+- * are subject to the Apple Public Source License Version 1.1 (the
+- * "License").  You may not use this file except in compliance with the
+- * License.  Please obtain a copy of the License at
+- * http://www.apple.com/publicsource and read it before using this file.
+- * 
+- * This Original Code and all software distributed under the License are
+- * distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+- * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+- * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+- * FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.  Please see the
+- * License for the specific language governing rights and limitations
+- * under the License.
+- * 
+- * @APPLE_LICENSE_HEADER_END@
++ * Snow Leopard PowerPC client/task adaptation for IOSCSIParallelFamily-211.
+  */
+ 
+-/* Sym8xxClient.m created by russb2 on Sat 30-May-1998 */
+-
+ #include "Sym8xxController.h"
+ 
+-/*-----------------------------------------------------------------------------*
+- *
+- *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::executeCommand( IOSCSIParallelCommand *scsiCommand )
+-{
+-    SRB				*srb = NULL;
+-    SCSICDBInfo			scsiCDB;
+-    SCSITargetLun               targetLun;
+-    Nexus                       *nexus;
+-    Nexus                       *nexusPhys;  
+-    UInt32                      len;  
+-    bool                        isWrite;                
+-    IOMemoryDescriptor		* iomd;
+-
+-    srb = (SRB *) scsiCommand->getCommandData();
+-    bzero( srb, sizeof(SRB) );
+-
+-    srb->scsiCommand = scsiCommand;
+-
+-    scsiCommand->getCDB( &scsiCDB );
+-    scsiCommand->getTargetLun( &targetLun );
+-    
+-    srb->target      = targetLun.target;
+-    srb->lun         = targetLun.lun;
+-    srb->srbCDBFlags = scsiCDB.cdbFlags;
+-
+-    // 1 IOMD per target, since only 1 transaction possible with current architecture
+-    iomd             = SCSI_IOMDs[(int) srb->target ];
+-    srb->srbIOMD     = iomd;
+-    // ::initWithAddress() causes any previous IOMDs to be ::complete()'d
+-    if ( iomd->initWithAddress( srb, sizeof( SRB ), kIODirectionOutIn ) )
+-    {
+-	iomd->prepare();
+-	srb->srbPhys = (SRB *) iomd->getPhysicalAddress();
++#define super IOSCSIParallelInterfaceController
++
++#define kSym8xxMaximumSegmentByteCount 0x00ffffffU
++#define kSym8xxMaximumDataSegments    64U
++#define kSym8xxMaximumTasks           128U
++
++static void
++Sym8xxSetConstraint ( OSDictionary *constraints, const char *key, UInt64 value )
++{
++    OSNumber *number = OSNumber::withNumber ( value, 64 );
++    if ( number != NULL )
++    {
++        constraints->setObject ( key, number );
++        number->release ( );
++    }
++}
++
++void
++Sym8xxSCSIController::ReportHBAConstraints ( OSDictionary *constraints )
++{
++    super::ReportHBAConstraints ( constraints );
++
++    Sym8xxSetConstraint ( constraints, kIOMaximumSegmentCountReadKey,
++                          kSym8xxMaximumDataSegments );
++    Sym8xxSetConstraint ( constraints, kIOMaximumSegmentCountWriteKey,
++                          kSym8xxMaximumDataSegments );
++    Sym8xxSetConstraint ( constraints, kIOMaximumSegmentByteCountReadKey,
++                          kSym8xxMaximumSegmentByteCount );
++    Sym8xxSetConstraint ( constraints, kIOMaximumSegmentByteCountWriteKey,
++                          kSym8xxMaximumSegmentByteCount );
++    Sym8xxSetConstraint ( constraints, kIOMaximumSegmentAddressableBitCountKey, 32 );
++    Sym8xxSetConstraint ( constraints, kIOMinimumSegmentAlignmentByteCountKey, 4 );
++}
++
++SCSILogicalUnitNumber
++Sym8xxSCSIController::ReportHBAHighestLogicalUnitNumber ( void )
++{
++    return MAX_SCSI_LUNS - 1;
++}
++
++bool
++Sym8xxSCSIController::DoesHBASupportSCSIParallelFeature (
++    SCSIParallelFeature theFeature )
++{
++    switch ( theFeature )
++    {
++        case kSCSIParallelFeature_WideDataTransfer:
++            return true;
++
++        case kSCSIParallelFeature_SynchronousDataTransfer:
++            return chipId == kChipIdSym875;
++
++        default:
++            return false;
++    }
++}
++
++bool
++Sym8xxSCSIController::InitializeTargetForID ( SCSITargetIdentifier targetID )
++{
++    return targetID < MAX_SCSI_TARGETS;
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::AbortTaskRequest (
++    SCSITargetIdentifier,
++    SCSILogicalUnitNumber,
++    SCSITaggedTaskIdentifier )
++{
++    return kSCSIServiceResponse_FUNCTION_REJECTED;
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::AbortTaskSetRequest (
++    SCSITargetIdentifier,
++    SCSILogicalUnitNumber )
++{
++    return kSCSIServiceResponse_FUNCTION_REJECTED;
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::ClearACARequest (
++    SCSITargetIdentifier,
++    SCSILogicalUnitNumber )
++{
++    return kSCSIServiceResponse_FUNCTION_REJECTED;
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::ClearTaskSetRequest (
++    SCSITargetIdentifier,
++    SCSILogicalUnitNumber )
++{
++    return kSCSIServiceResponse_FUNCTION_REJECTED;
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::LogicalUnitResetRequest (
++    SCSITargetIdentifier,
++    SCSILogicalUnitNumber )
++{
++    return kSCSIServiceResponse_FUNCTION_REJECTED;
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::TargetResetRequest ( SCSITargetIdentifier )
++{
++    return kSCSIServiceResponse_FUNCTION_REJECTED;
++}
++
++SCSIInitiatorIdentifier
++Sym8xxSCSIController::ReportInitiatorIdentifier ( void )
++{
++    return kHostAdapterSCSIId;
++}
++
++SCSIDeviceIdentifier
++Sym8xxSCSIController::ReportHighestSupportedDeviceID ( void )
++{
++    return MAX_SCSI_TARGETS - 1;
++}
++
++UInt32
++Sym8xxSCSIController::ReportMaximumTaskCount ( void )
++{
++    return kSym8xxMaximumTasks;
++}
++
++UInt32
++Sym8xxSCSIController::ReportHBASpecificTaskDataSize ( void )
++{
++    return sizeof ( SRB );
++}
++
++UInt32
++Sym8xxSCSIController::ReportHBASpecificDeviceDataSize ( void )
++{
++    return 0;
++}
++
++bool
++Sym8xxSCSIController::DoesHBAPerformDeviceManagement ( void )
++{
++    return false;
++}
++
++bool
++Sym8xxSCSIController::InitializeDMASpecification ( IODMACommand *command )
++{
++    return command->initWithSpecification (
++        kIODMACommandOutputHost32,
++        32,
++        kSym8xxMaximumSegmentByteCount,
++        IODMACommand::kMapped,
++        0,
++        4 );
++}
++
++SCSIServiceResponse
++Sym8xxSCSIController::ProcessParallelTask (
++    SCSIParallelTaskIdentifier parallelRequest )
++{
++    SRB *srb = ( SRB * ) GetHBADataPointer ( parallelRequest );
++
++    if ( srb == NULL )
++        return kSCSIServiceResponse_SERVICE_DELIVERY_OR_TARGET_FAILURE;
++
++    bzero ( srb, sizeof ( SRB ) );
++
++    if ( Sym8xxBuildTask ( parallelRequest, srb ) == false )
++    {
++        if ( srb->dmaPrepared && srb->dmaCommand != NULL )
++        {
++            srb->dmaCommand->complete ( );
++            srb->dmaPrepared = false;
++        }
++        return kSCSIServiceResponse_SERVICE_DELIVERY_OR_TARGET_FAILURE;
++    }
++
++    Sym8xxCalcMsgs ( parallelRequest, srb );
++
++    srb->nexus.ppSGList = ( SGEntry * ) OSSwapHostToLittleInt32 (
++        ( UInt32 ) &srb->srbPhys->nexus.sgListData[2] );
++
++    if ( Sym8xxUpdateSGList ( srb ) == false )
++    {
++        if ( srb->dmaPrepared && srb->dmaCommand != NULL )
++        {
++            srb->dmaCommand->complete ( );
++            srb->dmaPrepared = false;
++        }
++
++        adapter->nexusPtrsVirt[srb->tag] = ( Nexus * ) -1;
++        adapter->nexusPtrsPhys[srb->tag] = ( Nexus * ) -1;
++
++        return kSCSIServiceResponse_SERVICE_DELIVERY_OR_TARGET_FAILURE;
++    }
++
++    Sym8xxStartSRB ( srb );
++    return kSCSIServiceResponse_Request_In_Process;
++}
++
++bool
++Sym8xxSCSIController::Sym8xxBuildTask (
++    SCSIParallelTaskIdentifier parallelRequest,
++    SRB *srb )
++{
++    IOMemoryDescriptor *hbaDescriptor;
++    IOPhysicalAddress64 physicalAddress;
++    SCSICommandDescriptorBlock cdb;
++    UInt64 requestedCount;
++    UInt64 bufferOffset;
++    UInt8 cdbLength;
++    UInt8 direction;
++
++    hbaDescriptor = GetHBADataDescriptor ( parallelRequest );
++    if ( hbaDescriptor == NULL )
++        return false;
++
++    physicalAddress = hbaDescriptor->getPhysicalAddress ( );
++    if ( physicalAddress > 0xffffffffULL )
++        return false;
++
++    srb->parallelTask = parallelRequest;
++    srb->srbPhys = ( SRB * ) ( UInt32 ) physicalAddress;
++    srb->srbAdapterStatus = kSym8xxAdapterStatusSuccess;
++    srb->srbSCSIStatus = kSCSITaskStatus_GOOD;
++
++    if ( GetTargetIdentifier ( parallelRequest ) >= MAX_SCSI_TARGETS )
++        return false;
++
++    if ( GetLogicalUnitNumber ( parallelRequest ) >= MAX_SCSI_LUNS )
++        return false;
++
++    srb->target = ( UInt8 ) GetTargetIdentifier ( parallelRequest );
++    srb->lun = ( UInt8 ) GetLogicalUnitNumber ( parallelRequest );
++    srb->nexus.targetParms.target = srb->target;
++
++    if ( Sym8xxAllocateHardwareTag ( parallelRequest, srb ) == false )
++        return false;
++
++    cdbLength = GetCommandDescriptorBlockSize ( parallelRequest );
++    if ( cdbLength == 0 || cdbLength > sizeof ( srb->nexus.cdbData ) )
++        return false;
++
++    bzero ( &cdb, sizeof ( cdb ) );
++    if ( GetCommandDescriptorBlock ( parallelRequest, &cdb ) == false )
++        return false;
++
++    srb->nexus.cdb.ppData = OSSwapHostToLittleInt32 (
++        ( UInt32 ) &srb->srbPhys->nexus.cdbData );
++    srb->nexus.cdb.length = OSSwapHostToLittleInt32 ( cdbLength );
++    bcopy ( &cdb, &srb->nexus.cdbData, cdbLength );
++
++    requestedCount = GetRequestedDataTransferCount ( parallelRequest );
++    if ( requestedCount > 0xffffffffULL )
++        return false;
++
++    srb->xferCount = ( UInt32 ) requestedCount;
++    srb->xferOffset = 0;
++    srb->xferOffsetPrev = 0;
++    srb->xferDone = 0;
++
++    direction = GetDataTransferDirection ( parallelRequest );
++    switch ( direction )
++    {
++        case kSCSIDataTransfer_FromTargetToInitiator:
++            srb->directionMask = 0x01000000;
++            break;
++
++        case kSCSIDataTransfer_FromInitiatorToTarget:
++        case kSCSIDataTransfer_NoDataTransfer:
++            srb->directionMask = 0x00000000;
++            break;
++
++        default:
++            return false;
++    }
++
++    if ( srb->xferCount != 0 )
++    {
++        if ( GetDataBuffer ( parallelRequest ) == NULL )
++            return false;
++
++        srb->dmaCommand = GetDMACommand ( parallelRequest );
++        if ( srb->dmaCommand == NULL )
++            return false;
++
++        bufferOffset = GetDataBufferOffset ( parallelRequest );
++        if ( srb->dmaCommand->prepare (
++                bufferOffset,
++                requestedCount ) != kIOReturnSuccess )
++        {
++            srb->dmaCommand = NULL;
++            return false;
++        }
++
++        srb->dmaPrepared = true;
++    }
++
++    srb->wideRequest = GetSCSIParallelFeatureNegotiation (
++        parallelRequest,
++        kSCSIParallelFeature_WideDataTransfer );
++
++    srb->syncRequest = GetSCSIParallelFeatureNegotiation (
++        parallelRequest,
++        kSCSIParallelFeature_SynchronousDataTransfer );
++
++    if ( srb->wideRequest != kSCSIParallelFeature_NoNegotiation )
++        srb->srbCDBFlags |= kSym8xxCDBFlagsNegotiateWDTR;
++
++    if ( srb->syncRequest != kSCSIParallelFeature_NoNegotiation )
++        srb->srbCDBFlags |= kSym8xxCDBFlagsNegotiateSDTR;
++
++    return true;
++}
++
++bool
++Sym8xxSCSIController::Sym8xxAllocateHardwareTag (
++    SCSIParallelTaskIdentifier parallelRequest,
++    SRB *srb )
++{
++    UInt32 tag;
++
++    if ( GetTaggedTaskIdentifier ( parallelRequest ) == kSCSIUntaggedTaskIdentifier )
++    {
++        tag = ( ( UInt32 ) srb->target << 3 ) | srb->lun;
++
++        if ( adapter->nexusPtrsVirt[tag] != ( Nexus * ) -1 )
++            return false;
+     }
+     else
+     {
+-	// this should never happen, as we have allocated enough
+-	// IOMDs for MAX_SCSI_TARGETS plus 1 extra for reset
+-	panic( "Sym8xxSCSIController::executeCommand - IOMemoryDescriptor reinitialization failed" );
+-    }
+-
+-    /*
+-     * Setup the Nexus struct. This part of the SRB is read/written both by the
+-     * script and the driver.
+-     */
+-
+-    nexus                     = &srb->nexus;
+-    nexusPhys                 = &srb->srbPhys->nexus;
+-    nexus->targetParms.target = srb->target;
+-
+-//    printf( "SCSI(Symbios8xx): executeCommand: T/L = %d:%d Cmd = %08x CmdType = %d\n\r", 
+-//                        targetLun.target, targetLun.lun, (int)scsiCommand, scsiCommand->getCmdType() );
+-    
+-    switch ( scsiCommand->getCmdType() )
+-    {
+-        case kSCSICommandAbort:
+-        case kSCSICommandAbortAll:
+-        case kSCSICommandDeviceReset:
+-            Sym8xxAbortCommand( scsiCommand );
+-            return;
+-
+-        default:
+-            ;
+-    }
+-    
+-    /*
+-     * Set client data buffer pointers in the SRB
+-     */
+-    scsiCommand->getPointers( &srb->xferDesc, &srb->xferCount, &isWrite );
+-    
+-    srb->directionMask = (isWrite) ? 0x00000000 :0x01000000;    
+-    
+-    nexus->cdb.ppData = OSSwapHostToLittleInt32((UInt32)&nexusPhys->cdbData);
+-
+-    len = scsiCDB.cdbLength;
+-
+-    nexus->cdb.length = OSSwapHostToLittleInt32( len );
+-    // implicit copying of arrays is not desireable.  explicitly spell out what is being copied
+-    // [rdar://problem/4092008]
+-    // nexus->cdbData    = scsiCDB.cdb;
+-    bcopy( &scsiCDB.cdb, &nexus->cdbData, sizeof( nexus->cdbData ) );
+-
+-    Sym8xxCalcMsgs( scsiCommand );
+-    
+-    /*
+-     * Setup initial data transfer list (SGList) 
+-     */
+-    nexus->ppSGList   = (SGEntry *)OSSwapHostToLittleInt32((UInt32)&nexusPhys->sgListData[2]);
+-    Sym8xxUpdateSGList( srb );
+-
+-    Sym8xxStartSRB( srb );
+-}
+-
+-
+-/*-----------------------------------------------------------------------------*
+- * This routine queues an SRB to reset the SCSI Bus
+- *
+- *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::resetCommand( IOSCSIParallelCommand *scsiCommand )
+-{
+-    SRB			* srb;
+-    IOMemoryDescriptor	* iomd;
+-
+-//    printf( "SCSI(Symbios8xx): resetCommand\n\r" ); 
+-
+-    srb = (SRB *) scsiCommand->getCommandData();
+-    bzero( srb, sizeof(SRB) );
+-
+-    iomd          = SCSI_IOMDs[ SCSI_RESET_IOMD ];	// special "target" for reset
+-    srb->srbIOMD  = iomd;		// save in SRB for later ->complete() call
+-    // ::initWithAddress() causes any previous contents of IOMD to be ::complete()'d
+-    if ( iomd->initWithAddress( srb, sizeof( SRB ), kIODirectionOutIn ) )
+-    {
+-	iomd->prepare();
+-	srb->srbPhys = (SRB *) iomd->getPhysicalAddress();
+-    }
+-    else
+-    {
+-	// this should never happen, as we have allocated enough
+-	// IOMDs for MAX_SCSI_TARGETS plus 2 extra for reset and
+-	// a "fudge factor" just in case.
+-	panic( "Sym8xxSCSIController::resetCommand - IOMemoryDescriptor reinitialization failed" );
+-    }
+-
+-    srb->scsiCommand = scsiCommand;
+-
+-    Sym8xxSCSIBusReset( srb );
+-}
+-
+-/*-----------------------------------------------------------------------------*
+- *
+- *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::cancelCommand( IOSCSIParallelCommand *scsiCommand )
+-{
+-    IOSCSIParallelCommand	*origCommand;
+-    SRB				*srb;
+-    SCSITargetLun		targetLun;
+-    SCSIResults         	scsiResults;
+-
+-    origCommand = scsiCommand->getOriginalCmd();
+-    srb  = (SRB *)origCommand->getCommandData();
+-
+-    switch ( origCommand->getCmdType() )
+-    {
+-        case kSCSICommandAbort:
+-        case kSCSICommandAbortAll:
+-        case kSCSICommandDeviceReset:
+-            if ( abortSRB == srb )
+-            {
+-                SCRIPT_VAR(R_ld_AbortBdr_mailbox) = 0;
+-                abortSRB = 0;
+-
+-                origCommand->complete();                
+-            }
+-            break;
+-
+-        default:
+-
+-            if ( adapter->nexusPtrsVirt[srb->nexus.tag] == &srb->nexus )
+-            {
+-                adapter->nexusPtrsVirt[srb->nexus.tag] = (Nexus *) -1;
+-                adapter->nexusPtrsPhys[srb->nexus.tag] = (Nexus *) -1;
+-
+-                origCommand->complete();                
+-            }
+-            else
+-            {
+-                origCommand->getTargetLun( &targetLun );
+-                origCommand->complete();                
+-
+-                IOLog( "SCSI(Symbios8xx): Aborted SRB not found - T/L = %d:%d\n\r", targetLun.target, targetLun.lun );
+-            }              
+-    }
+-
+-    bzero( &scsiResults, sizeof(scsiResults) );    
+-    scsiCommand->setResults( &scsiResults );
+-    scsiCommand->complete();
+-}
+-      
+-/*-----------------------------------------------------------------------------*
+- *
+- *
+- *
+- *
+- *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::Sym8xxAbortCommand( IOSCSIParallelCommand *scsiCommand )
+-{
+-    SRB				*srb;
+-    SCSICDBInfo                 scsiCDB;
+-    SCSITargetLun		targetLun;
+-
+-
+-    scsiCommand->getTargetLun( &targetLun );
+-
+-    switch ( scsiCommand->getCmdType() )
+-    {
+-        case kSCSICommandAbort:
+-            srb = (SRB *)scsiCommand->getOriginalCmd()->getCommandData();
+-            Sym8xxCancelMailBox( &srb->srbPhys->nexus );
+-            break;
+-
+-        case kSCSICommandAbortAll:
+-            Sym8xxCancelMailBox( targetLun.target, targetLun.lun, false );
+-            break;
+-      
+-        case kSCSICommandDeviceReset:
+-            Sym8xxCancelMailBox( targetLun.target, (UInt32) -1, false );
+-            break;
+-
+-        default:
+-            ;
+-    }
+-
+-    if ( abortSRB )
+-    {
+-        abortReqPending = true;
+-        
+-        rescheduleCommand( scsiCommand );
+-        disableCommands();
+-        return;
+-    }
+-
+-    scsiCommand->getCDB( &scsiCDB );
+-
+-    srb = (SRB *) scsiCommand->getCommandData();
+-    
+-    srb->nexus.msgData[0] = srb->lun | ((srb->srbCDBFlags & kCDBFlagsNoDisconnect ) ? 0x80 : 0xC0);
+-        
+-    if ( scsiCDB.cdbTagMsg != 0 )
+-    {
+-        srb->nexus.tag        = scsiCDB.cdbTag + 128;
+-        srb->nexus.msgData[1] = srb->nexus.tag;
+-    }
+-    else
+-    {    
+-        srb->nexus.tag        = ((UInt32)srb->target << 3) | srb->lun;
+-        srb->nexus.msgData[1] = 0;
+-    }       
+-    srb->tag = srb->nexus.tag;
+-
+-    srb->nexus.msgData[2] = scsiCDB.cdbAbortMsg;
+-    
+-    Sym8xxAbortBdr( srb );
+-}    
+-
+-         
+-/*-----------------------------------------------------------------------------*
+- * This routine creates SCSI messages to send during the initial connection
+- * to the target. It is called during client request processing and also by
+- * the I/O thread when a request sense operation is required.
+- *
+- * Outbound messages are setup in the MsgOut buffer in the Nexus structure of
+- * the SRB.
+- *
+- *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::Sym8xxCalcMsgs( IOSCSIParallelCommand *scsiCommand ) 
+-{
+-    SRB			*srb;
+-    Nexus		*nexus;
+-    Nexus		*nexusPhys;
+-    UInt32		msgIndex;
+-    SCSICDBInfo		scsiCDB;
+-    SCSITargetParms	targetParms;
+-    UInt32		i;
+-    UInt32		tw;
+-
+-
+-    srb       = (SRB *)scsiCommand->getCommandData();
+-    nexus     = &srb->nexus;
+-    nexusPhys = &srb->srbPhys->nexus;
+-
+-    scsiCommand->getCDB( &scsiCDB );
+-
+-    /*
+-     * Setup Identify message 
+-     */
+-    msgIndex = 0;
+-    nexus->msg.ppData = OSSwapHostToLittleInt32((UInt32)&nexusPhys->msgData);
+-    nexus->msgData[msgIndex++] = srb->lun | (( scsiCDB.cdbFlags & kCDBFlagsNoDisconnect ) ? 0x80 : 0xC0);
+-
+-    /*
+-     * Allocate tag for request.
+-     *
+-     * For non-tagged requests a pseudo-tag is created consisting of target*16+lun. For tagged
+-     * requests a tag in the range 128-255 is allocated.
+-     *
+-     * If a pseudo-tag is inuse for a non-tagged command or there are no tags available for
+-     * a tagged request, then the command is blocked until a tag becomes available.
+-     *
+-     * Note: If we are being called during request sense processing (srbState != ksrbStateCDBDone)
+-     *       then a tag has already been allocated to the request.
+-     */
+-    if ( scsiCDB.cdbTagMsg != 0 )
+-    {
+-        nexus->msgData[msgIndex++] = scsiCDB.cdbTagMsg;
+-        nexus->msgData[msgIndex++] = srb->tag = srb->nexus.tag = scsiCDB.cdbTag + 128;
+-    }
+-    else
+-    {
+-        srb->tag = srb->nexus.tag = ((UInt32)srb->target << 3) | srb->lun;
+-    }   
+-    /*
+-     * Setup to negotiate for Wide (16-bit) data transfers
+-     *
+-     * Note: There is no provision to negotiate back to narrow transfers although
+-     *       SCSI does support this.
+-     */
+-        
+-    scsiCommand->getDevice(kIOSCSIParallelDevice)->getTargetParms( &targetParms );
+-
+-    if ( scsiCDB.cdbFlags & (kCDBFlagsNegotiateWDTR | kCDBFlagsNegotiateSDTR) )
+-    {
+-        negotiateWDTRComplete = negotiateSDTRComplete = false;
+-    }
+-
+-    if ( scsiCDB.cdbFlags & kCDBFlagsNegotiateWDTR )
+-    {
+-        nexus->msgData[msgIndex++] = kSCSIMsgExtended;
++        for ( tag = MIN_SCSI_TAG; tag < MAX_SCSI_TAG; tag++ )
++        {
++            if ( adapter->nexusPtrsVirt[tag] == ( Nexus * ) -1 )
++                break;
++        }
++
++        if ( tag == MAX_SCSI_TAG )
++            return false;
++    }
++
++    srb->tag = ( UInt8 ) tag;
++    srb->nexus.tag = ( UInt8 ) tag;
++    return true;
++}
++
++void
++Sym8xxSCSIController::Sym8xxCalcMsgs (
++    SCSIParallelTaskIdentifier parallelRequest,
++    SRB *srb )
++{
++    Nexus *nexus = &srb->nexus;
++    Nexus *nexusPhys = &srb->srbPhys->nexus;
++    UInt32 msgIndex = 0;
++    SCSITaskAttribute attribute;
++
++    nexus->msg.ppData = OSSwapHostToLittleInt32 (
++        ( UInt32 ) &nexusPhys->msgData );
++
++    /* IDENTIFY, disconnect permitted. */
++    nexus->msgData[msgIndex++] = srb->lun | 0xC0;
++
++    if ( GetTaggedTaskIdentifier ( parallelRequest ) != kSCSIUntaggedTaskIdentifier )
++    {
++        attribute = GetTaskAttribute ( parallelRequest );
++
++        switch ( attribute )
++        {
++            case kSCSITask_ORDERED:
++                nexus->msgData[msgIndex++] = kSCSIParallelMessage_ORDERED;
++                break;
++
++            case kSCSITask_HEAD_OF_QUEUE:
++                nexus->msgData[msgIndex++] = kSCSIParallelMessage_HEAD_OF_QUEUE;
++                break;
++
++            case kSCSITask_ACA:
++                nexus->msgData[msgIndex++] = kSCSIParallelMessage_ACA;
++                break;
++
++            case kSCSITask_SIMPLE:
++            default:
++                nexus->msgData[msgIndex++] = kSCSIParallelMessage_SIMPLE;
++                break;
++        }
++
++        nexus->msgData[msgIndex++] = srb->tag;
++    }
++
++    if ( srb->srbCDBFlags & kSym8xxCDBFlagsNegotiateWDTR )
++    {
++        nexus->msgData[msgIndex++] = kSCSIParallelMessage_EXTENDED_MESSAGE;
+         nexus->msgData[msgIndex++] = 2;
+-        nexus->msgData[msgIndex++] = kSCSIMsgWideDataXferReq;
+-
+-        for ( tw = targetParms.transferWidth, i = (UInt32)-1; 
+-              tw; 
+-              tw >>= 1, i++ )
+-          ;
+-
+-        nexus->msgData[msgIndex++] = i;
+-    }
+-
+-    /*
+-     * Setup to negotiate for Synchronous data transfers.
+-     *
+-     * Note: We can negotiate back to async based on the flags in the command. 
+-     */
+-
+-    if ( scsiCDB.cdbFlags & kCDBFlagsNegotiateSDTR )
+-    {
+-        nexus->msgData[msgIndex++] = kSCSIMsgExtended;
++        nexus->msgData[msgIndex++] = kSCSIParallelMessage_WIDE_DATA_TRANSFER_REQUEST;
++        nexus->msgData[msgIndex++] =
++            ( srb->wideRequest == kSCSIParallelFeature_AttemptNegotiation ) ? 1 : 0;
++    }
++
++    if ( srb->srbCDBFlags & kSym8xxCDBFlagsNegotiateSDTR )
++    {
++        nexus->msgData[msgIndex++] = kSCSIParallelMessage_EXTENDED_MESSAGE;
+         nexus->msgData[msgIndex++] = 3;
+-        nexus->msgData[msgIndex++] = kSCSIMsgSyncXferReq;
+-        if ( targetParms.transferOffset != 0 )
+-        {
+-            nexus->msgData[msgIndex++] = targetParms.transferPeriodpS / 4000;
+-            nexus->msgData[msgIndex++] = targetParms.transferOffset;
++        nexus->msgData[msgIndex++] =
++            kSCSIParallelMessage_SYNCHONOUS_DATA_TRANSFER_REQUEST;
++
++        if ( ( srb->syncRequest == kSCSIParallelFeature_AttemptNegotiation ) &&
++             ( chipId == kChipIdSym875 ) )
++        {
++            nexus->msgData[msgIndex++] = 50000 / 4000;
++            nexus->msgData[msgIndex++] = 16;
+         }
+         else
+         {
+             nexus->msgData[msgIndex++] = 0;
+             nexus->msgData[msgIndex++] = 0;
+-        }        
+-            
+-    }
+-
+-    /*
+-     * If we are negotiating for both Sync and Wide data transfers, we setup both messages
+-     * in the Nexus msgOut buffer. However, after each message the script needs to wait for
+-     * a reply message from the target. In this case, we set the msgOut length to include
+-     * bytes upto the end of the Wide message. When we get the reply from the target, the
+-     * routine handling the WDTR will setup the Nexus pointers/counts to send the remaining
+-     * message bytes. See Sym8xxExecute.m(Sym8xxNegotiateWDTR).
+-     */
++        }
++    }
++
+     srb->srbMsgLength = msgIndex;
+ 
+-    if ((scsiCDB.cdbFlags & (kCDBFlagsNegotiateWDTR | kCDBFlagsNegotiateSDTR)) 
+-                                                       == (kCDBFlagsNegotiateWDTR | kCDBFlagsNegotiateSDTR))
++    if ( ( srb->srbCDBFlags &
++           ( kSym8xxCDBFlagsNegotiateWDTR | kSym8xxCDBFlagsNegotiateSDTR ) ) ==
++         ( kSym8xxCDBFlagsNegotiateWDTR | kSym8xxCDBFlagsNegotiateSDTR ) )
+     {
+         msgIndex -= 5;
+     }
+ 
+-    nexus->msg.length = OSSwapHostToLittleInt32( msgIndex );
+-
+-    srb->srbCDBFlags = scsiCDB.cdbFlags;
+-}
+-
+-/*-----------------------------------------------------------------------------*
+- * This routine sets up the data transfer SG list for the client's buffer in the
+- * Nexus structure.
+- *
+- * The SGList actually consists of script instructions. The script will branch
+- * to the SGList when the target enters data transfer phase. When the SGList completes
+- * it will either execute a script INT instruction if there are more segments of the
+- * user buffer that need to be transferred or will execute a script RETURN instruction
+- * to return to the script.
+- *
+- * The first two slots in the SGList are reserved for partial data transfers. See
+- * Sym8xxExecute.m(Sym8xxAdjustDataPtrs).
+- * 
+- *-----------------------------------------------------------------------------*/
+-
+-
+-/*-----------------------------------------------------------------------------*
+- * Build SG list based on an IOMemoryDescriptor object.
+- *
+- *-----------------------------------------------------------------------------*/
+-bool Sym8xxSCSIController::Sym8xxUpdateSGList( SRB *srb )
+-{
+-    IOPhysicalSegment 		range;
+-    UInt32			actRanges;
+-    UInt32			offset;
+-    UInt32			bytesLeft;
+-    UInt32			i;
+-    IOReturn			rc = true;
+-
+-    offset    = srb->xferOffset;
++    nexus->msg.length = OSSwapHostToLittleInt32 ( msgIndex );
++}
++
++bool
++Sym8xxSCSIController::Sym8xxUpdateSGList ( SRB *srb )
++{
++    IODMACommand::Segment32 range;
++    UInt64 offset;
++    UInt32 bytesLeft;
++    UInt32 i;
++    UInt32 segmentCount;
++    IOReturn status;
++
++    if ( srb->xferCount == 0 )
++        return true;
++
++    if ( srb->dmaCommand == NULL || srb->dmaPrepared == false )
++        return false;
++
++    offset = srb->xferOffset;
+     bytesLeft = srb->xferCount - srb->xferOffset;
+-
+-    if ( bytesLeft == 0 ) return rc;
+-
+-    i         = 2;
+-
+-    while ( (bytesLeft > 0) && (i < MAX_SGLIST_ENTRIES-1))
+-    {
+-        actRanges = memoryCursor->getPhysicalSegments( srb->xferDesc,
+-                                                       offset,
+-						       &range,
+-                                                       1 );
+-			     
+-        if ( actRanges != 1 )
+-        {
+-            rc = false;
+-            break;
+-        }
+-
+-        /*
+-         * Note: The script instruction(s) to transfer data to/from the scsi bus
+-         *       have the same format as a typical SGList with the transfer length 
+-         *       as the first word and the physical transfer address as the second. 
+-         *       The data transfer direction is specified by a bit or'd into the
+-         *       high byte of the SG entry's length field.
+-         */
+-        srb->nexus.sgListData[i].physAddr = OSSwapHostToLittleInt32( (UInt32)range.location );
+-        srb->nexus.sgListData[i].length   = OSSwapHostToLittleInt32( range.length | srb->directionMask );
+-
+-        bytesLeft -= range.length;
+-        offset    += range.length;
++    i = 2;
++
++    while ( bytesLeft > 0 && i < ( MAX_SGLIST_ENTRIES - 1 ) )
++    {
++        segmentCount = 1;
++        bzero ( &range, sizeof ( range ) );
++
++        status = srb->dmaCommand->gen32IOVMSegments (
++            &offset,
++            &range,
++            &segmentCount );
++
++        if ( status != kIOReturnSuccess || segmentCount != 1 )
++            return false;
++
++        if ( range.fLength == 0 ||
++             range.fLength > bytesLeft ||
++             range.fLength > kSym8xxMaximumSegmentByteCount )
++        {
++            return false;
++        }
++
++        srb->nexus.sgListData[i].physAddr =
++            OSSwapHostToLittleInt32 ( range.fIOVMAddr );
++        srb->nexus.sgListData[i].length =
++            OSSwapHostToLittleInt32 (
++                ( UInt32 ) range.fLength | srb->directionMask );
++
++        bytesLeft -= ( UInt32 ) range.fLength;
+         i++;
+     }
+ 
+-    if ( !bytesLeft )
+-    {
+-        srb->nexus.sgListData[i].length   = OSSwapHostToLittleInt32( 0x90080000 );
+-        srb->nexus.sgListData[i].physAddr = OSSwapHostToLittleInt32( 0x00000000 );
++    if ( bytesLeft == 0 )
++    {
++        srb->nexus.sgListData[i].length =
++            OSSwapHostToLittleInt32 ( 0x90080000 );
++        srb->nexus.sgListData[i].physAddr =
++            OSSwapHostToLittleInt32 ( 0x00000000 );
+     }
+     else
+     {
+-        srb->nexus.sgListData[i].length   = OSSwapHostToLittleInt32( 0x98080000 );
+-        srb->nexus.sgListData[i].physAddr = OSSwapHostToLittleInt32( A_sglist_complete );
++        srb->nexus.sgListData[i].length =
++            OSSwapHostToLittleInt32 ( 0x98080000 );
++        srb->nexus.sgListData[i].physAddr =
++            OSSwapHostToLittleInt32 ( A_sglist_complete );
+     }
+ 
+     srb->xferOffsetPrev = srb->xferOffset;
+-    srb->xferOffset     = offset;
+-
+-    return rc;
+-}
++    srb->xferOffset = srb->xferCount - bytesLeft;
++
++    return true;
++}
+--- a/src/powerpc/AppleSym8xx-122.3.1/Sym8xxController.h
++++ b/src/powerpc/AppleSym8xx-122.3.1/Sym8xxController.h
+@@ -1,147 +1,155 @@
+ /*
+  * Copyright (c) 1999 Apple Computer, Inc. All rights reserved.
+  *
+- * @APPLE_LICENSE_HEADER_START@
+- * 
+- * The contents of this file constitute Original Code as defined in and
+- * are subject to the Apple Public Source License Version 1.1 (the
+- * "License").  You may not use this file except in compliance with the
+- * License.  Please obtain a copy of the License at
+- * http://www.apple.com/publicsource and read it before using this file.
+- * 
+- * This Original Code and all software distributed under the License are
+- * distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+- * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+- * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+- * FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.  Please see the
+- * License for the specific language governing rights and limitations
+- * under the License.
+- * 
+- * @APPLE_LICENSE_HEADER_END@
++ * Snow Leopard PowerPC adaptation:
++ * retain the AppleSym8xx script/PCI engine while binding it to
++ * IOSCSIParallelInterfaceController-211.
+  */
+ 
+-/* Sym8xxController.h created by russb2 on Sat 30-May-1998 */
++#ifndef _SYM8XX_CONTROLLER_H
++#define _SYM8XX_CONTROLLER_H
+ 
+ #include <IOKit/IOMemoryDescriptor.h>
+-#include <IOKit/IOMemoryCursor.h>
++#include <IOKit/IODMACommand.h>
+ #include <IOKit/pci/IOPCIDevice.h>
++#include <IOKit/scsi/IOSCSIParallelInterfaceController.h>
+ #include <libkern/OSByteOrder.h>
+-
+-#include <IOKit/scsi/IOSCSIParallelInterface.h>
+ 
+ #include "Sym8xxRegs.h"
+ #include "Sym8xxInterface.h"
+ #include "Sym8xxSRB.h"
+-
+ #include "Sym8xxScript.h"
+ 
+ #ifndef offsetof
+ #define offsetof(type, field) ((int)&((type *)0)->field)
+ #endif
+ 
+-class Sym8xxSCSIController : public IOSCSIParallelController 
++class Sym8xxSCSIController : public IOSCSIParallelInterfaceController
+ {
+     OSDeclareDefaultStructors( Sym8xxSCSIController )
+ 
+ private:
++    AdapterInterface            *adapter;
++    AdapterInterface            *adapterPhys;
+ 
+-    AdapterInterface            *adapter;
+-    AdapterInterface		*adapterPhys;
++    UInt32                      nexusArrayVirt[MAX_SCSI_TAG];
+ 
+-    UInt32   			nexusArrayVirt[MAX_SCSI_TAG];
+-    
+-    IOBigMemoryCursor		*memoryCursor;
++    IOPCIDevice                 *provider;
+ 
+-    IOPCIDevice			*provider;
++    IOMemoryMap                 *ioMapRegs;
++    IOMemoryMap                 *ioMapRam;
+ 
+-    IOInterruptEventSource	*interruptEvent;
++    UInt8                       mailBoxIndex;
+ 
+-    IOMemoryMap			*ioMapRegs;
+-    IOMemoryMap			*ioMapRam;
++    UInt32                      initiatorID;
+ 
+-    UInt8   			mailBoxIndex;
++    UInt8                       istatReg;
++    UInt8                       dstatReg;
++    u_int16_t                   sistReg;
+ 
+-    UInt32   			initiatorID;
++    UInt32                      scriptRestartAddr;
+ 
+-    UInt8   			istatReg;
+-    UInt8   			dstatReg;
+-    u_int16_t			sistReg;
++    UInt32                      srbSeqNum;
++    UInt32                      resetSeqNum;
+ 
+-    UInt32   			scriptRestartAddr;
++    SRB                         *abortCurrentSRB;
++    bool                        initialReset;
+ 
+-    UInt32   			srbSeqNum;
+-    UInt32   			resetSeqNum;
+-    
+-    SRB					*resetSRB;
+-    SRB					*abortSRB;
+-    SRB					*abortCurrentSRB;
+-    bool			abortReqPending;
+-    bool			initialReset;
++    UInt32                      chipId;
++    UInt32                      chipClockRate;
+ 
+-    bool			negotiateWDTRComplete;
+-    bool			negotiateSDTRComplete;
++    volatile UInt8              *chipBaseAddr;
++    UInt8                       *chipBaseAddrPhys;
+ 
+-    UInt32			transferPeriod;
+-    UInt32			transferOffset;
+-    UInt32			transferWidth;
+-
+-    UInt32   			chipId;
+-    UInt32   			chipClockRate;
+-
+-    volatile UInt8   		*chipBaseAddr;
+-    UInt8   			*chipBaseAddrPhys;
+-    
+-    volatile UInt8   		*chipRamAddr;
+-    UInt8   			*chipRamAddrPhys;
+-    IOMemoryDescriptor		*SCSI_IOMDs[ MAX_SCSI_IOMDS ];
++    volatile UInt8              *chipRamAddr;
++    UInt8                       *chipRamAddrPhys;
+ 
+ public:
+-    bool 	configure( IOService *forProvider, SCSIControllerInfo *controllerInfo );
+-    void        executeCommand( IOSCSIParallelCommand *scsiCommand );
+-    void        cancelCommand(  IOSCSIParallelCommand *scsiCommand );
+-    void        resetCommand(   IOSCSIParallelCommand *scsiCommand );
++    virtual void ReportHBAConstraints( OSDictionary *constraints );
++    virtual SCSILogicalUnitNumber ReportHBAHighestLogicalUnitNumber( void );
++    virtual bool DoesHBASupportSCSIParallelFeature( SCSIParallelFeature theFeature );
++    virtual bool InitializeTargetForID( SCSITargetIdentifier targetID );
++
++    virtual SCSIServiceResponse AbortTaskRequest(
++        SCSITargetIdentifier theT,
++        SCSILogicalUnitNumber theL,
++        SCSITaggedTaskIdentifier theQ );
++    virtual SCSIServiceResponse AbortTaskSetRequest(
++        SCSITargetIdentifier theT,
++        SCSILogicalUnitNumber theL );
++    virtual SCSIServiceResponse ClearACARequest(
++        SCSITargetIdentifier theT,
++        SCSILogicalUnitNumber theL );
++    virtual SCSIServiceResponse ClearTaskSetRequest(
++        SCSITargetIdentifier theT,
++        SCSILogicalUnitNumber theL );
++    virtual SCSIServiceResponse LogicalUnitResetRequest(
++        SCSITargetIdentifier theT,
++        SCSILogicalUnitNumber theL );
++    virtual SCSIServiceResponse TargetResetRequest(
++        SCSITargetIdentifier theT );
++
++    virtual SCSIInitiatorIdentifier ReportInitiatorIdentifier( void );
++    virtual SCSIDeviceIdentifier ReportHighestSupportedDeviceID( void );
++    virtual UInt32 ReportMaximumTaskCount( void );
++    virtual UInt32 ReportHBASpecificTaskDataSize( void );
++    virtual UInt32 ReportHBASpecificDeviceDataSize( void );
++    virtual bool DoesHBAPerformDeviceManagement( void );
++
++    virtual bool InitializeController( void );
++    virtual void TerminateController( void );
++    virtual bool StartController( void );
++    virtual void StopController( void );
++    virtual void HandleInterruptRequest( void );
++
++    virtual SCSIServiceResponse ProcessParallelTask(
++        SCSIParallelTaskIdentifier parallelRequest );
++
++protected:
++    virtual bool InitializeDMASpecification( IODMACommand *command );
+ 
+ private:
+-    bool  	Sym8xxInit();
+-    bool  	Sym8xxInitPCI();
+-    bool  	Sym8xxInitVars();
+-    bool  	Sym8xxInitScript();
+-    void  	Sym8xxLoadScript( UInt32 *scriptPgm, UInt32 scriptWords );
+-    bool  	Sym8xxInitChip();
++    bool Sym8xxInit();
++    bool Sym8xxInitPCI();
++    bool Sym8xxInitVars();
++    bool Sym8xxInitScript();
++    void Sym8xxLoadScript( UInt32 *scriptPgm, UInt32 scriptWords );
++    bool Sym8xxInitChip();
+ 
+-    void 	Sym8xxCalcMsgs( IOSCSIParallelCommand *scsiCommand );
+-    void        Sym8xxAbortCommand( IOSCSIParallelCommand *scsiCommand );
++    bool Sym8xxBuildTask( SCSIParallelTaskIdentifier parallelRequest, SRB *srb );
++    bool Sym8xxAllocateHardwareTag( SCSIParallelTaskIdentifier parallelRequest, SRB *srb );
++    void Sym8xxCalcMsgs( SCSIParallelTaskIdentifier parallelRequest, SRB *srb );
+ 
+-    bool 	Sym8xxUpdateSGList( SRB *srb );
+-    bool        Sym8xxUpdateSGListVirt( SRB *srb );
+-    bool 	Sym8xxUpdateSGListDesc( SRB *srb );
++    bool Sym8xxUpdateSGList( SRB *srb );
+ 
+-    void	Sym8xxStartSRB( SRB *srb );
+-    void 	Sym8xxSignalScript( SRB *srb );
+-    void 	interruptOccurred( IOInterruptEventSource *ies, int intCount );
+-    void 	Sym8xxProcessIODone();
+-    void        Sym8xxCompleteSRB( SRB *srb );
+-    void 	Sym8xxProcessInterrupt();
+-    void 	Sym8xxAdjustDataPtrs( SRB *srb, Nexus *nexus );
+-    UInt32    	Sym8xxCheckFifo( SRB *srb, UInt32    *pfifoCnt );
+-    void 	Sym8xxUpdateXferOffset( SRB *srb );
+-    void        Sym8xxProcessNoNexus();
+-    void 	Sym8xxAbortCurrent( SRB *srb );
+-    void 	Sym8xxClearFifo();
+-    void 	Sym8xxNegotiateSDTR( SRB *srb, Nexus *nexus );
+-    void 	Sym8xxNegotiateWDTR( SRB *srb, Nexus *nexus );
+-    void 	Sym8xxSendMsgReject( SRB *srb );
+-    void 	Sym8xxSCSIBusReset(SRB *srb );
+-    void 	Sym8xxProcessSCSIBusReset();
+-    void        Sym8xxCheckRequestSense( SRB *srb );
+-    void 	Sym8xxAbortBdr( SRB *srb );
+-    bool        Sym8xxCancelMailBox( Nexus *nexusCancel );
+-    void        Sym8xxCancelMailBox( UInt32 target, UInt32 lun, bool fReschedule );
++    void Sym8xxStartSRB( SRB *srb );
++    void Sym8xxSignalScript( SRB *srb );
++    void Sym8xxProcessIODone();
++    void Sym8xxCompleteSRB( SRB *srb );
++    void Sym8xxProcessInterrupt();
++    void Sym8xxAdjustDataPtrs( SRB *srb, Nexus *nexus );
++    UInt32 Sym8xxCheckFifo( SRB *srb, UInt32 *pfifoCnt );
++    void Sym8xxUpdateXferOffset( SRB *srb );
++    void Sym8xxProcessNoNexus();
++    void Sym8xxAbortCurrent( SRB *srb );
++    void Sym8xxClearFifo();
++    void Sym8xxNegotiateSDTR( SRB *srb, Nexus *nexus );
++    void Sym8xxNegotiateWDTR( SRB *srb, Nexus *nexus );
++    void Sym8xxSendMsgReject( SRB *srb );
++    void Sym8xxSCSIBusReset();
++    void Sym8xxProcessSCSIBusReset();
+ 
+-    void 	Sym8xxAbortScript();
++    void Sym8xxAbortScript();
+ 
+-    UInt32    	Sym8xxReadRegs( volatile UInt8 *chipRegs, UInt32 regOffset, UInt32 regSize );
+-    void     	Sym8xxWriteRegs( volatile UInt8 *chipRegs, UInt32 regOffset, UInt32 regSize, UInt32 regValue );
+-
++    UInt32 Sym8xxReadRegs(
++        volatile UInt8 *chipRegs,
++        UInt32 regOffset,
++        UInt32 regSize );
++    void Sym8xxWriteRegs(
++        volatile UInt8 *chipRegs,
++        UInt32 regOffset,
++        UInt32 regSize,
++        UInt32 regValue );
+ };
+ 
++#endif
+--- a/src/powerpc/AppleSym8xx-122.3.1/Sym8xxExecute.cpp
++++ b/src/powerpc/AppleSym8xx-122.3.1/Sym8xxExecute.cpp
+@@ -51,7 +51,7 @@
+  * Interrupts from the Symbios chipset are dispatched here at task time under the
+  * IOThread's context.
+  *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::interruptOccurred( IOInterruptEventSource *ies, int intCount )
++void Sym8xxSCSIController::HandleInterruptRequest( void )
+ {
+     do
+     {
+@@ -91,8 +91,6 @@
+     }
+     while ( istatReg & (SIP | DIP | INTF) );
+ 
+-    getWorkLoop()->enableAllInterrupts();
+-
+ }
+ 
+ /*-----------------------------------------------------------------------------*
+@@ -118,11 +116,6 @@
+ 
+     srb->srbSCSIStatus = pMailBox->status;
+ 
+-    if ( srb->srbSCSIStatus == kSCSIStatusCheckCondition )
+-    {
+-        Sym8xxCheckRequestSense( srb );
+-    }
+-    
+     Sym8xxUpdateXferOffset( srb );
+ 
+     /* 
+@@ -146,58 +139,82 @@
+  *-----------------------------------------------------------------------------*/
+ void Sym8xxSCSIController::Sym8xxCompleteSRB( SRB *srb )
+ {
+-    IOSCSIParallelCommand	*scsiCommand;
+-    SCSIResults			scsiResults;
+-    SCSINegotiationResults	negotiationResult, *negResult;
+-    
+-
+-    scsiCommand = srb->scsiCommand;
+-    
+-    bzero( &scsiResults, sizeof(scsiResults) );    
+-    
+-    scsiResults.adapterStatus = srb->srbAdapterStatus;
+-    scsiResults.returnCode    = srb->srbReturnCode;
+-
+-    
+-    if ( srb == abortSRB )
+-    {
+-        abortSRB = 0;
+-        if ( abortReqPending == true )
+-        {
+-            abortReqPending = false;
+-            enableCommands();
+-        }
+-    }    
++    SCSIParallelTaskIdentifier task;
++    SCSIServiceResponse serviceResponse;
++    SCSITaskStatus taskStatus;
++    IOReturn dmaStatus = kIOReturnSuccess;
++
++    if ( srb == NULL || srb->parallelTask == NULL )
++        return;
++
++    task = srb->parallelTask;
++
++    if ( srb->srbCDBFlags & kSym8xxCDBFlagsNegotiateWDTR )
++    {
++        SCSIParallelFeatureResult result =
++            kSCSIParallelFeature_NegotitiationUnchanged;
++
++        if ( srb->negotiateWDTRComplete )
++        {
++            result = ( srb->wideRequest ==
++                       kSCSIParallelFeature_ClearNegotiation )
++                ? kSCSIParallelFeature_NegotitiationCleared
++                : kSCSIParallelFeature_NegotitiationSuccess;
++        }
++
++        SetSCSIParallelFeatureNegotiationResult (
++            task,
++            kSCSIParallelFeature_WideDataTransfer,
++            result );
++    }
++
++    if ( srb->srbCDBFlags & kSym8xxCDBFlagsNegotiateSDTR )
++    {
++        SCSIParallelFeatureResult result =
++            kSCSIParallelFeature_NegotitiationUnchanged;
++
++        if ( srb->negotiateSDTRComplete )
++        {
++            result = ( srb->syncRequest ==
++                       kSCSIParallelFeature_ClearNegotiation )
++                ? kSCSIParallelFeature_NegotitiationCleared
++                : kSCSIParallelFeature_NegotitiationSuccess;
++        }
++
++        SetSCSIParallelFeatureNegotiationResult (
++            task,
++            kSCSIParallelFeature_SynchronousDataTransfer,
++            result );
++    }
++
++    if ( srb->dmaPrepared && srb->dmaCommand != NULL )
++    {
++        dmaStatus = srb->dmaCommand->complete ( );
++        srb->dmaPrepared = false;
++    }
++
++    SetRealizedDataTransferCount ( task, srb->xferDone );
++
++    if ( srb->srbAdapterStatus == kSym8xxAdapterStatusSuccess &&
++         dmaStatus == kIOReturnSuccess )
++    {
++        serviceResponse = kSCSIServiceResponse_TASK_COMPLETE;
++        taskStatus = ( SCSITaskStatus ) srb->srbSCSIStatus;
++    }
+     else
+     {
+-        scsiResults.bytesTransferred = srb->xferDone; 
+-        scsiResults.scsiStatus       = srb->srbSCSIStatus;
+-    }
+-
+-    negResult = 0;
+-
+-    if ( (srb->srbCDBFlags & kCDBFlagsNegotiateSDTR) || (srb->srbCDBFlags & kCDBFlagsNegotiateWDTR) )
+-    {
+-        bzero( &negotiationResult, sizeof(struct SCSINegotiationResults) );
+-
+-        if ( ((srb->srbCDBFlags & kCDBFlagsNegotiateSDTR) && srb->negotiateSDTRComplete == false) ||
+-             ((srb->srbCDBFlags & kCDBFlagsNegotiateWDTR) && srb->negotiateWDTRComplete == false)     )
+-        {
+-            negotiationResult.returnCode = kIOReturnIOError;
+-        }
+-       
+-        negotiationResult.transferPeriodpS = transferPeriod;
+-        negotiationResult.transferOffset   = transferOffset;
+-        negotiationResult.transferWidth    = transferWidth;
+-        negotiationResult.transferOptions  = 0;
+-
+-        negResult = &negotiationResult;
+-    }
+-    
+-    scsiCommand->setResults( &scsiResults, negResult );
+-    if ( srb->srbIOMD )		// make sure ->srbIOMD is non-zero before calling complete()
+-	    (srb->srbIOMD)->complete();
+-    scsiCommand->complete();
++        serviceResponse =
++            kSCSIServiceResponse_SERVICE_DELIVERY_OR_TARGET_FAILURE;
++
++        if ( srb->srbAdapterStatus ==
++             kSym8xxAdapterStatusSelectionTimeout )
++            taskStatus = kSCSITaskStatus_DeviceNotResponding;
++        else
++            taskStatus = kSCSITaskStatus_DeliveryFailure;
++    }
++
++    srb->parallelTask = NULL;
++    CompleteParallelTask ( task, taskStatus, serviceResponse );
+ }
+    
+ /*-----------------------------------------------------------------------------*
+@@ -273,13 +290,13 @@
+      */
+     if ( sistReg & PAR )
+     {  
+-         srb->srbAdapterStatus = kSCSIAdapterStatusParityError;
++         srb->srbAdapterStatus = kSym8xxAdapterStatusParityError;
+          Sym8xxAbortCurrent( srb );
+     }
+ 
+     else if ( sistReg & SGE )
+     {
+-         srb->srbAdapterStatus = kSCSIAdapterStatusProtocolError;
++         srb->srbAdapterStatus = kSym8xxAdapterStatusProtocolError;
+          Sym8xxAbortCurrent( srb );
+     }
+        
+@@ -291,9 +308,9 @@
+      */ 
+     else if ( sistReg & UDC )
+     {
+-        if ( srb->srbAdapterStatus == kSCSIAdapterStatusSuccess )
+-        {
+-            srb->srbAdapterStatus = kSCSIAdapterStatusProtocolError;
++        if ( srb->srbAdapterStatus == kSym8xxAdapterStatusSuccess )
++        {
++            srb->srbAdapterStatus = kSym8xxAdapterStatusProtocolError;
+         }
+         adapter->nexusPtrsVirt[nexusIndex] = (Nexus *) -1;
+         adapter->nexusPtrsPhys[nexusIndex] = (Nexus *) -1;
+@@ -349,7 +366,7 @@
+      */
+     else if ( sistReg & STO )
+     {
+-        srb->srbAdapterStatus = kSCSIAdapterStatusSelectionTimeout;
++        srb->srbAdapterStatus = kSym8xxAdapterStatusSelectionTimeout;
+ 
+         adapter->nexusPtrsVirt[nexusIndex] = (Nexus *) -1;
+         adapter->nexusPtrsPhys[nexusIndex] = (Nexus *) -1;
+@@ -427,14 +444,14 @@
+              * Abort the current request.
+              */
+             case A_unknown_phase:
+-                srb->srbAdapterStatus = kSCSIAdapterStatusProtocolError;
++                srb->srbAdapterStatus = kSym8xxAdapterStatusProtocolError;
+                 Sym8xxAbortCurrent( srb );
+                 break;
+ 
+             case A_unknown_msg_reject:
+             case A_unexpected_msg:
+             case A_unexpected_ext_msg:
+-                srb->srbAdapterStatus = kSCSIAdapterStatusMsgReject;
++                srb->srbAdapterStatus = kSym8xxAdapterStatusMsgReject;
+                 Sym8xxAbortCurrent( srb );
+                 break;
+ 
+@@ -757,12 +774,7 @@
+      */
+     if ( sistReg & UDC ) 
+     {
+-        if ( (scriptPhase == A_kphase_ABORT_MAILBOX) && abortSRB )
+-        {
+-            Sym8xxCompleteSRB( abortSRB );
+-            SCRIPT_VAR(R_ld_AbortBdr_mailbox) = 0;
+-        }         
+-        else if ( scriptPhase == A_kphase_ABORT_CURRENT )
++        if ( scriptPhase == A_kphase_ABORT_CURRENT )
+         {
+             abortCurrentSRB = NULL;
+         }
+@@ -775,11 +787,7 @@
+      */
+     else if ( sistReg & STO )
+     {
+-        if ( (scriptPhase == A_kphase_ABORT_MAILBOX) && abortSRB )
+-        {
+-            Sym8xxCompleteSRB( abortSRB );
+-            SCRIPT_VAR(R_ld_AbortBdr_mailbox) = 0;
+-        }         
++        SCRIPT_VAR(R_ld_AbortBdr_mailbox) = 0;
+     }     
+     
+     /*
+@@ -805,7 +813,6 @@
+                 break;
+               
+             case A_abort_mailbox:
+-                Sym8xxCompleteSRB( abortSRB );
+                 SCRIPT_VAR(R_ld_AbortBdr_mailbox) = 0;
+                 break;
+            
+@@ -836,7 +843,7 @@
+         if ( abortCurrentSRB != srb )
+         {
+             IOLog("SCSI(Symbios8xx): Multiple abort immediate SRBs - resetting\n\r");
+-            Sym8xxSCSIBusReset( (SRB *)0 );
++            Sym8xxSCSIBusReset();
+         }
+         return;
+     }
+@@ -845,9 +852,9 @@
+ 
+     if ( srb != (SRB *)-1 )
+     {
+-        if ( srb->srbAdapterStatus == kSCSIAdapterStatusSuccess )
+-        {
+-            srb->srbAdapterStatus = kSCSIAdapterStatusProtocolError;
++        if ( srb->srbAdapterStatus == kSym8xxAdapterStatusSuccess )
++        {
++            srb->srbAdapterStatus = kSym8xxAdapterStatusProtocolError;
+         }
+     }
+ 
+@@ -911,7 +918,7 @@
+      * If we were not negotiating, the send MsgReject to targets negotiation
+      * attempt.
+      */
+-    if ( !(srb->srbCDBFlags & kCDBFlagsNegotiateSDTR) )
++    if ( !(srb->srbCDBFlags & kSym8xxCDBFlagsNegotiateSDTR) )
+     {
+         Sym8xxSendMsgReject( srb );
+         return;
+@@ -968,15 +975,13 @@
+          */
+         nexus->targetParms.sxferReg = ((x/100 - 4) << 5) | pMsg[4];
+ 
+-        transferPeriod = syncPeriod * 1000;
+-        transferOffset = pMsg[4];
+-		if ( ( srb->srbCDBFlags & kCDBFlagsNegotiateWDTR ) == 0 )
+-		{
+-			transferWidth = 1;
+-		}
+-
+-        srb->negotiateSDTRComplete = true;
+-    }    
++    }
++
++    /*
++     * A zero offset is a valid completed negotiation back to asynchronous
++     * transfers, so mark both async-clear and synchronous replies complete.
++     */
++    srb->negotiateSDTRComplete = true;
+ 
+     /*
+      * Update our per-target tables and set-up the hardware regs for this request.
+@@ -1010,7 +1015,7 @@
+      * If we were not negotiating, the send MsgReject to targets negotiation
+      * attempt.
+      */
+-   if ( !(srb->srbCDBFlags & kCDBFlagsNegotiateWDTR) )
++   if ( !(srb->srbCDBFlags & kSym8xxCDBFlagsNegotiateWDTR) )
+     {
+         Sym8xxSendMsgReject( srb );
+         return;
+@@ -1024,12 +1029,10 @@
+     if ( pMsg[3] == 1 )
+     {
+         nexus->targetParms.scntl3Reg |= EWS;
+-        transferWidth = 2;
+     }
+     else
+     {
+         nexus->targetParms.scntl3Reg &= ~EWS;
+-        transferWidth = 1;
+     }
+ 
+     /*
+@@ -1086,19 +1089,8 @@
+  * a client's bus reset request.
+  *
+  *-----------------------------------------------------------------------------*/
+-void Sym8xxSCSIController::Sym8xxSCSIBusReset( SRB *srb )
+-{
+-    if ( srb )
+-    {
+-        if ( resetSRB )
+-        {
+-            srb->srbReturnCode = kIOReturnBusy;
+-            Sym8xxCompleteSRB( srb );
+-            return;
+-        }    
+-        resetSRB = srb;
+-    }
+-
++void Sym8xxSCSIController::Sym8xxSCSIBusReset( void )
++{
+     Sym8xxAbortScript();
+ 
+     Sym8xxWriteRegs( chipBaseAddr, SCNTL1, SCNTL1_SIZE, SCNTL1_SCSI_RST );
+@@ -1119,52 +1111,48 @@
+  *-----------------------------------------------------------------------------*/
+ void Sym8xxSCSIController::Sym8xxProcessSCSIBusReset()
+ {
+-    UInt32		i;
+-
+-   Sym8xxClearFifo();
+-
+-    /*
+-     * We clear the script's request mailboxes. Any work in the script mailboxes is
+-     * already in the NexusPtr tables so we have already have handled the SRB/Nexus
+-     * cleanup.
+-     */
+-    for ( i=0; i < MAX_SCHED_MAILBOXES; i++ )
+-    {
++    UInt32 i;
++
++    Sym8xxClearFifo();
++
++    for ( i = 0; i < MAX_SCHED_MAILBOXES; i++ )
+         adapter->schedMailBox[i] = 0;
+-    }
+ 
+     SCRIPT_VAR(R_ld_AbortBdr_mailbox) = 0;
+-    SCRIPT_VAR(R_ld_IOdone_mailbox)   = 0;
+-    SCRIPT_VAR(R_ld_counter)          = 0;
+-    mailBoxIndex                      = 0;
+-
+-
+-    /*
+-     * Reset the data transfer mode/clocks in our per-target tables back to Async/Narrow 8-bit
+-     */
+-    for ( i=0; i < MAX_SCSI_TARGETS; i++ )
++    SCRIPT_VAR(R_ld_IOdone_mailbox) = 0;
++    SCRIPT_VAR(R_ld_counter) = 0;
++    mailBoxIndex = 0;
++    abortCurrentSRB = NULL;
++
++    for ( i = 0; i < MAX_SCSI_TAG; i++ )
++    {
++        Nexus *nexus = adapter->nexusPtrsVirt[i];
++
++        if ( nexus != ( Nexus * ) -1 )
++        {
++            SRB *srb = ( SRB * ) ( ( UInt32 ) nexus - offsetof( SRB, nexus ) );
++
++            adapter->nexusPtrsVirt[i] = ( Nexus * ) -1;
++            adapter->nexusPtrsPhys[i] = ( Nexus * ) -1;
++
++            srb->srbAdapterStatus = kSym8xxAdapterStatusProtocolError;
++            Sym8xxCompleteSRB ( srb );
++        }
++    }
++
++    for ( i = 0; i < MAX_SCSI_TARGETS; i++ )
+     {
+         adapter->targetClocks[i].scntl3Reg = SCNTL3_INIT_875;
+-        adapter->targetClocks[i].sxferReg  = 0;
+-    }
+-
+-    scriptRestartAddr = (UInt32) &chipRamAddrPhys[Ent_select_phase];
++        adapter->targetClocks[i].sxferReg = 0;
++    }
++
++    scriptRestartAddr = ( UInt32 ) &chipRamAddrPhys[Ent_select_phase];
+     Sym8xxWriteRegs( chipBaseAddr, DSP, DSP_SIZE, scriptRestartAddr );
+ 
+-    if ( resetSRB )
+-    {
+-        resetSRB->srbReturnCode = kIOReturnBusy;
+-        Sym8xxCompleteSRB( resetSRB );
+-        resetSRB = 0;
+-    }
+-    else if ( initialReset == true )
+-    {
++    if ( initialReset == true )
+         initialReset = false;
+-    }    
+     else
+-    {
+-        resetOccurred();
+-    }
++        NotifyClientsOfBusReset();
+ }
+ 
+ /*-----------------------------------------------------------------------------*
+@@ -1186,20 +1174,7 @@
+  *
+  *
+  *-----------------------------------------------------------------------------*/
+-void  Sym8xxSCSIController::Sym8xxCheckRequestSense( SRB *srb )
+-{
+-    IOSCSIParallelCommand	*scsiCommand;
+-    IOMemoryDescriptor          *reqSenseDesc;
+-
+-    scsiCommand = srb->scsiCommand;
+-    
+-    scsiCommand->getPointers( &reqSenseDesc, 0, 0, true );
+-    
+-    if ( reqSenseDesc != 0 )
+-    {
+-        Sym8xxCancelMailBox( srb->target, srb->lun, true );
+-    }    
+-}
++
+ 
+ /*-----------------------------------------------------------------------------*
+  * This routine does a mailbox abort.
+@@ -1210,129 +1185,24 @@
+  * appropriate abort message (abort/abort-tag)
+  *
+  *-----------------------------------------------------------------------------*/
+-void  Sym8xxSCSIController::Sym8xxAbortBdr( SRB *srb )
+-{
+-    IOAbortBdrMailBox 			abortMailBox;
+-
+-    abortSRB        = srb;
+-
+-    /*
+-     * Setup a script variable containing the abort information.
+-     */
+-    abortMailBox.identify  = srb->nexus.msgData[0];
+-    abortMailBox.tag       = srb->nexus.msgData[1]; 
+-    abortMailBox.message   = srb->nexus.msgData[2];
+-    abortMailBox.scsi_id   = srb->target;
+-
+-    SCRIPT_VAR(R_ld_AbortBdr_mailbox) = *(UInt32 *) &abortMailBox;
+-
+-    Sym8xxSignalScript( srb );
+-}
+-
+-/*-----------------------------------------------------------------------------*
+- *
+- *
+- *
+- *
+- *-----------------------------------------------------------------------------*/
+-bool Sym8xxSCSIController::Sym8xxCancelMailBox( Nexus *nexusCancel )
+-{
+-    Nexus		*nexusPhys;
+-    UInt32		i;
+-
+-    nexusPhys = (Nexus *)OSSwapHostToLittleInt32( (UInt32)nexusCancel );
+-    for ( i=0; i < MAX_SCHED_MAILBOXES; i++ )
+-    {
+-        if ( nexusPhys == adapter->schedMailBox[i] )
+-        {
+-            adapter->schedMailBox[i] = (Nexus *)OSSwapHostToLittleInt32( kMailBoxCancel );
+-            return true;
+-        }
+-    }
+-    return false;
+-}
+-
+-
+-/*-----------------------------------------------------------------------------*
+- *
+- *
+- *
+- *
+- *-----------------------------------------------------------------------------*/
+-void  Sym8xxSCSIController::Sym8xxCancelMailBox( UInt32 target, UInt32 lun, bool fReschedule )
+-{
+-    UInt32		i, j;
+-
+-    SRB			*srb;
+-    Nexus		*nexus;
+-    Nexus		*nexusPhys;
+-
+-
+-    for ( i=0; i < MAX_SCHED_MAILBOXES; i++ )
+-    {
+-        nexusPhys = (Nexus *)OSSwapHostToLittleInt32( (UInt32)adapter->schedMailBox[i] );
+-        if ( (nexusPhys != (Nexus *)kMailBoxEmpty) && (nexusPhys != (Nexus *)kMailBoxCancel) )
+-        {
+-	    /*
+-	     *	There is a 1-to-1 correspondence between adapter->nexusPtrsPhys[] and
+-	     *	adapter->nexusPtrsVirt[].  The value that gets placed in adapter->schedMailBox[]
+-	     *	is a (byte-reversed) nexusPtrsPhys[] element.  The above loop (index *i*) scans
+-	     *	the known ->schedMailBox[] list, retrieving nexusPhysPtrs (essentially).  Since
+-	     *	nexusPtrsPhys[i] and nexusPtrsVirt[i] point to the same place, if you can find
+-	     *	the nexusPtrsPhys[i] offset, you then also know, and can make virtual memory
+-	     *	accesses using the nexusPtrsVirt[] equivalent.
+-	     *
+-	     *	Previously the code was using the nexusPhys pointer and used ml_phys_read()
+-	     *	to get the "tag" value stored in the nexus, which is the equivalent of the [i].
+-	     *	Since we don't want to use ml_phys_read() any more (64-bit concerns), we instead
+-	     *	opt for the brute-force method of scanning the list of nexusPtrsPhys[], looking
+-	     *	for a match from the value we pull out of adapter->schedMailBox[].  Once we find
+-	     *	a match, the equivalent nexusPtrsVirt[] value is the right value to use.
+-	     */
+-
+-	    for ( nexus = (Nexus *)-1, j = 0; j < MAX_SCHED_MAILBOXES; j++ )
+-	    {
+-		if ( adapter->nexusPtrsPhys[j] == nexusPhys )
+-		{
+-		    nexus = adapter->nexusPtrsVirt[j];
+-		    break;
+-		}
+-	    }
+-
+-	    // nexusPtrsVirt[] elements are set to -1 if its not in use
+-	    // if, by some chance, we don't find a match in the previous loop,
+-	    // we'll continue with the next ->schedMailBox
+-
+-            if ( nexus == (Nexus *)-1 )
+-            {
+-                continue;
+-            }
+-
+-            /*
+-             * If the SCSI target of the mailbox entry matches the abort SRB target,
+-             * then we may have a winner.
+-             */
+-            srb = (SRB *)((UInt32)nexus - offsetof(SRB, nexus));
+-
+-            if ( srb->target == target )
+-            {
+-                /*
+-                 * For a device reset, we cancel all requests for that target regardless of lun.
+-                 * For an abort all, we must match on both target and lun
+-                 */
+-                if ( (lun == (UInt32)-1) || (srb->lun == lun) )
+-                {
+-                    adapter->schedMailBox[i] = (Nexus *)OSSwapHostToLittleInt32( kMailBoxCancel );
+-
+-                    if ( fReschedule == true )
+-                    {
+-                        rescheduleCommand( srb->scsiCommand );
+-                    }                           
+-                }
+-            }
+-        }
+-    }
+-}
++
++
++/*-----------------------------------------------------------------------------*
++ *
++ *
++ *
++ *
++ *-----------------------------------------------------------------------------*/
++
++
++
++/*-----------------------------------------------------------------------------*
++ *
++ *
++ *
++ *
++ *-----------------------------------------------------------------------------*/
++
+ 
+ /*-----------------------------------------------------------------------------*
+  * This routine is used to shutdown the script engine in an orderly fashion.
+@@ -1347,7 +1217,7 @@
+     mach_timespec_t		currentTime;
+     mach_timespec_t		startTime;
+ 
+-    getWorkLoop()->disableAllInterrupts();
++    GetWorkLoop()->disableAllInterrupts();
+     
+     /*
+      * We set the ABRT bit in ISTAT and spin until the script engine acknowledges the
+@@ -1382,7 +1252,7 @@
+     istatReg = SIGP;
+     Sym8xxWriteRegs( chipBaseAddr, ISTAT, ISTAT_SIZE, istatReg );
+ 
+-    getWorkLoop()->enableAllInterrupts();
++    GetWorkLoop()->enableAllInterrupts();
+ 
+     if ( currentTime.tv_nsec >= (kAbortScriptTimeoutMS * 1000 * 1000) )
+     {
+--- a/src/powerpc/AppleSym8xx-122.3.1/Sym8xxInit.cpp
++++ b/src/powerpc/AppleSym8xx-122.3.1/Sym8xxInit.cpp
+@@ -46,9 +46,9 @@
+ 
+ #include "Sym8xxController.h"
+ 
+-#define super	IOSCSIParallelController
+-
+-OSDefineMetaClassAndStructors( Sym8xxSCSIController, IOSCSIParallelController )	;
++#define super	IOSCSIParallelInterfaceController
++
++OSDefineMetaClassAndStructors( Sym8xxSCSIController, IOSCSIParallelInterfaceController );
+ 
+ /*-----------------------------------------------------------------------------*
+  * This structure contains most of the inital register settings for
+@@ -109,43 +109,76 @@
+  *  
+  *
+  *-----------------------------------------------------------------------------*/
+-bool Sym8xxSCSIController::configure( IOService *forProvider, SCSIControllerInfo *controllerInfo )
+-{
+-    provider = (IOPCIDevice *)forProvider;
++bool Sym8xxSCSIController::InitializeController( void )
++{
++    provider         = NULL;
++    ioMapRegs        = NULL;
++    ioMapRam         = NULL;
++    adapter          = NULL;
++    adapterPhys      = NULL;
++    chipBaseAddr     = NULL;
++    chipBaseAddrPhys = NULL;
++    chipRamAddr      = NULL;
++    chipRamAddrPhys  = NULL;
++    abortCurrentSRB  = NULL;
++
++    provider = OSDynamicCast( IOPCIDevice, GetProvider() );
++    if ( provider == NULL )
++        return false;
+ 
+     if ( Sym8xxInit() == false )
+     {
+-        return false;
+-    }
+-
++        TerminateController();
++        return false;
++    }
++
++    return true;
++}
++
++void Sym8xxSCSIController::TerminateController( void )
++{
++    if ( ioMapRam != NULL )
++    {
++        ioMapRam->release();
++        ioMapRam = NULL;
++    }
++
++    if ( ioMapRegs != NULL )
++    {
++        ioMapRegs->release();
++        ioMapRegs = NULL;
++    }
++
++    if ( adapter != NULL )
++    {
++        IOFreeContiguous( adapter, page_size );
++        adapter = NULL;
++        adapterPhys = NULL;
++    }
++
++    chipBaseAddr = NULL;
++    chipBaseAddrPhys = NULL;
++    chipRamAddr = NULL;
++    chipRamAddrPhys = NULL;
++    provider = NULL;
++}
++
++bool Sym8xxSCSIController::StartController( void )
++{
+     initialReset = true;
+ 
+-    Sym8xxSCSIBusReset( 0 );
+-    IOSleep(3000);
+-
+-    controllerInfo->initiatorId			= 7;
+-
+-    controllerInfo->maxTargetsSupported		= 16;
+-    controllerInfo->maxLunsSupported		= 8;
+-
+-    controllerInfo->minTransferPeriodpS		= (chipId == kChipIdSym875) ? 50000 : 0;
+-    controllerInfo->maxTransferOffset		= (chipId == kChipIdSym875) ? 16    : 0;
+-    controllerInfo->maxTransferWidth		= 2;
+-
+-    controllerInfo->maxCommandsPerController	= 0;
+-    controllerInfo->maxCommandsPerTarget	= 0;
+-    controllerInfo->maxCommandsPerLun		= 0;
+-
+-    controllerInfo->tagAllocationMethod		= kTagAllocationPerController;
+-    controllerInfo->maxTags			= 128;
+-
+-    controllerInfo->commandPrivateDataSize	= sizeof( SRB );
+-    controllerInfo->targetPrivateDataSize	= 0;
+-    controllerInfo->lunPrivateDataSize		= 0;
+-
+-    controllerInfo->disableCancelCommands	= false;
+-
+-    return true;
++    /* The superclass owns the interrupt source. */
++    GetWorkLoop()->enableAllInterrupts();
++    Sym8xxSCSIBusReset();
++    IOSleep( kResetQuiesceDelayMS );
++
++    return true;
++}
++
++void Sym8xxSCSIController::StopController( void )
++{
++    if ( chipBaseAddr != NULL )
++        Sym8xxAbortScript();
+ }
+ 
+ 
+@@ -192,10 +225,9 @@
+         return false;
+     }
+ 
+-    getWorkLoop()->enableAllInterrupts();
+-
+-    /*
+-     * Start script execution
++    /*
++     * Start script execution. Interrupt dispatch is owned by
++     * IOSCSIParallelInterfaceController.
+      */
+     Sym8xxWriteRegs( chipBaseAddr, DSP, DSP_SIZE, (UInt32) &chipRamAddrPhys[Ent_select_phase] );
+ 
+@@ -216,6 +248,8 @@
+     UInt32		n;
+     UInt32		ramReg;
+     OSString		*matchEntry;
++    IOPhysicalAddress64	regsPhysical;
++    IOPhysicalAddress64	ramPhysical;
+ 
+ 
+     /*
+@@ -275,7 +309,7 @@
+      * Assume 80Mhz external clock rate for motherboard 875 implementations
+      * and 40Mhz for others.
+      */
+-    matchEntry = OSDynamicCast( OSString, getProperty( gIONameMatchedKey ) );
++    matchEntry = OSDynamicCast( OSString, provider->getProperty( gIONameMatchedKey ) );
+     if ( matchEntry == 0 )
+     {
+         IOLog("SCSI(Sym8xx): Cannot obtain matching property.\n");
+@@ -304,48 +338,31 @@
+     /*
+      * get chip register block mapped into pci memory
+      */
++    regsPhysical = ioMapRegs->getPhysicalAddress();
++    ramPhysical  = ioMapRam->getPhysicalAddress();
++
++    if ( regsPhysical > 0xffffffffULL || ramPhysical > 0xffffffffULL )
++    {
++        IOLog( "SCSI(Symbios8xx): 64-bit PCI mapping cannot be encoded by the script engine.\n" );
++        return false;
++    }
++
+     chipBaseAddr        = (UInt8 *)ioMapRegs->getVirtualAddress();
+-    chipBaseAddrPhys 	= (UInt8 *)ioMapRegs->getPhysicalAddress();
++    chipBaseAddrPhys 	= (UInt8 *)(UInt32)regsPhysical;
+ 
+ //  kprintf( "SCSI(Symbios8xx): Chip Base addr = %08x(p) %08x(v)\n\r", 
+ //	     (UInt32)chipBaseAddrPhys, (UInt32)chipBaseAddr );
+ 
+     chipRamAddr        = (UInt8 *)ioMapRam->getVirtualAddress();
+-    chipRamAddrPhys    = (UInt8 *)ioMapRam->getPhysicalAddress();
++    chipRamAddrPhys    = (UInt8 *)(UInt32)ramPhysical;
+ 
+ //  kprintf( "SCSI(Symbios8xx): Chip Ram  addr = %08x(p) %08x(v)\n\r",  
+ //           (UInt32)chipRamAddrPhys,  (UInt32)chipRamAddr );
+ 
+     /*
+-     * Attach interrupt
+-     */
+-    // fix specification of interrupt routine to use OSMemberFunctionCast()
+-    // [rdar://problem/4092008]
+-    interruptEvent = IOInterruptEventSource::interruptEventSource(
+-            (OSObject *)             this,
+-	    OSMemberFunctionCast(IOInterruptEventAction, this, &Sym8xxSCSIController::interruptOccurred),
+-            (IOService *)            provider,
+-            (int)                    0 );
+-
+-    if ( interruptEvent == NULL )
+-    {
+-	kprintf( "Sym8xxSCSIController::Sym8xxInitPCI - unable to register for interrupt - exiting\n" );
+-        return false;
+-    }
+-
+-    getWorkLoop()->addEventSource( interruptEvent );
+- 
+-    interruptEvent->enable();
+-
+-    /*
+-     * 
+-     */
+-    memoryCursor = IOBigMemoryCursor::withSpecification( 16*1024*1024, 0xffffffff );
+-    if ( memoryCursor == NULL )
+-    {
+-        return false;
+-    }
+-
++     * IOSCSIParallelInterfaceController owns interrupt source creation and
++     * workloop registration. Sym8xx supplies HandleInterruptRequest().
++     */
+ 
+ 
+     return true;
+@@ -360,23 +377,30 @@
+ bool Sym8xxSCSIController::Sym8xxInitVars()
+ {
+     UInt32			i;
+-
+-    adapter = (AdapterInterface *)IOMallocContiguous( page_size, page_size, (IOPhysicalAddress *)&adapterPhys );
++    IOPhysicalAddress	adapterAddress = 0;
++
++    adapter = (AdapterInterface *)IOMallocContiguous(
++        page_size,
++        page_size,
++        &adapterAddress );
++
+     if ( adapter == 0 )
+-    {
+-        return false;
+-    }
++        return false;
++
++    if ( (UInt64)adapterAddress > 0xffffffffULL )
++    {
++        IOFreeContiguous( adapter, page_size );
++        adapter = NULL;
++        return false;
++    }
++
++    adapterPhys = (AdapterInterface *)(UInt32)adapterAddress;
+     bzero( adapter, page_size );
+ 
+-    // create a pool of IOMemoryDescriptors, the memory of which is size of an SRB
+-    for( i = 0; i < MAX_SCSI_IOMDS; i++ )
+-    {
+-	SCSI_IOMDs[i]  = IOMemoryDescriptor::withAddress( this, sizeof( SRB ), kIODirectionInOut );
+-	// we set the address to 'this' for no reason other than we want to provide a non-zero
+-	// address that IOMemoryDescriptor will use to create itself.  The ACTUAL address that will
+-	// get used in these IOMemoryDescriptors will be dynamically reinitialized with ::initWithAddress()
+-	// as necessary.
+-    }
++    /*
++     * Per-task SRBs are supplied by IOSCSIParallelInterfaceController as
++     * physically contiguous HBA-private task data.
++     */
+ 
+     /*
+      * We keep two copies of the Nexus pointer array. One contains physical addresses and
+--- a/src/powerpc/AppleSym8xx-122.3.1/Sym8xxSRB.h
++++ b/src/powerpc/AppleSym8xx-122.3.1/Sym8xxSRB.h
+@@ -1,68 +1,62 @@
+ /*
+  * Copyright (c) 1999 Apple Computer, Inc. All rights reserved.
+  *
+- * @APPLE_LICENSE_HEADER_START@
+- * 
+- * The contents of this file constitute Original Code as defined in and
+- * are subject to the Apple Public Source License Version 1.1 (the
+- * "License").  You may not use this file except in compliance with the
+- * License.  Please obtain a copy of the License at
+- * http://www.apple.com/publicsource and read it before using this file.
+- * 
+- * This Original Code and all software distributed under the License are
+- * distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, EITHER
+- * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
+- * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
+- * FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.  Please see the
+- * License for the specific language governing rights and limitations
+- * under the License.
+- * 
+- * @APPLE_LICENSE_HEADER_END@
++ * Per-task state for the Snow Leopard IOSCSIParallelInterfaceController port.
+  */
+ 
+-/* Sym8xxSRB.h created by russb2 on Sat 30-May-1998 */
++#ifndef _SYM8XX_SRB_H
++#define _SYM8XX_SRB_H
+ 
+-/*
+- * The SRB is the main per-request data structure used by the driver.
+- *
+- * It contains an embedded Nexus structure which is used as a per-request
+- * communication area between the script and the driver.
+- */ 
+-
+-typedef struct SRB 		SRB;
+-
+-struct	SRB
++enum Sym8xxAdapterStatus
+ {
+-    SRB				*srbPhys;
+-
+-    IOSCSIParallelCommand	*scsiCommand;
+-
+-    UInt32   			srbCDBFlags;
+-
+-    IOReturn     		srbReturnCode;
+-    SCSIAdapterStatus		srbAdapterStatus;
+-    UInt8      			srbSCSIStatus;
+-
+-    UInt8      			srbMsgResid;
+-    UInt8      			srbMsgLength;
+-
+-    UInt8      			target;
+-    UInt8      			lun;
+-    UInt8      			tag;
+-
+-    UInt8			negotiateSDTRComplete;
+-    UInt8			negotiateWDTRComplete;
+-
+-    UInt32   			directionMask;
+-
+-    IOMemoryDescriptor		*xferDesc;
+-    UInt32   			xferOffset;
+-    UInt32   			xferOffsetPrev;
+-    UInt32          		xferCount;
+-    UInt32   			xferDone;
+-
+-    Nexus			nexus;  
+-
+-    IOMemoryDescriptor		* srbIOMD;
++    kSym8xxAdapterStatusSuccess = 0,
++    kSym8xxAdapterStatusProtocolError,
++    kSym8xxAdapterStatusSelectionTimeout,
++    kSym8xxAdapterStatusMsgReject,
++    kSym8xxAdapterStatusParityError
+ };
+ 
++enum
++{
++    kSym8xxCDBFlagsNegotiateSDTR = 0x00000001,
++    kSym8xxCDBFlagsNegotiateWDTR = 0x00000002
++};
++
++typedef struct SRB SRB;
++
++struct SRB
++{
++    SRB                         *srbPhys;
++    SCSIParallelTaskIdentifier  parallelTask;
++
++    UInt32                      srbCDBFlags;
++    Sym8xxAdapterStatus         srbAdapterStatus;
++    UInt8                       srbSCSIStatus;
++
++    UInt8                       srbMsgResid;
++    UInt8                       srbMsgLength;
++
++    UInt8                       target;
++    UInt8                       lun;
++    UInt8                       tag;
++
++    UInt8                       negotiateSDTRComplete;
++    UInt8                       negotiateWDTRComplete;
++
++    SCSIParallelFeatureRequest  syncRequest;
++    SCSIParallelFeatureRequest  wideRequest;
++
++    UInt32                      directionMask;
++
++    IODMACommand                *dmaCommand;
++    bool                        dmaPrepared;
++
++    UInt32                      xferOffset;
++    UInt32                      xferOffsetPrev;
++    UInt32                      xferCount;
++    UInt32                      xferDone;
++
++    Nexus                       nexus;
++};
++
++#endif

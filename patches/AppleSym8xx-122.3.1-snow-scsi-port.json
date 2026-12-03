@@ -1,0 +1,75 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleSym8xx-122.3.1",
+  "source_tree": "src/powerpc/AppleSym8xx-122.3.1",
+  "source_tree_sha": "8906d50751568ef223da866741dd97c2a3a8e346",
+  "recovered_source": "src/releases/10.5.8/AppleSym8xx-122.3.1",
+  "recovered_source_tree_sha": "664ce404178bc76400fe72118bc613cddebf6fa7",
+  "upstream_repository": "https://github.com/apple-oss-distributions/AppleSym8xx",
+  "upstream_tag": "AppleSym8xx-122.3.1",
+  "upstream_commit": "2e29aa98b78ca1972de2a186d3dd096a6aa87d6d",
+  "mutation": "Snow IOSCSIParallelFamily-211 controller/task/DMA port",
+  "changed_files": [
+    "AppleSym8xx.xcodeproj/project.pbxproj",
+    "Sym8xxClient.cpp",
+    "Sym8xxController.h",
+    "Sym8xxExecute.cpp",
+    "Sym8xxInit.cpp",
+    "Sym8xxSRB.h"
+  ],
+  "unchanged_hardware_assets": [
+    "Sym8xxInterface.h",
+    "Sym8xxMisc.cpp",
+    "Sym8xxRegs.h",
+    "Sym8xxScript.h",
+    "Sym8xxScript.lis",
+    "Sym8xxScript.ss",
+    "nasmpb",
+    "AppleSym8xx.pbproj/project.pbxproj"
+  ],
+  "architecture": {
+    "abi": "PPC32 only",
+    "valid_archs": "ppc",
+    "xcode_configurations": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "script_address_bits": 32,
+    "dma_address_bits": 32,
+    "maximum_data_segments": 64,
+    "maximum_segment_byte_count": 16777215
+  },
+  "snow_dependencies": {
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "IOSCSIParallelFamily": "src/powerpc/IOSCSIParallelFamily-211.0.0",
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "bundle_dependencies": [
+      "com.apple.iokit.IOPCIFamily",
+      "com.apple.iokit.IOSCSIFamily",
+      "com.apple.iokit.IOSCSIParallelFamily",
+      "com.apple.kernel.iokit",
+      "com.apple.kernel.libkern",
+      "com.apple.kernel.mach"
+    ]
+  },
+  "port_contract": {
+    "superclass": "IOSCSIParallelInterfaceController",
+    "task_storage": "Snow SCSIParallelTask HBA-private physically contiguous data",
+    "data_dma": "per-task IODMACommand with 32-bit mapped IOVM segments",
+    "interrupt_owner": "IOSCSIParallelInterfaceController workloop interrupt source",
+    "autosense": "Snow IOSCSIParallelFamily-managed; donor synthetic REQUEST SENSE path removed",
+    "task_management": "public Abort/Clear/Reset requests return FUNCTION_REJECTED because IOSCSIParallelFamily-211 completion callbacks are empty stubs",
+    "internal_recovery": "donor script abort-current and SCSI bus-reset/error-recovery paths retained",
+    "hardware_tags": "untagged nexus IDs 0-127 use target/lun encoding; tagged tasks allocate internal script tags 128-255",
+    "bus_reset_notification": "NotifyClientsOfBusReset"
+  },
+  "safety_corrections": [
+    "reject PCI register/RAM, adapter task data, and HBA task physical addresses above 32 bits before writing script-visible addresses",
+    "limit data segments to 0x00ffffff bytes because the Symbios script length field is 24 bits and 0x01000000 would encode as zero",
+    "release PCI mappings and contiguous adapter storage on termination or partial initialization failure",
+    "use Snow IODMACommand mapping instead of the donor IOBigMemoryCursor so 32-bit mapping/bounce constraints are honored"
+  ],
+  "validation_boundary": "source/API/build-policy only; no compilation, linking, KEXT loading, PCI MMIO, interrupt delivery, SCSI commands, DMA execution, bus reset, transfer negotiation, disk I/O or hardware validation",
+  "reviewer": "pending independent source review"
+}

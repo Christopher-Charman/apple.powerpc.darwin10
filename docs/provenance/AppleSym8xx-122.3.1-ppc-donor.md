@@ -24,3 +24,9 @@ This is therefore a discrete PCI SCSI storage donor, separate from the recovered
 This remains an immutable Leopard donor under `src/releases/10.5.8/`. Promotion requires Snow Leopard IOPCIFamily/IOSCSIFamily KPI, DMA/script-address-width, endian, matching and interrupt-path review before any active working-tree copy is created.
 
 No compilation, PCI register access, SCSI bus reset, disk I/O, KEXT loading or hardware validation is performed on PowerPC-Darwin.org.
+
+## Snow working-source promotion
+
+The immutable donor remains unchanged at tree `664ce404178bc76400fe72118bc613cddebf6fa7`. A separate PPC32 Snow working source is now materialized at `src/powerpc/AppleSym8xx-122.3.1/`, acceptance tree `8906d50751568ef223da866741dd97c2a3a8e346`, after the obsolete Leopard parallel-SCSI controller/command ABI was ported to Snow `IOSCSIParallelInterfaceController-211`.
+
+See `docs/provenance/AppleSym8xx-122.3.1-snow-source.md` for the exact six-file delta, DMA/script-width constraints, task-management boundary and validation limits.
