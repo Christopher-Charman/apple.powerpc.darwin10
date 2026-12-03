@@ -1,0 +1,15 @@
+{
+  "component": "hunspell-4",
+  "target": "PowerPC Darwin 10.6.8 PPC32",
+  "official_apple_tag": "https://github.com/apple-oss-distributions/hunspell/tree/hunspell-4",
+  "official_apple_commit": "3115dd09bd65c9dc7bcbc1e76a0063d7b10c612f",
+  "official_apple_patch_blob": "ad3a71014d38fea186f7b836d53a8434d996847e",
+  "upstream_archive": "hunspell-1.2.8.tar.gz",
+  "upstream_archive_sha1": "eaa76f82fcf08678e49f7a30afdaa268bcc75235",
+  "working_source": "src/powerpc/hunspell-4/patches/configure.diff",
+  "before_blob": "ad3a71014d38fea186f7b836d53a8434d996847e",
+  "after_blob": "ff11cefcbd6f23fd98a44b0fa7bb4f030118ccff",
+  "exact_patch": "patches/hunspell-4-ppc-only-link-arches.patch",
+  "change": "Remove forced i386 and x86_64 slices from ten Darwin C/C++ library link templates; retain ppc and existing PIC change.",
+  "validation": "Source-only patch application and static generated-configure assertions; no compilation, linking, build, CI build, or runtime test."
+}
