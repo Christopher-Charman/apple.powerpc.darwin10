@@ -1,0 +1,25 @@
+--- a/src/powerpc/libclosure-38/objectTests/makefile
++++ b/src/powerpc/libclosure-38/objectTests/makefile
+@@ -9,7 +9,7 @@
+ TFR = ~public/bin/testfilerunner
+ 
+ testfilerunner: testfilerunner.h testfilerunner.m
+-	gcc -fobjc-gc-only -g -arch x86_64 -arch i386 -std=gnu99 testfilerunner.m -o testfilerunner -framework Foundation
++	gcc -fobjc-gc-only -g -arch x86_64 -arch i386 -arch ppc -arch ppc64 -std=gnu99 testfilerunner.m -o testfilerunner -framework Foundation
+ 
+ tests:
+ 	grep CONFIG *.[cmCM] | $(TFR) $(CCDIR) --
+--- a/src/powerpc/libclosure-38/objectTests/testfilerunner.m
++++ b/src/powerpc/libclosure-38/objectTests/testfilerunner.m
+@@ -342,7 +342,11 @@
+         [pa addPointer:"-fblocks"];
+     }
+     [pa addPointer:"-arch"];
++#if defined(__ppc__) || defined(__ppc64__)
++    [pa addPointer: (options & Do64) ? "ppc64" : "ppc"];
++#else
+     [pa addPointer: (options & Do64) ? "x86_64" : "i386"];
++#endif
+     
+     if (options & DoOBJC) {
+         switch (options & (DoRR|DoGC|DoGCRR|DoRRGC)) {

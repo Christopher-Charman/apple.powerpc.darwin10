@@ -9,7 +9,7 @@ clean:
 TFR = ~public/bin/testfilerunner
 
 testfilerunner: testfilerunner.h testfilerunner.m
-	gcc -fobjc-gc-only -g -arch x86_64 -arch i386 -std=gnu99 testfilerunner.m -o testfilerunner -framework Foundation
+	gcc -fobjc-gc-only -g -arch x86_64 -arch i386 -arch ppc -arch ppc64 -std=gnu99 testfilerunner.m -o testfilerunner -framework Foundation
 
 tests:
 	grep CONFIG *.[cmCM] | $(TFR) $(CCDIR) --
