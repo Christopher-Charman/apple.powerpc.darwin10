@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8 PowerPC source with Darwin 9 PPC compatibility",
+  "source_tree": "src/releases/10.6.8/fetchmail-31",
+  "source_tree_sha": "25b666bd389c39d59eddf007b7322f56571b60d6",
+  "apple_tag": "fetchmail-31",
+  "apple_commit": "21dacceef6e2f0fbd791ff47806f8a5c8ab99195",
+  "source_blobs": {
+    "fetchmail/configure.ac": {
+      "pristine": "04bb7910a03bb201e2f5d8007a0a07cdebd342ee",
+      "corrected": "48cdfbcbbdadf9daf34f1443496caab317bd1475"
+    },
+    "patches/getaddrinfo_signal_unsafe.diff": {
+      "pristine": "05724214d9b4e36178e34d7826cf36f65fb28f14",
+      "corrected": "8df190c24d14aa2c44a52aa6d64216d0f0bc5f86"
+    }
+  },
+  "patch": "patches/fetchmail-31-ppc-getaddrinfo-configure-source.patch",
+  "rationale": "Keep Apple's Darwin getaddrinfo signal-safety fix when configure is regenerated from configure.ac; preserve the AEP extraction path.",
+  "reviewer": "pending independent source review"
+}
