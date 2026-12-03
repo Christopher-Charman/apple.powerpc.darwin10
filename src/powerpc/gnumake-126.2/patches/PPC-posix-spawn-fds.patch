@@ -1,0 +1,21 @@
+--- job.c
++++ job.c
+@@ -1314,14 +1314,14 @@
+ 
+       posix_spawn_file_actions_init(&file_actions);
+       if (!(flags & COMMANDS_RECURSE)) {
+-	if (job_fds[0] >= 0 && fstat(job_fds[0], &stat)) 
++	if (job_fds[0] >= 0 && fstat(job_fds[0], &stat) == 0) 
+ 	  posix_spawn_file_actions_addclose(&file_actions, job_fds[0]);
+-	if (job_fds[1] >= 0 && fstat(job_fds[1], &stat))
++	if (job_fds[1] >= 0 && fstat(job_fds[1], &stat) == 0)
+ 	  posix_spawn_file_actions_addclose(&file_actions, job_fds[1]);
+       }
+-      if (job_rfd >= 0 && fstat(job_rfd, &stat))
++      if (job_rfd >= 0 && fstat(job_rfd, &stat) == 0)
+ 	posix_spawn_file_actions_addclose(&file_actions, job_rfd);
+-      if (!child->good_stdin && fstat(bad_stdin, &stat))
++      if (!child->good_stdin && fstat(bad_stdin, &stat) == 0)
+ 	posix_spawn_file_actions_adddup2(&file_actions, bad_stdin, 0);
+       posix_spawnattr_init(&attr);
+       sigemptyset(&nosigs);
