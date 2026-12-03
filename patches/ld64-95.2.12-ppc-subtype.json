@@ -1,0 +1,23 @@
+{
+  "target": "Darwin 10.6.8 PowerPC source restoration",
+  "component": "ld64-95.2.12",
+  "provenance_class": "exact official Apple 10.6.8 release member",
+  "upstream_url": "https://github.com/apple-oss-distributions/ld64",
+  "upstream_tag": "ld64-95.2.12",
+  "upstream_commit": "17c3bf31a959c0abd9658ab7657e51c54c4daa84",
+  "upstream_tree_sha": "6eddbd84730dc25fb0e273d21dc60b484cb2a6a1",
+  "baseline_source_blob_sha": "e57631322cdfe1dab3cc739da999c87acc665b49",
+  "pristine_snapshot": "src/releases/10.6.8/ld64-95.2.12",
+  "predecessor": "Apple ld64-77.1 (PPC-compatible 10.5 source); treats 7400 and 7450 as G4 family rather than carrying subtype to output",
+  "successor": "Apple ld64-97.17 retains the 7400/7450 fall-through; corroborates this is an upstream source defect, not a local snapshot change",
+  "license": "Apple Public Source License 2.0 (APPLE_LICENSE in upstream tree)",
+  "changed_files": [
+    "src/ld/MachOReaderRelocatable.hpp"
+  ],
+  "mutation": "promote 7400 output subtype to 7450 when a 7450 PPC object is encountered",
+  "consumers": [
+    "Linker::addObject cpu constraint accumulation",
+    "MachHeaderAtom<ppc>::setHeaderInfo Mach-O cpusubtype"
+  ],
+  "validation_boundary": "source inspection, exact patch and source-script regression only; no compilation, linking, build tools or hardware validation"
+}

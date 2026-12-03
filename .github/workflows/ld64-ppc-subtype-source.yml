@@ -1,0 +1,33 @@
+name: ld64 PPC subtype source contract
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/ld64-95.2.12/src/ld/MachOReaderRelocatable.hpp'
+      - 'patches/ld64-95.2.12-ppc-subtype.*'
+      - 'tests/test_ld64_ppc_subtype.py'
+      - '.github/workflows/ld64-ppc-subtype-source.yml'
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - 'src/powerpc/ld64-95.2.12/src/ld/MachOReaderRelocatable.hpp'
+      - 'patches/ld64-95.2.12-ppc-subtype.*'
+      - 'tests/test_ld64_ppc_subtype.py'
+      - '.github/workflows/ld64-ppc-subtype-source.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ld64-ppc-subtype-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify PPC subtype source and exact patch
+        run: python3 -m unittest discover -s tests -p 'test_ld64_ppc_subtype.py' -v
