@@ -380,6 +380,8 @@
 		C27AD2E10987FCDD001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security:$(BUILT_PRODUCTS_DIR)/Security.framework/Headers:/usr/local/SecurityPieces/Headers/Security:/System/Library/Frameworks/Security.framework/Headers";
 				EXECUTABLE_PREFIX = "";
@@ -399,6 +401,8 @@
 		C27AD2E20987FCDD001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security:$(BUILT_PRODUCTS_DIR)/Security.framework/Headers:/usr/local/SecurityPieces/Headers/Security:/System/Library/Frameworks/Security.framework/Headers";
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
@@ -414,6 +418,8 @@
 		C27AD2E30987FCDD001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
@@ -427,6 +433,8 @@
 		C27AD2E50987FCDD001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security:$(BUILT_PRODUCTS_DIR)/Security.framework/Headers:/usr/local/SecurityPieces/Headers/Security:/System/Library/Frameworks/Security.framework/Headers";
 				CURRENT_PROJECT_VERSION = 36327;
@@ -471,6 +479,8 @@
 		C27AD2E60987FCDD001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -515,6 +525,8 @@
 		C27AD2E70987FCDD001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
