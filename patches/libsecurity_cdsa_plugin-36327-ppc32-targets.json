@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_cdsa_plugin-36327",
+  "source_tree_sha": "5e48b3e76caaef66743f77a8e50ef54a22fac723",
+  "upstream_tag": "libsecurity_cdsa_plugin-36327",
+  "upstream_commit": "466acd7d3d7e500e178c5e99ad9358e3d1a3e06a",
+  "predecessor_tag": "libsecurity_cdsa_plugin-29159",
+  "predecessor_commit": "6b8dab4d6eba78dd0fba65b31f8d9db657f14381",
+  "predecessor_tree_sha": "b68e6575e977de60f232aebdc40276a81c293f35",
+  "upstream_project_blob": "6a7297e3d3d0fa70ac2763900480baea63cd8703",
+  "patch": "patches/libsecurity_cdsa_plugin-36327-ppc32-targets.patch",
+  "rationale": "Select 32-bit PowerPC for the framework and static-library native targets in all three Xcode configurations; inherited host architecture selection does not express the Darwin 10 PPC32 library contract.",
+  "reviewer": "pending independent source review"
+}

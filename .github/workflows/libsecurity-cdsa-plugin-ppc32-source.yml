@@ -1,0 +1,37 @@
+name: libsecurity_cdsa_plugin-36327 PPC32 source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/libsecurity_cdsa_plugin-36327/libsecurity_cdsa_plugin.xcodeproj/project.pbxproj
+      - patches/libsecurity_cdsa_plugin-36327-ppc32-targets.patch
+      - patches/libsecurity_cdsa_plugin-36327-ppc32-targets.json
+      - docs/provenance/libsecurity_cdsa_plugin-36327-ppc32-targets.md
+      - tests/test_libsecurity_cdsa_plugin_36327_ppc32_targets.py
+      - .github/workflows/libsecurity-cdsa-plugin-ppc32-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/libsecurity_cdsa_plugin-36327/libsecurity_cdsa_plugin.xcodeproj/project.pbxproj
+      - patches/libsecurity_cdsa_plugin-36327-ppc32-targets.patch
+      - patches/libsecurity_cdsa_plugin-36327-ppc32-targets.json
+      - docs/provenance/libsecurity_cdsa_plugin-36327-ppc32-targets.md
+      - tests/test_libsecurity_cdsa_plugin_36327_ppc32_targets.py
+      - .github/workflows/libsecurity-cdsa-plugin-ppc32-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact CDSA plug-in PPC32 source patch
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_cdsa_plugin_36327_ppc32_targets.py' -v
