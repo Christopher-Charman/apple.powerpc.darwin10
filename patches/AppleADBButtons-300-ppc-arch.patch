@@ -1,0 +1,26 @@
+--- a/src/powerpc/AppleADBButtons-300/AppleADBButtons.xcodeproj/project.pbxproj
++++ b/src/powerpc/AppleADBButtons-300/AppleADBButtons.xcodeproj/project.pbxproj
+@@ -236,6 +236,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleADBButtons;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -265,6 +266,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleADBButtons;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -292,6 +294,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleADBButtons;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",

@@ -1,0 +1,10 @@
+--- a/src/powerpc/AppleADBKeyboard-239.1/AppleADBKeyboard.pbproj/project.pbxproj
++++ b/src/powerpc/AppleADBKeyboard-239.1/AppleADBKeyboard.pbproj/project.pbxproj
+@@ -104,6 +104,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = AppleADBKeyboard;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = kext;
