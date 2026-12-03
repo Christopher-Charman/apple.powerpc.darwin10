@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_asn1-36064",
+  "source_tree_sha": "44965932028c948b4c147af2e5fc53ba045597d8",
+  "upstream_tag": "36064",
+  "upstream_commit": "08e7ece51545ab82d0ac39271fba3877565ca548",
+  "predecessor_tag": "29908",
+  "predecessor_commit": "cdaf95b80c55e59f6af48286d60c7f2c31ec66d9",
+  "patch": "patches/libsecurity_asn1-36064-ppc32-targets.patch",
+  "rationale": "Select and validate PPC32 for both ASN.1 framework and static library targets in all configurations; the shared NSPR configuration declares 32-bit long and pointer alignment.",
+  "reviewer": "pending independent source review"
+}
