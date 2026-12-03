@@ -1,0 +1,13 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libffi-15",
+  "source_tree_sha": "b0e5c056f7ba9131a8580f30936d557e00409ad5",
+  "upstream_tag": "libffi-15",
+  "upstream_commit": "11f305b05348a944dd6b6b49f776886ddc797496",
+  "predecessor_tag": "libffi-10",
+  "predecessor_commit": "61a33a3d7f1c89c93d19d761b8d854bcbea23232",
+  "prior_patch": "patches/libffi-15-ppc64-release-arch.patch",
+  "patch": "patches/libffi-15-ppc-debug-native-arch.patch",
+  "rationale": "Remove the project Debug -arch ppc64 C flag that conflicts with ARCHS = $(NATIVE_ARCH_ACTUAL) on PPC32; native PPC64 Debug still selects ppc64 through ARCHS. Preserve the existing Release PPC64 restoration and pristine Apple snapshots; see docs/provenance/libffi-15-ppc-debug-native-arch.md.",
+  "reviewer": "pending independent source review"
+}

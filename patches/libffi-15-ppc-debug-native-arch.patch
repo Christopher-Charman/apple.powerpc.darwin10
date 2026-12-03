@@ -1,0 +1,11 @@
+--- a/src/powerpc/libffi-15/libffi.xcodeproj/project.pbxproj
++++ b/src/powerpc/libffi-15/libffi.xcodeproj/project.pbxproj
+@@ -253,8 +253,6 @@
+ 				INSTALL_PATH = "";
+ 				OTHER_CFLAGS = (
+ 					"-DMACOSX",
+-					"-arch",
+-					ppc64,
+ 				);
+ 				PREBINDING = NO;
+ 			};
