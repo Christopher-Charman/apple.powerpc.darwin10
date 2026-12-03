@@ -56,13 +56,17 @@ This is a bounded legacy PCI networking layer. Both drivers subclass `IOEthernet
 
 These remain donor sources, not accepted Snow Leopard networking KEXTs. Promotion requires 10.6.8 IONetworkingFamily/IOPCIFamily KPI, DMA/address-width, matching, endian and power-management review. See `docs/provenance/leopard-legacy-pci-ethernet-donors.md`.
 
-## PowerPC Symbios 8xx SCSI donor source recovery
+## PowerPC Symbios 8xx SCSI source recovery
 
-The exact 10.5.8 source tree for `AppleSym8xx-122.3.1` is now vendored immutably under `src/releases/10.5.8/`.
+The exact 10.5.8 `AppleSym8xx-122.3.1` source remains immutable under `src/releases/10.5.8/`, and a reviewed Snow-family PPC32 port is materialized under `src/powerpc/AppleSym8xx-122.3.1/`.
 
-This is a discrete PCI SCSI storage donor. The KEXT matches Symbios 53C8xx/875 hardware on an `IOPCIDevice`, declares IOPCIFamily and IOSCSIFamily, and implements an `IOSCSIParallelController` with PCI initialization, script-engine, tagged-command, interrupt, completion and bus-reset paths.
+The Leopard controller ABI (`IOSCSIParallelController`, `IOSCSIParallelCommand`, `IOSCSIParallelInterface.h`) was removed before Snow `IOSCSIParallelFamily-211.0.0`; importing the older compatibility family would duplicate the SCSI stack. The active source therefore ports only the controller/task/DMA/lifecycle boundary to Snow `IOSCSIParallelInterfaceController`, while retaining the donor Symbios PCI/register/script engine.
 
-It remains donor source, not an accepted Snow Leopard SCSI KEXT. Promotion requires 10.6.8 IOPCIFamily/IOSCSIFamily KPI, DMA/script-address-width, endian, matching and interrupt-path review. See `docs/provenance/AppleSym8xx-122.3.1-ppc-donor.md`.
+The port uses Snow HBA-private task storage and mapped 32-bit `IODMACommand` segments, enforces all script-visible physical addresses below 4 GiB, caps a script data segment at `0x00ffffff` bytes, preserves the donor one-byte hardware nexus-tag allocation, uses the superclass-owned interrupt source, and delegates CHECK CONDITION autosense to the Snow family. Public Abort/Clear/Reset requests are rejected because Snow 211 corresponding controller `Complete*` callbacks are empty stubs; internal script/bus-reset recovery remains.
+
+Development, Deployment and Default explicitly select `ppc`, and the KEXT now declares the direct `IOSCSIParallelFamily` 2.1.1 dependency alongside IOPCI/IOSCSI/kernel dependencies.
+
+This is source/API/build-policy acceptance only. No compilation, linkage, PCI MMIO, interrupt, DMA, SCSI command, negotiation, reset or hardware validation is claimed. See `docs/provenance/AppleSym8xx-122.3.1-ppc-donor.md` and `docs/provenance/AppleSym8xx-122.3.1-snow-source.md`.
 
 ## PowerPC PCCard ATA donor source recovery
 
