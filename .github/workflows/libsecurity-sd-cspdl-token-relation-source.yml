@@ -1,0 +1,44 @@
+name: libsecurity_sd_cspdl token relation source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_sd_cspdl-35752/lib/SDDLSession.cpp
+      - src/powerpc/libsecurity_cdsa_client-36213/lib/dlclient.cpp
+      - patches/libsecurity_sd_cspdl-35752-token-relation-break.patch
+      - patches/libsecurity_sd_cspdl-35752-token-relation-break.json
+      - docs/provenance/libsecurity_sd_cspdl-35752-token-relation-break.md
+      - tests/test_libsecurity_sd_cspdl_token_relation_source.py
+      - .github/workflows/libsecurity-sd-cspdl-token-relation-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_sd_cspdl-35752/lib/SDDLSession.cpp
+      - src/powerpc/libsecurity_cdsa_client-36213/lib/dlclient.cpp
+      - patches/libsecurity_sd_cspdl-35752-token-relation-break.patch
+      - patches/libsecurity_sd_cspdl-35752-token-relation-break.json
+      - docs/provenance/libsecurity_sd_cspdl-35752-token-relation-break.md
+      - tests/test_libsecurity_sd_cspdl_token_relation_source.py
+      - .github/workflows/libsecurity-sd-cspdl-token-relation-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+          sparse-checkout: |
+            src/powerpc/libsecurity_sd_cspdl-35752/lib/SDDLSession.cpp
+            src/releases/10.6.8/libsecurity_sd_cspdl-35752/lib/SDDLSession.cpp
+            src/powerpc/libsecurity_cdsa_client-36213/lib/dlclient.cpp
+            patches/libsecurity_sd_cspdl-35752-token-relation-break.patch
+            tests/test_libsecurity_sd_cspdl_token_relation_source.py
+          sparse-checkout-cone-mode: false
+      - name: Verify token relation source correction
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_sd_cspdl_token_relation_source.py' -v
