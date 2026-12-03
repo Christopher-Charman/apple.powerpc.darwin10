@@ -1,0 +1,10 @@
+{
+  "target": "10.6.8 PowerPC32/PowerPC64",
+  "source_tree": "src/releases/10.6.8/libsecurity_sd_cspdl-35752",
+  "source_tree_sha": "e6293f06b9e250ce15540635e760b94c2e80d7dd",
+  "upstream_tag": "libsecurity_sd_cspdl-35752",
+  "upstream_commit": "c0796e0800519adabf16617dab001d1e1d09476d",
+  "patch": "patches/libsecurity_sd_cspdl-35752-token-relation-break.patch",
+  "rationale": "Return normally after a tokend relation-exists result; exact later Apple 55000 source fix, see docs/provenance/libsecurity_sd_cspdl-35752-token-relation-break.md.",
+  "reviewer": "pending independent source review"
+}

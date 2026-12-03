@@ -1,0 +1,10 @@
+--- a/src/powerpc/libsecurity_sd_cspdl-35752/lib/SDDLSession.cpp
++++ b/src/powerpc/libsecurity_sd_cspdl-35752/lib/SDDLSession.cpp
+@@ -466,6 +466,7 @@
+ 			if (!outOutputParams)
+ 				CssmError::throwMe(CSSM_ERRCODE_INVALID_OUTPUT_POINTER);
+ 			*reinterpret_cast<CSSM_BOOL *>(outOutputParams) = true;
++			break;
+ 		}
+         default:
+ 			CssmError::throwMe(CSSM_ERRCODE_INVALID_PASSTHROUGH_ID);
