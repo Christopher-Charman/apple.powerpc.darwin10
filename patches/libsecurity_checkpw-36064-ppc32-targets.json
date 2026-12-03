@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_checkpw-36064",
+  "source_tree_sha": "d6484c119b2a751d480c1222e357aca2a092c063",
+  "upstream_tag": "libsecurity_checkpw-36064",
+  "upstream_commit": "f540b63e3c007dae7a46030cabe0d78e4e655798",
+  "predecessor_tag": "libsecurity_checkpw-29159",
+  "predecessor_commit": "931e03123a077b1d3eedf553fd298feb82558ac1",
+  "patch": "patches/libsecurity_checkpw-36064-ppc32-targets.patch",
+  "rationale": "Select and validate PPC32 for both Security checkpw framework and static-library targets in Development, Deployment, and Default; the Apple source leaves architecture inherited from the host build environment.",
+  "reviewer": "pending independent source review"
+}
