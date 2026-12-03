@@ -1,0 +1,56 @@
+--- a/src/powerpc/libsecurity_checkpw-36064/libsecurity_checkpw.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_checkpw-36064/libsecurity_checkpw.xcodeproj/project.pbxproj
+@@ -234,6 +234,8 @@
+ 		C27AD30F0987FCDE001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -251,6 +253,8 @@
+ 		C27AD3100987FCDE001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+@@ -265,6 +269,8 @@
+ 		C27AD3110987FCDE001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+@@ -278,6 +284,8 @@
+ 		C27AD3130987FCDE001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 36064;
+ 				EXECUTABLE_PREFIX = "";
+@@ -322,6 +330,8 @@
+ 		C27AD3140987FCDE001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -368,6 +378,8 @@
+ 		C27AD3150987FCDE001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
