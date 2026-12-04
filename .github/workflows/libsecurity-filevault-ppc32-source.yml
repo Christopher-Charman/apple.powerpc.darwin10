@@ -1,0 +1,37 @@
+name: libsecurity_filevault-36064 PPC32 source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/libsecurity_filevault-36064/libsecurity_filevault.xcodeproj/project.pbxproj
+      - patches/libsecurity_filevault-36064-ppc32-targets.patch
+      - patches/libsecurity_filevault-36064-ppc32-targets.json
+      - docs/provenance/libsecurity_filevault-36064-ppc32-targets.md
+      - tests/test_libsecurity_filevault_36064_ppc32_targets.py
+      - .github/workflows/libsecurity-filevault-ppc32-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/libsecurity_filevault-36064/libsecurity_filevault.xcodeproj/project.pbxproj
+      - patches/libsecurity_filevault-36064-ppc32-targets.patch
+      - patches/libsecurity_filevault-36064-ppc32-targets.json
+      - docs/provenance/libsecurity_filevault-36064-ppc32-targets.md
+      - tests/test_libsecurity_filevault_36064_ppc32_targets.py
+      - .github/workflows/libsecurity-filevault-ppc32-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact FileVault PPC32 source patch
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_filevault_36064_ppc32_targets.py' -v
