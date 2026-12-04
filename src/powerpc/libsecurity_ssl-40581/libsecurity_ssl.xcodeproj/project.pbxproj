@@ -540,6 +540,7 @@
 		C27AD3FD0987FCDF001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
@@ -549,6 +550,7 @@
 				INFOPLIST_FILE = "Info-security_ssl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_ssl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = YES;
 			};
@@ -557,12 +559,14 @@
 		C27AD3FE0987FCDF001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_ssl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_ssl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = NO;
 			};
@@ -571,12 +575,14 @@
 		C27AD3FF0987FCDF001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_ssl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_ssl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Default;
@@ -584,6 +590,7 @@
 		C27AD4010987FCDF001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CURRENT_PROJECT_VERSION = 40581;
 				EXECUTABLE_PREFIX = "";
@@ -617,6 +624,7 @@
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
 				PRODUCT_NAME = security_ssl;
+				VALID_ARCHS = ppc;
 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
@@ -631,6 +639,7 @@
 		C27AD4020987FCDF001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -665,6 +674,7 @@
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
 				PRODUCT_NAME = security_ssl;
+				VALID_ARCHS = ppc;
 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
@@ -679,6 +689,7 @@
 		C27AD4030987FCDF001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -713,6 +724,7 @@
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
 				PRODUCT_NAME = security_ssl;
+				VALID_ARCHS = ppc;
 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (

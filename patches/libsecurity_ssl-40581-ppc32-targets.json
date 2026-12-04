@@ -1,0 +1,45 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_ssl-40581",
+  "acceptance_base_powerpc_commit": "793fa07af86866764cb176776f780d44166c1e8a",
+  "upstream_tag": "libsecurity_ssl-40581",
+  "upstream_commit": "852986b719ac8b14186bae7769022068b764f796",
+  "predecessor_tag": "libsecurity_ssl-38500",
+  "predecessor_commit": "2eb5d8ae07faaaf42767bebd19ea41f898e2f3fd",
+  "release_tree_sha": "5d6021ba0818869af8cdade05dd58e3096fe3e48",
+  "release_project_blob_sha": "d424c3cd8aa95b78619dcdeef67305bcef366103",
+  "active_tree_sha": "7511d946fb85bf726112f229d9f3247445f1db64",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "native_targets": {
+    "security_ssl": {
+      "target_id": "4C5635240540A56200DCF0C8",
+      "configuration_ids": [
+        "C27AD3FD0987FCDF001272E0",
+        "C27AD3FE0987FCDF001272E0",
+        "C27AD3FF0987FCDF001272E0"
+      ]
+    },
+    "libsecurity_ssl": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "configuration_ids": [
+        "C27AD4010987FCDF001272E0",
+        "C27AD4020987FCDF001272E0",
+        "C27AD4030987FCDF001272E0"
+      ]
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "project_configurations_unchanged": [
+    "C27AD4050987FCDF001272E0",
+    "C27AD4060987FCDF001272E0",
+    "C27AD4070987FCDF001272E0"
+  ],
+  "rationale": "Both native SSL products inherit architecture selection in Development, Deployment and Default, as did the PPC-era predecessor. Explicitly select/validate PPC32 on those six native configurations while preserving all SecureTransport/TLS source and project-level settings.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, TLS handshake, certificate processing, cryptographic operation or runtime validation"
+}
