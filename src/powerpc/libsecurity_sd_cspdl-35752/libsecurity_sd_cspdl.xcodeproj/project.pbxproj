@@ -746,6 +746,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>EXECUTABLE_PREFIX</key>
 				<string></string>
 				<key>EXECUTABLE_SUFFIX</key>
@@ -770,6 +774,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>normal</string>
 				<key>CSSM_HEADERS</key>
@@ -804,6 +812,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>debug</string>
 				<key>CSSM_HEADERS</key>
@@ -838,6 +850,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>profile</string>
 				<key>CSSM_HEADERS</key>
@@ -872,6 +888,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>CSSM_HEADERS</key>
 				<string>$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security</string>
 				<key>EXECUTABLE_PREFIX</key>
@@ -904,6 +924,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>normal</string>
 				<key>EXECUTABLE_PREFIX</key>
@@ -936,6 +960,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>EXECUTABLE_PREFIX</key>
 				<string></string>
 				<key>EXECUTABLE_SUFFIX</key>
@@ -979,6 +1007,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<array>
 					<string>normal</string>
@@ -1054,6 +1086,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>normal</string>
 				<key>CSSM_HEADERS</key>
@@ -1134,6 +1170,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>debug</string>
 				<key>CSSM_HEADERS</key>
@@ -1214,6 +1254,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>profile</string>
 				<key>CSSM_HEADERS</key>
@@ -1294,6 +1338,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<array>
 					<string>normal</string>
@@ -1377,6 +1425,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<string>normal</string>
 				<key>CURRENT_PROJECT_VERSION</key>
@@ -1449,6 +1501,10 @@ done</string>
 		<dict>
 			<key>buildSettings</key>
 			<dict>
+				<key>ARCHS</key>
+				<string>ppc</string>
+				<key>VALID_ARCHS</key>
+				<string>ppc</string>
 				<key>BUILD_VARIANTS</key>
 				<array>
 					<string>normal</string>
