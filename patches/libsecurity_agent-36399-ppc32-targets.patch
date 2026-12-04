@@ -1,0 +1,192 @@
+--- a/src/powerpc/libsecurity_agent-36399/libsecurity_agent.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_agent-36399/libsecurity_agent.xcodeproj/project.pbxproj
+@@ -476,6 +476,7 @@
+ 		C27AD22E0987FCDC001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -484,6 +485,7 @@
+ 				INFOPLIST_FILE = "Info-security_agent_client.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_agent_client;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Development;
+@@ -491,6 +493,7 @@
+ 		C27AD22F0987FCDC001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+@@ -499,6 +502,7 @@
+ 				INFOPLIST_FILE = "Info-security_agent_client.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_agent_client;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = NO;
+ 			};
+@@ -507,12 +511,14 @@
+ 		C27AD2300987FCDC001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_agent_client.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_agent_client;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Default;
+@@ -520,6 +526,7 @@
+ 		C27AD2320987FCDC001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -528,6 +535,7 @@
+ 				INFOPLIST_FILE = "Info-security_agent_server.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Components/SecurityAgent;
+ 				PRODUCT_NAME = security_agent_server;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Development;
+@@ -535,6 +543,7 @@
+ 		C27AD2330987FCDC001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+@@ -543,6 +552,7 @@
+ 				INFOPLIST_FILE = "Info-security_agent_server.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Components/SecurityAgent;
+ 				PRODUCT_NAME = security_agent_server;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = NO;
+ 			};
+@@ -551,12 +561,14 @@
+ 		C27AD2340987FCDC001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_agent_server.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Components/SecurityAgent;
+ 				PRODUCT_NAME = security_agent_server;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Default;
+@@ -564,6 +576,7 @@
+ 		C27AD2360987FCDC001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 36399;
+ 				EXECUTABLE_PREFIX = "";
+@@ -591,6 +604,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_agent_server;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -603,6 +617,7 @@
+ 		C27AD2370987FCDC001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -635,6 +650,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_agent_server;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -648,6 +664,7 @@
+ 		C27AD2380987FCDC001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -678,6 +695,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_agent_server;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -690,6 +708,7 @@
+ 		C27AD23A0987FCDC001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 36399;
+ 				EXECUTABLE_PREFIX = "";
+@@ -718,6 +737,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_agent_client;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -730,6 +750,7 @@
+ 		C27AD23B0987FCDC001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -763,6 +784,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_agent_client;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -776,6 +798,7 @@
+ 		C27AD23C0987FCDC001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -807,6 +830,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_agent_client;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
