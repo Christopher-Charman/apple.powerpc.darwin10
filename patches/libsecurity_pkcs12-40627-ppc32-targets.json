@@ -1,0 +1,60 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_pkcs12-40627",
+  "acceptance_base_powerpc_commit": "a0b34c81a577ac946247621d81fa9733f38dec69",
+  "upstream_tag": "libsecurity_pkcs12-40627",
+  "upstream_commit": "77790a4c732de91a2c22c6cd18c04ff44303a884",
+  "predecessor_tag": "libsecurity_pkcs12-35752",
+  "predecessor_commit": "873e7f0f9f8786cf639a9669d77c66f192e94247",
+  "release_tree": "src/releases/10.6.8/libsecurity_pkcs12-40627",
+  "release_tree_sha": "2a3e01de8c513a6116819bde2e56fdbc52a31084",
+  "release_project_blob_sha": "a1c3106fd5f95b942c5c8250518d90ff465d4add",
+  "active_tree": "src/powerpc/libsecurity_pkcs12-40627",
+  "active_tree_sha": "2465cec622ac3e958c47969aa7a2a6869ad97d6f",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_pkcs12.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_pkcs12": {
+      "target_id": "0592AC930415527A00003D05",
+      "configurations": {
+        "Development": "C27AD3C10987FCDF001272E0",
+        "Deployment": "C27AD3C20987FCDF001272E0",
+        "Default": "C27AD3C30987FCDF001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_pkcs12": {
+      "target_id": "0592AC8B0415523C00003D05",
+      "configurations": {
+        "Development": "C27AD3C50987FCDF001272E0",
+        "Deployment": "C27AD3C60987FCDF001272E0",
+        "Default": "C27AD3C70987FCDF001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD3C90987FCDF001272E0",
+      "C27AD3CA0987FCDF001272E0",
+      "C27AD3CB0987FCDF001272E0"
+    ]
+  },
+  "rationale": "The framework and source-bearing static-library targets inherit architecture selection in all configurations. Explicitly select and validate PPC32 on those six native configurations while preserving project-level settings and all 40627 implementation bytes.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, PKCS#12 parsing/import/export, key handling, Security framework behavior or runtime validation",
+  "reviewer": "pending independent source review"
+}

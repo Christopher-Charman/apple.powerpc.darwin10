@@ -1,0 +1,96 @@
+--- a/src/powerpc/libsecurity_pkcs12-40627/libsecurity_pkcs12.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_pkcs12-40627/libsecurity_pkcs12.xcodeproj/project.pbxproj
+@@ -282,6 +282,7 @@
+ 		C27AD3C10987FCDF001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -291,6 +292,7 @@
+ 				INFOPLIST_FILE = "Info-security_pkcs12.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_pkcs12;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = YES;
+ 			};
+@@ -299,12 +301,14 @@
+ 		C27AD3C20987FCDF001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_pkcs12.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_pkcs12;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = NO;
+ 			};
+@@ -313,12 +317,14 @@
+ 		C27AD3C30987FCDF001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_pkcs12.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_pkcs12;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Default;
+@@ -326,6 +332,7 @@
+ 		C27AD3C50987FCDF001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 40627;
+ 				EXECUTABLE_PREFIX = "";
+@@ -358,6 +365,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_pkcs12;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -371,6 +379,7 @@
+ 		C27AD3C60987FCDF001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -404,6 +413,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_pkcs12;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -417,6 +427,7 @@
+ 		C27AD3C70987FCDF001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -450,6 +461,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_pkcs12;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
