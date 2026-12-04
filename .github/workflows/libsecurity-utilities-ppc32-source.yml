@@ -1,0 +1,33 @@
+name: libsecurity_utilities-55010 PPC32 source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_utilities-55010/libsecurity_utilities.xcodeproj/project.pbxproj
+      - patches/libsecurity_utilities-55010-ppc32-targets.patch
+      - patches/libsecurity_utilities-55010-ppc32-targets.json
+      - docs/provenance/libsecurity_utilities-55010-ppc32-targets.md
+      - tests/test_libsecurity_utilities_55010_ppc32_targets.py
+      - .github/workflows/libsecurity-utilities-ppc32-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_utilities-55010/libsecurity_utilities.xcodeproj/project.pbxproj
+      - patches/libsecurity_utilities-55010-ppc32-targets.patch
+      - patches/libsecurity_utilities-55010-ppc32-targets.json
+      - docs/provenance/libsecurity_utilities-55010-ppc32-targets.md
+      - tests/test_libsecurity_utilities_55010_ppc32_targets.py
+      - .github/workflows/libsecurity-utilities-ppc32-source.yml
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact libsecurity_utilities PPC32 source patch
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_utilities_55010_ppc32_targets.py' -v

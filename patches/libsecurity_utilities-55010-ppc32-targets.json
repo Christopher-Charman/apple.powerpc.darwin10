@@ -1,0 +1,54 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_utilities-55010",
+  "acceptance_base_powerpc_commit": "daa6b017167127e48b0e7b7f26d5761e38bd7aaf",
+  "upstream_tag": "libsecurity_utilities-55010",
+  "upstream_commit": "83f3206424643e3799d38d4f7808b2611f812c07",
+  "predecessor_tag": "libsecurity_utilities-38535",
+  "predecessor_commit": "d3fef4fe4c5246f446452eaea05957afefca3c55",
+  "release_tree_sha": "ac77b4bbcfdcf67d2401aa3fc37207806467ba42",
+  "release_project_blob_sha": "5bb1f0a09509925445aad20dab328e4eeb3a8bcd",
+  "active_tree_sha": "f0a2f2a27808c95a96a927733dfb7643fe659b6b",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "native_targets": {
+    "security_utilities": {
+      "target_id": "4C56352B0540A57300DCF0C8",
+      "configuration_ids": [
+        "C27AD40B0987FCDF001272E0",
+        "C27AD40C0987FCDF001272E0",
+        "C27AD40D0987FCDF001272E0",
+        "C27AD40E0987FCDF001272E0"
+      ]
+    },
+    "libsecurity_utilities": {
+      "target_id": "4CA2A5390523D32800978A7B",
+      "configuration_ids": [
+        "C27AD4100987FCDF001272E0",
+        "C27AD4110987FCDF001272E0",
+        "C27AD4120987FCDF001272E0",
+        "C27AD4130987FCDF001272E0"
+      ]
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "project_configurations_unchanged": [
+    "C27AD4150987FCDF001272E0",
+    "C27AD4160987FCDF001272E0",
+    "C27AD4170987FCDF001272E0",
+    "C27AD4180987FCDF001272E0"
+  ],
+  "dtrace_aggregate_configurations_unchanged": [
+    "C2C9C69E0CECBE8500B3FE07",
+    "C2C9C69F0CECBE8500B3FE07",
+    "C2C9C6A00CECBE8500B3FE07",
+    "C2C9C6A10CECBE8500B3FE07"
+  ],
+  "rationale": "Both native products inherit architecture in four configurations, as did the PPC-era predecessor. Explicitly select/validate PPC32 on those eight native configurations while preserving DTrace aggregate and project configurations and all source bytes.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, DTrace generation, Security utility behavior or runtime validation"
+}
