@@ -1,0 +1,14 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_keychain-55017",
+  "source_tree_sha": "a58df3f1b414901c75a9569b21c6b7b15ae221bc",
+  "upstream_tag": "libsecurity_keychain-55017",
+  "upstream_commit": "c35aaf8e98cc2b1e4478624f5c757c85cf777f69",
+  "predecessor_tag": "libsecurity_keychain-36620",
+  "predecessor_commit": "ea90fc0ccb871204c31611c4e8f107beab2c5bea",
+  "predecessor_tree_sha": "e22835a1f8d69d2c60ac0fb8e7f549ca50903d14",
+  "upstream_project_blob": "064b406814a6094702cf052fd83a7fa5a99340d7",
+  "patch": "patches/libsecurity_keychain-55017-ppc32-targets.patch",
+  "rationale": "Select the 32-bit PowerPC userland architecture for both native products in all four configurations; the Apple project otherwise inherits a host architecture.",
+  "reviewer": "pending independent source review"
+}

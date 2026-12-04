@@ -1,0 +1,74 @@
+--- a/src/powerpc/libsecurity_keychain-55017/libsecurity_keychain.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_keychain-55017/libsecurity_keychain.xcodeproj/project.pbxproj
+@@ -1019,6 +1019,8 @@
+ 		C27AD3780987FCDE001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -1036,6 +1038,8 @@
+ 		C27AD3790987FCDE001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+@@ -1050,6 +1054,8 @@
+ 		C27AD37A0987FCDE001272E0 /* normal with debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = normal;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -1067,6 +1073,8 @@
+ 		C27AD37B0987FCDE001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+@@ -1080,6 +1088,8 @@
+ 		C27AD37D0987FCDE001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 55017;
+ 				EXECUTABLE_PREFIX = "";
+@@ -1128,6 +1138,8 @@
+ 		C27AD37E0987FCDE001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -1177,6 +1189,8 @@
+ 		C27AD37F0987FCDE001272E0 /* normal with debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = normal;
+ 				CURRENT_PROJECT_VERSION = 55017;
+ 				EXECUTABLE_PREFIX = "";
+@@ -1222,6 +1236,8 @@
+ 		C27AD3800987FCDE001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
