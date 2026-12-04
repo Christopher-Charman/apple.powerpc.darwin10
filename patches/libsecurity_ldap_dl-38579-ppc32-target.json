@@ -1,0 +1,15 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_ldap_dl-38579",
+  "source_tree_sha": "d405c75411d6f43a46564b8cf1ab89641e80d8d8",
+  "upstream_tag": "libsecurity_ldap_dl-38579",
+  "upstream_commit": "57ff8c93e6bf8d195fbd39fd9b8c613f512fd474",
+  "predecessor_tag": "libsecurity_ldap_dl-30174",
+  "predecessor_commit": "f526b632a827b0a7570baf320a6a0723916163cd",
+  "predecessor_tree_sha": "5153471f93f7ea935130bfe1de4525ed4b946bf0",
+  "upstream_project_blob": "f37fb393cfcfc34328cb250b4511a74727836237",
+  "predecessor_project_blob": "b7cf30f83582d00289f941bc1ea41dd4ea55166f",
+  "patch": "patches/libsecurity_ldap_dl-38579-ppc32-target.patch",
+  "rationale": "Select 32-bit PowerPC for the LDAP DL native bundle target in all three configurations; inherited host architecture selection in Development and Default, and the mixed Intel/PPC project-level Deployment list, do not select a PPC-only bundle.",
+  "reviewer": "pending independent source review"
+}

@@ -264,6 +264,8 @@
 		C27AD3890987FCDE001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				CURRENT_PROJECT_VERSION = 38579;
 				DEAD_CODE_STRIPPING = YES;
 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
@@ -289,6 +291,8 @@
 		C27AD38A0987FCDE001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				CURRENT_PROJECT_VERSION = 38579;
 				DEAD_CODE_STRIPPING = YES;
 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
@@ -312,6 +316,8 @@
 		C27AD38B0987FCDE001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				CURRENT_PROJECT_VERSION = 38579;
 				DEAD_CODE_STRIPPING = YES;
 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
