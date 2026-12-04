@@ -1,0 +1,12 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/releases/10.6.8/libsecurity_filevault-36064",
+  "source_tree_sha": "028993b88f9de13293469fb06f621dd99cd616d4",
+  "upstream_tag": "libsecurity_filevault-36064",
+  "upstream_commit": "3be4d67d84417308dd9dba993b9941f95e71eed9",
+  "predecessor_tag": "libsecurity_filevault-28631",
+  "predecessor_commit": "5b62dc582988014626f5e53cb0ff305bc3cec57c",
+  "patch": "patches/libsecurity_filevault-36064-ppc32-targets.patch",
+  "rationale": "Select and validate PPC32 for both FileVault framework and static-library targets in all four active configurations; upstream leaves architecture inherited from host settings. Preserve official 36064 implementation and immutable release snapshot.",
+  "reviewer": "pending independent source review"
+}

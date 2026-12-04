@@ -1,0 +1,11 @@
+# libsecurity_filevault-36064: select PPC32 for both targets
+
+Apple's official `libsecurity_filevault-36064` tag resolves to commit `3be4d67d84417308dd9dba993b9941f95e71eed9`, tree `028993b88f9de13293469fb06f621dd99cd616d4`. The exact 10.6.8 snapshot under `src/releases/10.6.8/libsecurity_filevault-36064` has that tree SHA, and the working component had the same tree before this correction. The upstream project blob is `c4ec5f704e1a8aa7dda08fa71aef54d690512342`.
+
+Apple's PPC-era predecessor, `libsecurity_filevault-28631` (commit `5b62dc582988014626f5e53cb0ff305bc3cec57c`), has the same six C++ implementation blobs as 36064. Its project uses older Xcode target objects; the Snow project migrates them to `PBXNativeTarget`. The earlier source establishes a PPC-compatible implementation lineage, while its project format should not be rolled back. The updated `srCdsaUtils.h` in 36064 is retained.
+
+The 36064 framework packaging target and its dependent static-library target leave `ARCHS` and `VALID_ARCHS` unset in Development, Deployment, normal with debug from build folder, and Default. They inherit host architecture selection and do not request a PowerPC slice. The working project now explicitly selects and validates `ppc` in all eight target configurations. This is PPC32 user-space scope; it does not claim PPC64 support. No C++ source, header, export list, or pristine release file changes. The exact project delta is `patches/libsecurity_filevault-36064-ppc32-targets.patch`, with pins and rationale in the adjacent JSON manifest.
+
+`tests/test_libsecurity_filevault_36064_ppc32_targets.py` checks the exact release-to-working project delta and patch bytes, every target configuration, and unchanged implementation source. The dedicated workflow runs only that Python source inspection. Compilation, linking, FileVault operations, DiskImages behavior, and hardware validation remain untested. The private SecurityFoundation and DiskImages integration edges still require separate validation.
+
+Sources: [Apple 36064 tag](https://github.com/apple-oss-distributions/libsecurity_filevault/tree/libsecurity_filevault-36064), [Apple 28631 predecessor](https://github.com/apple-oss-distributions/libsecurity_filevault/tree/libsecurity_filevault-28631).
