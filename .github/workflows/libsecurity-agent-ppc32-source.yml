@@ -1,0 +1,32 @@
+name: libsecurity_agent-36399 PPC32 source regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_agent-36399/libsecurity_agent.xcodeproj/project.pbxproj
+      - patches/libsecurity_agent-36399-ppc32-targets.patch
+      - patches/libsecurity_agent-36399-ppc32-targets.json
+      - docs/provenance/libsecurity_agent-36399-ppc32-targets.md
+      - tests/test_libsecurity_agent_36399_ppc32_targets.py
+      - .github/workflows/libsecurity-agent-ppc32-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_agent-36399/libsecurity_agent.xcodeproj/project.pbxproj
+      - patches/libsecurity_agent-36399-ppc32-targets.patch
+      - patches/libsecurity_agent-36399-ppc32-targets.json
+      - docs/provenance/libsecurity_agent-36399-ppc32-targets.md
+      - tests/test_libsecurity_agent_36399_ppc32_targets.py
+      - .github/workflows/libsecurity-agent-ppc32-source.yml
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact libsecurity_agent PPC32 source patch
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_agent_36399_ppc32_targets.py' -v

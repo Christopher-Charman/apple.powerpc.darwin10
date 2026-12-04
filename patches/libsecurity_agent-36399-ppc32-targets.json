@@ -1,0 +1,71 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_agent-36399",
+  "acceptance_base_powerpc_commit": "c39a64b763a2f1f1bab7b3c7fcd31bfaf33690b5",
+  "upstream_tag": "libsecurity_agent-36399",
+  "upstream_commit": "e59dd1ade7a2b8f160bd01680d7ba942cf2c27b7",
+  "predecessor_tag": "libsecurity_agent-32091.1",
+  "predecessor_commit": "b454ba4356ae057451721b64916cd25618a5a368",
+  "release_tree_sha": "8e1128e00519c982a54cd19b2043c6518f9f66e0",
+  "release_project_blob_sha": "99900f2b8d077bf11ad41d908e5662d4840ad3b4",
+  "active_tree_sha": "5a1f93d8cd23dea5ebd38e3f804a34d6b0b1535f",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "native_targets": {
+    "security_agent_client": {
+      "target_id": "4C5634D70540A47B00DCF0C8",
+      "configuration_ids": [
+        "C27AD22E0987FCDC001272E0",
+        "C27AD22F0987FCDC001272E0",
+        "C27AD2300987FCDC001272E0"
+      ]
+    },
+    "security_agent_server": {
+      "target_id": "4C19B48B05448BF800B31040",
+      "configuration_ids": [
+        "C27AD2320987FCDC001272E0",
+        "C27AD2330987FCDC001272E0",
+        "C27AD2340987FCDC001272E0"
+      ]
+    },
+    "libsecurity_agent_server": {
+      "target_id": "4CA1FECF052A450F00F22E42",
+      "configuration_ids": [
+        "C27AD2360987FCDC001272E0",
+        "C27AD2370987FCDC001272E0",
+        "C27AD2380987FCDC001272E0"
+      ]
+    },
+    "libsecurity_agent_client": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "configuration_ids": [
+        "C27AD23A0987FCDC001272E0",
+        "C27AD23B0987FCDC001272E0",
+        "C27AD23C0987FCDC001272E0"
+      ]
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "legacy_generate_mig_unchanged": [
+    "C27AD22A0987FCDC001272E0",
+    "C27AD22B0987FCDC001272E0",
+    "C27AD22C0987FCDC001272E0"
+  ],
+  "world_aggregate_unchanged": [
+    "C27AD23E0987FCDC001272E0",
+    "C27AD23F0987FCDC001272E0",
+    "C27AD2400987FCDC001272E0"
+  ],
+  "project_configurations_unchanged": [
+    "C27AD2460987FCDC001272E0",
+    "C27AD2470987FCDC001272E0",
+    "C27AD2480987FCDC001272E0"
+  ],
+  "rationale": "Four native SecurityAgent products inherit architecture selection in Development/Deployment/Default, as did the PPC-era predecessor. Explicitly select and validate PPC32 on those twelve native configurations while preserving legacy MIG generation, aggregate, project settings, and all source bytes.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, MIG generation, SecurityAgent IPC/UI behavior, authorization prompting or runtime validation"
+}
