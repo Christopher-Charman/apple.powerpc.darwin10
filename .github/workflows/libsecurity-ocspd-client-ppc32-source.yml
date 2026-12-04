@@ -1,0 +1,35 @@
+name: libsecurity_ocspd-55004 PPC32 source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_ocspd-55004/libsecurity_ocspd.xcodeproj/project.pbxproj
+      - patches/libsecurity_ocspd-55004-ppc32-targets.patch
+      - patches/libsecurity_ocspd-55004-ppc32-targets.json
+      - docs/provenance/libsecurity_ocspd-55004-ppc32-targets.md
+      - tests/test_libsecurity_ocspd_55004_ppc32_targets.py
+      - .github/workflows/libsecurity-ocspd-client-ppc32-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_ocspd-55004/libsecurity_ocspd.xcodeproj/project.pbxproj
+      - patches/libsecurity_ocspd-55004-ppc32-targets.patch
+      - patches/libsecurity_ocspd-55004-ppc32-targets.json
+      - docs/provenance/libsecurity_ocspd-55004-ppc32-targets.md
+      - tests/test_libsecurity_ocspd_55004_ppc32_targets.py
+      - .github/workflows/libsecurity-ocspd-client-ppc32-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact libsecurity_ocspd PPC32 source patch
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_ocspd_55004_ppc32_targets.py' -v

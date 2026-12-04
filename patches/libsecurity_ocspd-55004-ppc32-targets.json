@@ -1,0 +1,72 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_ocspd-55004",
+  "acceptance_base_powerpc_commit": "c7d75c9d11a8b2295e554c9a20b1ef83522b101f",
+  "upstream_tag": "libsecurity_ocspd-55004",
+  "upstream_commit": "48afca13d7305fc2b93c05c90fa8d811aa6c8c67",
+  "predecessor_tag": "libsecurity_ocspd-40592",
+  "predecessor_commit": "e6ea41dd3cbf00aad248f7e31aa3bd7a8bdbbb96",
+  "release_tree": "src/releases/10.6.8/libsecurity_ocspd-55004",
+  "release_tree_sha": "33da1264b2a21dda67cc1b36bd9d7157d632e389",
+  "release_project_blob_sha": "10cba5ede35160d12570a283e096634fd9cf8b91",
+  "active_tree": "src/powerpc/libsecurity_ocspd-55004",
+  "active_tree_sha": "77332325c6c623b2da83c8faffba7c80118fb37b",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_ocspd.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_ocspd": {
+      "target_id": "4C5634E50540A4AD00DCF0C8",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD3B30987FCDF001272E0",
+        "Deployment": "C27AD3B40987FCDF001272E0",
+        "Default": "C27AD3B50987FCDF001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_ocspd": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD3B70987FCDF001272E0",
+        "Deployment": "C27AD3B80987FCDF001272E0",
+        "Default": "C27AD3B90987FCDF001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "legacy_target_boundary": {
+    "target": "MIG Interface",
+    "target_id": "051BDB75069B372600F9D07E",
+    "changed": false,
+    "configurations": [
+      "C27AD3AF0987FCDF001272E0",
+      "C27AD3B00987FCDF001272E0",
+      "C27AD3B10987FCDF001272E0"
+    ]
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD3BB0987FCDF001272E0",
+      "C27AD3BC0987FCDF001272E0",
+      "C27AD3BD0987FCDF001272E0"
+    ]
+  },
+  "rationale": "The two native framework/library products inherit architecture selection in all three configurations, as did the PPC-era predecessor. Explicitly select and validate PPC32 for those six native configurations in the Snow reconstruction while leaving the MIG legacy target and PBXProject configurations unchanged.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, MIG generation, OCSP IPC/network traffic, certificate validation, framework/static-library loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
