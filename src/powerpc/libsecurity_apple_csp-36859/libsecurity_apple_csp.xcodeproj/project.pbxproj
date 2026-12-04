@@ -1430,6 +1430,7 @@
 		C27AD24C0987FCDC001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
@@ -1440,6 +1441,7 @@
 				INFOPLIST_FILE = "Info-security_apple_csp.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = YES;
 			};
@@ -1448,12 +1450,14 @@
 		C27AD24D0987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_apple_csp.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = NO;
 			};
@@ -1462,6 +1466,7 @@
 		C27AD24E0987FCDC001272E0 /* Darwin */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
@@ -1469,6 +1474,7 @@
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				OTHER_CFLAGS = "-DALLOW_ZERO_PASSWORD";
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Darwin;
@@ -1476,12 +1482,14 @@
 		C27AD24F0987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_apple_csp.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Default;
@@ -1489,6 +1497,7 @@
 		C27AD2510987FCDC001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CURRENT_PROJECT_VERSION = 36859;
 				EXECUTABLE_PREFIX = "";
@@ -1532,6 +1541,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -1545,6 +1555,7 @@
 		C27AD2520987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -1588,6 +1599,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -1601,6 +1613,7 @@
 		C27AD2530987FCDC001272E0 /* Darwin */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -1639,6 +1652,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -1651,6 +1665,7 @@
 		C27AD2540987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -1694,6 +1709,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_csp;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",

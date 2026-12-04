@@ -1,0 +1,37 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_apple_csp-36859",
+  "acceptance_base_powerpc_commit": "474201f26e6275d9995078369a11eefe5577fb47",
+  "upstream_tag": "libsecurity_apple_csp-36859",
+  "upstream_commit": "f5ffb60bea170df145568755b6316a4ca034fb4a",
+  "predecessor_tag": "libsecurity_apple_csp-35205",
+  "predecessor_commit": "b2a8843dbca9524a8229c7fad17e5a439b594724",
+  "release_tree_sha": "9cb95676aecd7e8d1a5ae4fe30e5692ddf5a32d5",
+  "release_project_blob_sha": "76e860d9d328b1cebd39c992ccddbc3372a339b4",
+  "active_tree_sha": "c0d207e6b2777ed3ff28a74621f084faf4ced9c5",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "native_configs": [
+    "C27AD24C0987FCDC001272E0",
+    "C27AD24D0987FCDC001272E0",
+    "C27AD24E0987FCDC001272E0",
+    "C27AD24F0987FCDC001272E0",
+    "C27AD2510987FCDC001272E0",
+    "C27AD2520987FCDC001272E0",
+    "C27AD2530987FCDC001272E0",
+    "C27AD2540987FCDC001272E0"
+  ],
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "project_configurations_unchanged": [
+    "C27AD2560987FCDC001272E0",
+    "C27AD2570987FCDC001272E0",
+    "C27AD2580987FCDC001272E0",
+    "C27AD2590987FCDC001272E0"
+  ],
+  "validation_boundary": "source/build-policy only; no compilation, linking, CSP cryptographic operation, key handling or runtime validation"
+}
