@@ -1,0 +1,62 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_mds-36495",
+  "acceptance_base_powerpc_commit": "45c19ce61537ee31e3ebbb77ac3f3b55728b86df",
+  "upstream_tag": "libsecurity_mds-36495",
+  "upstream_commit": "47cc3c862565b3a4554324bd2fa72cfafb9901b1",
+  "predecessor_tag": "libsecurity_mds-32820",
+  "predecessor_commit": "d6459944e60bd32197b985c147ed607c5971aa36",
+  "release_tree": "src/releases/10.6.8/libsecurity_mds-36495",
+  "release_tree_sha": "4e96c111b05578d5761db700df7e9aaf4ca3301a",
+  "release_project_blob_sha": "47713797e31ef2bbdd07d2da7e679080838c5b6c",
+  "active_tree": "src/powerpc/libsecurity_mds-36495",
+  "active_tree_sha": "1c11139fa369a2b4521d416e7094af5267f601b5",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_mds.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_mds": {
+      "target_id": "4C56351D0540A55300DCF0C8",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD3A10987FCDE001272E0",
+        "Deployment": "C27AD3A20987FCDE001272E0",
+        "Default": "C27AD3A30987FCDE001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_mds": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD3A50987FCDE001272E0",
+        "Deployment": "C27AD3A60987FCDE001272E0",
+        "Default": "C27AD3A70987FCDE001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD3A90987FCDE001272E0",
+      "C27AD3AA0987FCDE001272E0",
+      "C27AD3AB0987FCDE001272E0"
+    ]
+  },
+  "rationale": "Both native MDS products inherit architecture selection in Development, Deployment and Default, as did the immediately preceding PPC-era project. Snow's host/default architecture selection no longer guarantees a PowerPC slice, so the active reconstruction explicitly selects and validates ppc on all six native target configurations while preserving all 36495 source and project-level settings.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, MDS database access, framework/static-library loading, Security framework behavior or runtime validation",
+  "reviewer": "pending independent source review"
+}
