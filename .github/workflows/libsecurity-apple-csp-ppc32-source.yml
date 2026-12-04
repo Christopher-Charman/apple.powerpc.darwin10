@@ -1,0 +1,21 @@
+name: libsecurity_apple_csp-36859 PPC32 source regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_apple_csp-36859/libsecurity_apple_csp.xcodeproj/project.pbxproj
+      - patches/libsecurity_apple_csp-36859-ppc32-targets.patch
+      - patches/libsecurity_apple_csp-36859-ppc32-targets.json
+      - docs/provenance/libsecurity_apple_csp-36859-ppc32-targets.md
+      - tests/test_libsecurity_apple_csp_36859_ppc32_targets.py
+      - .github/workflows/libsecurity-apple-csp-ppc32-source.yml
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - run: python3 -m unittest discover -s tests -p 'test_libsecurity_apple_csp_36859_ppc32_targets.py' -v
