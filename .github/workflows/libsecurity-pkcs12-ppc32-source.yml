@@ -1,0 +1,35 @@
+name: libsecurity_pkcs12-40627 PPC32 source regression
+
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_pkcs12-40627/libsecurity_pkcs12.xcodeproj/project.pbxproj
+      - patches/libsecurity_pkcs12-40627-ppc32-targets.patch
+      - patches/libsecurity_pkcs12-40627-ppc32-targets.json
+      - docs/provenance/libsecurity_pkcs12-40627-ppc32-targets.md
+      - tests/test_libsecurity_pkcs12_40627_ppc32_targets.py
+      - .github/workflows/libsecurity-pkcs12-ppc32-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_pkcs12-40627/libsecurity_pkcs12.xcodeproj/project.pbxproj
+      - patches/libsecurity_pkcs12-40627-ppc32-targets.patch
+      - patches/libsecurity_pkcs12-40627-ppc32-targets.json
+      - docs/provenance/libsecurity_pkcs12-40627-ppc32-targets.md
+      - tests/test_libsecurity_pkcs12_40627_ppc32_targets.py
+      - .github/workflows/libsecurity-pkcs12-ppc32-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify exact libsecurity_pkcs12 PPC32 source patch
+        run: python3 -m unittest discover -s tests -p 'test_libsecurity_pkcs12_40627_ppc32_targets.py' -v
