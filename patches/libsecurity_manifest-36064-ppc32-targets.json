@@ -1,0 +1,63 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_manifest-36064",
+  "acceptance_base_powerpc_commit": "504bd0be4124e4a723af07bee93374341d66b896",
+  "upstream_tag": "libsecurity_manifest-36064",
+  "upstream_commit": "ad563acf10599546e25f9029f680c55d670927f9",
+  "predecessor_tag": "libsecurity_manifest-29384",
+  "predecessor_commit": "7d0ce97a8cb540f7d983e0a40ab2876a68e72fdc",
+  "release_tree": "src/releases/10.6.8/libsecurity_manifest-36064",
+  "release_tree_sha": "cc27d6c356eac0964d0a4e7a0c61e07e318c2941",
+  "release_project_blob_sha": "1d052c96b8ec8352bdb4e1cfe0b21660cfd9edbd",
+  "active_tree": "src/powerpc/libsecurity_manifest-36064",
+  "active_tree_sha": "d637efe3b423114071becbec57a0738b5d00994b",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_manifest.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_manifest": {
+      "target_id": "D6C8AFD205DD2797003DB724",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD3930987FCDE001272E0",
+        "Deployment": "C27AD3940987FCDE001272E0",
+        "Default": "C27AD3950987FCDE001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_manifest": {
+      "target_id": "D6C8AFAD05DD2430003DB724",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD3970987FCDE001272E0",
+        "Deployment": "C27AD3980987FCDE001272E0",
+        "Default": "C27AD3990987FCDE001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD39B0987FCDE001272E0",
+      "C27AD39C0987FCDE001272E0",
+      "C27AD39D0987FCDE001272E0"
+    ],
+    "rationale": "Select PPC32 only on the two native products; retain project-level build settings unchanged."
+  },
+  "rationale": "Both 36064 native products inherit architecture selection in Development, Deployment and Default. The preceding PPC-era 29384 project also inherited architecture, but Snow's host/default architecture set no longer guarantees a PPC slice. Explicitly select and validate ppc on all six native target configurations while preserving the 36064 implementation and project-level settings.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, framework/static-library loading, manifest parsing, security behavior or runtime validation",
+  "reviewer": "pending independent source review"
+}

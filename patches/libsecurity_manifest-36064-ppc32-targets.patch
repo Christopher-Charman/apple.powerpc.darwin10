@@ -1,0 +1,97 @@
+--- a/src/powerpc/libsecurity_manifest-36064/libsecurity_manifest.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_manifest-36064/libsecurity_manifest.xcodeproj/project.pbxproj
+@@ -325,6 +325,7 @@
+ 		C27AD3930987FCDE001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -334,6 +335,7 @@
+ 				INFOPLIST_FILE = "Info-security_manifest.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
+ 				PRODUCT_NAME = security_manifest;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = YES;
+ 			};
+@@ -342,6 +344,7 @@
+ 		C27AD3940987FCDE001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -349,6 +352,7 @@
+ 				INFOPLIST_FILE = "Info-security_manifest.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
+ 				PRODUCT_NAME = security_manifest;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = NO;
+ 			};
+@@ -357,12 +361,14 @@
+ 		C27AD3950987FCDE001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_manifest.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
+ 				PRODUCT_NAME = security_manifest;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Default;
+@@ -370,6 +376,7 @@
+ 		C27AD3970987FCDE001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 36064;
+ 				EXECUTABLE_PREFIX = "";
+@@ -403,6 +410,7 @@
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
+ 				PRODUCT_NAME = security_manifest;
++				VALID_ARCHS = ppc;
+ 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -416,6 +424,7 @@
+ 		C27AD3980987FCDE001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -451,6 +460,7 @@
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
+ 				PRODUCT_NAME = security_manifest;
++				VALID_ARCHS = ppc;
+ 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -464,6 +474,7 @@
+ 		C27AD3990987FCDE001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -498,6 +509,7 @@
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
+ 				PRODUCT_NAME = security_manifest;
++				VALID_ARCHS = ppc;
+ 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
