@@ -1,0 +1,69 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_sd_cspdl-35752",
+  "acceptance_base_powerpc_commit": "e6770e93258d7ac2a048f52fbb44ed1f1d9487d4",
+  "upstream_tag": "libsecurity_sd_cspdl-35752",
+  "upstream_commit": "c0796e0800519adabf16617dab001d1e1d09476d",
+  "predecessor_tag": "libsecurity_sd_cspdl-34101",
+  "predecessor_commit": "ffb0a7d9a1d9d2bc13ab3c02ae3942a8f1f3c10a",
+  "release_tree_sha": "e6293f06b9e250ce15540635e760b94c2e80d7dd",
+  "baseline_active_tree_sha": "e59abee642234fef76a217d2798fe56db42babc8",
+  "active_tree_sha": "9cd8f8d57fa33612ee2e115321cae916ca71765d",
+  "release_project_blob_sha": "ecc56e5d30f573e6959e117b2cbed29c5e94497e",
+  "accepted_existing_source_delta": {
+    "path": "lib/SDDLSession.cpp",
+    "provenance_pr": 262,
+    "release_blob_sha": "3248a244ba0690fd4eddf995cd4e8e903e11b7f5",
+    "active_blob_sha": "0dcaf03303f80a3a7c1d269400cbce00a0ebea75",
+    "purpose": "preserve accepted tokend relation pass-through break fix"
+  },
+  "mutation": "XML project build-settings only",
+  "changed_files": [
+    "libsecurity_sd_cspdl.xcodeproj/project.pbxproj"
+  ],
+  "new_source_blob_mutation": "none",
+  "native_targets": {
+    "security_sd_cspdl": {
+      "target_id": "4C31804C0540C085006FC739",
+      "configuration_ids": [
+        "C27AD3CF0987FCDF001272E0",
+        "C27AD3D00987FCDF001272E0",
+        "C27AD3D10987FCDF001272E0",
+        "C27AD3D20987FCDF001272E0",
+        "C27AD3D30987FCDF001272E0",
+        "C27AD3D40987FCDF001272E0",
+        "C27AD3D50987FCDF001272E0"
+      ]
+    },
+    "libsecurity_sd_cspdl": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "configuration_ids": [
+        "C27AD3D70987FCDF001272E0",
+        "C27AD3D80987FCDF001272E0",
+        "C27AD3D90987FCDF001272E0",
+        "C27AD3DA0987FCDF001272E0",
+        "C27AD3DB0987FCDF001272E0",
+        "C27AD3DC0987FCDF001272E0",
+        "C27AD3DD0987FCDF001272E0"
+      ]
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "project_configurations_unchanged": [
+    "C27AD3DF0987FCDF001272E0",
+    "C27AD3E00987FCDF001272E0",
+    "C27AD3E10987FCDF001272E0",
+    "C27AD3E20987FCDF001272E0",
+    "C27AD3E30987FCDF001272E0",
+    "C27AD3E40987FCDF001272E0",
+    "C27AD3E50987FCDF001272E0"
+  ],
+  "rationale": "The XML PBX project has seven inherited configurations for each native product. Explicitly select and validate PPC32 on all fourteen native configurations while preserving project configurations and the previously accepted PR #262 SDDLSession.cpp source correction.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, tokend/CSPDL database access, Security framework behavior or runtime validation",
+  "reviewer": "pending independent source review"
+}
