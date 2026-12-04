@@ -1,0 +1,79 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurityd-37613",
+  "acceptance_base_powerpc_commit": "911a8ad1b46ff3bd7012637ddeec41a290ecb99b",
+  "upstream_tag": "libsecurityd-37613",
+  "upstream_commit": "fda373a12af057ded97001d7ba5ddf2825a4cfa1",
+  "predecessor_tag": "libsecurityd-36988",
+  "predecessor_commit": "c93ad5b82c08adb8b3672f3a5423a0a620b690bb",
+  "release_tree_sha": "0bd14968e63e1435440f2d85d144246e1ef6f47f",
+  "release_project_blob_sha": "86dca8e13d9716ee5bfa9961e834ea1022e1b41b",
+  "active_tree_sha": "d665ebca23e051a9ec1e5a1094e5360dc0debc78",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "native_targets": {
+    "securityd_client": {
+      "target_id": "4C5635320540A58200DCF0C8",
+      "configuration_ids": [
+        "C27AD4200987FCDF001272E0",
+        "C27AD4210987FCDF001272E0",
+        "C27AD4220987FCDF001272E0"
+      ]
+    },
+    "libsecurityd_client": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "configuration_ids": [
+        "C27AD4240987FCDF001272E0",
+        "C27AD4250987FCDF001272E0",
+        "C27AD4260987FCDF001272E0"
+      ]
+    },
+    "securityd_server": {
+      "target_id": "4C58E38F0540C0DD00B89535",
+      "configuration_ids": [
+        "C27AD4280987FCDF001272E0",
+        "C27AD4290987FCDF001272E0",
+        "C27AD42A0987FCDF001272E0"
+      ]
+    },
+    "libsecurityd_server": {
+      "target_id": "4CA1FEC8052A44A100F22E42",
+      "configuration_ids": [
+        "C27AD42C0987FCDF001272E0",
+        "C27AD42D0987FCDF001272E0",
+        "C27AD42E0987FCDF001272E0"
+      ]
+    },
+    "ucspc": {
+      "target_id": "C2A788530B7AA65B00CFF85C",
+      "configuration_ids": [
+        "C2A788700B7AA65B00CFF85C",
+        "C2A788710B7AA65B00CFF85C",
+        "C2A788720B7AA65B00CFF85C"
+      ]
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "legacy_generate_mig_unchanged": [
+    "C27AD41C0987FCDF001272E0",
+    "C27AD41D0987FCDF001272E0",
+    "C27AD41E0987FCDF001272E0"
+  ],
+  "world_aggregate_unchanged": [
+    "C27AD4300987FCDF001272E0",
+    "C27AD4310987FCDF001272E0",
+    "C27AD4320987FCDF001272E0"
+  ],
+  "project_configurations_unchanged": [
+    "C27AD4340987FCDF001272E0",
+    "C27AD4350987FCDF001272E0",
+    "C27AD4360987FCDF001272E0"
+  ],
+  "rationale": "Five native products inherit architecture selection in Development, Deployment and Default, as did the PPC-era predecessor. Explicitly select and validate PPC32 on all fifteen native configurations while preserving MIG generation, world aggregate, project settings, and all 37613 source/MIG bytes.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, MIG generation, Mach IPC, securityd client/server execution, authorization/database behavior or runtime validation"
+}
