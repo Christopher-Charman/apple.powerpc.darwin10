@@ -1,0 +1,58 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_smime-36873",
+  "acceptance_base_powerpc_commit": "0555af783082b5438959b14beed02e9114bc7815",
+  "upstream_tag": "libsecurity_smime-36873",
+  "upstream_commit": "6d39a07ee53a8d6d9ac7c2d23ee6f426173c4f72",
+  "predecessor_tag": "libsecurity_smime-32850",
+  "predecessor_commit": "fd8ecfe2686d27ac56212f12947e7712eb07db06",
+  "release_tree_sha": "551e84b848ef04f7a007eadc604e1ebc0b15d75d",
+  "release_project_blob_sha": "46390d19fbac8796c73a498745eeeadc84425fd3",
+  "active_tree_sha": "3344b9035371d951923b7cc8172075ec12ad7372",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "native_targets": {
+    "security_smime": {
+      "target_id": "4C7FAB40056AC7A200FE0C44",
+      "configuration_ids": [
+        "C23B0CCE09A298C100B7FCED",
+        "C23B0CCF09A298C100B7FCED",
+        "C23B0CD009A298C100B7FCED",
+        "C23B0CD109A298C100B7FCED",
+        "C23B0CD209A298C100B7FCED"
+      ]
+    },
+    "libsecurity_smime": {
+      "target_id": "4C2741ED03E9FBF700A80181",
+      "configuration_ids": [
+        "C23B0CD409A298C100B7FCED",
+        "C23B0CD509A298C100B7FCED",
+        "C23B0CD609A298C100B7FCED",
+        "C23B0CD709A298C100B7FCED",
+        "C23B0CD809A298C100B7FCED"
+      ]
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "project_configurations_unchanged": [
+    "C23B0CDA09A298C100B7FCED",
+    "C23B0CDB09A298C100B7FCED",
+    "C23B0CDC09A298C100B7FCED",
+    "C23B0CDD09A298C100B7FCED",
+    "C23B0CDE09A298C100B7FCED"
+  ],
+  "aggregate_configurations_unchanged": [
+    "054049910A3769AC0035F195",
+    "054049920A3769AC0035F195",
+    "054049930A3769AC0035F195",
+    "054049940A3769AC0035F195",
+    "054049950A3769AC0035F195"
+  ],
+  "rationale": "Both SMIME native products inherit architecture in five build configurations, as did the PPC-era predecessor. Explicitly select and validate PPC32 on the ten native configurations while preserving the project and documentation aggregate targets and all 36873 source bytes.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, CMS/SMIME encode/decode, ECC key agreement, certificate handling, Security framework behavior or runtime validation"
+}
