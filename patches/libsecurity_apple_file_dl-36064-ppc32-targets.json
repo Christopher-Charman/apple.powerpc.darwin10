@@ -1,0 +1,62 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_apple_file_dl-36064",
+  "acceptance_base_powerpc_commit": "2446867ec552eca427df36dc2319b9aee0532962",
+  "upstream_tag": "libsecurity_apple_file_dl-36064",
+  "upstream_commit": "9f4f9f697f98c2e6fc7eb5d99c6c09f14d0e5cbf",
+  "predecessor_tag": "libsecurity_apple_file_dl-29159",
+  "predecessor_commit": "03061ca55ebecd2f8bd98f0df6ec5adfd7d7f7da",
+  "release_tree": "src/releases/10.6.8/libsecurity_apple_file_dl-36064",
+  "release_tree_sha": "298dbd2f7521ee03c283c858413c9f12bc00be35",
+  "release_project_blob_sha": "42700b8622a7c3f531afb8b360b93c2d17a360d3",
+  "active_tree": "src/powerpc/libsecurity_apple_file_dl-36064",
+  "active_tree_sha": "9ae6f74d1b7d7cb4075f1b6f3325e8a5b7c07197",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_apple_file_dl.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_apple_file_dl": {
+      "target_id": "4C3180540540C0AB006FC739",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD2740987FCDC001272E0",
+        "Deployment": "C27AD2750987FCDC001272E0",
+        "Default": "C27AD2760987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_apple_file_dl": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD2780987FCDC001272E0",
+        "Deployment": "C27AD2790987FCDC001272E0",
+        "Default": "C27AD27A0987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD27C0987FCDC001272E0",
+      "C27AD27D0987FCDC001272E0",
+      "C27AD27E0987FCDC001272E0"
+    ]
+  },
+  "rationale": "The PPC-era predecessor and Snow project both leave architecture inherited across Development, Deployment and Default for both native products. Explicitly select and validate ppc on those six native configurations while preserving all source/header/resource blobs and project-level settings.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, file-DL database operation, CSSM operation, framework/static-library loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
