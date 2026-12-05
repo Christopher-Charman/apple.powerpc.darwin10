@@ -1,0 +1,82 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_apple_x509_cl-36064",
+  "acceptance_base_powerpc_commit": "cca116d23699594c4dcdfac4d13de7ff1e494398",
+  "upstream_tag": "libsecurity_apple_x509_cl-36064",
+  "upstream_commit": "4ea812ba1d5cefc1032d441412bbb28758434d5e",
+  "predecessor_tag": "libsecurity_apple_x509_cl-29856",
+  "predecessor_commit": "514434f6f852a7f62165712820df1f260790a16e",
+  "release_tree": "src/releases/10.6.8/libsecurity_apple_x509_cl-36064",
+  "release_tree_sha": "aaa6b8c436199510aa6694d4ac95067ec62575db",
+  "release_project_blob_sha": "20d9ca1ebadc3591fdd4d6dde3acc0d816585ab8",
+  "active_tree": "src/powerpc/libsecurity_apple_x509_cl-36064",
+  "active_tree_sha": "275a5053847657fbbd464d3cfce7d5e26001bc3a",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_apple_x509_cl.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_apple_x509_cl": {
+      "target_id": "4C58E3980540C12300B89535",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD2820987FCDC001272E0",
+        "Deployment": "C27AD2830987FCDC001272E0",
+        "Default": "C27AD2840987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_apple_x509_cl": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD2860987FCDC001272E0",
+        "Deployment": "C27AD2870987FCDC001272E0",
+        "Default": "C27AD2880987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "plugin_apple_x509_cl": {
+      "target_id": "C207F276053B21E600FF85CB",
+      "product_type": "com.apple.product-type.bundle",
+      "configurations": {
+        "Development": "C27AD28A0987FCDC001272E0",
+        "Deployment": "C27AD28B0987FCDC001272E0",
+        "Default": "C27AD28C0987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD28E0987FCDC001272E0",
+      "Deployment": "C27AD28F0987FCDC001272E0",
+      "Default": "C27AD2900987FCDC001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "libsecurity_apple_x509_cl-29856...libsecurity_apple_x509_cl-36064",
+    "material_architecture_sensitive_additions_found": false,
+    "review_note": "The only broad-filter hit was memset(&algParams,0,sizeof(algParams)), which is structure-local initialization rather than architecture-specific behavior."
+  },
+  "rationale": "The framework, static library and plugin bundle all inherit architecture across Development, Deployment and Default, as did the PPC-era predecessor. Snow host defaults do not guarantee PPC output, so all nine native configurations explicitly select and validate ppc while project-level settings and implementation/resource blobs remain unchanged.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, certificate parsing, CL plugin loading, CSSM operation, Security behavior or runtime validation",
+  "reviewer": "pending independent source review"
+}

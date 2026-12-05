@@ -451,6 +451,7 @@
 		C27AD2820987FCDC001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
@@ -460,6 +461,7 @@
 				INFOPLIST_FILE = "Info-security_apple_x509_cl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_x509_cl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = YES;
 			};
@@ -468,12 +470,14 @@
 		C27AD2830987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_apple_x509_cl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_x509_cl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 				ZERO_LINK = NO;
 			};
@@ -482,12 +486,14 @@
 		C27AD2840987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_apple_x509_cl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_x509_cl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Default;
@@ -495,6 +501,7 @@
 		C27AD2860987FCDC001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CURRENT_PROJECT_VERSION = 36064;
 				EXECUTABLE_PREFIX = "";
@@ -527,6 +534,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_x509_cl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -540,6 +548,7 @@
 		C27AD2870987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -573,6 +582,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_x509_cl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -586,6 +596,7 @@
 		C27AD2880987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -619,6 +630,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_x509_cl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -631,6 +643,7 @@
 		C27AD28A0987FCDC001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CURRENT_PROJECT_VERSION = 36064;
 				EXECUTABLE_PREFIX = "";
@@ -656,6 +669,7 @@
 				OTHER_LDFLAGS_normal = "\"-framework\" \"security_apple_x509_cl\" \"-framework\" \"security_cdsa_plugin\" \"-framework\" \"security_cdsa_client\" \"-framework\" \"securityd_client\" \"-framework\" \"security_cdsa_utilities\" \"-framework\" \"security_utilities\" \"-framework\" \"security_asn1\" \"-framework\" \"Security\"";
 				OTHER_LDFLAGS_profile = "\"-framework\" \"security_apple_x509_cl,_profile\" \"-framework\" \"security_cdsa_plugin,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"securityd_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-framework\" \"security_asn1,_profile\" \"-framework\" \"Security,_profile\" -pg";
 				PRODUCT_NAME = apple_x509_cl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -670,6 +684,7 @@
 		C27AD28B0987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -696,6 +711,7 @@
 				OTHER_LDFLAGS_normal = "\"-framework\" \"security_apple_x509_cl\" \"-framework\" \"security_cdsa_plugin\" \"-framework\" \"security_cdsa_client\" \"-framework\" \"securityd_client\" \"-framework\" \"security_cdsa_utilities\" \"-framework\" \"security_utilities\" \"-framework\" \"security_asn1\" \"-framework\" \"Security\"";
 				OTHER_LDFLAGS_profile = "\"-framework\" \"security_apple_x509_cl,_profile\" \"-framework\" \"security_cdsa_plugin,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"securityd_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-framework\" \"security_asn1,_profile\" \"-framework\" \"Security,_profile\" -pg";
 				PRODUCT_NAME = apple_x509_cl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -710,6 +726,7 @@
 		C27AD28C0987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -736,6 +753,7 @@
 				OTHER_LDFLAGS_normal = "\"-framework\" \"security_apple_x509_cl\" \"-framework\" \"security_cdsa_plugin\" \"-framework\" \"security_cdsa_client\" \"-framework\" \"securityd_client\" \"-framework\" \"security_cdsa_utilities\" \"-framework\" \"security_utilities\" \"-framework\" \"security_asn1\" \"-framework\" \"Security\"";
 				OTHER_LDFLAGS_profile = "\"-framework\" \"security_apple_x509_cl,_profile\" \"-framework\" \"security_cdsa_plugin,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"securityd_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-framework\" \"security_asn1,_profile\" \"-framework\" \"Security,_profile\" -pg";
 				PRODUCT_NAME = apple_x509_cl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
