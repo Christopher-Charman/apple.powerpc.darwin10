@@ -311,12 +311,14 @@
 		C27AD25D0987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_apple_cspdl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Deployment;
@@ -324,6 +326,7 @@
 		C27AD25E0987FCDC001272E0 /* normal from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = normal;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				EXECUTABLE_PREFIX = "";
@@ -335,6 +338,7 @@
 				LDFLAGS_BUILDFOLDER_SECURITY = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/Security.framework/Versions/A/Security:$(SYMROOT)/Security.framework/Versions/A/Security";
 				LDFLAGS_BUILDFOLDER_SECURITYFOUNDATION = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation:$(SYMROOT)/SecurityFoundation.framework/Versions/A/SecurityFoundation";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = "normal from build folder";
@@ -342,6 +346,7 @@
 		C27AD25F0987FCDC001272E0 /* debug from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				EXECUTABLE_PREFIX = "";
@@ -353,6 +358,7 @@
 				LDFLAGS_BUILDFOLDER_SECURITY = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/Security.framework/Versions/A/Security:$(SYMROOT)/Security.framework/Versions/A/Security_debug\" -dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/Security.framework/Versions/A/Security_debug:$(SYMROOT)/Security.framework/Versions/A/Security_debug\"";
 				LDFLAGS_BUILDFOLDER_SECURITYFOUNDATION = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation_debug:$(SYMROOT)/SecurityFoundation.framework/Versions/A/SecurityFoundation_debug\"";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = "debug from build folder";
@@ -360,6 +366,7 @@
 		C27AD2600987FCDC001272E0 /* profile from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = profile;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				EXECUTABLE_PREFIX = "";
@@ -371,6 +378,7 @@
 				LDFLAGS_BUILDFOLDER_SECURITY = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/Security.framework/Versions/A/Security_profile:$(SYMROOT)/Security.framework/Versions/A/Security_profile";
 				LDFLAGS_BUILDFOLDER_SECURITYFOUNDATION = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation_profile:$(SYMROOT)/SecurityFoundation.framework/Versions/A/SecurityFoundation_profile";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = "profile from build folder";
@@ -378,6 +386,7 @@
 		C27AD2610987FCDC001272E0 /* all from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
@@ -388,6 +397,7 @@
 				LDFLAGS_BUILDFOLDER_SECURITY = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/Security.framework/Versions/A/Security_profile:$(SYMROOT)/Security.framework/Versions/A/Security_profile";
 				LDFLAGS_BUILDFOLDER_SECURITYFOUNDATION = "-dylib_file \"$(SYSTEM_LIBRARY_DIR)/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation_profile:$(SYMROOT)/SecurityFoundation.framework/Versions/A/SecurityFoundation_profile";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = "all from build folder";
@@ -395,12 +405,14 @@
 		C27AD2620987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_VERSION = A;
 				INFOPLIST_FILE = "Info-security_apple_cspdl.plist";
 				INSTALL_PATH = /usr/local/SecurityPieces/Components/Security;
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				WRAPPER_EXTENSION = framework;
 			};
 			name = Default;
@@ -408,6 +420,7 @@
 		C27AD2640987FCDC001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -441,6 +454,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -453,6 +467,7 @@
 		C27AD2650987FCDC001272E0 /* normal from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = normal;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				CURRENT_PROJECT_VERSION = 36064;
@@ -487,6 +502,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -499,6 +515,7 @@
 		C27AD2660987FCDC001272E0 /* debug from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				CURRENT_PROJECT_VERSION = 36064;
@@ -533,6 +550,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -545,6 +563,7 @@
 		C27AD2670987FCDC001272E0 /* profile from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = profile;
 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/SecurityPieces/Headers/Security";
 				CURRENT_PROJECT_VERSION = 36064;
@@ -579,6 +598,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -591,6 +611,7 @@
 		C27AD2680987FCDC001272E0 /* all from build folder */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -628,6 +649,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
@@ -640,6 +662,7 @@
 		C27AD2690987FCDC001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				BUILD_VARIANTS = (
 					normal,
 					debug,
@@ -673,6 +696,7 @@
 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
 				PRODUCT_NAME = security_apple_cspdl;
+				VALID_ARCHS = ppc;
 				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",

@@ -1,0 +1,71 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_apple_cspdl-36064",
+  "acceptance_base_powerpc_commit": "9793f51ffd39c78a159052728fb4b44a8f6d4f8e",
+  "upstream_tag": "libsecurity_apple_cspdl-36064",
+  "upstream_commit": "97d5141419887c133bc5b905c05a26e78bcf689d",
+  "predecessor_tag": "libsecurity_apple_cspdl-32466",
+  "predecessor_commit": "73ac7c1955a910f1a8542d8582cd386e43b05a3d",
+  "release_tree": "src/releases/10.6.8/libsecurity_apple_cspdl-36064",
+  "release_tree_sha": "5fa265636f76f88b605005fa09a768f0b0fe933e",
+  "release_project_blob_sha": "34dec6aef6974c52ccef0226066f46ea56f52b9f",
+  "active_tree": "src/powerpc/libsecurity_apple_cspdl-36064",
+  "active_tree_sha": "da077a914ed8f27affec8fc659ed7a923fe8656f",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_apple_cspdl.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_apple_cspdl": {
+      "target_id": "4C31804C0540C085006FC739",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Deployment": "C27AD25D0987FCDC001272E0",
+        "normal_from_build_folder": "C27AD25E0987FCDC001272E0",
+        "debug_from_build_folder": "C27AD25F0987FCDC001272E0",
+        "profile_from_build_folder": "C27AD2600987FCDC001272E0",
+        "all_from_build_folder": "C27AD2610987FCDC001272E0",
+        "Default": "C27AD2620987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_apple_cspdl": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Deployment": "C27AD2640987FCDC001272E0",
+        "normal_from_build_folder": "C27AD2650987FCDC001272E0",
+        "debug_from_build_folder": "C27AD2660987FCDC001272E0",
+        "profile_from_build_folder": "C27AD2670987FCDC001272E0",
+        "all_from_build_folder": "C27AD2680987FCDC001272E0",
+        "Default": "C27AD2690987FCDC001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD26B0987FCDC001272E0",
+      "C27AD26C0987FCDC001272E0",
+      "C27AD26D0987FCDC001272E0",
+      "C27AD26E0987FCDC001272E0",
+      "C27AD26F0987FCDC001272E0",
+      "C27AD2700987FCDC001272E0"
+    ]
+  },
+  "rationale": "The PPC-era predecessor and Snow project both leave architecture inherited across all six configurations for both native products. Snow host defaults no longer guarantee a PowerPC slice, including the build-folder variants used by SecurityPieces. Explicitly select and validate ppc on all twelve native configurations while preserving project-level settings and every implementation/header/resource blob.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, CSSM/CSP operation, database access, cryptographic operation, framework/static-library loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
