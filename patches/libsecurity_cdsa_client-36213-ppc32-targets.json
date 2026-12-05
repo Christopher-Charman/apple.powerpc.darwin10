@@ -1,0 +1,71 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_cdsa_client-36213",
+  "acceptance_base_powerpc_commit": "b34e43599a8e7224fff484f0a1fe33bb09fd3d9b",
+  "upstream_tag": "libsecurity_cdsa_client-36213",
+  "upstream_commit": "5191f8b7c16e5abb67ba783a659f8bee31df8d23",
+  "predecessor_tag": "libsecurity_cdsa_client-32432",
+  "predecessor_commit": "588a46f49d4bb26952524b953488a37b17e2c5e5",
+  "release_tree": "src/releases/10.6.8/libsecurity_cdsa_client-36213",
+  "release_tree_sha": "dd1b05fa9f83e2e78a6f3543aabbe9fc6addb383",
+  "release_project_blob_sha": "5b8e46e216c4ffab074afe68d35ee0b9d6b9e588",
+  "active_tree": "src/powerpc/libsecurity_cdsa_client-36213",
+  "active_tree_sha": "ae3573361b1426dcc3f5c8c1e8da19c8c9772395",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_cdsa_client.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_cdsa_client": {
+      "target_id": "4C5634E50540A4AD00DCF0C8",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD2CF0987FCDD001272E0",
+        "Deployment": "C27AD2D00987FCDD001272E0",
+        "Default": "C27AD2D10987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_cdsa_client": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD2D30987FCDD001272E0",
+        "Deployment": "C27AD2D40987FCDD001272E0",
+        "Default": "C27AD2D50987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ],
+      "preserved_variants": [
+        "normal",
+        "debug",
+        "nopic"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD2D70987FCDD001272E0",
+      "Deployment": "C27AD2D80987FCDD001272E0",
+      "Default": "C27AD2D90987FCDD001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "libsecurity_cdsa_client-32432...libsecurity_cdsa_client-36213",
+    "material_architecture_sensitive_additions_found": false
+  },
+  "rationale": "Both native CDSA-client products inherit architecture across Development, Deployment and Default. Explicitly select/validate PPC32 while preserving project settings, the static target's nopic variants, and all implementation/header/resource blobs.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, CSSM client calls, Security framework loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
