@@ -1,0 +1,20 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_cdsa_utils-36064",
+  "acceptance_base_powerpc_commit": "f9c03aca3a6c6e4a429455c92d8a5df0658ca8ff",
+  "upstream_tag": "libsecurity_cdsa_utils-36064",
+  "upstream_commit": "1f0bd3522b01fb8eed0fba11156eb551ef01ca77",
+  "predecessor_tag": "libsecurity_cdsa_utils-32586",
+  "predecessor_commit": "5cb64ec76779dcfef89b5ad7289af84403680c41",
+  "release_tree_sha": "9d02fdcd38794737a8e77391a871cae3b0ab2cfc",
+  "release_project_blob_sha": "c4654ec6527a8573d70c4ead02746d35e7b1b412",
+  "active_tree_sha": "fea237d6db90a3ed6bc2c62a2f250435dbf6ab29",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "source_delta_review": {
+    "comparator": "libsecurity_cdsa_utils-32586...libsecurity_cdsa_utils-36064",
+    "material_architecture_sensitive_additions_found": false,
+    "note": "Broad filter only matched structure-local memset of algParams."
+  },
+  "validation_boundary": "source/build-policy only; no compilation or runtime validation"
+}
