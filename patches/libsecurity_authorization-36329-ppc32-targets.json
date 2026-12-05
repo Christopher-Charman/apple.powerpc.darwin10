@@ -1,0 +1,67 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_authorization-36329",
+  "acceptance_base_powerpc_commit": "78df87d4810c8a10936dfc81c4a4d32ee494957a",
+  "upstream_tag": "libsecurity_authorization-36329",
+  "upstream_commit": "8ca6a687bf287ada1dda6bb8f0436322828c5078",
+  "predecessor_tag": "libsecurity_authorization-32564",
+  "predecessor_commit": "363b941e7aee3af2e5e8ca1b0fa65e859b651a7b",
+  "release_tree": "src/releases/10.6.8/libsecurity_authorization-36329",
+  "release_tree_sha": "40f5fad125de2f87cc470f6106670bc3e7c6e8ae",
+  "release_project_blob_sha": "f66e65dcca21345fbf1c7cd08e4289f4c2d9f9cd",
+  "active_tree": "src/powerpc/libsecurity_authorization-36329",
+  "active_tree_sha": "a8297ae33f995513c8e722cab3703d10ea999f37",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_authorization.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_authorization": {
+      "target_id": "4C5635320540A58200DCF0C8",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD2B00987FCDD001272E0",
+        "Deployment": "C27AD2B10987FCDD001272E0",
+        "Default": "C27AD2B20987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_authorization": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD2B40987FCDD001272E0",
+        "Deployment": "C27AD2B50987FCDD001272E0",
+        "Default": "C27AD2B60987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD2B80987FCDD001272E0",
+      "Deployment": "C27AD2B90987FCDD001272E0",
+      "Default": "C27AD2BA0987FCDD001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "libsecurity_authorization-32564...libsecurity_authorization-36329",
+    "material_architecture_sensitive_additions_found": false,
+    "review_note": "Changed C/C++ headers/sources and project file were scanned for architecture, endian, pointer-width, raw-memory and Mach/audit-sensitive additions; no material PowerPC-specific source adaptation was identified."
+  },
+  "rationale": "The authorization framework and source-bearing static library inherit architecture in Development, Deployment and Default in both the PPC-era predecessor and Snow project. Explicitly select and validate ppc on those six native configurations while preserving project-level settings and all implementation/header/resource blobs.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, authorization database access, trampoline execution, framework/static-library loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
