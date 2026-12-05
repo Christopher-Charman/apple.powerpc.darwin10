@@ -1,0 +1,96 @@
+--- a/src/powerpc/libsecurity_cdsa_utilities-36658/libsecurity_cdsa_utilities.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_cdsa_utilities-36658/libsecurity_cdsa_utilities.xcodeproj/project.pbxproj
+@@ -594,6 +594,7 @@
+ 		C27AD2EF0987FCDD001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -603,6 +604,7 @@
+ 				INFOPLIST_FILE = "Info-security_cdsa_utilities.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_cdsa_utilities;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = YES;
+ 			};
+@@ -611,12 +613,14 @@
+ 		C27AD2F00987FCDD001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_cdsa_utilities.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_cdsa_utilities;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 				ZERO_LINK = NO;
+ 			};
+@@ -625,12 +629,14 @@
+ 		C27AD2F10987FCDD001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+ 				FRAMEWORK_VERSION = A;
+ 				INFOPLIST_FILE = "Info-security_cdsa_utilities.plist";
+ 				INSTALL_PATH = /usr/local/SecurityPieces/Frameworks;
+ 				PRODUCT_NAME = security_cdsa_utilities;
++				VALID_ARCHS = ppc;
+ 				WRAPPER_EXTENSION = framework;
+ 			};
+ 			name = Default;
+@@ -670,6 +676,7 @@
+ 		C27AD2F70987FCDD001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 36658;
+ 				EXECUTABLE_PREFIX = "";
+@@ -705,6 +712,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_cdsa_utilities;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -718,6 +726,7 @@
+ 		C27AD2F80987FCDD001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -755,6 +764,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_cdsa_utilities;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -768,6 +778,7 @@
+ 		C27AD2F90987FCDD001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -805,6 +816,7 @@
+ 				OTHER_LDFLAGS_normal = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS)";
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRODUCT_NAME = security_cdsa_utilities;
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",

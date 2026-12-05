@@ -1,0 +1,79 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_cdsa_utilities-36658",
+  "acceptance_base_powerpc_commit": "4ee6b22a18e163ba2ee534a39e4f904aaa3780ed",
+  "upstream_tag": "libsecurity_cdsa_utilities-36658",
+  "upstream_commit": "31dd0d7102c545717b4d1a89ac479ce5144d9d24",
+  "predecessor_tag": "libsecurity_cdsa_utilities-33506",
+  "predecessor_commit": "d42e1a713ce3f447fdd16f3191c9604afdc4ebbb",
+  "release_tree": "src/releases/10.6.8/libsecurity_cdsa_utilities-36658",
+  "release_tree_sha": "1cf25a29f8e1854a8fd01183afbdfb31b80e8dd4",
+  "release_project_blob_sha": "272a04c70ddf7604ac1500c8660cf5497b9fc6b1",
+  "active_tree": "src/powerpc/libsecurity_cdsa_utilities-36658",
+  "active_tree_sha": "94a393d1f11b8d029956961d447e5b6c7de4f607",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_cdsa_utilities.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_cdsa_utilities": {
+      "target_id": "4C5634F30540A4DE00DCF0C8",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD2EF0987FCDD001272E0",
+        "Deployment": "C27AD2F00987FCDD001272E0",
+        "Default": "C27AD2F10987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_cdsa_utilities": {
+      "target_id": "4CA2A5390523D32800978A7B",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD2F70987FCDD001272E0",
+        "Deployment": "C27AD2F80987FCDD001272E0",
+        "Default": "C27AD2F90987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "helper_target_boundary": {
+    "changed": false,
+    "target": "Schemas",
+    "target_id": "4CF9C5B80535E557009B9B8D",
+    "configurations": {
+      "Development": "C27AD2F30987FCDD001272E0",
+      "Deployment": "C27AD2F40987FCDD001272E0",
+      "Default": "C27AD2F50987FCDD001272E0"
+    },
+    "rationale": "Schemas has a shell-script build phase and no source compilation phase; architecture selection is not imposed."
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD2FB0987FCDD001272E0",
+      "Deployment": "C27AD2FC0987FCDD001272E0",
+      "Default": "C27AD2FD0987FCDD001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "libsecurity_cdsa_utilities-33506...libsecurity_cdsa_utilities-36658",
+    "material_architecture_sensitive_additions_found": true,
+    "source_adaptation_required_for_ppc32": false,
+    "review_note": "Snow adds explicit ACL-comment decoding for legacy 4/8-byte pointer and byte-order permutations plus U32HandleObject/MappingHandle<uint32_t>. The compatibility decoder is endian-aware, and PPC32 gives uintptr_t the same width as the exported 32-bit handle. No PPC32 source mutation is required; PPC64 is not claimed by this increment."
+  },
+  "rationale": "The framework and implementation library inherit architecture in both the PPC-era predecessor and Snow project. Explicitly select/validate ppc on their six native configurations, preserve the shell-only Schemas helper and PBXProject configs, and retain all Snow implementation/header/resource blobs unchanged.",
+  "validation_boundary": "source/build-policy only; PPC32 only; no compilation, linking, CSSM handle exercise, ACL serialization exercise, schema generation, framework/static-library loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
