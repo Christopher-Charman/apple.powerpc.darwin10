@@ -1,0 +1,66 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_apple_x509_tp-55006",
+  "acceptance_base_powerpc_commit": "254cecc6bb8b2678c89760ad011493c832ee51ae",
+  "upstream_tag": "libsecurity_apple_x509_tp-55006",
+  "upstream_commit": "f045e74fe0ecbf8b2c557c9bc7bab88ae5e1282d",
+  "predecessor_tag": "libsecurity_apple_x509_tp-55005",
+  "predecessor_commit": "7354b1d38a5a3ec7593db878ce6b048551c089d0",
+  "release_tree": "src/releases/10.6.8/libsecurity_apple_x509_tp-55006",
+  "release_tree_sha": "1b2487af9b899eda1e74230ebf123d7e91d3973f",
+  "release_project_blob_sha": "a7e412d6bc5d08096b99737537f337b0557cdb27",
+  "active_tree": "src/powerpc/libsecurity_apple_x509_tp-55006",
+  "active_tree_sha": "836b7ed4b641db648b6ddd90abca534a0252905b",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "libsecurity_apple_x509_tp.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_apple_x509_tp": {
+      "target_id": "4C58E3A10540C16500B89535",
+      "product_type": "com.apple.product-type.framework",
+      "configurations": {
+        "Development": "C27AD2940987FCDD001272E0",
+        "Deployment": "C27AD2950987FCDD001272E0",
+        "Default": "C27AD2960987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "libsecurity_apple_x509_tp": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "product_type": "com.apple.product-type.library.static",
+      "configurations": {
+        "Development": "C27AD2980987FCDD001272E0",
+        "Deployment": "C27AD2990987FCDD001272E0",
+        "Default": "C27AD29A0987FCDD001272E0"
+      },
+      "archs": [
+        "ppc"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD29C0987FCDD001272E0",
+      "Deployment": "C27AD29D0987FCDD001272E0",
+      "Default": "C27AD29E0987FCDD001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "libsecurity_apple_x509_tp-55005...libsecurity_apple_x509_tp-55006",
+    "material_architecture_sensitive_additions_found": false
+  },
+  "rationale": "Both native X509 TP products inherit architecture in Development, Deployment and Default, as does the immediate predecessor. Explicitly select/validate ppc on those six native configs while preserving project settings and implementation/resource blobs.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, certificate trust evaluation, OCSP/CRL processing, framework/static-library loading or runtime validation",
+  "reviewer": "pending independent source review"
+}
