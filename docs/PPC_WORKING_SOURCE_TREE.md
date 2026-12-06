@@ -127,3 +127,25 @@ therefore do not need to be uncommented for this Apple wrapper.
 No source mutation is introduced by this acceptance. See
 `docs/provenance/libstdcxx_40-5-ppc-source-audit.md`. No compilation,
 linking or runtime validation is performed on PowerPC-Darwin.org.
+
+## PowerPC libtelnet-8 reviewed Snow source
+
+`libtelnet-8` is accepted unchanged from the exact 10.6.8 Apple source tree
+`382c871cb9284d7a61b78fc21f4504b6f9d82e26`. Its release-control
+`Makefile` declares a `staticlib` and includes
+`CoreOS/ReleaseControl/BSDCommon.make`; it does not impose a local
+Intel-only `RC_ARCHS` list. Snow `CoreOSMakefiles-63` maps the inherited
+`RC_ARCHS` set to compiler `-arch` flags through `CC_Archs` and
+`CC_Flags`, so PPC32 remains selectable through the normal build-policy
+path.
+
+The Leopard `libtelnet-7` to Snow `libtelnet-8` delta is one upstream
+commit. It moves the project to the CoreOS release-control Makefile and adds an
+`#ifdef ENCRYPTION` guard around `auth_encrypt_user()` after encryption is
+disabled in the Snow default flags. The reviewed C/header tree contains no
+x86-only architecture guard requiring a PowerPC source fork.
+
+No source mutation is introduced. See
+`docs/provenance/libtelnet-8-ppc-source-audit.md`. No compilation, linking,
+network authentication, Kerberos/RSA operation or runtime validation is
+performed on PowerPC-Darwin.org.
