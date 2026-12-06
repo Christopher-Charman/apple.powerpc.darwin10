@@ -108,3 +108,22 @@ The source registers the exact `heathrow_*` platform selectors consumed by `Appl
 ## PowerPC ADB input-device working source
 
 The exact Leopard `AppleADBKeyboard-239.1`, `AppleADBMouse-212`, and `AppleADBButtons-300` donors are now materialized under `src/powerpc/` with implementation/header/resource blobs unchanged. The only mutations constrain the KEXT targets to `ppc`. Their `IOADBDevice` personalities and IOADB register/handler APIs close against active `IOADBFamily-6`; their keyboard/pointing interfaces close against active `IOHIDFamily-315.7.16`. Mouse trackpad logic and Buttons notifications explicitly target the accepted `AppleADBKeyboard` service. Legacy `via-pmu` device-tree lookups do not accept ApplePMU itself; the unavailable PMU-backed IOADB controller remains excluded. See `docs/provenance/adb-input-devices-snow-source.md`.
+
+## PowerPC libstdcxx_40-5 reviewed Snow source
+
+`libstdcxx_40-5` is source-reviewed and accepted unchanged from the exact
+10.6.8 Apple snapshot. The active and pristine trees are both
+`498ad57eb47cf7a9776263bd1fa6e14fe8d84d39`.
+
+This component deliberately passes `--disable-multilib` to its GCC 4.0.0
+configure step because Apple's `GNUSource.make` configures, builds and
+installs each architecture in `RC_ARCHS` independently, then combines those
+per-architecture install roots with `merge-lipo`. Its post-install rules
+explicitly handle a `ppc64` library directory and `powerpc64-apple-darwin`
+C++ headers. Unlike `libstdcxx-39`, it has no `noppc64.patch` suppression
+in its applied patch list. The generic GCC `t-darwin8` multilib declarations
+therefore do not need to be uncommented for this Apple wrapper.
+
+No source mutation is introduced by this acceptance. See
+`docs/provenance/libstdcxx_40-5-ppc-source-audit.md`. No compilation,
+linking or runtime validation is performed on PowerPC-Darwin.org.
