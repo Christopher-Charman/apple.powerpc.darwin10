@@ -11,7 +11,7 @@ TREE="498ad57eb47cf7a9776263bd1fa6e14fe8d84d39"
 MANIFEST=ROOT/"patches/libstdcxx_40-5-ppc-source-audit.json"
 
 def g(*args):
-    return subprocess.check_output(["git",*args],cwd=str(ROOT),text=True).strip()
+    return subprocess.check_output(["git",*args],cwd=str(ROOT),universal_newlines=True).strip()
 
 class Libstdcxx40PPCAudit(unittest.TestCase):
     def test_exact_release_identity(self):
