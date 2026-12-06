@@ -193,3 +193,25 @@ No source mutation is introduced. See
 `docs/provenance/libxml2-21.11.1-ppc-source-audit.md`. No compilation,
 linking, XML parsing, ICU operation or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC libxslt-10.9.1 reviewed Snow source
+
+`libxslt-10.9.1` is accepted unchanged from the exact 10.6.8 Apple tree
+`cff2edcf28f212c50daf3058e1921d8bf4829540`. Like libxml2 it uses the
+CoreOS GNU wrapper, so the shared configure/build tree was reviewed for
+architecture-dependent generated constants. This libxslt tree has no
+`WORDS_BIGENDIAN`, `SIZEOF_*`, `AC_C_BIGENDIAN` or
+`AC_CHECK_SIZEOF` configuration result and no PPC/x86 source-selection
+branch. Pointer-sized allocations use native `sizeof(void *)`.
+
+The `libxslt-10.1 → 10.9.1` delta is two upstream commits. The only Darwin
+C-source change is `libxslt/functions.c`; its `generate-id()` path changes
+from an unsigned-long address-derived value to a signed `long` pointer
+difference relative to the owning document. Darwin's ILP32/LP64 ABIs keep
+`long` at pointer width for PPC32 and PPC64, so the change does not require a
+PowerPC fork. Other changed paths are plist/Windows build/version support.
+
+No source mutation is introduced. See
+`docs/provenance/libxslt-10.9.1-ppc-source-audit.md`. No compilation,
+linking, XSLT execution, EXSLT operation or runtime validation is performed on
+PowerPC-Darwin.org.
