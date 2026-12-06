@@ -1,0 +1,49 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libsecurity_filedb-36725",
+  "acceptance_base_powerpc_commit": "50d1a9c36fce94b25ef86c5ad375b58ec3554a63",
+  "upstream_tag": "libsecurity_filedb-36725",
+  "upstream_commit": "bcfa3c3c608481360266f0fb8158adcb7e7e1bf4",
+  "predecessor_tag": "libsecurity_filedb-32868",
+  "predecessor_commit": "aed7e9bd2b0b1cb72ddd87569c49f3d1d1f587e2",
+  "release_tree_sha": "d9b4cdc3057802e57ba542ccf45818e4dbc2a7d0",
+  "release_project_blob_sha": "b4b6b198bc6a5bc9f5321e091cc2eb12ec1f7c7e",
+  "active_tree_sha": "fc42dcba82a5fde96e9d818e1cc5c931119da08f",
+  "mutation": "project-build-settings-only",
+  "source_blob_mutation": "none",
+  "accepted_targets": {
+    "security_filedb": {
+      "target_id": "4C56350F0540A53300DCF0C8",
+      "configs": [
+        "C27AD3590987FCDE001272E0",
+        "C27AD35A0987FCDE001272E0",
+        "C27AD35B0987FCDE001272E0"
+      ]
+    },
+    "libsecurity_filedb": {
+      "target_id": "4CA1FEBD052A3C8100F22E42",
+      "configs": [
+        "C27AD35D0987FCDE001272E0",
+        "C27AD35E0987FCDE001272E0",
+        "C27AD35F0987FCDE001272E0"
+      ]
+    }
+  },
+  "project_configs": [
+    "C27AD3610987FCDE001272E0",
+    "C27AD3620987FCDE001272E0",
+    "C27AD3630987FCDE001272E0"
+  ],
+  "source_delta_review": {
+    "comparator": "libsecurity_filedb-32868...libsecurity_filedb-36725",
+    "upstream_commit_count": 1,
+    "material_architecture_sensitive_source_reviewed": true,
+    "ppc32_assessment": "compatible",
+    "network_byte_order_evidence": [
+      "AtomicFile.cpp scalar uint32 write uses htonl(inData)",
+      "AtomicFile.cpp array write uses native words only under HOST_LONG_IS_NETWORK_LONG",
+      "otherwise AtomicFile.cpp converts each uint32 with htonl(inData[i])"
+    ]
+  },
+  "validation_boundary": "source/build-policy only; no compilation, linking, FileDB operation, framework/static-library loading or runtime validation"
+}
