@@ -50,7 +50,8 @@ class Libstdcxx40PPCAudit(unittest.TestCase):
     def test_no_libstdcxx39_style_ppc64_suppression(self):
         make=(ROOT/AR/"Makefile").read_text(encoding="latin-1")
         self.assertNotIn("noppc64.patch",make)
-        tracked=g("ls-tree","-r","--name-only","HEAD:"+AR).splitlines()\n        self.assertFalse(any(p.endswith("/noppc64.patch") or p=="noppc64.patch" for p in tracked)))
+        tracked=g("ls-tree","-r","--name-only","HEAD:"+AR).splitlines()
+        self.assertFalse(any(p.endswith("/noppc64.patch") or p=="noppc64.patch" for p in tracked))
         td=(ROOT/AR/"libstdcxx/gcc/config/rs6000/t-darwin8").read_text(encoding="latin-1")
         self.assertIn("# MULTILIB_OPTIONS = m64",td)
         self.assertIn("# MULTILIB_DIRNAMES = ppc64",td)
