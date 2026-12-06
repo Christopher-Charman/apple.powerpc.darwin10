@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libstdcxx_40-5",
+  "source_tree": "src/powerpc/libstdcxx_40-5",
+  "release_tree": "src/releases/10.6.8/libstdcxx_40-5",
+  "source_tree_sha": "498ad57eb47cf7a9776263bd1fa6e14fe8d84d39",
+  "release_tree_sha": "498ad57eb47cf7a9776263bd1fa6e14fe8d84d39",
+  "upstream_tag": "libstdcxx_40-5",
+  "upstream_tag_object": "e0b1bad267583455d6c5cad4b21ae8378632ff57",
+  "upstream_commit": "082bd999c22f62674ebd803bac3e2657c596075e",
+  "pinned_blobs": {
+    "Makefile": "1099a9f179166cbd8038e46f99b62f7e7380bf58",
+    "GNUSource.make": "d63907474c1f7ddf8ee564e13d70985d84140182",
+    "libstdcxx/gcc/config/rs6000/t-darwin8": "873da5deadc9896778d5cbee7cadcc6cde95225a",
+    "libstdcxx/gcc/config/rs6000/t-darwin": "74ded0f279324cb8ad1e17a6a0d628d67ed5b14e"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "configure_policy": "--disable-multilib with one configure/build/install per RC_ARCHS member",
+    "per_arch_loop": "GNUSource.make",
+    "merge_policy": "merge-lipo across per-architecture install roots",
+    "ppc64_post_install": true,
+    "powerpc64_header_path": true,
+    "noppc64_patch_present": false,
+    "generic_t_darwin8_multilib_required": false
+  },
+  "rationale": "Apple's libstdcxx_40 wrapper already drives PPC/PPC64 as separate architectures and combines their outputs; no Snow source or build-policy correction is required.",
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, binary inspection, ABI or runtime validation",
+  "acceptance_base_powerpc_commit": "fb304b279df8ec17848919c4698ff7adf62f88ec"
+}
