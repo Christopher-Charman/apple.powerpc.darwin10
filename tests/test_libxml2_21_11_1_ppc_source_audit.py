@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 AR="src/powerpc/libxml2-21.11.1"; RR="src/releases/10.6.8/libxml2-21.11.1"
 TREE="72340bc682b64623434ce3e69da19bc94712a3f2"
 M=ROOT/"patches/libxml2-21.11.1-ppc-source-audit.json"
-def g(*a): return subprocess.check_output(["git"]+list(a),cwd=str(ROOT),universal_newlines=True).strip()
+def g(*a): return subprocess.check_output(["git"]+list(a),cwd=str(ROOT)).decode("latin-1").strip()
 def show(path): return g("show","HEAD:"+path)
 
 class Libxml2PPCAudit(unittest.TestCase):
