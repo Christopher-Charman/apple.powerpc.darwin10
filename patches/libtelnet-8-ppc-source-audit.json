@@ -1,0 +1,42 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libtelnet-8",
+  "source_tree": "src/powerpc/libtelnet-8",
+  "release_tree": "src/releases/10.6.8/libtelnet-8",
+  "source_tree_sha": "382c871cb9284d7a61b78fc21f4504b6f9d82e26",
+  "release_tree_sha": "382c871cb9284d7a61b78fc21f4504b6f9d82e26",
+  "upstream_tag": "libtelnet-8",
+  "upstream_tag_object": "655e4ca04cbce05ec3a8fad9fa3054f2339493f8",
+  "upstream_commit": "389d9615db2479527a7008ecf87e192fd2246de5",
+  "predecessor_tag": "libtelnet-7",
+  "predecessor_tag_object": "196d06f2e428e577ca49b6b12d07331e90378dd8",
+  "predecessor_commit": "2a9f4d51d963f28c8b44f2278fcc06252f8b8125",
+  "upstream_delta": {
+    "commit_count": 1,
+    "files": [
+      "GNUmakefile",
+      "Makefile",
+      "auth.c"
+    ],
+    "architecture_neutral": true
+  },
+  "pinned_blobs": {
+    "Makefile": "01ab35e01a6f5577cb0ce550a5ee947ad544da1a",
+    "auth.c": "f10e6ecde752aa7048788585095abe8f7ca8c3b4"
+  },
+  "build_policy": {
+    "product_type": "staticlib",
+    "component_rc_archs_override": false,
+    "inherited_architecture_path": [
+      "RC_ARCHS",
+      "CC_Archs",
+      "CC_Flags",
+      "BSDCommon.make compile"
+    ],
+    "source_architecture_guards": false
+  },
+  "mutation": "none",
+  "rationale": "Snow's CoreOS static-library build inherits architecture flags normally and the source has no Intel-only selector or architecture-specific implementation branch requiring a PPC fork.",
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, authentication, crypto, network or runtime validation",
+  "acceptance_base_powerpc_commit": "c9afc69a8103d1ea068ee8316279cc67b80a8011"
+}
