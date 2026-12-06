@@ -1,0 +1,29 @@
+name: libsecurity_codesigning-55005 PPC32 source-target regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_codesigning-55005/libsecurity_codesigning.xcodeproj/project.pbxproj
+      - patches/libsecurity_codesigning-55005-ppc32-source-targets.patch
+      - patches/libsecurity_codesigning-55005-ppc32-source-targets.json
+      - docs/provenance/libsecurity_codesigning-55005-ppc32-source-targets.md
+      - tests/test_libsecurity_codesigning_55005_ppc32_source_targets.py
+      - .github/workflows/libsecurity-codesigning-ppc32-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/libsecurity_codesigning-55005/libsecurity_codesigning.xcodeproj/project.pbxproj
+      - patches/libsecurity_codesigning-55005-ppc32-source-targets.patch
+      - patches/libsecurity_codesigning-55005-ppc32-source-targets.json
+      - docs/provenance/libsecurity_codesigning-55005-ppc32-source-targets.md
+      - tests/test_libsecurity_codesigning_55005_ppc32_source_targets.py
+      - .github/workflows/libsecurity-codesigning-ppc32-source.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_libsecurity_codesigning_55005_ppc32_source_targets.py' -v
