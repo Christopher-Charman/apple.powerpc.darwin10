@@ -1,0 +1,53 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libxslt-10.9.1",
+  "source_tree": "src/powerpc/libxslt-10.9.1",
+  "release_tree": "src/releases/10.6.8/libxslt-10.9.1",
+  "source_tree_sha": "cff2edcf28f212c50daf3058e1921d8bf4829540",
+  "release_tree_sha": "cff2edcf28f212c50daf3058e1921d8bf4829540",
+  "upstream_tag": "libxslt-10.9.1",
+  "upstream_tag_object": "a2579a49570c9fe392d40396d0bff3049978d987",
+  "upstream_commit": "8850e8bb34e691a38d46526fe7f191b2c50e2075",
+  "snow_baseline_tag": "libxslt-10.1",
+  "snow_baseline_tag_object": "21324ba1a22677fa23ce93e34be676ed1ebf0072",
+  "snow_baseline_commit": "719aa32283e991c5db70a10b675521a7b310cda7",
+  "upstream_delta": {
+    "commit_count": 2,
+    "files": [
+      "NMakefile",
+      "libxslt.plist",
+      "libxslt/libexslt/version.rc",
+      "libxslt/libxslt/functions.c",
+      "libxslt/libxslt/version.rc",
+      "libxslt/win32/Makefile.msvc",
+      "libxslt/win32/configure.js"
+    ],
+    "darwin_source_files": [
+      "libxslt/libxslt/functions.c"
+    ],
+    "architecture_neutral": true
+  },
+  "pinned_blobs": {
+    "Makefile": "2c2950b5aa84789bfb67626fcc02310998225bcd",
+    "libxslt/config.h.in": "1b61d2bb71c887bdc97b50f4d534b4328179bb32",
+    "libxslt/configure.in": "a7edf2b40f5f6d01a9e4656d9adc1fee72759ce3",
+    "libxslt/libxslt/functions.c": "456fa1d7edee471140782202cd00050f3c3258f3"
+  },
+  "configure_abi_review": {
+    "wrapper": "CoreOSMakefiles-63/ReleaseControl/GNUSource.make",
+    "words_bigendian_macro": false,
+    "sizeof_config_macros": false,
+    "ac_c_bigendian": false,
+    "ac_check_sizeof": false,
+    "source_cpu_preprocessor_branch": false,
+    "pointer_array_width": "native sizeof(void *)",
+    "generate_id_width": "Darwin long/pointer width under ILP32 and LP64"
+  },
+  "dependency_review": {
+    "libxml2_ppc_source_accepted": true
+  },
+  "mutation": "none",
+  "rationale": "The Snow source has no architecture-dependent configure constants or CPU-family branch; its only Snow-update C change remains width-correct under Darwin PPC32/PPC64 ABIs.",
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, XSLT/EXSLT execution, ABI or runtime validation",
+  "acceptance_base_powerpc_commit": "99099f52f211695d80aa40cd01c401495c4fdd29"
+}
