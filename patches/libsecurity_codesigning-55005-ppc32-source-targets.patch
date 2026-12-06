@@ -1,0 +1,144 @@
+--- a/src/powerpc/libsecurity_codesigning-55005/libsecurity_codesigning.xcodeproj/project.pbxproj
++++ b/src/powerpc/libsecurity_codesigning-55005/libsecurity_codesigning.xcodeproj/project.pbxproj
+@@ -1061,6 +1061,7 @@
+ 		C263E67609A2971B000043F1 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 55005;
+ 				EXECUTABLE_PREFIX = "";
+@@ -1096,6 +1097,7 @@
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
+ 				PRODUCT_NAME = security_codesigning;
++				VALID_ARCHS = ppc;
+ 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+@@ -1110,6 +1112,7 @@
+ 		C263E67709A2971B000043F1 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -1146,6 +1149,7 @@
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
+ 				PRODUCT_NAME = security_codesigning;
++				VALID_ARCHS = ppc;
+ 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+@@ -1160,6 +1164,7 @@
+ 		C263E67809A2971B000043F1 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				BUILD_VARIANTS = (
+ 					normal,
+ 					debug,
+@@ -1196,6 +1201,7 @@
+ 				OTHER_LDFLAGS_profile = "$(OPT_LDFLAGS) $(OTHER_LDFLAGS) -pg";
+ 				PRIVATE_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/PrivateHeaders/Security;
+ 				PRODUCT_NAME = security_codesigning;
++				VALID_ARCHS = ppc;
+ 				PUBLIC_HEADERS_FOLDER_PATH = /usr/local/SecurityPieces/Headers/Security;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+@@ -1270,6 +1276,7 @@
+ 		C2BC1F280B580D3F003EC9DC /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
+ 				GCC_DYNAMIC_NO_PIC = NO;
+@@ -1278,6 +1285,7 @@
+ 				INSTALL_PATH = /usr/local/lib;
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = integrity;
++				VALID_ARCHS = ppc;
+ 				ZERO_LINK = YES;
+ 			};
+ 			name = Development;
+@@ -1285,6 +1293,7 @@
+ 		C2BC1F290B580D3F003EC9DC /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
+@@ -1292,6 +1301,7 @@
+ 				INSTALL_PATH = /usr/local/lib;
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = integrity;
++				VALID_ARCHS = ppc;
+ 				ZERO_LINK = NO;
+ 			};
+ 			name = Deployment;
+@@ -1299,11 +1309,13 @@
+ 		C2BC1F2A0B580D3F003EC9DC /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
+ 				GCC_MODEL_TUNING = G5;
+ 				INSTALL_PATH = /usr/local/lib;
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = integrity;
++				VALID_ARCHS = ppc;
+ 				ZERO_LINK = YES;
+ 			};
+ 			name = Default;
+@@ -1311,6 +1323,7 @@
+ 		C2BC1F310B580D69003EC9DC /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
+ 				GCC_DYNAMIC_NO_PIC = NO;
+@@ -1324,6 +1337,7 @@
+ 				);
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = codehost;
++				VALID_ARCHS = ppc;
+ 				ZERO_LINK = YES;
+ 			};
+ 			name = Development;
+@@ -1331,6 +1345,7 @@
+ 		C2BC1F320B580D69003EC9DC /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+ 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
+@@ -1343,6 +1358,7 @@
+ 				);
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = codehost;
++				VALID_ARCHS = ppc;
+ 				ZERO_LINK = NO;
+ 			};
+ 			name = Deployment;
+@@ -1350,6 +1366,7 @@
+ 		C2BC1F330B580D69003EC9DC /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
+ 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
+ 				GCC_MODEL_TUNING = G5;
+ 				INSTALL_PATH = /usr/local/lib;
+@@ -1360,6 +1377,7 @@
+ 				);
+ 				PREBINDING = NO;
+ 				PRODUCT_NAME = codehost;
++				VALID_ARCHS = ppc;
+ 				ZERO_LINK = YES;
+ 			};
+ 			name = Default;
