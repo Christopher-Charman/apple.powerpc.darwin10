@@ -1,0 +1,42 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libutil-21",
+  "source_tree": "src/powerpc/libutil-21",
+  "release_tree": "src/releases/10.6.8/libutil-21",
+  "source_tree_sha": "0150d759b3132f58fbcc311af7f25af6fc80a50b",
+  "release_tree_sha": "0150d759b3132f58fbcc311af7f25af6fc80a50b",
+  "upstream_tag": "libutil-21",
+  "upstream_tag_object": "9cae9b5a107a0773bfec9ec1815470c61850cc57",
+  "upstream_commit": "c73ecd1aceb1de8ee89a9f1a4c5bb1d55c2848c7",
+  "predecessor_tag": "libutil-20",
+  "predecessor_tag_object": "d299b2872bb3ceecc30fbb6a24db5f0a00821394",
+  "predecessor_commit": "558abf636bb9bfdbc2dbef03e79bf383f6a54ff0",
+  "upstream_delta": {
+    "commit_count": 1,
+    "files": [
+      "mntopts.h"
+    ],
+    "architecture_neutral": true
+  },
+  "pinned_blobs": {
+    "Makefile": "67173c8ab9ca461c02a084a3af60bc173c1a6819",
+    "reexec_to_match_kernel.c": "a617c64378dba392c90d8b2a8340a905953c992a",
+    "wipefs.cpp": "d5efc0558507ea1e7a359fa07b29c4805d4bc9dd",
+    "ExtentManager.cpp": "74d54c6c6af107493f62ad41b54ea786bfcd98e8",
+    "mntopts.h": "7fc549da15ac3455b45aa83f6156abe2dd0e0508"
+  },
+  "architecture_review": {
+    "compile_uses_rc_cflags": true,
+    "link_uses_rc_cflags": true,
+    "kernel_arch_selection": "host cpu_type plus CPU_ARCH_ABI64",
+    "spawn_arch_selection": "posix_spawnattr_setbinpref_np(cpu_type_t)",
+    "storage_offsets": "off_t",
+    "block_count": "uint64_t",
+    "explicit_x86_source_branch": false,
+    "byte_order_source_fork_required": false
+  },
+  "mutation": "none",
+  "rationale": "The Snow source already consumes XBS architecture flags and its CPU-width/storage paths are architecture-neutral across Mach CPU types, including PowerPC.",
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, disk I/O, process execution, ABI or runtime validation",
+  "acceptance_base_powerpc_commit": "d95a245c19aca58ada078b4a4a6685929c7b9807"
+}

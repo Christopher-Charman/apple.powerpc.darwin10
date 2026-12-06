@@ -149,3 +149,24 @@ No source mutation is introduced. See
 `docs/provenance/libtelnet-8-ppc-source-audit.md`. No compilation, linking,
 network authentication, Kerberos/RSA operation or runtime validation is
 performed on PowerPC-Darwin.org.
+
+## PowerPC libutil-21 reviewed Snow source
+
+`libutil-21` is accepted unchanged from the exact 10.6.8 source tree
+`0150d759b3132f58fbcc311af7f25af6fc80a50b`. Its manual Makefile feeds
+XBS `RC_CFLAGS` to both C/C++ compilation and dylib linking, so PowerPC
+architecture selection is preserved without a component-local Xcode selector.
+
+The Snow architecture-sensitive helper `reexec_to_match_kernel.c` is
+CPU-family-neutral: it reads the current Mach-O `cpu_type_t`, derives the
+kernel CPU type from `host_basic_info`, adds `CPU_ARCH_ABI64` when the
+kernel is LP64, and passes that CPU type to `posix_spawnattr_setbinpref_np`.
+The storage helpers use `off_t`, `uint64_t` block counts and
+`uint32_t` block sizes rather than x86-specific width assumptions. The
+`libutil-20 → libutil-21` upstream delta only adds the `MNT_CPROTECT`
+mount-option definition.
+
+No source mutation is introduced. See
+`docs/provenance/libutil-21-ppc-source-audit.md`. No compilation, linking,
+disk writes, process re-exec or runtime validation is performed on
+PowerPC-Darwin.org.
