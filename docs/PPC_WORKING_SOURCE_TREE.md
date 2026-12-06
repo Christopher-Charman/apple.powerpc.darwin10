@@ -170,3 +170,26 @@ No source mutation is introduced. See
 `docs/provenance/libutil-21-ppc-source-audit.md`. No compilation, linking,
 disk writes, process re-exec or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC libxml2-21.11.1 reviewed Snow source
+
+`libxml2-21.11.1` is accepted unchanged from the exact 10.6.8 Apple tree
+`72340bc682b64623434ce3e69da19bc94712a3f2`. The CoreOS GNU wrapper uses
+the inherited multi-architecture compiler environment for one configure/build
+tree, so configure-time ABI probes were reviewed explicitly. This libxml2
+version does not generate `WORDS_BIGENDIAN`, `SIZEOF_*`,
+`AC_C_BIGENDIAN`, or `AC_CHECK_SIZEOF` results. Its remaining configure
+checks are feature/API checks whose Darwin results are not split by PPC vs
+Intel width or byte order.
+
+The C/header source contains no PPC/x86 implementation-selection preprocessor
+branch. Network port serialization uses `htons`; size-sensitive internal
+paths use native `sizeof(...)` expressions rather than a configure-fixed
+pointer/long width. The `libxml2-21 → 21.11.1` update changes Darwin source
+only in parser and XPath correctness/error-handling code; its other changed
+paths are Windows build/version metadata.
+
+No source mutation is introduced. See
+`docs/provenance/libxml2-21.11.1-ppc-source-audit.md`. No compilation,
+linking, XML parsing, ICU operation or runtime validation is performed on
+PowerPC-Darwin.org.

@@ -1,0 +1,52 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "libxml2-21.11.1",
+  "source_tree": "src/powerpc/libxml2-21.11.1",
+  "release_tree": "src/releases/10.6.8/libxml2-21.11.1",
+  "source_tree_sha": "72340bc682b64623434ce3e69da19bc94712a3f2",
+  "release_tree_sha": "72340bc682b64623434ce3e69da19bc94712a3f2",
+  "upstream_tag": "libxml2-21.11.1",
+  "upstream_tag_object": "9814ea6ae9d7a96d9f57232bb34d741f918c5529",
+  "upstream_commit": "6e4870492f8409b3a2c39159c447f4db98b40967",
+  "snow_baseline_tag": "libxml2-21",
+  "snow_baseline_tag_object": "215f4dad0f771fe9308c5c2215455522125975d8",
+  "snow_baseline_commit": "1727d2fb2f5fad56a3dad1f1244143a23958f19b",
+  "upstream_delta": {
+    "commit_count": 2,
+    "files": [
+      "NMakefile",
+      "libxml2/parser.c",
+      "libxml2/version.rc",
+      "libxml2/win32/Makefile.msvc",
+      "libxml2/win32/configure.js",
+      "libxml2/xpath.c"
+    ],
+    "darwin_source_files": [
+      "libxml2/parser.c",
+      "libxml2/xpath.c"
+    ],
+    "architecture_neutral": true
+  },
+  "pinned_blobs": {
+    "Makefile": "132d96c794e21d39c21bac70eaf49b616a00b00c",
+    "libxml2/config.h.in": "1285789027d41326883ef36acd5579d3acb0bb4f",
+    "libxml2/configure.in": "0d42da0d1cb1effe8578c23fa9e19f1ab85a0474",
+    "libxml2/parser.c": "3902e768df74c77b897247a0677cabe881ec6551",
+    "libxml2/xpath.c": "6283a065bbf769988d24db5e5890b8f02c3efd96"
+  },
+  "configure_abi_review": {
+    "wrapper": "CoreOSMakefiles-63/ReleaseControl/GNUSource.make",
+    "single_configure_tree": true,
+    "words_bigendian_macro": false,
+    "sizeof_config_macros": false,
+    "ac_c_bigendian": false,
+    "ac_check_sizeof": false,
+    "source_cpu_preprocessor_branch": false,
+    "width_handling": "native sizeof expressions",
+    "network_byte_order": "htons for port fields"
+  },
+  "mutation": "none",
+  "rationale": "The multi-architecture configure path does not emit architecture-dependent endian or width constants in this libxml2 version, and the source has no Intel-only implementation branch.",
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, parser execution, ICU integration, ABI or runtime validation",
+  "acceptance_base_powerpc_commit": "ec9240824d6f0b93021145a34ac01c13cab78c75"
+}
