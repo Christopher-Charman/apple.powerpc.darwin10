@@ -1,0 +1,50 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "msdosfs-168.2",
+  "source_tree": "src/powerpc/msdosfs-168.2",
+  "release_tree": "src/releases/10.6.8/msdosfs-168.2",
+  "source_tree_sha": "7c5f6e18fe3024c1b238d499b6c04b8d3b94db42",
+  "release_tree_sha": "7c5f6e18fe3024c1b238d499b6c04b8d3b94db42",
+  "upstream_tag": "msdosfs-168.2",
+  "upstream_tag_object": "f20861e77061035630c20506ab20ab13cdf962cb",
+  "upstream_commit": "a8ebd923e4be59def77892fc69131ef4854f4f28",
+  "predecessor_tag": "msdosfs-167",
+  "predecessor_commit": "60716917f4efa291b244e9be4ecf196b6829d40a",
+  "upstream_commit_count": 1,
+  "snow_release_progression": {
+    "10.6-10.6.2": "msdosfs-163",
+    "10.6.3-10.6.4": "msdosfs-167",
+    "10.6.5-10.6.8": "msdosfs-168.2"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "msdosfs.xcodeproj/project.pbxproj": "dc51b7704585853427884f0c0b98ebc6e13c1cfa",
+    "msdosfs.kextproj/msdosfs.kmodproj/bpb.h": "bd9757e0335ecac13957f9d99eb850cc96847462",
+    "msdosfs.kextproj/msdosfs.kmodproj/msdosfs_vnops.c": "7e5de18fdef4f0a8f876e52daf755d24eaac4aae",
+    "newfs_msdos.tproj/newfs_msdos.c": "9f75546d80308f5619c98209871580aaffccedd6"
+  },
+  "upstream_changed_files": [
+    "Info-msdos_fs.plist",
+    "Info-msdosfs_kext.plist",
+    "msdosfs.kextproj/msdosfs.kmodproj/msdosfs_vnops.c",
+    "msdosfs.xcodeproj/project.pbxproj",
+    "newfs_msdos.tproj/newfs_msdos.c"
+  ],
+  "architecture_review": {
+    "project_archs": [
+      "ppc",
+      "i386",
+      "x86_64"
+    ],
+    "project_arch_configurations": [
+      "Development",
+      "Deployment",
+      "CodeCoverage"
+    ],
+    "target_arch_override": false,
+    "big_endian_fat_accessors": true,
+    "delta_removes_ppc": false
+  },
+  "validation_boundary": "static source/build-policy/representation review only; no compilation, kext/filesystem/fsck/newfs/runtime validation",
+  "acceptance_base_powerpc_commit": "082616d7608e0615dc65c2dc9036db02af74c444"
+}
