@@ -1,0 +1,34 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "mailman-132.2",
+  "source_tree": "src/powerpc/mailman-132.2",
+  "release_tree": "src/releases/10.6.8/mailman-132.2",
+  "source_tree_sha": "8ae12f07d44f91bbabf5258a3eddab0c49d07da9",
+  "release_tree_sha": "8ae12f07d44f91bbabf5258a3eddab0c49d07da9",
+  "upstream_tag": "mailman-132.2",
+  "upstream_tag_object": "3fd9672a0ea84f18b6a415ee1c994d6fa4ae0b67",
+  "upstream_commit": "247fe4eeae082f09dd6ad9121f84563dc2b66d54",
+  "predecessor_tag": "mailman-132.1",
+  "predecessor_commit": "20dec33d191acf4071d7dd84505206bd1b103a4e",
+  "snow_release_progression": {
+    "10.6-10.6.2": "mailman-132",
+    "10.6.3-10.6.6": "mailman-132.1",
+    "10.6.7-10.6.8": "mailman-132.2"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "351442025af2510d3d5e597b243635f1812722d1",
+    "Mailman.Bin/mailman-2.1.14.tgz": "56e262c2ccaa6e73c1e3086a3f095fb85522172c",
+    "Mailman.Patch/apple-mods.diff": "a81de018492a1c7386770814c600c81d25ab2a25",
+    "Mailman.Patch/mailman-python-26-deprecation-md5-sha.diff": "359f5369daa5c75fddaeda437344d71af00b30c1"
+  },
+  "architecture_review": {
+    "rc_archs_external": true,
+    "wrapper_passes_rc_cflags": true,
+    "core_cflags_include_bi_rc_cflags": true,
+    "extension_cflags_include_bi_rc_cflags": true,
+    "intel_only_selector": false
+  },
+  "validation_boundary": "static package/build-policy review only; no compilation, extension build, daemon/mail/runtime validation",
+  "acceptance_base_powerpc_commit": "cb0b7e2a313a2834609859286c2a05f3f5c8808b"
+}

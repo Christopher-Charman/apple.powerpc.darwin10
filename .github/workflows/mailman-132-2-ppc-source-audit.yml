@@ -1,0 +1,27 @@
+name: mailman-132.2 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/mailman-132.2-ppc-source-audit.md
+      - docs/PPC_WORKING_SOURCE_TREE.md
+      - patches/mailman-132.2-ppc-source-audit.json
+      - tests/test_mailman_132_2_ppc_source_audit.py
+      - .github/workflows/mailman-132-2-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/mailman-132.2-ppc-source-audit.md
+      - docs/PPC_WORKING_SOURCE_TREE.md
+      - patches/mailman-132.2-ppc-source-audit.json
+      - tests/test_mailman_132_2_ppc_source_audit.py
+      - .github/workflows/mailman-132-2-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_mailman_132_2_ppc_source_audit.py' -v
