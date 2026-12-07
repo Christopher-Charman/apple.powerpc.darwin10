@@ -371,3 +371,18 @@ No source mutation is introduced. See
 `docs/provenance/mailman-132.2-ppc-source-audit.md`. No compilation,
 extension build, Mailman daemon operation, mail delivery or runtime validation
 is performed on PowerPC-Darwin.org.
+
+## PowerPC man-14 reviewed Snow source
+
+`man-14` is accepted unchanged from the exact 10.6.8 Apple source tree
+`affe3bcdd6d79d9bc06b7c6789677f9ebfb004bb`; the same tag is used by
+every 10.6.x release.
+
+The component uses Apple's standard GNU-source wrapper. Its expanded source
+and Apple patch stack contain no PPC exclusion, Intel-only source selector,
+or fixed-endian build policy. The patches change manpath, shell-safety,
+formatting/configuration and install behavior without narrowing architecture.
+
+No source mutation is introduced. See
+`docs/provenance/man-14-ppc-source-audit.md`. No compilation or man-command
+runtime validation is performed on PowerPC-Darwin.org.
