@@ -40,12 +40,13 @@ class MailCmds24PPCAudit(unittest.TestCase):
             self.assertNotIn("VALID_ARCHS =",s)
 
     def test_source_has_no_intel_only_selector(self):
-        needles=("__i386__","__x86_64__","__ppc__")
-        for p in (ROOT/AR).rglob("*"):
-            if p.is_file() and p.suffix in (".c",".h",".m",".mm"):
-                s=p.read_text(encoding="latin-1")
-                for n in needles:
-                    self.assertNotIn(n,s,str(p))
+        for needle in ("__i386__","__x86_64__","__ppc__"):
+            p=subprocess.Popen(
+                ["git","grep","-n","-F",needle,"HEAD","--",AR],
+                cwd=str(ROOT),stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                universal_newlines=True)
+            out,_=p.communicate()
+            self.assertEqual(p.returncode,1,out)
 
     def test_width_sensitive_delta_uses_native_types(self):
         s=(ROOT/AR/"mail/strlcpy.c").read_text(encoding="latin-1")
