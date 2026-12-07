@@ -1,0 +1,28 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "misc_cmds-27",
+  "source_tree": "src/powerpc/misc_cmds-27",
+  "release_tree": "src/releases/10.6.8/misc_cmds-27",
+  "source_tree_sha": "2d43e5d298ccde7bb72df17fb2ea9d29c2909281",
+  "release_tree_sha": "2d43e5d298ccde7bb72df17fb2ea9d29c2909281",
+  "upstream_tag": "misc_cmds-27",
+  "upstream_tag_object": "f3fd4c91e7d33c07c44f92ad7225904006dc2c86",
+  "upstream_commit": "b9d59ab3d5c1e0dab0cd009bb4a387c0639289ec",
+  "snow_release_tag_invariant": "misc_cmds-27",
+  "mutation": "none",
+  "subprojects": [
+    "calendar",
+    "leave",
+    "ncal",
+    "tsort",
+    "units"
+  ],
+  "architecture_review": {
+    "top_build": "Standard.make",
+    "subproject_build": "bsd.prog.mk",
+    "component_arch_override": false,
+    "intel_only_selector": false
+  },
+  "validation_boundary": "static source/build-policy only; no compilation/runtime validation",
+  "acceptance_base_powerpc_commit": "685a752b614b0ba98f4dfe04119b15c58897cb90"
+}
