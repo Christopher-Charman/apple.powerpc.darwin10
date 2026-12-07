@@ -215,3 +215,25 @@ No source mutation is introduced. See
 `docs/provenance/libxslt-10.9.1-ppc-source-audit.md`. No compilation,
 linking, XSLT execution, EXSLT operation or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC llvmCore-2120 reviewed Snow source
+
+`llvmCore-2120` is source-reviewed and accepted unchanged from the exact
+10.6.8 Apple snapshot. The active and pristine trees are both
+`5518b8dbe1bb7b1582cc478b6b576577dfa0e950`.
+
+Apple's XBS wrapper explicitly defaults `RC_ARCHS := ppc i386` and passes
+those architectures to `build_llvm`. LLVM configure maps `powerpc*`
+targets to `PowerPC`, enables the PowerPC JIT path, and includes PowerPC in
+both the all-target and host-only target-selection logic. The backend is
+present as `LLVMPowerPCCodeGen` with `TARGET = PPC`.
+
+The `llvmCore-2118 → llvmCore-2120` update is one upstream commit. It changes
+generic vector legalization/InstCombine code plus X86-specific lowering and
+tests; it does not remove, disable or replace the PowerPC target path. No
+PowerPC-specific source correction is required.
+
+No source mutation is introduced. See
+`docs/provenance/llvmCore-2120-ppc-source-audit.md`. No compilation, linking,
+LLVM tool execution, JIT execution or runtime validation is performed on
+PowerPC-Darwin.org.

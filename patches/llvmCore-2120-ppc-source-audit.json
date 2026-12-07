@@ -1,0 +1,46 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "llvmCore-2120",
+  "source_tree": "src/powerpc/llvmCore-2120",
+  "release_tree": "src/releases/10.6.8/llvmCore-2120",
+  "source_tree_sha": "5518b8dbe1bb7b1582cc478b6b576577dfa0e950",
+  "release_tree_sha": "5518b8dbe1bb7b1582cc478b6b576577dfa0e950",
+  "upstream_tag": "llvmCore-2120",
+  "upstream_tag_object": "4b09142b90fe8c923c0bccbf9983399dc4154f96",
+  "upstream_commit": "e8fc70185bfaa552fe0174726a98ae1f95232f21",
+  "predecessor_tag": "llvmCore-2118",
+  "predecessor_commit": "46d522508823ce24bf5c24be01c8668a7d8021e7",
+  "upstream_commit_count": 1,
+  "upstream_changed_files": [
+    "lib/CodeGen/SelectionDAG/LegalizeTypes.h",
+    "lib/CodeGen/SelectionDAG/LegalizeVectorTypes.cpp",
+    "lib/Target/X86/X86ISelLowering.cpp",
+    "lib/Transforms/Scalar/InstructionCombining.cpp",
+    "test/CodeGen/X86/scalar-extract.ll",
+    "test/CodeGen/X86/widen_load-0.ll",
+    "test/CodeGen/X86/widen_load-1.ll",
+    "test/Transforms/InstCombine/vec_extract_elt2.ll"
+  ],
+  "pinned_blobs": {
+    "GNUmakefile": "6e5131254cb0ee999c6797d91f83d19122ebe177",
+    "autoconf/configure.ac": "9847b44a1834033dc1ad8b3c001e034cc5072f87",
+    "lib/Target/PowerPC/Makefile": "db688970e9e7169fc02b62ac92efde7789c743c2",
+    "lib/CodeGen/SelectionDAG/LegalizeVectorTypes.cpp": "6174edb8b212fc6b9c26e02d3569551aa8f45f49",
+    "lib/Transforms/Scalar/InstructionCombining.cpp": "43b8b27cbc69130c46fab9e6f977c825f531a35b"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "apple_default_rc_archs": [
+      "ppc",
+      "i386"
+    ],
+    "configure_powerpc_target": "PowerPC",
+    "powerpc_jit_enabled": true,
+    "powerpc_backend_library": "LLVMPowerPCCodeGen",
+    "backend_target": "PPC",
+    "ppc_target_path_removed_by_2120_delta": false
+  },
+  "rationale": "The exact Snow source explicitly retains Apple's PPC build selection and LLVM PowerPC backend; the 2118-to-2120 update does not disable or replace that path.",
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, LLVM tool/JIT execution, generated-code inspection, ABI or runtime validation",
+  "acceptance_base_powerpc_commit": "c011457bb9f2986b89ada806caf36d082945bf80"
+}
