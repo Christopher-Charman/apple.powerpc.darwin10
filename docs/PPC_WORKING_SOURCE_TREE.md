@@ -285,3 +285,25 @@ No source mutation is introduced. See
 `docs/provenance/lsof-42-ppc-source-audit.md`. No compilation, lsof
 execution, process inspection or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC lukemftp-12 reviewed Snow source
+
+`lukemftp-12` is accepted unchanged from the exact 10.6.8 Apple source tree
+`a3c5bc99f21e54829a8441a91954ae39005dcc45`. Snow Leopard uses this same
+tag from 10.6 through 10.6.8.
+
+The embedded tnftp configuration has no `AC_C_BIGENDIAN`,
+`AC_CHECK_SIZEOF`, `WORDS_BIGENDIAN` or generated `SIZEOF_*` policy.
+Its GNU config helpers recognise PowerPC/PowerPC64 and Darwin, and the Darwin
+config.guess path preserves a PowerPC processor result. FTP IPv4 address/port
+serialization uses `htonl`/`htons`.
+
+Apple's applied patches alter manual installation, libedit detection and Xsan
+preallocation. The Xsan path computes allocation length from the existing
+`off_t` transfer-size/restart values; it introduces no fixed-width Intel
+assumption.
+
+No source mutation is introduced. See
+`docs/provenance/lukemftp-12-ppc-source-audit.md`. No compilation, FTP
+network operation, Xsan preallocation or runtime validation is performed on
+PowerPC-Darwin.org.

@@ -1,0 +1,34 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "lukemftp-12",
+  "source_tree": "src/powerpc/lukemftp-12",
+  "release_tree": "src/releases/10.6.8/lukemftp-12",
+  "source_tree_sha": "a3c5bc99f21e54829a8441a91954ae39005dcc45",
+  "release_tree_sha": "a3c5bc99f21e54829a8441a91954ae39005dcc45",
+  "upstream_tag": "lukemftp-12",
+  "upstream_tag_object": "51c2b2d0519f92297a93b5334edb3e7df7cf0353",
+  "upstream_commit": "15de1a25044e6b36ff0f71c39a86d3ad5d70a89f",
+  "predecessor_tag": "lukemftp-11",
+  "predecessor_commit": "5216bb75eec02c3ce1293a372cef303c0c591809",
+  "snow_release_tag_invariant": "lukemftp-12",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "e9849cd83e32a5b0207c52579ada01818e7a5cd9",
+    "tnftp/build-aux/config.guess": "2e875813fe459be3f3b741314258e1a51df48d1b",
+    "tnftp/build-aux/config.sub": "1761d8bdf6307c02067b3581e183ba2fdef7e1fa",
+    "tnftp/src/progressbar.h": "22b67637e042c9e5c1ae165a6bb76c9e62fbb914",
+    "tnftp/src/ftp.c": "6fb4f4210e54e4ab5bd37af46fb10659c44acdcf",
+    "patches/PR-4074918.ftp.c.patch": "f7104fe4983732ddfd8e63826a09e8a90c3d1be7",
+    "patches/configure.patch": "df0b9ffceb1db907b0fc620fc6704fa1b92d2b0d"
+  },
+  "architecture_review": {
+    "configure_endian_probe": false,
+    "configure_sizeof_probe": false,
+    "config_guess_darwin_powerpc": true,
+    "config_sub_powerpc_and_powerpc64": true,
+    "network_serialization_uses_network_byte_order": true,
+    "xsan_transfer_sizes_use_off_t": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, FTP/network/Xsan operation or runtime validation",
+  "acceptance_base_powerpc_commit": "9768f7428e7cba125e4b42f5b95ef48ba1128e7f"
+}
