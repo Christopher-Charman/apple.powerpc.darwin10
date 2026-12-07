@@ -1,0 +1,31 @@
+name: llvmgcc42-2118 Darwin 10 PPC64 source regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/llvmgcc42-2118/gcc/config.gcc
+      - docs/provenance/llvmgcc42-2118-darwin10-ppc64-multilib.md
+      - docs/PPC_WORKING_SOURCE_TREE.md
+      - patches/llvmgcc42-2118-darwin10-ppc64-multilib.patch
+      - patches/llvmgcc42-2118-darwin10-ppc64-multilib.json
+      - tests/test_llvmgcc42_2118_darwin10_ppc64_multilib.py
+      - .github/workflows/llvmgcc42-2118-darwin10-ppc64-source.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/llvmgcc42-2118/gcc/config.gcc
+      - docs/provenance/llvmgcc42-2118-darwin10-ppc64-multilib.md
+      - docs/PPC_WORKING_SOURCE_TREE.md
+      - patches/llvmgcc42-2118-darwin10-ppc64-multilib.patch
+      - patches/llvmgcc42-2118-darwin10-ppc64-multilib.json
+      - tests/test_llvmgcc42_2118_darwin10_ppc64_multilib.py
+      - .github/workflows/llvmgcc42-2118-darwin10-ppc64-source.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_llvmgcc42_2118_darwin10_ppc64_multilib.py' -v

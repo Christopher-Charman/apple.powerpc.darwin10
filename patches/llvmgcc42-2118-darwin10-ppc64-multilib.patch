@@ -1,0 +1,10 @@
+--- a/src/powerpc/llvmgcc42-2118/gcc/config.gcc
++++ b/src/powerpc/llvmgcc42-2118/gcc/config.gcc
+@@ -1798,6 +1798,7 @@
+ 	case ${target} in
+           # LLVM LOCAL begin
+ 	  *-darwin1[0-9]*)
++	    tmake_file="${tmake_file} rs6000/t-darwin8"
+ 	    tm_file="${tm_file} rs6000/darwin8.h"
+ 	    ;;
+ 	  *-darwin[8-9]*)
