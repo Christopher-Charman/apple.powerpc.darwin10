@@ -1,0 +1,38 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "nasm-13",
+  "source_tree": "src/powerpc/nasm-13",
+  "release_tree": "src/releases/10.6.8/nasm-13",
+  "source_tree_sha": "b9258b0bfa05f43364bb9ab43162ad13b12b9062",
+  "release_tree_sha": "b9258b0bfa05f43364bb9ab43162ad13b12b9062",
+  "upstream_tag": "nasm-13",
+  "upstream_tag_object": "31201cfe1a372e893056b119eddc23ee949492b4",
+  "upstream_commit": "bfda7352b0110fc2c3881f2ae6debcd089a93128",
+  "snow_release_tag_invariant": "nasm-13",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "f358ee787fa218a04eba98ad69414880ad06a1c5",
+    "GNUSource.make": "6a7c75be12d3cdc68a06685dcaf6f59c07699aad",
+    "nasm/Makefile.in": "c7915df19109f45752a88d025cb07ecc8f7c8f98",
+    "nasm/nasmlib.h": "ea1accbd22063c8288132733eb13fb9a599ee8f0",
+    "nasm/output/outrdf.c": "dff7cad0af12f37a0a0157921942ed743445450f",
+    "nasm/output/outrdf2.c": "0baca45a31a61ec4c91a2cba2a0bb1c00569d31f",
+    "nasm/CHANGES": "27d501d06c36bd39dcd95302be6171903d445520",
+    "nasm/doc/internal.doc": "88f06bc244d4a9b17690737c1e2fb04f580452ce"
+  },
+  "architecture_review": {
+    "per_arch_build": true,
+    "ppc_translation": "ppc -> powerpc",
+    "install_target": "install_everything",
+    "installed_programs": [
+      "nasm",
+      "ndisasm"
+    ],
+    "rdoff_install_separate": true,
+    "main_output_little_endian_packing_explicit": true,
+    "bigendian_db_fix_recorded": true,
+    "optional_rdoff_helpers_independently_ppc_accepted": false
+  },
+  "validation_boundary": "static installed-product source/build-policy review only; optional rdoff helpers excluded; no compilation/assembly/disassembly/runtime validation",
+  "acceptance_base_powerpc_commit": "10375c3ad24544ec45dd30f6b5a09f6d9cba3fcf"
+}
