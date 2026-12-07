@@ -1,0 +1,26 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "memcached-6",
+  "source_tree": "src/powerpc/memcached-6",
+  "release_tree": "src/releases/10.6.8/memcached-6",
+  "source_tree_sha": "01e06bf543674c5e320a5ba4b595550a5cb3cc41",
+  "release_tree_sha": "01e06bf543674c5e320a5ba4b595550a5cb3cc41",
+  "upstream_tag": "memcached-6",
+  "upstream_tag_object": "801d68122897d2b5349493bd50d014128c003548",
+  "upstream_commit": "9c589414fc21fd4c25c6561dafdf7d6c439e2742",
+  "snow_release_tag_invariant": "memcached-6",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "2daa5cc5841d5a322c29a9544f35824b71b7f4c4",
+    "memcached-1.2.8.tar.gz": "f7cd8680886cd54a0e8cc150a2579ec924144f48"
+  },
+  "architecture_review": {
+    "build_system": "GNUSource.make",
+    "component_arch_override": false,
+    "configure_detects_endian": true,
+    "dedicated_big_endian_hash_path": true,
+    "gnu_config_powerpc": true
+  },
+  "validation_boundary": "static package/build-policy review only; no compilation/server/network/runtime validation",
+  "acceptance_base_powerpc_commit": "bf33a8ddced4295c0f25d2b167d0be2a410c0552"
+}

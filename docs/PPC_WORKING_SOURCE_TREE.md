@@ -386,3 +386,20 @@ formatting/configuration and install behavior without narrowing architecture.
 No source mutation is introduced. See
 `docs/provenance/man-14-ppc-source-audit.md`. No compilation or man-command
 runtime validation is performed on PowerPC-Darwin.org.
+
+## PowerPC memcached-6 reviewed Snow source
+
+`memcached-6` is accepted unchanged from the exact 10.6.8 Apple tree
+`01e06bf543674c5e320a5ba4b595550a5cb3cc41`; the same tag is used by
+every 10.6.x release.
+
+Apple's wrapper uses `GNUSource.make` without a local architecture override.
+The packaged memcached 1.2.8 source explicitly detects host endianness during
+configure and defines `ENDIAN_BIG` or `ENDIAN_LITTLE`; its hash
+implementation has separate big-endian and little-endian paths. GNU platform
+helpers also recognise PowerPC/PowerPC64 and Darwin.
+
+No source mutation is introduced. See
+`docs/provenance/memcached-6-ppc-source-audit.md`. No compilation, server
+startup, cache/network operation or runtime validation is performed on
+PowerPC-Darwin.org.
