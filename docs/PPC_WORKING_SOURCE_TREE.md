@@ -329,3 +329,25 @@ No source mutation is introduced. See
 `docs/provenance/lukemftpd-41-ppc-source-audit.md`. No compilation, daemon
 execution, authentication, FTP/network operation or runtime validation is
 performed on PowerPC-Darwin.org.
+
+## PowerPC mail_cmds-24 reviewed Snow source
+
+`mail_cmds-24` is accepted unchanged from the exact 10.6.8 Apple source
+tree `bda0c8c42da67ca67d4003bff8d1202adec784d2`. Every Snow Leopard
+manifest from 10.6 through 10.6.8 uses this same tag.
+
+The five command targets (`biff`, `comsat`, `from`, `mail`, and
+`msgs`) use Apple's `BSDCommon.make` build path and contain no
+component-local `ARCHS`, `VALID_ARCHS`, PPC exclusion, or Intel-only
+source selector. Architecture selection is therefore inherited from XBS.
+
+The `mail_cmds-22 → 24` update is one upstream commit. Its main change is
+migration from legacy PB project metadata to BSDCommon Makefiles and
+documentation; the small C-source delta adds `strlcpy`, simplifies one
+character-loop increment, and changes one pointer-width diagnostic expression.
+None of those changes remove or redirect the PowerPC build path.
+
+No source mutation is introduced. See
+`docs/provenance/mail_cmds-24-ppc-source-audit.md`. No compilation, mail
+delivery, mailbox mutation or runtime validation is performed on
+PowerPC-Darwin.org.
