@@ -1,0 +1,39 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "mail_cmds-24",
+  "source_tree": "src/powerpc/mail_cmds-24",
+  "release_tree": "src/releases/10.6.8/mail_cmds-24",
+  "source_tree_sha": "bda0c8c42da67ca67d4003bff8d1202adec784d2",
+  "release_tree_sha": "bda0c8c42da67ca67d4003bff8d1202adec784d2",
+  "upstream_tag": "mail_cmds-24",
+  "upstream_tag_object": "7e120927c4aef3aa11257b9c149bc80d32a869d9",
+  "upstream_commit": "6a98cbb2a2606622cd9944bdd647553dc02e322b",
+  "predecessor_tag": "mail_cmds-22",
+  "predecessor_commit": "a8e26b1251c5b241916fc4b4c0229e3db6b3f11b",
+  "upstream_commit_count": 1,
+  "snow_release_tag_invariant": "mail_cmds-24",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "127d0a79dd9b5d66a0db5242191807fd80978df5",
+    "mail/Makefile": "bd82ec4651a95bc47bd8b5fcb017e97d0697c90d",
+    "mail/aux.c": "f1a621fc4f2bf859d2b90c89154be20818eb905e",
+    "mail/cmd1.c": "a1f9d61673189cc1118548120b0ba7737cc6c49c",
+    "mail/strlcpy.c": "9de9d32a8950f105a82041856e5df8a9604dd02b",
+    "comsat/comsat.c": "62ac5d58086cd3d9c1698c2b62e036a18cfa0a12"
+  },
+  "architecture_review": {
+    "build_system": "BSDCommon.make",
+    "subprojects": [
+      "biff",
+      "comsat",
+      "from",
+      "mail",
+      "msgs"
+    ],
+    "component_arch_override": false,
+    "intel_only_source_selector": false,
+    "delta_removes_powerpc_path": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, mail delivery, mailbox mutation or runtime validation",
+  "acceptance_base_powerpc_commit": "f313ef1fe20d0398c9c23dfb89e62ab0f9241217"
+}
