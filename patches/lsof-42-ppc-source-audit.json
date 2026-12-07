@@ -1,0 +1,32 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "lsof-42",
+  "source_tree": "src/powerpc/lsof-42",
+  "release_tree": "src/releases/10.6.8/lsof-42",
+  "source_tree_sha": "5bab7e014fedc4cb729e9056f79ba52026b69afa",
+  "release_tree_sha": "5bab7e014fedc4cb729e9056f79ba52026b69afa",
+  "upstream_tag": "lsof-42",
+  "upstream_tag_object": "dfb04d9196b155e61f99dd025b683f520f1d81f2",
+  "upstream_commit": "ef07980c0cfbba6f37315e556133fde5489872ba",
+  "predecessor_tag": "lsof-41",
+  "predecessor_commit": "bbaee364ddd65afa7aed80cb0d69e7acc6b8106a",
+  "upstream_commit_count": 1,
+  "upstream_changed_files": [
+    "Makefile"
+  ],
+  "pinned_blobs": {
+    "Makefile": "fbfdd30edea605252d0b8f0fb7aa21f3c0c9d86b",
+    "lsof/Configure": "090a4c8b886edafaa7ed8079ffc7993863e4234e",
+    "lsof/dialects/darwin/libproc/machine.h": "e0af8f73638e1259b0a56cb1d3dfe10f77aaa9f6",
+    "lsof/dialects/darwin/libproc/dproc.c": "04e8cd6bfe966b298e47d98acecfd50cb78f0771"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "darwin10_version_code": 1000,
+    "apple_wrapper_declares_powerpc_support": true,
+    "libproc_cpu_family_preprocessor_selection": false,
+    "delta_changes_darwin_implementation_source": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, lsof execution, process/kernel inspection or runtime validation",
+  "acceptance_base_powerpc_commit": "4bd7baeafbca77fb66ce445724275a70579993dc"
+}

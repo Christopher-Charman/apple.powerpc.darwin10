@@ -264,3 +264,24 @@ differs. See
 
 No compilation, linking, compiler execution, lipo operation or runtime
 validation is performed on PowerPC-Darwin.org.
+
+## PowerPC lsof-42 reviewed Snow source
+
+`lsof-42` is accepted unchanged from the exact 10.6.8 Apple source tree
+`5bab7e014fedc4cb729e9056f79ba52026b69afa`.
+
+The Darwin Configure path recognises Darwin 10 as `LSOF_VERS=1000`, and
+Apple's wrapper patches that branch to use the XBS compiler and SDKROOT while
+clearing the unsupported marker. The same wrapper explicitly installs manual
+text stating support for Mac OS X 10.5/10.6 on Intel and PowerPC systems.
+The active libproc dialect contains no PPC/i386/x86_64/LP64 source-selection
+branch.
+
+The `lsof-41 → lsof-42` Snow update is one commit and changes only the Apple
+top-level Makefile, adding CC/SDKROOT handling for Darwin 9/10 configuration.
+No Darwin implementation source changes.
+
+No source mutation is introduced. See
+`docs/provenance/lsof-42-ppc-source-audit.md`. No compilation, lsof
+execution, process inspection or runtime validation is performed on
+PowerPC-Darwin.org.
