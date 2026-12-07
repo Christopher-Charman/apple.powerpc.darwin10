@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "lukemftpd-41",
+  "source_tree": "src/powerpc/lukemftpd-41",
+  "release_tree": "src/releases/10.6.8/lukemftpd-41",
+  "source_tree_sha": "9600055f3d62fbf802b1cb6b7e1d009f448336bf",
+  "release_tree_sha": "9600055f3d62fbf802b1cb6b7e1d009f448336bf",
+  "upstream_tag": "lukemftpd-41",
+  "upstream_tag_object": "c0bfedc52244c0ff1003a70a59d154218e3cfd8a",
+  "upstream_commit": "1d20201828456f1868a06e236995127f4c12abd7",
+  "snow_release_tag_invariant": "lukemftpd-41",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "14f06fd3a70e03b688713774669ad459ac9a54a5",
+    "tnftpd/build-aux/config.guess": "2e875813fe459be3f3b741314258e1a51df48d1b",
+    "tnftpd/build-aux/config.sub": "1761d8bdf6307c02067b3581e183ba2fdef7e1fa",
+    "tnftpd/configure.ac": "0fc0bc0e1dc31c246d5fdbe1df59778c4a27281c",
+    "tnftpd/src/ftpd.c": "4a000f546775619b12592b9c59bf69b9a6632807",
+    "patches/PR-3285536+5920710.pamify.patch": "03e258a73e691c8c203914232759c9bf8cbd9027",
+    "patches/PR-5815072.ftpd.c.patch": "5d3c600873e8a671f95e10b09ba58f554e456947"
+  },
+  "architecture_review": {
+    "configure_endian_probe": false,
+    "configure_sizeof_probe": false,
+    "config_guess_darwin_powerpc": true,
+    "config_sub_powerpc_and_powerpc64": true,
+    "network_serialization_uses_network_byte_order": true,
+    "file_transfer_offsets_use_off_t": true,
+    "apple_patch_stack_intel_only": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, daemon/authentication/network/filesystem/runtime validation",
+  "acceptance_base_powerpc_commit": "cf44f03310311e38fc40f0bd39282a9bf2c75cef"
+}

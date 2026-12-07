@@ -307,3 +307,25 @@ No source mutation is introduced. See
 `docs/provenance/lukemftp-12-ppc-source-audit.md`. No compilation, FTP
 network operation, Xsan preallocation or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC lukemftpd-41 reviewed Snow source
+
+`lukemftpd-41` is accepted unchanged from the exact 10.6.8 Apple source
+tree `9600055f3d62fbf802b1cb6b7e1d009f448336bf`. Every Snow Leopard
+manifest from 10.6 through 10.6.8 uses this same tag.
+
+The embedded tnftpd GNU configuration contains no endian or word-size
+configure result (`AC_C_BIGENDIAN`, `AC_CHECK_SIZEOF`,
+`WORDS_BIGENDIAN`, or `SIZEOF_*`). Its standard config helpers recognise
+PowerPC/PowerPC64 Darwin. FTP network port/address compatibility paths use
+`htons`/`htonl`, while file/transfer offsets use native `off_t`.
+
+Apple's applied patches cover PAM integration, username handling, filesystem
+and manual-page policy, directory traversal, and other ftpd behavior. They do
+not select Intel source, replace PowerPC configuration, or introduce a
+fixed-width endian assumption.
+
+No source mutation is introduced. See
+`docs/provenance/lukemftpd-41-ppc-source-audit.md`. No compilation, daemon
+execution, authentication, FTP/network operation or runtime validation is
+performed on PowerPC-Darwin.org.
