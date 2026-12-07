@@ -351,3 +351,23 @@ No source mutation is introduced. See
 `docs/provenance/mail_cmds-24-ppc-source-audit.md`. No compilation, mail
 delivery, mailbox mutation or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC mailman-132.2 reviewed Snow source
+
+`mailman-132.2` is accepted unchanged from the exact 10.6.8 Apple tree
+`8ae12f07d44f91bbabf5258a3eddab0c49d07da9`.
+
+Snow evolves from `mailman-132` (10.6–10.6.2) to `132.1`
+(10.6.3–10.6.6) and `132.2` (10.6.7–10.6.8). The final update repackages
+Mailman 2.1.14 as `Mailman.Bin/mailman-2.1.14.tgz` rather than an expanded
+source directory.
+
+The Apple wrapper leaves `RC_ARCHS` command-line overridable and passes
+XBS `RC_CFLAGS` into Mailman as `BI_RC_CFLAGS`. Apple's patch then appends
+`BI_RC_CFLAGS` to the core CFLAGS and to the bundled Python extension
+setup CFLAGS. No Intel architecture is hard-coded in the wrapper or patch.
+
+No source mutation is introduced. See
+`docs/provenance/mailman-132.2-ppc-source-audit.md`. No compilation,
+extension build, Mailman daemon operation, mail delivery or runtime validation
+is performed on PowerPC-Darwin.org.
