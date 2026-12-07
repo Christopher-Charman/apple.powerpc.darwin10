@@ -237,3 +237,30 @@ No source mutation is introduced. See
 `docs/provenance/llvmCore-2120-ppc-source-audit.md`. No compilation, linking,
 LLVM tool execution, JIT execution or runtime validation is performed on
 PowerPC-Darwin.org.
+
+## PowerPC llvmgcc42-2118 Darwin 10 PPC64 multilib restoration
+
+`llvmgcc42-2118` retains Apple's PPC compiler path, but the Snow-specific
+`powerpc-*-darwin1[0-9]*` configuration omitted
+`rs6000/t-darwin8` even though the Darwin 8/9 branch includes it.
+That fragment defines `MULTILIB_OPTIONS = m64` and
+`MULTILIB_DIRNAMES = ppc64`.
+
+The omission is incompatible with the PowerPC Snow objective. Apple's wrapper
+still defaults `RC_ARCHS := ppc i386`, translates `ppc` to `powerpc`,
+and its install logic explicitly expects PPC64 libgomp output under
+`lib/ppc64`. The active PowerPC tree therefore restores
+`rs6000/t-darwin8` for the Darwin 10+ `powerpc` target.
+
+The separate `powerpc64-*-darwin*` target is deliberately left unchanged:
+it continues to omit `t-darwin8` to avoid building multilibs inside an
+already-64-bit target.
+
+The pristine Snow tree remains locked at
+`27ca0b6f5232f349777a1db57f99fc0e38cd834a`; the corrected active tree is
+`b4faf227fa75db78c8f1faea1aae4dd98031b49c`. Only `gcc/config.gcc`
+differs. See
+`docs/provenance/llvmgcc42-2118-darwin10-ppc64-multilib.md`.
+
+No compilation, linking, compiler execution, lipo operation or runtime
+validation is performed on PowerPC-Darwin.org.

@@ -1,0 +1,53 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "llvmgcc42-2118",
+  "source_tree": "src/powerpc/llvmgcc42-2118",
+  "release_tree": "src/releases/10.6.8/llvmgcc42-2118",
+  "release_tree_sha": "27ca0b6f5232f349777a1db57f99fc0e38cd834a",
+  "active_tree_sha": "b4faf227fa75db78c8f1faea1aae4dd98031b49c",
+  "upstream_tag": "llvmgcc42-2118",
+  "upstream_tag_object": "175fa487b8b5b0f44900e89bd63ec3d6eb00652b",
+  "upstream_commit": "c527628d6317cd057207729b15f744bde80defeb",
+  "snow_release_range": [
+    "10.6",
+    "10.6.1",
+    "10.6.2",
+    "10.6.3",
+    "10.6.4",
+    "10.6.5",
+    "10.6.6",
+    "10.6.7",
+    "10.6.8"
+  ],
+  "snow_release_tag_invariant": "llvmgcc42-2118",
+  "release_config_blob_sha": "60c489740dc2cab78acd6a23365183eec48553e6",
+  "active_config_blob_sha": "1dbff06576c0471197fd021874af97dd2ff737f8",
+  "pinned_blobs": {
+    "GNUmakefile": "33a9df47b9754c403c5c903be679b515206d1f4f",
+    "build_gcc": "07653590452263257f333ab4417410f34b71fe2c",
+    "README.Apple": "228cb60fceee5dd85e32d7ac22c72d881b61d3ff",
+    "gcc/config/rs6000/t-darwin": "02a5a737074925e55551b6d4e080e2bf5f63c5aa",
+    "gcc/config/rs6000/t-darwin8": "2f3bb32f821afb99655a034f0c1af4e85a9a64d3"
+  },
+  "mutation": "restore-darwin10-powerpc-m64-multilib-fragment",
+  "changed_paths": [
+    "gcc/config.gcc"
+  ],
+  "architecture_review": {
+    "apple_default_rc_archs": [
+      "ppc",
+      "i386"
+    ],
+    "ppc_translation": "ppc -> powerpc",
+    "darwin8_9_powerpc_multilib_fragment": "rs6000/t-darwin8",
+    "darwin10_powerpc_multilib_fragment_before": null,
+    "darwin10_powerpc_multilib_fragment_after": "rs6000/t-darwin8",
+    "multilib_option": "m64",
+    "multilib_directory": "ppc64",
+    "build_wrapper_expects_ppc64_libgomp": true,
+    "separate_powerpc64_target_remains_non_multilib": true
+  },
+  "rationale": "Snow's powerpc-apple-darwin10 case dropped the rs6000/t-darwin8 m64/ppc64 multilib fragment while Apple's wrapper still selected ppc and retained PPC64 output handling.",
+  "validation_boundary": "static source/build-policy review only; no compiler bootstrap, compilation, linking, lipo, generated-code, ABI or runtime validation",
+  "acceptance_base_powerpc_commit": "6bf1206b5fb7128974d582c25480d689c6d45f19"
+}
