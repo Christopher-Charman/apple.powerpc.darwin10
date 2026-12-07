@@ -1,0 +1,27 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "nano-5",
+  "source_tree": "src/powerpc/nano-5",
+  "release_tree": "src/releases/10.6.8/nano-5",
+  "source_tree_sha": "8e89e8dd255729bfc141d768bf51628afd0f40cd",
+  "release_tree_sha": "8e89e8dd255729bfc141d768bf51628afd0f40cd",
+  "upstream_tag": "nano-5",
+  "upstream_tag_object": "3e1343c30954c9744a379da9362af989c8c00e1b",
+  "upstream_commit": "cf8ad08682f1e57ffcd225928672f3bd1dce3255",
+  "snow_release_tag_invariant": "nano-5",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "6603dae83a0272020a8875c2514512c83e585cb5",
+    "nano-2.0.6.tar.gz": "9407295e25b72ba9ab5a42368ff3a6c9a9ea6501",
+    "patches/configure.diff": "a1040286c5f2f44e6fb37083d578382c6424e39a"
+  },
+  "architecture_review": {
+    "build_system": "GNUSource.make",
+    "component_arch_override": false,
+    "gnu_config_powerpc": true,
+    "fixed_endian_policy": false,
+    "intel_only_selector": false
+  },
+  "validation_boundary": "static package/build-policy review only; no compilation/editor/runtime validation",
+  "acceptance_base_powerpc_commit": "e7174389757cd2a33f2c9664e974a6203e5552ca"
+}
