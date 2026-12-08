@@ -29,11 +29,15 @@ Ruby's active `CONFIG`, probes libxml2/zlib/iconv and creates
 `libxml_ruby`; it contains no `ARCHFLAGS`, `RC_ARCHS`, or hard-coded
 Intel/PowerPC `-arch` list.
 
-The Snow gem contains an upstream `ext/libxml/build.log` produced on an
-x86_64 Linux packaging host. That log is inert package content: RubyGems
-registers only `ext/libxml/extconf.rb` as the extension build script, and
-the Apple wrapper invokes normal gem installation rather than the packaged
-log or a generated Makefile from that host.
+The Snow gem contains two pieces of historical build residue that must not be
+confused with its executable build policy. `ext/libxml/build.log` is a
+Windows/Rake failure log. Separately, `ext/libxml/extconf.rb` carries an
+old generated x86_64-Linux Makefile template **after Ruby's `__END__`
+marker**. Ruby does not execute source after `__END__`; the executable
+portion ends after `create_makefile('libxml_ruby')`. RubyGems registers
+only `ext/libxml/extconf.rb` as the extension build script, so installation
+runs the executable `mkmf` logic and regenerates the Makefile from the
+active Ruby `CONFIG`. Neither historical residue is an architecture input.
 
 Static comparison of the Leopard and Snow native source sets finds no
 `__i386__`, `__x86_64__`, `__ppc__`, `__ppc64__`,
