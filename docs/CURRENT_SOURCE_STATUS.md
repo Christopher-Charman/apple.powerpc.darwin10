@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 166 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 160 |
-| Component-level `*-ppc-source-audit.md` records | 41 |
-| Matching source-audit regression tests | 41 |
-| Total provenance documents under `docs/provenance/` | 322 |
+| Component-level `*-ppc-source-audit.md` records | 42 |
+| Matching source-audit regression tests | 42 |
+| Total provenance documents under `docs/provenance/` | 323 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -31,13 +31,16 @@ A source-accepted component is still not equivalent to a built or runtime-accept
 
 ## Current reconciliation frontier
 
-The latest merged source-audit wave is:
+The latest source-reconciliation wave is:
 
-- PR #333 — `python-44.2`: accepted unchanged; Python 2.6 retains the selected universal architecture set while Python 2.5 deliberately preserves its 32-bit compatibility boundary.
-- PR #334 — `python23-18`: accepted unchanged; Apple’s generated configuration is slice-aware for LP64 sizes and big-endian PowerPC.
-- PR #335 — `python_dateutil-2`: accepted unchanged; the packaged distribution is pure Python with no native extension source.
+- PR #337 — `python_modules-23`: accepted unchanged after package/source review.
+- PR #338 — `rcs-14`: accepted unchanged after build-policy and source review.
+- PR #339 — `remote_cmds-22.1`: accepted unchanged after network byte-order and final Snow-delta review.
+- PR #340 — `removefile-17`: accepted unchanged after type-width and build-policy review.
+- PR #343 — `ruby-75.3`: PowerPC-adapted by restoring the installed Ruby native-extension fallback from Intel-only `-arch i386 -arch x86_64` to `-arch ppc -arch i386`, preserving explicit `ARCHFLAGS`/`RC_ARCHS` overrides.
+- PR #344 — `ruby_dnssd-6`: reviewed unchanged behind that restored Ruby extension policy; the platform-`ruby` gem rebuilds its `mkmf` extension against the active Ruby architecture.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `python_modules-23`.
+The next unreconciled 10.6.8 manifest component after this frontier is `ruby_libxml-8`.
 
 ## Validation boundary
 
