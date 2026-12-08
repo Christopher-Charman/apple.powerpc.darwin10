@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 166 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 160 |
-| Component-level `*-ppc-source-audit.md` records | 42 |
-| Matching source-audit regression tests | 42 |
-| Total provenance documents under `docs/provenance/` | 323 |
+| Component-level `*-ppc-source-audit.md` records | 43 |
+| Matching source-audit regression tests | 43 |
+| Total provenance documents under `docs/provenance/` | 324 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -39,8 +39,9 @@ The latest source-reconciliation wave is:
 - PR #340 — `removefile-17`: accepted unchanged after type-width and build-policy review.
 - PR #343 — `ruby-75.3`: PowerPC-adapted by restoring the installed Ruby native-extension fallback from Intel-only `-arch i386 -arch x86_64` to `-arch ppc -arch i386`, preserving explicit `ARCHFLAGS`/`RC_ARCHS` overrides.
 - PR #344 — `ruby_dnssd-6`: reviewed unchanged behind that restored Ruby extension policy; the platform-`ruby` gem rebuilds its `mkmf` extension against the active Ruby architecture.
+- PR #345 — `ruby_libxml-8`: reviewed unchanged; the platform-`ruby` gem rebuilds through `ext/libxml/extconf.rb`, inherits the accepted Ruby PPC extension policy, and closes against accepted `libxml2-21.11.1`.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `ruby_libxml-8`.
+The next unreconciled 10.6.8 manifest component after this frontier is `samba-235.7`.
 
 ## Validation boundary
 

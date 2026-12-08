@@ -1,0 +1,51 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ruby_libxml-8",
+  "source_tree": "src/powerpc/ruby_libxml-8",
+  "release_tree": "src/releases/10.6.8/ruby_libxml-8",
+  "source_tree_sha": "fbf9699b2bed0086385c897eaa64bf26ed8f8eea",
+  "release_tree_sha": "fbf9699b2bed0086385c897eaa64bf26ed8f8eea",
+  "upstream_tag": "ruby_libxml-8",
+  "upstream_tag_object": "934a3edef6ee7f3822d1e177ad8e99d73c1b8178",
+  "upstream_commit": "1f506c784413ea4484e7e0d8df430c0dfb9689a9",
+  "snow_release_tag_invariant": "10.6-10.6.8",
+  "predecessor": {
+    "tag": "ruby_libxml-6.1",
+    "tag_object": "5db40ce6b83e9d7b48e9eb04db9128a0ba76b1b7",
+    "commit": "41130c7527c3a702871cc4e2641a3bc70d959482",
+    "tree": "a2512260f84265d1e75e771862ee5aa8a1f64d4b",
+    "release_range": "10.5.7-10.5.8",
+    "gem_blob": "41e1610da3880ff63780b4a42cd069135421d8a5"
+  },
+  "mutation": "none",
+  "depends_on": {
+    "ruby": {
+      "component": "ruby-75.3",
+      "required_rbconfig_blob": "98eecb70273a689ec2f5854efe420f27ff599e61"
+    },
+    "libxml2": {
+      "component": "libxml2-21.11.1",
+      "required_tree": "72340bc682b64623434ce3e69da19bc94712a3f2"
+    }
+  },
+  "pinned_blobs": {
+    "Makefile": "4a544196206e9b9d2b6184fab4e161343b9614aa",
+    "gems/libxml-ruby-1.1.2.gem": "9ecc6589b5144a2531a96da612f31fd796bb4a3e",
+    "libxml-ruby.plist": "2de8945740900304c2c5638a0fb71681033e40ed"
+  },
+  "architecture_review": {
+    "wrapper_arch_override": false,
+    "gem_platform": "ruby",
+    "native_extension": "ext/libxml/extconf.rb",
+    "ruby_config_cflags_inherited": true,
+    "ruby_config_ldflags_inherited": true,
+    "cpu_source_selectors": false,
+    "endian_source_selectors": false,
+    "packaged_build_log_is_inert": true,
+    "system_libxml2_dependency": true,
+    "post_end_generated_makefile_is_inert": true,
+    "executable_extconf_uses_active_ruby_config": true
+  },
+  "validation_boundary": "static source/package/build-policy/dependency review only; no compilation/gem/XML/Ruby/runtime validation",
+  "acceptance_base_powerpc_commit": "1cc52a0185f891a08600b13857480014be538a24"
+}
