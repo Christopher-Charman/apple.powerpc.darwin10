@@ -1,0 +1,20 @@
+name: ruby-75.3 PowerPC extension architecture regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/ruby-75.3/patches/rbconfig.diff
+      - docs/provenance/ruby-75.3-ppc-extension-arch-default.md
+      - patches/ruby-75.3-ppc-extension-arch-default.patch
+      - patches/ruby-75.3-ppc-extension-arch-default.json
+      - tests/test_ruby_75_3_ppc_extension_arch_default.py
+      - .github/workflows/ruby-75-3-ppc-extension-arch-default.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_ruby_75_3_ppc_extension_arch_default.py' -v
