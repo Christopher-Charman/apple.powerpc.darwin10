@@ -1,0 +1,45 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "network_cmds-329.2.2",
+  "source_tree": "src/powerpc/network_cmds-329.2.2",
+  "release_tree": "src/releases/10.6.8/network_cmds-329.2.2",
+  "source_tree_sha": "36623dbdff6963ece6defcc0e2b4e3b537f48a7e",
+  "release_tree_sha": "36623dbdff6963ece6defcc0e2b4e3b537f48a7e",
+  "upstream_tag": "network_cmds-329.2.2",
+  "upstream_tag_object": "c73c85122663506a2ce8bab9832e94c2a9385be8",
+  "upstream_commit": "c5fad2d76cef922d2031d248f9a9a5d9529377c2",
+  "predecessor_tag": "network_cmds-329.2.1",
+  "predecessor_commit": "2d134b2648f0dc0b705fc2f769d0286a1811f797",
+  "upstream_commit_count": 1,
+  "upstream_changed_files": [
+    "netstat.tproj/if.c",
+    "netstat.tproj/main.c",
+    "network_cmds.xcodeproj/project.pbxproj",
+    "ping.tproj/ping.c"
+  ],
+  "snow_release_progression": {
+    "10.6-10.6.1": "network_cmds-325",
+    "10.6.2": "network_cmds-325.1",
+    "10.6.3": "network_cmds-328",
+    "10.6.4": "network_cmds-329.2",
+    "10.6.5-10.6.6": "network_cmds-329.2.1",
+    "10.6.7-10.6.8": "network_cmds-329.2.2"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "network_cmds.xcodeproj/project.pbxproj": "ccf6127126a1f1d22cb71052b48fdc280ba0a67d",
+    "netstat.tproj/if.c": "881e8aedb4d8b5fb1c80e41c1bcd12330141519a",
+    "netstat.tproj/main.c": "c30de8223c03927172abcaf8d169b055515fa160",
+    "ping.tproj/ping.c": "b0a8f0d877b9dddc6cdc53c933f207876dcec67b"
+  },
+  "architecture_review": {
+    "native_target_count": 19,
+    "component_arch_override": false,
+    "valid_archs_override": false,
+    "cpu_family_source_selector": false,
+    "network_byte_order_conversion": true,
+    "final_delta_changes_architecture_policy": false
+  },
+  "validation_boundary": "static source/build-policy/network-representation review only; no compilation/privileged-network/routing/firewall/runtime validation",
+  "acceptance_base_powerpc_commit": "f052d2f23840e8aa2298902385773fb312604c8a"
+}
