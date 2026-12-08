@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "patch_cmds-11.1",
+  "source_tree": "src/powerpc/patch_cmds-11.1",
+  "release_tree": "src/releases/10.6.8/patch_cmds-11.1",
+  "source_tree_sha": "a491e8396eddf283363ee1d6696ba2b1247df822",
+  "release_tree_sha": "a491e8396eddf283363ee1d6696ba2b1247df822",
+  "upstream_tag": "patch_cmds-11.1",
+  "upstream_tag_object": "0455f10ac12a01fa21ea104fe513bbfa04b5299f",
+  "upstream_commit": "2d7dd205973ccbfe433ab42101af1106c88e0840",
+  "predecessor_tag": "patch_cmds-11",
+  "predecessor_commit": "15926f8f530af54539ce69e51402f262e0fbf189",
+  "upstream_commit_count": 1,
+  "mutation": "none",
+  "upstream_changed_files": [
+    "patch/pch.c"
+  ],
+  "pinned_blobs": {
+    "Makefile": "87fd01673b6098795dd0c22b480ada9ba1632a67",
+    "patch/configure.ac": "a37a3a9d6c376387e632eb64ec4e511aba3aa0b2",
+    "patch/common.h": "1646bf1cc52c1caa3f5f6ce394e6bbc7aff2b500",
+    "patch/pch.c": "b940734775b72685cd7a63a844ab648dde03a750"
+  },
+  "architecture_review": {
+    "build_system": "GNUSource.make",
+    "component_arch_override": false,
+    "native_off_t": true,
+    "native_size_t": true,
+    "delta_architecture_neutral": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation/command/runtime validation",
+  "acceptance_base_powerpc_commit": "fa9c283a51176a180833cfb76aa5c51d7fc23f26"
+}
