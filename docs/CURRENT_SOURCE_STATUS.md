@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `smb-431.11` frontier represented by PR #368 on 8 December 2026.**
+**Source state measured for the `srm-6` frontier represented by PR #369 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 173 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 153 |
-| Component-level `*-ppc-source-audit.md` records | 52 |
-| Matching source-audit regression tests | 52 |
-| Total provenance documents under `docs/provenance/` | 340 |
+| Component-level `*-ppc-source-audit.md` records | 53 |
+| Matching source-audit regression tests | 53 |
+| Total provenance documents under `docs/provenance/` | 341 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -56,8 +56,9 @@ The latest source-reconciliation wave is:
 - PR #363 — `securityd-40600`: selected and validated `ppc` across all four configurations of the source-bearing native `securityd` daemon target, preserving Apple's Snow authorization/audit/IPC/DTrace modernization, explicit shared-memory byte-order conversion, aggregate targets, and PBXProject policy.
 - PR #365 — `shell_cmds-149`: accepted unchanged after static review confirmed byte identity with pristine Snow, XBS `RC_ARCHS` propagation through `BSDCommon.make`/`Common.make`, and explicit `__ppc__`/`__ppc64__` handling in `uname`.
 - PR #368 — `smb-431.11`: independently revalidated the cumulative PR #64/#145 state without reapplying patches; the active tree differs from pristine only in the Xcode project, with exactly 16 PPC32 validity restorations plus two Leopard-supported PPC64 `libsmb.a` restorations.
+- PR #369 — `srm-6`: accepted unchanged after confirming exact active/release tree identity, the shared `srm-6` lineage across late Leopard and all Snow manifests, GNU/XBS `RC_ARCHS` propagation, no CPU/endian implementation selectors, and an architecture-neutral guard for the plist's empty-file verbose divide-by-zero fix.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `srm-6`.
+The next unreconciled 10.6.8 manifest component after this frontier is `subversion-40.2`.
 
 ## Validation boundary
 
