@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "netcat-7",
+  "source_tree": "src/powerpc/netcat-7",
+  "release_tree": "src/releases/10.6.8/netcat-7",
+  "source_tree_sha": "b4ab9cece5ee845913a9ed97a0fb8732003fb3a2",
+  "release_tree_sha": "b4ab9cece5ee845913a9ed97a0fb8732003fb3a2",
+  "upstream_tag": "netcat-7",
+  "upstream_tag_object": "fe87de8b0c616ff2e5ef219738da99515adc730a",
+  "upstream_commit": "514f78b29ac355ff3797df4f918321987888fd0c",
+  "snow_release_tag_invariant": "netcat-7",
+  "mutation": "none",
+  "pinned_blobs": {
+    "GNUmakefile": "b60eb5ae71accda1b72763b4ab8e2c4dea9e2f2f",
+    "Makefile": "150f8295bde0f2b675863005cba8fdad28602e60",
+    "netcat.c": "afec2d7c004ce01fd95c8251a8ef34710cd9ce94",
+    "socks.c": "de61439400de41c4accfedbd3edb1cb7f4701430",
+    "CoreOSMakefiles-63/ReleaseControl/BSD.make": "84f5007b3a982f2f9d149bf0e1c70df17dace0c0",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8"
+  },
+  "architecture_review": {
+    "build_system": "BSD.make/bsd.prog.mk",
+    "rc_archs_to_arch_flags": true,
+    "component_arch_override": false,
+    "cpu_family_source_selector": false,
+    "network_byte_order_conversion": true
+  },
+  "validation_boundary": "static source/build-policy/network-representation review only; no compilation/socket/proxy/runtime validation",
+  "acceptance_base_powerpc_commit": "50ea2aa19946cd3b49e1a052ceacd8249148d7ac"
+}
