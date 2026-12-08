@@ -1,0 +1,27 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "pb_makefiles-1001",
+  "source_tree": "src/powerpc/pb_makefiles-1001",
+  "release_tree": "src/releases/10.6.8/pb_makefiles-1001",
+  "source_tree_sha": "9659e2f3d6037e88d4cb590a2cb7d420a28942b1",
+  "release_tree_sha": "9659e2f3d6037e88d4cb590a2cb7d420a28942b1",
+  "upstream_tag": "pb_makefiles-1001",
+  "upstream_tag_object": "6d189727d3dbbed156b477beeab307f712846040",
+  "upstream_commit": "058e5fffd4597ba2c4180d18e4084bba98f81978",
+  "snow_release_tag_invariant": "pb_makefiles-1001",
+  "mutation": "none",
+  "pinned_blobs": {
+    "common.make": "e5cbcb6580f190ba879a976fc8681dca066bad8a",
+    "flags.make": "f8998673b6aecfdfe8da7382ec8a995b0f3fe689",
+    "implicitrules.make": "3ddce1507499e6523ec33ff6475e437b4da2584c",
+    "recursion.make": "ccc8fbee82b963e0fe30a1b1a7c6307929318a24"
+  },
+  "architecture_review": {
+    "target_archs_from_rc_archs": true,
+    "per_arch_compile": true,
+    "lipo_merge": true,
+    "intel_only_default": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation/runtime validation",
+  "acceptance_base_powerpc_commit": "c66d5a248623b15b6e7ea179c25908328ba8e5b4"
+}
