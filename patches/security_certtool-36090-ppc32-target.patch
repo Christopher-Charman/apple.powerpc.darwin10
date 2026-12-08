@@ -1,0 +1,50 @@
+--- a/src/powerpc/security_certtool-36090/security_certtool.xcodeproj/project.pbxproj
++++ b/src/powerpc/security_certtool-36090/security_certtool.xcodeproj/project.pbxproj
+@@ -156,6 +156,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				BUILD_VARIANTS = debug;
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -179,6 +180,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_cdsa_utils,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-lstdc++\" -pg";
+ 				PRODUCT_NAME = certtool;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -197,6 +199,7 @@
+ 					debug,
+ 				);
+ 				COPY_PHASE_STRIP = YES;
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -219,6 +222,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_cdsa_utils,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-lstdc++\" -pg";
+ 				PRODUCT_NAME = certtool;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -236,6 +240,7 @@
+ 					normal,
+ 					debug,
+ 				);
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -258,6 +263,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_cdsa_utils,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-lstdc++\" -pg";
+ 				PRODUCT_NAME = certtool;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
