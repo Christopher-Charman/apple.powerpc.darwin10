@@ -1,0 +1,31 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ruby_libxml-8",
+  "source_tree": "src/powerpc/ruby_libxml-8",
+  "release_tree": "src/releases/10.6.8/ruby_libxml-8",
+  "source_tree_sha": "fbf9699b2bed0086385c897eaa64bf26ed8f8eea",
+  "release_tree_sha": "fbf9699b2bed0086385c897eaa64bf26ed8f8eea",
+  "upstream_tag": "ruby_libxml-8",
+  "upstream_tag_object": "934a3edef6ee7f3822d1e177ad8e99d73c1b8178",
+  "upstream_commit": "1f506c784413ea4484e7e0d8df430c0dfb9689a9",
+  "snow_release_tag_invariant": "ruby_libxml-8",
+  "mutation": "none",
+  "depends_on": {
+    "component": "ruby-75.3",
+    "repair": "restore-native-ppc-extension-default",
+    "required_blob": "ae489dcb1b80e543e51e35eaeda06e3ed77092c9"
+  },
+  "pinned_blobs": {
+    "Makefile": "4a544196206e9b9d2b6184fab4e161343b9614aa",
+    "gems/libxml-ruby-1.1.2.gem": "9ecc6589b5144a2531a96da612f31fd796bb4a3e"
+  },
+  "architecture_review": {
+    "ruby_config_cflags_inherited": true,
+    "ruby_config_ldflags_inherited": true,
+    "component_arch_override": false,
+    "cpu_selector": false,
+    "system_libxml2_dependency": true
+  },
+  "validation_boundary": "static source/package/build-policy review only; no compilation/gem/XML/Ruby/runtime validation",
+  "acceptance_base_powerpc_commit": "bd2fcb0336013f09674e1ae1e05e8718dd116758"
+}
