@@ -21,7 +21,7 @@ class Python2318PPCAudit(unittest.TestCase):
         fix=(ROOT/AR/"fix/Makefile.ed").read_text(encoding="latin-1")
         self.assertIn('remove the "-arch_only ppc" option',gnu)
         self.assertIn("ReleaseControl/GNUSource.make",mk)
-        self.assertIn("$(CC) $(RC_CFLAGS)",fix)
+        self.assertIn("s/$(CC)/& $(RC_CFLAGS)/",fix)
 
     def test_generated_config_is_slice_aware(self):
         s=(ROOT/AR/"fix/pyconfig.ed").read_text(encoding="latin-1")
