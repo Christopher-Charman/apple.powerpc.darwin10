@@ -14,8 +14,8 @@ This is a community reconstruction of Darwin 10 / Mac OS X 10.6.8 for PowerPC. C
 1. Choose one component or one reproducible failure. Record the target build/image (10.6.8/A5, 10A432, etc.) and its exact source release/tag.
 2. Establish a known baseline, including binary architecture, ABI, dependencies, symbols and consumer behaviour.
 3. Identify the Apple OSS release, separately published developer-tool source, historical donor or missing Root/header producer. Document the source URL, checksum or commit, license and why that version is required.
-4. Make a minimal, reviewable change in a component branch. Prefer adapting incompatible Darwin 10 changes over wholesale rollback to Leopard.
-5. Run source graph and historical lock validation when relevant. Record build commands and toolchain/SDK versions, first error on failure, and Mach-O architecture/dependency inspection on success.
+4. Make a minimal, reviewable component branch. If source comparison demonstrates that the exact Snow source already supports the required PowerPC path, preserve it byte-identically and add a reviewed-unchanged provenance/audit test instead of inventing a patch. Otherwise adapt only the demonstrated Darwin 10 incompatibility; do not wholesale-roll back to Leopard.
+5. Run source graph, historical lock and component source-audit validation when relevant. PowerPC-Darwin.org reconciliation work is source-only and must not compile there. If compilation or hardware testing is performed on another authorized machine, record commands, toolchain/SDK versions, first error on failure, and Mach-O architecture/dependency inspection on success.
 6. Open a PR targeting `PowerPC` using the template. State what is verified and what remains untested.
 
 ## Evidence and testing
