@@ -1,0 +1,39 @@
+--- a/src/powerpc/securityd-40600/securityd.xcodeproj/project.pbxproj
++++ b/src/powerpc/securityd-40600/securityd.xcodeproj/project.pbxproj
+@@ -961,7 +961,8 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+-				ARCHS = "$(NATIVE_ARCH)";
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				COPY_PHASE_STRIP = NO;
+ 				CSSM_HEADERS = "$(BUILT_PRODUCTS_DIR)/Security.framework/Headers:$(SYSTEM_LIBRARY_DIR)/Frameworks/Security.framework/Headers";
+@@ -1011,6 +1012,8 @@
+ 		AA6D4B8D0E6F3BB80050206D /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				BUILD_VARIANTS = (
+ 					normal,
+@@ -1065,6 +1068,8 @@
+ 		AA6D4B8E0E6F3BB80050206D /* normal with debug */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				BUILD_VARIANTS = normal;
+ 				COPY_PHASE_STRIP = NO;
+@@ -1116,6 +1121,8 @@
+ 		AA6D4B8F0E6F3BB80050206D /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				BUILD_VARIANTS = (
+ 					normal,

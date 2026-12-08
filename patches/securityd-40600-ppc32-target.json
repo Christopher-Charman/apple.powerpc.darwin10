@@ -1,0 +1,87 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "securityd-40600",
+  "acceptance_base_powerpc_commit": "aa707c030218169fd79d833fc49cbdcb0fe10c6f",
+  "upstream_tag": "securityd-40600",
+  "upstream_tag_object": "2e94303971e3ef82d2e7a5e14c127ff7b8911812",
+  "upstream_commit": "7ae3c7dd86c32df60cd98c9daab58eed858541fb",
+  "snow_lineage": {
+    "10.6-10.6.1": "securityd-36975",
+    "10.6.2": "securityd-37180",
+    "10.6.3-10.6.4": "securityd-37613",
+    "10.6.5-10.6.6": "securityd-40120",
+    "10.6.7-10.6.8": "securityd-40600"
+  },
+  "ppc_predecessor_tag": "securityd-36489",
+  "ppc_predecessor_tag_object": "e55862b90da2ff71f6590a534a66b62b8c6f3aa6",
+  "ppc_predecessor_commit": "dcd4579c66111e3ec00a076f8f471423be6fa63c",
+  "release_tree": "src/releases/10.6.8/securityd-40600",
+  "release_tree_sha": "6c708bd3a67ad6ebcb37ddbbdb7d2c992a442e34",
+  "release_project_blob_sha": "c27df0a68e049cd0976c092721cb3a9953ed762c",
+  "active_tree": "src/powerpc/securityd-40600",
+  "active_tree_sha": "3ccad2ed32454d3a72bfa321347e5125c03bd159",
+  "active_project_blob_sha": "2c405a789924ba0d527daa5e47c4c81ba6563b42",
+  "mutation": "native-target-build-settings-only",
+  "changed_files": [
+    "securityd.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "source_delta_review": {
+    "comparator": "securityd-36489...securityd-40600",
+    "commit_count": 5,
+    "areas": [
+      "authorization",
+      "audit",
+      "connection",
+      "code-signing",
+      "database/keychain",
+      "server/session",
+      "transition/order",
+      "dtrace"
+    ],
+    "representative_final_blobs": {
+      "src/transition.cpp": "09a01b814d9a24003a0a16c57cc05b0e36f9e19e",
+      "src/server.cpp": "b5f29018a0f036dff9375735b301abf5eed1384f",
+      "src/SharedMemoryServer.cpp": "2c82c6827c458918abe301ccda243faff03b8f6a",
+      "src/AuthorizationRule.cpp": "61fb2c5dc014b9d6d2e8b0b239614c159486c0ac",
+      "src/securityd.order": "8c328e26e8b08a486c254561016fb554d88c3edc"
+    },
+    "explicit_endian_conversion": true,
+    "native_width_io_and_collection_types": true,
+    "cpu_family_source_selector_found": false,
+    "material_architecture_sensitive_additions_found": false
+  },
+  "accepted_target": {
+    "name": "securityd",
+    "target_id": "AA6D4B890E6F3BB80050206D",
+    "product_type": "com.apple.product-type.tool",
+    "source_bearing": true,
+    "build_phases": [
+      "Headers",
+      "Sources",
+      "Frameworks",
+      "CopyFiles"
+    ],
+    "configurations": {
+      "Development": "AA6D4B8C0E6F3BB80050206D",
+      "Deployment": "AA6D4B8D0E6F3BB80050206D",
+      "normal with debug": "AA6D4B8E0E6F3BB80050206D",
+      "Default": "AA6D4B8F0E6F3BB80050206D"
+    },
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ]
+  },
+  "project_configuration_boundary": {
+    "changed": false
+  },
+  "aggregate_boundaries": {
+    "mig": false,
+    "startup": false,
+    "DTrace": false
+  },
+  "validation_boundary": "source/build-policy only; no compilation, linking, daemon, authorization/keychain, IPC, DTrace or runtime validation"
+}
