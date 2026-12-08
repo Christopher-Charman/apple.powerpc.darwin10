@@ -1,0 +1,29 @@
+--- a/src/powerpc/security_ocspd-55005/security_ocspd.xcodeproj/project.pbxproj
++++ b/src/powerpc/security_ocspd-55005/security_ocspd.xcodeproj/project.pbxproj
+@@ -270,6 +270,8 @@
+ 		C27AD4780987FCE9001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				BUILD_VARIANTS = debug;
+ 				CURRENT_PROJECT_VERSION = 55005;
+ 				DYLIB_CURRENT_VERSION = 55005;
+@@ -306,6 +308,8 @@
+ 		C27AD4790987FCE9001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 55005;
+ 				DYLIB_CURRENT_VERSION = 55005;
+ 				FRAMEWORK_SEARCH_PATHS = (
+@@ -338,6 +342,8 @@
+ 		C27AD47A0987FCE9001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 55005;
+ 				DYLIB_CURRENT_VERSION = 55005;
+ 				FRAMEWORK_SEARCH_PATHS = (
