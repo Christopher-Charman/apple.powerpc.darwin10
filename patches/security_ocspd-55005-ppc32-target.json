@@ -1,0 +1,92 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "security_ocspd-55005",
+  "acceptance_base_powerpc_commit": "1d07e77a0aaf2fa472a86949a575ef1e8df5b342",
+  "upstream_tag": "security_ocspd-55005",
+  "upstream_tag_object": "61bea20d37eedbaaad3977709118c578c11c5218",
+  "upstream_commit": "e68060dec5de88a018f2c90ce2ac0bf400389a8c",
+  "snow_lineage": {
+    "10.6-10.6.6": "security_ocspd-36090",
+    "10.6.7": "security_ocspd-40592",
+    "10.6.8": "security_ocspd-55005"
+  },
+  "ppc_predecessor_tag": "security_ocspd-32148",
+  "ppc_predecessor_tag_object": "01bfefbb1bdf13ae773bd1c0260ee2457bcfa6d0",
+  "ppc_predecessor_commit": "91d341c404137f34d8c9a0b3bff4074b1fdc541d",
+  "release_tree": "src/releases/10.6.8/security_ocspd-55005",
+  "release_tree_sha": "0602bb8a84bf4ffac9ae6506d0d6509be9f93f7e",
+  "release_project_blob_sha": "05e32d65a5a3d2f7969f2bf6cc9dd3d153433972",
+  "active_tree": "src/powerpc/security_ocspd-55005",
+  "active_tree_sha": "81443d456fda3dc68ba1098c21d041a9bb0b4d0e",
+  "active_project_blob_sha": "03909179cda156cea5168b101b788ea00ea18f77",
+  "mutation": "native-target-build-settings-only",
+  "changed_files": [
+    "security_ocspd.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "supersedes": {
+    "pull_request": 114,
+    "prior_policy": "project Deployment ARCHS=ppc",
+    "current_policy": "native ocspd Development/Deployment/Default ARCHS=ppc VALID_ARCHS=ppc; project configurations pristine"
+  },
+  "accepted_target": {
+    "name": "ocspd",
+    "target_id": "051BDB7E069B379F00F9D07E",
+    "product_type": "com.apple.product-type.tool",
+    "source_bearing": true,
+    "build_phases": [
+      "Sources",
+      "Frameworks",
+      "CopyFiles",
+      "CopyFiles"
+    ],
+    "configurations": {
+      "Development": "C27AD4780987FCE9001272E0",
+      "Deployment": "C27AD4790987FCE9001272E0",
+      "Default": "C27AD47A0987FCE9001272E0"
+    },
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ]
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD4800987FCE9001272E0",
+      "Deployment": "C27AD4810987FCE9001272E0",
+      "Default": "C27AD4820987FCE9001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "security_ocspd-32148...security_ocspd-55005",
+    "changed_source_files": [
+      "server/crlDb.cpp",
+      "server/crlDb.h",
+      "server/crlRefresh.cpp",
+      "server/main.cpp",
+      "server/ocspdDb.cpp",
+      "server/ocspdNetwork.cpp",
+      "server/ocspdNetwork.h",
+      "server/ocspdServer.cpp",
+      "server/ocspdServer.h",
+      "server/trustSettings.cpp"
+    ],
+    "representative_final_blobs": {
+      "server/ocspdNetwork.cpp": "8ea9cbe54f98e152511bbd444ce41c552f937ea9",
+      "server/ocspdNetwork.h": "c549027c2a8478a061b1c539f8e41826577bf279",
+      "server/ocspdServer.cpp": "0a34153ae6f7a3f1229766b8c8c32f52c75bc78f"
+    },
+    "native_width_markers": [
+      "CFIndex increment",
+      "size_t responseLength",
+      "size_t previousLength",
+      "CFIndex bytesRead"
+    ],
+    "cpu_family_source_selector_found": false,
+    "material_architecture_sensitive_additions_found": false
+  },
+  "validation_boundary": "source/build-policy only; no compilation, linking, signing, OCSP/CRL/network/cache/runtime validation"
+}
