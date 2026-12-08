@@ -1,0 +1,50 @@
+--- a/src/powerpc/security_authtrampoline-36090/security_authtrampoline.xcodeproj/project.pbxproj
++++ b/src/powerpc/security_authtrampoline-36090/security_authtrampoline.xcodeproj/project.pbxproj
+@@ -152,6 +152,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				BUILD_VARIANTS = debug;
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -178,6 +179,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_utilities,_profile\"-pg";
+ 				PRODUCT_NAME = security_authtrampoline;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -195,6 +197,7 @@
+ 					normal,
+ 					debug,
+ 				);
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -219,6 +222,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_utilities,_profile\"-pg";
+ 				PRODUCT_NAME = security_authtrampoline;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -236,6 +240,7 @@
+ 					normal,
+ 					debug,
+ 				);
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -260,6 +265,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_utilities,_profile\"-pg";
+ 				PRODUCT_NAME = security_authtrampoline;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
