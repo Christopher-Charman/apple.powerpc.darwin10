@@ -37,7 +37,7 @@ Extra_Cxx_Flags		= $(Extra_CC_Flags)
 # also need ARCHFLAGS
 Default_AARCHFLAGS = -arch ppc -arch i386  -arch x86_64
 ifneq "$(RC_CFLAGS)" ""
-	ARCHFLAGS=$(RC_CLFLAGS)
+	ARCHFLAGS=$(RC_CFLAGS)
 else
 	ARCHFLAGS=$(Default_AARCHFLAGS)
 endif
