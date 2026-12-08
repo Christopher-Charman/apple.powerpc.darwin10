@@ -1,0 +1,13 @@
+name: patch_cmds-11.1 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/patch_cmds-11.1-ppc-source-audit.md, patches/patch_cmds-11.1-ppc-source-audit.json, tests/test_patch_cmds_11_1_ppc_source_audit.py, .github/workflows/patch-cmds-11-1-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_patch_cmds_11_1_ppc_source_audit.py' -v
