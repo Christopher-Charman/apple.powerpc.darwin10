@@ -1,0 +1,29 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "perl-63",
+  "source_tree": "src/powerpc/perl-63",
+  "release_tree": "src/releases/10.6.8/perl-63",
+  "source_tree_sha": "2db838eed17104dcc2098c66ac793a88bc442402",
+  "release_tree_sha": "2db838eed17104dcc2098c66ac793a88bc442402",
+  "upstream_tag": "perl-63",
+  "upstream_tag_object": "ab8975a4d1150bd7c2439eb15a3a66249170ec32",
+  "upstream_commit": "3e8516707574e39d4dda8e171bfa6db3f1c6f7f4",
+  "snow_release_tag_invariant": "perl-63",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "8f42154ef6345cc8b3a01981e8570bb0739b336f",
+    "ar.sh": "1319c0d40b5447273d91bffd153a6269e4257644",
+    "5.10/GNUmakefile": "8c377689f4bc151378a724172a841046e3b2d86a",
+    "5.8/GNUmakefile": "b8499dc5d33ebb987b2edc79b074475be9a7b6e6",
+    "5.8/fix/config.h.ed": "f993b9f937ebfac530385dbf94a11c577176bbbf"
+  },
+  "architecture_review": {
+    "top_rc_archs": true,
+    "perl510_all_selected_archflags": true,
+    "perl58_selective_32bit_compat": true,
+    "perl58_powerpc_config": true,
+    "fat_archive_wrapper": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation/Perl/XS/runtime validation",
+  "acceptance_base_powerpc_commit": "df6b705fb4395d8e91949d24e744d03e9a2d54c8"
+}
