@@ -1,0 +1,29 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "procmail-12",
+  "source_tree": "src/powerpc/procmail-12",
+  "release_tree": "src/releases/10.6.8/procmail-12",
+  "source_tree_sha": "960edda5ca22be7ee9e314e3360cb0c149b89084",
+  "release_tree_sha": "960edda5ca22be7ee9e314e3360cb0c149b89084",
+  "upstream_tag": "procmail-12",
+  "upstream_tag_object": "9eb074d11c8978644c867300c13e0ea4ea2aa7e3",
+  "upstream_commit": "3932f62cc5f1cca7441dd585c2e05e917b060a64",
+  "snow_release_tag_invariant": "procmail-12",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "9f3b01b89b7aca7995c780b96149f95447a1d9c1",
+    "procmail-3.22.tar.gz": "129bb44b27d0c8f69a4a23ab59adeb63e019e6c6",
+    "patches/Makefile.1.diff": "636f72fb54799c6585ba62db3752483ea448b873",
+    "patches/recommend.c.diff": "9eb0678172b26b2577e8efdd7cc4dd0581ba2876",
+    "patches/PR-3076981.diff": "b2e9ea904297c46a836ceb718d2b7f9442a26b96"
+  },
+  "architecture_review": {
+    "build_system": "Common.make",
+    "component_arch_override": false,
+    "native_off_t": true,
+    "native_size_t": true,
+    "apple_patch_stack_intel_only": false
+  },
+  "validation_boundary": "static source/package/build-policy/native-width review only; no compilation/mailbox/filter/locking/runtime validation",
+  "acceptance_base_powerpc_commit": "e8d41bd0f930be86b68535230ea148632e22187c"
+}
