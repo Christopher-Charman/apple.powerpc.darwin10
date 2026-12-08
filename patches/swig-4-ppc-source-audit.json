@@ -1,0 +1,42 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "swig-4",
+  "acceptance_base_powerpc_commit": "6f367aeb80ea50fffa4e43422a24acf3d6f1e7f8",
+  "source_tree": "src/powerpc/swig-4",
+  "release_tree": "src/releases/10.6.8/swig-4",
+  "source_tree_sha": "76440222b91c951be73eaf54d6bee52ee1bd7972",
+  "release_tree_sha": "76440222b91c951be73eaf54d6bee52ee1bd7972",
+  "apple_tag": "swig-4",
+  "apple_annotated_tag_sha": "9cb9f015196ac5d3c66147d3500c5ecf6de30d80",
+  "apple_commit": "836b57789cfccd03662b04e476b4c1101f3fe536",
+  "upstream_version": "1.3.31",
+  "upstream_source_sha1": "3369543fa178bdeaa597dba806be04b9c8d0f12c",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.8": "swig-4",
+    "10.6-10.6.8": "swig-4"
+  },
+  "pinned_blobs": {
+    "Makefile": "f0088ba38543ac6dc564472ea0331d641889d83d",
+    "files/Makefile.in.diff": "28921cc2563d427ab5e1beaf8281fd8c301eb96f",
+    "files/Source__Makefile.in.diff": "9af7d94a2aa6b69d8e66e9d66793ed88694f0878",
+    "swig.plist": "019402337c8bc61aa2a0cb231cbd92161b67c682",
+    "swig/configure.in": "236a8dbe1655280a925f87f6406dd35dd7f78a45",
+    "swig/Tools/config/config.guess": "dd1688b7b5f5ed13bcee706cecfe68f2c695ffb7",
+    "swig/Tools/config/config.sub": "ba331039bb873ee5c5740459fc127af6d23578c1",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOSMakefiles-63/Standard/Implicit.make": "c89ad0514415ad0cdb6526633613d492ba72109d",
+    "tooling/darwinbuild/plists/9A581.plist": "1eb4a2ee0b124855b2b638864f0e234e608bcb64"
+  },
+  "architecture_review": {
+    "xbs_rc_archs_reach_cflags_and_ldflags": true,
+    "wrapper_passes_environment_to_configure": true,
+    "config_guess_recognizes_darwin_powerpc": true,
+    "config_sub_accepts_powerpc64": true,
+    "compiler_source_cpu_selectors": false,
+    "compiler_source_endian_selectors": false,
+    "apple_local_patch_intel_selector": false,
+    "historical_same_source_ppc32": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, generated wrapper validation or PowerPC runtime validation"
+}
