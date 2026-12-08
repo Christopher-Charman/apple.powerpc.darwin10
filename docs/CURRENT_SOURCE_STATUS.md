@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `system_cmds-498.2` frontier represented by PR #375 on 8 December 2026.**
+**Source state measured for the `system_config-50.1` frontier represented by PR #376 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 59 |
-| Matching source-audit regression tests | 59 |
-| Total provenance documents under `docs/provenance/` | 347 |
+| Component-level `*-ppc-source-audit.md` records | 60 |
+| Matching source-audit regression tests | 60 |
+| Total provenance documents under `docs/provenance/` | 348 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -63,8 +63,9 @@ The latest source-reconciliation wave is:
 - PR #373 — `swig-4`: reviewed unchanged; the same source release spans PowerPC Leopard through Snow, inherits XBS `RC_ARCHS` via `Common.make`, and retains Darwin PowerPC recognition with no CPU/endian selectors in the compiler implementation.
 - PR #374 — `syslog-100.2`: reviewed unchanged; BSDCommon propagates `RC_ARCHS`, component source contains no CPU/endian selectors, and ASL store IDs use Libc conversions with an explicit big-endian path.
 - PR #375 — `system_cmds-498.2`: reviewed unchanged; all 43 Makefiles inherit BSDCommon, and multiple utilities retain explicit PPC/PPC64 source paths with direct Leopard PPC32 precedent.
+- PR #376 — `system_config-50.1`: accepts the architecture-neutral MacOSX boot-plist payload unchanged while explicitly excluding the separate x86_64 AppleTV target and avoiding invented PowerPC boot-plist semantics.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `system_config-50.1`.
+The next unreconciled 10.6.8 manifest component after this frontier is `tcl-87`.
 
 ## Validation boundary
 
