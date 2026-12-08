@@ -1,0 +1,13 @@
+name: perl-63 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/perl-63-ppc-source-audit.md, patches/perl-63-ppc-source-audit.json, tests/test_perl_63_ppc_source_audit.py, .github/workflows/perl-63-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_perl_63_ppc_source_audit.py' -v
