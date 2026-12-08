@@ -266,14 +266,22 @@
    release 3. */
 #undef SETVBUF_REVERSED
 
-/* The size of a `char*', as computed by sizeof. */
-#undef SIZEOF_CHARP
+/* The size of a `char*', selected per Snow architecture at compile time. */
+#if defined(__LP64__)
+#define SIZEOF_CHARP 8
+#else
+#define SIZEOF_CHARP 4
+#endif
 
 /* The size of a `int', as computed by sizeof. */
 #undef SIZEOF_INT
 
-/* The size of a `long', as computed by sizeof. */
-#undef SIZEOF_LONG
+/* The size of a `long', selected per Snow architecture at compile time. */
+#if defined(__LP64__)
+#define SIZEOF_LONG 8
+#else
+#define SIZEOF_LONG 4
+#endif
 
 /* The size of a `short', as computed by sizeof. */
 #undef SIZEOF_SHORT

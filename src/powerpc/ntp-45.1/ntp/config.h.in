@@ -1171,14 +1171,22 @@
 /* Do we want the SCO clock hacks? */
 #undef SCO5_CLOCK
 
-/* The size of a `char*', as computed by sizeof. */
-#undef SIZEOF_CHARP
+/* The size of a `char*', selected per Snow architecture at compile time. */
+#if defined(__LP64__)
+#define SIZEOF_CHARP 8
+#else
+#define SIZEOF_CHARP 4
+#endif
 
 /* The size of a `int', as computed by sizeof. */
 #undef SIZEOF_INT
 
-/* The size of a `long', as computed by sizeof. */
-#undef SIZEOF_LONG
+/* The size of a `long', selected per Snow architecture at compile time. */
+#if defined(__LP64__)
+#define SIZEOF_LONG 8
+#else
+#define SIZEOF_LONG 4
+#endif
 
 /* The size of a `short', as computed by sizeof. */
 #undef SIZEOF_SHORT
@@ -1186,8 +1194,12 @@
 /* The size of a `signed char', as computed by sizeof. */
 #undef SIZEOF_SIGNED_CHAR
 
-/* The size of a `time_t', as computed by sizeof. */
-#undef SIZEOF_TIME_T
+/* Darwin 10 time_t is long; select its width per target architecture. */
+#if defined(__LP64__)
+#define SIZEOF_TIME_T 8
+#else
+#define SIZEOF_TIME_T 4
+#endif
 
 /* Does SIOCGIFCONF return size in the buffer? */
 #undef SIZE_RETURNED_IN_BUFFER
@@ -1264,9 +1276,10 @@ typedef unsigned int	uintptr_t;
 /* Define this if a working libregex can be found */
 #undef WITH_LIBREGEX
 
-/* Define to 1 if your processor stores words with the most significant byte
-   first (like Motorola and SPARC, unlike Intel and VAX). */
-#undef WORDS_BIGENDIAN
+/* Define on big-endian target slices at compile time. */
+#if defined(__BIG_ENDIAN__)
+#define WORDS_BIGENDIAN 1
+#endif
 
 /* Handle ss_family */
 #if !defined(HAVE_SS_FAMILY_IN_SS) && defined(HAVE___SS_FAMILY_IN_SS)
