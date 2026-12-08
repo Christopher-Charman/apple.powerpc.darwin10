@@ -1,0 +1,13 @@
+name: postfix-197.7 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/postfix-197.7-ppc-source-audit.md, patches/postfix-197.7-ppc-source-audit.json, tests/test_postfix_197_7_ppc_source_audit.py, .github/workflows/postfix-197-7-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_postfix_197_7_ppc_source_audit.py' -v
