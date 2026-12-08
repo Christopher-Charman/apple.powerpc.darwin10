@@ -1,0 +1,46 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ruby-75.3",
+  "release_tree": "src/releases/10.6.8/ruby-75.3",
+  "release_tree_sha": "7707805b938e501ac3c45ba72e77b5cd65ddc2c3",
+  "source_tree": "src/powerpc/ruby-75.3",
+  "source_tree_sha": "461d7b1c18a3c48281f842061d946a5befcd75b0",
+  "upstream_tag": "ruby-75.3",
+  "upstream_tag_object": "eff955e0eac8d8d2fd0178b830623add17302f48",
+  "upstream_commit": "ef3b5adcdcaad3505557df519413bcfb010842fa",
+  "pristine_rbconfig_blob": "4ce607e660792e364690436998ef2fb2e0495437",
+  "active_rbconfig_blob": "98eecb70273a689ec2f5854efe420f27ff599e61",
+  "historical_reference": {
+    "tag": "ruby-67.4",
+    "tag_object": "1cab6ee547eeec5ef9273371977b709c89f17670",
+    "commit": "401e98ffb74d319eb5cd518d33b79e6f83c7edb8",
+    "rbconfig_blob": "cd0949b798d349685c44b4a71960182fd7fffdb4",
+    "default_archflags": "-arch ppc -arch i386"
+  },
+  "mutation": {
+    "files": [
+      "patches/rbconfig.diff"
+    ],
+    "pristine_default": "-arch i386 -arch x86_64",
+    "powerpc_default": "-arch ppc -arch i386",
+    "rationale": "restore installed Ruby native-extension default for PowerPC while preserving explicit ARCHFLAGS/RC_ARCHS overrides and Snow's 32-bit CLI/Tk compatibility boundary"
+  },
+  "snow_architecture_policy": {
+    "libraries": [
+      "i386",
+      "ppc",
+      "x86_64",
+      "ppc64"
+    ],
+    "ruby_cli": [
+      "i386",
+      "ppc"
+    ],
+    "tk_extension": [
+      "i386",
+      "ppc"
+    ]
+  },
+  "validation_boundary": "static source/provenance/build-policy review only; no compilation/extension/gem/runtime validation",
+  "acceptance_base_powerpc_commit": "72b33fa15d122af9f7d185f94e7ffbe4f6412498"
+}
