@@ -114,6 +114,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_svk_13_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_swig_4_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_syslog_100_2_ppc_source_audit.py" -v
+          python3 -m unittest discover -s tests -p "test_system_cmds_498_2_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_webdavfs_netfs_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_libauto_141_source_dependency.py" -v
           python3 -m unittest discover -s tests -p "test_bless_extractbootblocks_ppc64.py" -v

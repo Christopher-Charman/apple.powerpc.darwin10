@@ -1,0 +1,48 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "system_cmds-498.2",
+  "acceptance_base_powerpc_commit": "87f71c034757b2baa4bd25e42e9e0c22a74c6d6f",
+  "source_tree": "src/powerpc/system_cmds-498.2",
+  "release_tree": "src/releases/10.6.8/system_cmds-498.2",
+  "source_tree_sha": "6a688063697971a76ec548a7d898d66bba6f5499",
+  "release_tree_sha": "6a688063697971a76ec548a7d898d66bba6f5499",
+  "mutation": "none",
+  "snow_lineage": {
+    "10.6-10.6.2": "system_cmds-496",
+    "10.6.3": "system_cmds-498.0.10",
+    "10.6.4-10.6.8": "system_cmds-498.2"
+  },
+  "historical_ppc_predecessor": {
+    "tag": "system_cmds-431",
+    "manifest": "tooling/darwinbuild/plists/9A581.plist",
+    "rc_archs": ["ppc", "i386"],
+    "project_override": false,
+    "public_predecessor_blobs": {
+      "login.tproj/login.c": "76fbc6f32e77043722c9682c2300bd9ba2578b96",
+      "fs_usage.tproj/fs_usage.c": "137a90efe4cea5ecb328d75fd3118e4f8da30970",
+      "arch.tproj/arch.m": "eeeece6f79c59e48620605710e25851b6f1a3ac8"
+    }
+  },
+  "pinned_blobs": {
+    "Makefile": "ff782bf633569abb80355a4bc4199abe78f63b3c",
+    "arch.tproj/arch.m": "be4b58e30471a1efcd9e3d4315a601c5537bad6e",
+    "fs_usage.tproj/fs_usage.c": "f9e02c1355404b215ac642bc337c9f96c1e94f54",
+    "getconf.tproj/progenv.gperf": "4e3245a8cb38ce2ff8e5577ee19454a6e2733bac",
+    "login.tproj/login.c": "2b0d828ba693a5c06c70bf7395566fa3a3d39816",
+    "vm_stat.tproj/vm_stat.c": "44ad92b93ea531cf516d10dd8a58278cc6d6a03d",
+    "latency.tproj/latency.c": "65b3c9ba65d71c6fc44d28a17c9a7f52616693b9",
+    "CoreOSMakefiles-63/ReleaseControl/BSDCommon.make": "03c21ffda1178da6bf729a5ccb5c371a16805f61",
+    "tooling/darwinbuild/plists/9A581.plist": "1eb4a2ee0b124855b2b638864f0e234e608bcb64"
+  },
+  "architecture_review": {
+    "all_component_makefiles_use_bsdcommon": true,
+    "intel_only_build_override": false,
+    "arch_tool_names_ppc_and_ppc64": true,
+    "fs_usage_has_ppc_cache_and_trace_paths": true,
+    "vm_stat_has_ppc_counter_path": true,
+    "getconf_maps_ppc_programming_environment": true,
+    "login_ppc_exception_state_has_leopard_precedent": true,
+    "historical_leopard_ppc32_scope": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation or system-utility runtime validation"
+}
