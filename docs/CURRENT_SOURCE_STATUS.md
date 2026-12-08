@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `sudo-46` frontier represented by PR #371 on 8 December 2026.**
+**Source state measured for the `svk-13` frontier represented by PR #372 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 55 |
-| Matching source-audit regression tests | 55 |
-| Total provenance documents under `docs/provenance/` | 343 |
+| Component-level `*-ppc-source-audit.md` records | 56 |
+| Matching source-audit regression tests | 56 |
+| Total provenance documents under `docs/provenance/` | 344 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -59,8 +59,9 @@ The latest source-reconciliation wave is:
 - PR #369 — `srm-6`: accepted unchanged after confirming exact active/release tree identity, the shared `srm-6` lineage across late Leopard and all Snow manifests, GNU/XBS `RC_ARCHS` propagation, no CPU/endian implementation selectors, and an architecture-neutral guard for the plist's empty-file verbose divide-by-zero fix.
 - PR #370 — `subversion-40.2`: accepted unchanged after confirming exact active/release identity, GNU/XBS architecture propagation, Apple packaging preservation of `RC_CFLAGS`/`CFLAGS` through libtool and language bindings, and upstream Darwin PowerPC/PowerPC64 Autoconf recognition.
 - PR #371 — `sudo-46`: restores the historically evidenced PPC32 product at project scope and makes the checked-in `LONG_IS_QUAD` configure result LP64-conditional, preventing PPC32 quad formatting from being truncated through `unsigned long`.
+- PR #372 — `svk-13`: reviewed unchanged; Snow's versioned-Perl wrapper passes `RC_CFLAGS` as `ARCHFLAGS` to all bundled distributions, matching accepted `perl-63` extension architecture handling and the Leopard PPC32 predecessor.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `svk-13`.
+The next unreconciled 10.6.8 manifest component after this frontier is `swig-4`.
 
 ## Validation boundary
 
