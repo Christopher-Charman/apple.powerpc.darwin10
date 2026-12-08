@@ -1,0 +1,24 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "portmap-39",
+  "source_tree": "src/powerpc/portmap-39",
+  "release_tree": "src/releases/10.6.8/portmap-39",
+  "source_tree_sha": "e1e510db6a42f0694a26a88e72d8de7c89a714a0",
+  "release_tree_sha": "e1e510db6a42f0694a26a88e72d8de7c89a714a0",
+  "upstream_tag": "portmap-39",
+  "upstream_tag_object": "b8b6919b34a56fd3e672488c9a52c39e8ed20d18",
+  "upstream_commit": "79dfb0cf81af65f3040b6555b71e5e26ee7a4c24",
+  "snow_release_tag_invariant": "portmap-39",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "c6eb20ddf1770f2755015d8a855cf4559314baa8"
+  },
+  "architecture_review": {
+    "build_system": "BSDCommon.make",
+    "component_arch_override": false,
+    "cpu_selector": false,
+    "network_order_ports": true
+  },
+  "validation_boundary": "static source/build-policy/network-order review only; no compilation/daemon/network/runtime validation",
+  "acceptance_base_powerpc_commit": "9ae36cf7e014efc49eee9354c5314abd71fa400e"
+}
