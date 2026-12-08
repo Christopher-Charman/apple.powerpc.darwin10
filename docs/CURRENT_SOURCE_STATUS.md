@@ -17,6 +17,10 @@ This page is the concise, point-in-time source-reconciliation status for the can
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
+### Status-maintenance rule
+
+When a merge changes a baseline component tree, active component inventory, provenance inventory, or reviewed-unchanged audit count, recompute the values directly from the canonical `PowerPC` Git tree and update `README.md`, this page, and `PPC_WORKING_SOURCE_TREE.md` together. Do not advance point-in-time counts or the reconciliation frontier from a prepared branch before that branch is merged.
+
 ## Acceptance states
 
 A component in `src/powerpc/` can be in one of several distinct states:
