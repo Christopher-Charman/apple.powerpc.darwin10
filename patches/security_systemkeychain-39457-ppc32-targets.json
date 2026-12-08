@@ -1,0 +1,110 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "security_systemkeychain-39457",
+  "acceptance_base_powerpc_commit": "0a430e3e3c7b9e6f4ede86c96d7cdba61261e722",
+  "upstream_tag": "security_systemkeychain-39457",
+  "upstream_tag_object": "a15cb4bd6f7b458d7b7517816046947d059485b0",
+  "upstream_commit": "91bdfc9703efcee41ad2be0e9b71bac168bab2cb",
+  "early_snow_tag": "security_systemkeychain-36515",
+  "early_snow_tag_object": "15f0db428338dd38a330218929ceab33bdad5e03",
+  "early_snow_commit": "2b18652f5a4a24a31afc8750541617f628ce2176",
+  "ppc_predecessor_tag": "security_systemkeychain-33578",
+  "ppc_predecessor_tag_object": "78b2e0f6978b3637145a080484d4ac0caae7d7b8",
+  "ppc_predecessor_commit": "7a88accbdf8a574bd871248638f02701686eacf4",
+  "release_tree": "src/releases/10.6.8/security_systemkeychain-39457",
+  "release_tree_sha": "a2038a686d0d1529957c44e8b72fb02adec0df89",
+  "release_project_blob_sha": "d6cf9383683145c8670fcc9dcb0e0caeb4fcdb94",
+  "active_tree": "src/powerpc/security_systemkeychain-39457",
+  "active_tree_sha": "bc0c2c50ab855d067d03d14e235ff308060ccd02",
+  "active_project_blob_sha": "fc396185368a52ea41ca2aa7c5175bd8e7d9f03b",
+  "mutation": "native-target-build-settings-only",
+  "changed_files": [
+    "security_systemkeychain.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "source_delta_review": {
+    "comparator": "security_systemkeychain-33578...security_systemkeychain-39457",
+    "commit_count": 2,
+    "changed_source_files": [
+      "src/codesign.cpp",
+      "src/codesign.h",
+      "src/cs_dump.cpp",
+      "src/cs_misc.cpp",
+      "src/cs_sign.cpp",
+      "src/cs_utils.cpp",
+      "src/cs_utils.h",
+      "src/cs_verify.cpp",
+      "src/csreq.cpp",
+      "src/security-checksystem"
+    ],
+    "representative_final_blobs": {
+      "src/codesign.cpp": "f6ecdbfe6291a733810b84e0cacc975a69c1357b",
+      "src/cs_dump.cpp": "c78365df4c995d4b9b23ee4406b51c5e939de31d",
+      "src/cs_sign.cpp": "3d10f12505a25e7a9cae0edb9968653be17a53e4",
+      "src/cs_utils.cpp": "c623c8a10171783dab85208e941c230ac999e88b",
+      "src/cs_verify.cpp": "2f99f9caaeecccaa6a29ffdad1030fcf20550fe1",
+      "src/csreq.cpp": "30ee1796d44681cea1376825b863feec59667035"
+    },
+    "cpu_family_source_selector_found": false,
+    "material_architecture_sensitive_additions_found": false
+  },
+  "targets": {
+    "systemkeychain": {
+      "target_id": "4CA1FEB5052A3C6D00F22E42",
+      "product_type": "com.apple.product-type.tool",
+      "predecessor_target_type": "PBXToolTarget",
+      "snow_target_type": "PBXNativeTarget",
+      "configurations": {
+        "Development": "C27AD4900987FCEF001272E0",
+        "Deployment": "C27AD4910987FCEF001272E0",
+        "Default": "C27AD4920987FCEF001272E0"
+      }
+    },
+    "tokenadmin": {
+      "target_id": "52558D310B274C4400CD7E39",
+      "product_type": "com.apple.product-type.tool",
+      "configurations": {
+        "Development": "52558D360B274C4500CD7E39",
+        "Deployment": "52558D370B274C4500CD7E39",
+        "Default": "52558D380B274C4500CD7E39"
+      }
+    },
+    "codesign": {
+      "target_id": "C21CFB690A24CBDB006CD5B1",
+      "product_type": "com.apple.product-type.tool",
+      "configurations": {
+        "Development": "C21CFB710A24CBEC006CD5B1",
+        "Deployment": "C21CFB720A24CBEC006CD5B1",
+        "Default": "C21CFB730A24CBEC006CD5B1"
+      }
+    },
+    "csreq": {
+      "target_id": "C297EE4E0AAE898700084FFC",
+      "product_type": "com.apple.product-type.tool",
+      "configurations": {
+        "Development": "C297EE5D0AAE898800084FFC",
+        "Deployment": "C297EE5E0AAE898800084FFC",
+        "Default": "C297EE5F0AAE898800084FFC"
+      }
+    }
+  },
+  "archs": [
+    "ppc"
+  ],
+  "valid_archs": [
+    "ppc"
+  ],
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": [
+      "C27AD4940987FCEF001272E0",
+      "C27AD4950987FCEF001272E0",
+      "C27AD4960987FCEF001272E0"
+    ]
+  },
+  "aggregate_boundary": {
+    "name": "World",
+    "changed": false
+  },
+  "validation_boundary": "source/build-policy only; no compilation, linking, signing, keychain/token/runtime validation"
+}
