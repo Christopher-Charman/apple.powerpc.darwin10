@@ -1,0 +1,57 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "security_authtrampoline-36090",
+  "acceptance_base_powerpc_commit": "499c5a248486f277516c8fdd0d3c78d7457842a2",
+  "upstream_tag": "security_authtrampoline-36090",
+  "upstream_tag_object": "d738a8d894e0327f74e15550917ad110dc1904a9",
+  "upstream_commit": "b70041f59d00d0df872446b93f1d0883f1cbb125",
+  "predecessor_tag": "security_authtrampoline-32534",
+  "predecessor_tag_object": "57869ec710b39fbadfb9822bb6f460b1bb70229b",
+  "predecessor_commit": "afe06d64a0838da551664143faaffa956184c3bc",
+  "release_tree": "src/releases/10.6.8/security_authtrampoline-36090",
+  "release_tree_sha": "47ad97f943cf2676a9d4ef5c10e1ebfba4cc1c4f",
+  "release_project_blob_sha": "0315141db949c4243372bfd1f86e9798dd9166bb",
+  "release_source_blob_sha": "76fc1739f36c42ccc9cb3fa93d2e718078c9fb25",
+  "active_tree": "src/powerpc/security_authtrampoline-36090",
+  "active_tree_sha": "24470742d0f52de30d6140d579582e9900c1dd62",
+  "active_project_blob_sha": "9f20cfd9a67acd1bf9aee035975b0a23e72a200d",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "security_authtrampoline.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_target": {
+    "name": "security_authtrampoline",
+    "target_id": "4CA1FEB5052A3C6D00F22E42",
+    "product_type": "com.apple.product-type.tool",
+    "configurations": {
+      "Development": "C27AD43A0987FCE9001272E0",
+      "Deployment": "C27AD43B0987FCE9001272E0",
+      "Default": "C27AD43C0987FCE9001272E0"
+    },
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ]
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD43E0987FCE9001272E0",
+      "Deployment": "C27AD43F0987FCE9001272E0",
+      "Default": "C27AD4400987FCE9001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "security_authtrampoline-32534...security_authtrampoline-36090",
+    "predecessor_source_blob_sha": "e18598b889eb511b2b208e782742c238b3fbe5d6",
+    "snow_source_blob_sha": "76fc1739f36c42ccc9cb3fa93d2e718078c9fb25",
+    "material_architecture_sensitive_additions_found": false,
+    "review_note": "The implementation delta adds AuthorizationTags.h and replaces the literal execute-right string with kAuthorizationRightExecute; no architecture, endian, pointer-width, raw-memory or ABI-sensitive implementation change was introduced."
+  },
+  "rationale": "The single Snow executable target inherits host/Xcode architecture in all three native configurations. Explicitly select and validate PPC32 while leaving PBXProject settings and every implementation/header/documentation blob unchanged.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, setuid execution, Authorization Services operation, tool execution or runtime validation",
+  "reviewer": "pending independent source review"
+}
