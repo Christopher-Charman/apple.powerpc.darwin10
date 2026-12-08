@@ -17,7 +17,7 @@ class Procmail12PPCAudit(unittest.TestCase):
   self.assertIn("off_t oldlockoffset",lock); self.assertIn("size_t",mem); self.assertIn("(off_t)0",mem)
  def test_patch_stack_has_no_cpu_narrowing(self):
   for needle in ("__i386__","__x86_64__","__ppc__","-arch i386","-arch x86_64"):
-   p=subprocess.Popen(["git","grep","-n","-F",needle,"HEAD","--",AR+"/patches"],cwd=str(ROOT),stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True); out,_=p.communicate(); self.assertEqual(p.returncode,1,out)
+   p=subprocess.Popen(["git","grep","-n","-F","-e",needle,"HEAD","--",AR+"/patches"],cwd=str(ROOT),stdout=subprocess.PIPE,stderr=subprocess.PIPE,universal_newlines=True); out,_=p.communicate(); self.assertEqual(p.returncode,1,out)
  def test_manifest(self):
   m=json.loads((ROOT/"patches/procmail-12-ppc-source-audit.json").read_text()); self.assertEqual(m["mutation"],"none"); self.assertTrue(m["architecture_review"]["native_off_t"]); self.assertTrue(m["architecture_review"]["native_size_t"])
 if __name__=="__main__": unittest.main()
