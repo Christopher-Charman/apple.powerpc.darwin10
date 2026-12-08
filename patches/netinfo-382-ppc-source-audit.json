@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "netinfo-382",
+  "source_tree": "src/powerpc/netinfo-382",
+  "release_tree": "src/releases/10.6.8/netinfo-382",
+  "source_tree_sha": "97135a93e5058f19427b31f1ae01937c9e849086",
+  "release_tree_sha": "97135a93e5058f19427b31f1ae01937c9e849086",
+  "upstream_tag": "netinfo-382",
+  "upstream_tag_object": "f41f06df37ea369e1b458b1a3b30a9c215273927",
+  "upstream_commit": "7e823e9df0fe998afab77ac863f1211b727838d2",
+  "snow_release_tag_invariant": "netinfo-382",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "310f185fbb06cce3eeca6a1d2b62be87a8537b6b",
+    "common/Makefile": "a24260c3d86625ae72f546af1bd42185019e135c",
+    "common/dsdata.c": "b509ec7d7d916189754f75d7d79dab6db09af4ea",
+    "common/dsstore.c": "99294f99bc36b24dba6d0953fb115ffd033e14f3",
+    "pb_makefiles-1001/common.make": "e5cbcb6580f190ba879a976fc8681dca066bad8a"
+  },
+  "architecture_review": {
+    "build_system": "pb_makefiles-1001",
+    "rc_archs_to_target_archs": true,
+    "host_arch_default_when_rc_archs_missing": true,
+    "intel_only_override": false,
+    "explicit_big_endian_data_paths": true,
+    "network_byte_order_serialization": true
+  },
+  "validation_boundary": "static source/build-policy/persistent-representation review only; no compilation/framework/service/database/runtime validation",
+  "acceptance_base_powerpc_commit": "0fc3944e8fb1adb8c087535750e24db3bdc41ebc"
+}
