@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 166 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 160 |
-| Component-level `*-ppc-source-audit.md` records | 44 |
-| Matching source-audit regression tests | 44 |
-| Total provenance documents under `docs/provenance/` | 325 |
+| Component-level `*-ppc-source-audit.md` records | 45 |
+| Matching source-audit regression tests | 45 |
+| Total provenance documents under `docs/provenance/` | 326 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -41,8 +41,9 @@ The latest source-reconciliation wave is:
 - PR #344 — `ruby_dnssd-6`: reviewed unchanged behind that restored Ruby extension policy; the platform-`ruby` gem rebuilds its `mkmf` extension against the active Ruby architecture.
 - PR #345 — `ruby_libxml-8`: reviewed unchanged; the platform-`ruby` gem rebuilds through `ext/libxml/extconf.rb`, inherits the accepted Ruby PPC extension policy, and closes against accepted `libxml2-21.11.1`.
 - PR #346 — `samba-235.7`: reviewed unchanged; Apple's canonical build iterates `RC_ARCHS`, translates `ppc` to `powerpc` for configure, and Samba's generic non-i386 SMB byte-order path is architecture-independent.
+- PR #347 — `screen-19`: independently accepted the existing one-line `ARCHS = ppc` Xcode correction; all non-project source remains pristine and Darwin PTY/login behavior is architecture-neutral.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `screen-19`.
+The next unreconciled 10.6.8 manifest component after this frontier is `security_authtrampoline-36090`.
 
 ## Validation boundary
 
