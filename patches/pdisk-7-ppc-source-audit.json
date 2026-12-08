@@ -1,0 +1,27 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "pdisk-7",
+  "source_tree": "src/powerpc/pdisk-7",
+  "release_tree": "src/releases/10.6.8/pdisk-7",
+  "source_tree_sha": "e3d3fc41c546d7bcca3840b248e3a1bbfb7fb140",
+  "release_tree_sha": "e3d3fc41c546d7bcca3840b248e3a1bbfb7fb140",
+  "upstream_tag": "pdisk-7",
+  "upstream_tag_object": "e6395d2edb378eb49ef6de0730233425d834f07c",
+  "upstream_commit": "47f400f920da0dfb34d6eaac170d0442f3e8f671",
+  "snow_release_tag_invariant": "pdisk-7",
+  "mutation": "none",
+  "pinned_blobs": {
+    "convert.h": "9423435d34c6e1d9ba60a7b02ae53b2cfc9b0d97",
+    "convert.c": "e4694d9821e432a131f164baa013bfd4b002e526",
+    "bitfield.h": "5086f6b7906b9e74210ce997106d78bb6918c501",
+    "pdisk.xcodeproj/project.pbxproj": "8b812f01d66844fd5f447bca8eaa843196de0498"
+  },
+  "architecture_review": {
+    "powerpc_boot_processor_id": true,
+    "apple_machine_endian_header": true,
+    "little_endian_conversion_guard": true,
+    "xcode_arch_narrowing": false
+  },
+  "validation_boundary": "static source/build-policy/endian review only; no compilation/disk/runtime validation",
+  "acceptance_base_powerpc_commit": "095a690099ffd8c54d82ff98d1c6d765e73f67e4"
+}
