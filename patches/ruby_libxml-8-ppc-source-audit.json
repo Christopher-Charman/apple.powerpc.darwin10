@@ -42,7 +42,9 @@
     "cpu_source_selectors": false,
     "endian_source_selectors": false,
     "packaged_build_log_is_inert": true,
-    "system_libxml2_dependency": true
+    "system_libxml2_dependency": true,
+    "post_end_generated_makefile_is_inert": true,
+    "executable_extconf_uses_active_ruby_config": true
   },
   "validation_boundary": "static source/package/build-policy/dependency review only; no compilation/gem/XML/Ruby/runtime validation",
   "acceptance_base_powerpc_commit": "1cc52a0185f891a08600b13857480014be538a24"
