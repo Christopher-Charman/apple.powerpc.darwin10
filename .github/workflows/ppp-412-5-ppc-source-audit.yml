@@ -1,0 +1,14 @@
+name: ppp-412.5 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/ppp-412.5-ppc-source-audit.md, patches/ppp-412.5-ppc-source-audit.json, tests/test_ppp_412_5_ppc_source_audit.py, .github/workflows/ppp-412-5-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_ppp_412_5_ppc_source_audit.py' -v
