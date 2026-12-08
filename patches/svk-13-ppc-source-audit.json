@@ -1,0 +1,38 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "svk-13",
+  "acceptance_base_powerpc_commit": "df1de9ae7c1145419a98b8abb2abcaf88ad4566f",
+  "source_tree": "src/powerpc/svk-13",
+  "release_tree": "src/releases/10.6.8/svk-13",
+  "source_tree_sha": "a2e7021946d027d98d18f8c3ccb58977334a7c61",
+  "release_tree_sha": "a2e7021946d027d98d18f8c3ccb58977334a7c61",
+  "mutation": "none",
+  "snow_lineage": {
+    "10.6-10.6.8": "svk-13"
+  },
+  "leopard_lineage": {
+    "10.5.1-10.5.8": "svk-9"
+  },
+  "upstream_archives": {
+    "SVK-v2.2.1": "5632ff4e2720c7adac8c77d28d801a7699a77e66",
+    "SVN-Dump-0.04": "20ba53a5cb7db1f01c67a529a83b50bd8ede84b7",
+    "SVN-Mirror-0.75": "ce78647269f5c984aea444dc503e3f8dec6f4866",
+    "SVN-Simple-0.27": "b63f6cbbaa0dfdfb229952b6dd244d8a61d7acf1"
+  },
+  "pinned_blobs": {
+    "Makefile": "907abc8187940ba1a5b6cbf73223b6b4c5886f71",
+    "modules/Makefile": "db202f4b99c69376618fb3b48aeebd79b655d91e",
+    "modules/Makefile.inc": "7064ecd6baf026b069a0d8c50f8292cbe89cbaf1",
+    "svk.plist": "44158e426993504ed1e34336e927a1de5586885b",
+    "perl-63/5.10/fix/Config_heavy.pl.ex": "5c14d20900db08c374ecd3a289150603ad5e6841",
+    "perl-63/5.10/fix/README.macosx.ed": "891b82b45bb010b8fcb554d75527866b26eae182",
+    "tooling/darwinbuild/plists/9A581.plist": "1eb4a2ee0b124855b2b638864f0e234e608bcb64"
+  },
+  "architecture_review": {
+    "recursive_packages_receive_archflags_from_rc_cflags": true,
+    "perl_config_consumes_archflags": true,
+    "apple_local_patches_add_intel_selector": false,
+    "historical_leopard_ppc32_scope": true
+  },
+  "validation_boundary": "static source/build-path review only; no compilation, CPAN archive build, Subversion Perl binding load, SVK operation or PowerPC runtime validation"
+}
