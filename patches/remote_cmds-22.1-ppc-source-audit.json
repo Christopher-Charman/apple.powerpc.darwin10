@@ -1,0 +1,40 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "remote_cmds-22.1",
+  "source_tree": "src/powerpc/remote_cmds-22.1",
+  "release_tree": "src/releases/10.6.8/remote_cmds-22.1",
+  "source_tree_sha": "10972a0969487777d7e7cd2e1a5019b605e533f1",
+  "release_tree_sha": "10972a0969487777d7e7cd2e1a5019b605e533f1",
+  "upstream_tag": "remote_cmds-22.1",
+  "upstream_tag_object": "ce518dcb361ec3c0dab3972d8730c97aeea7563f",
+  "upstream_commit": "eb51189ba4bad7cdd9cb7f81bc0479dee97d7c27",
+  "predecessor_tag": "remote_cmds-22",
+  "predecessor_commit": "dde46a87f1a915f3c939055a9ca654937463a5ed",
+  "upstream_commit_count": 1,
+  "snow_release_progression": {
+    "10.6-10.6.4": "remote_cmds-22",
+    "10.6.5-10.6.8": "remote_cmds-22.1"
+  },
+  "mutation": "none",
+  "upstream_changed_files": [
+    "rshd.tproj/Makefile",
+    "rshd.tproj/rshd.c",
+    "rshd.tproj/rshd.pam"
+  ],
+  "pinned_blobs": {
+    "Makefile": "375b231c7c5933b7d21bbda1e6ba8f160f142346",
+    "timed.tproj/timed.tproj/byteorder.c": "24866b67faad805af1e8d0ae6f841a4f72867b69",
+    "rwhod.tproj/rwhod.c": "ec668cec032011847b5d3682fdf0e7fba1362680",
+    "talkd.tproj/process.c": "791aa0ce47e2a80b83158bcc8b4761c69f12f108",
+    "tftp.tproj/tftp.c": "6362573825a28e35a52db2deb32558ccc2ab34db"
+  },
+  "architecture_review": {
+    "build_system": "BSDCommon.make",
+    "cpu_arch_override": false,
+    "embedded_target_split": true,
+    "explicit_network_byte_order": true,
+    "final_delta_cpu_neutral": true
+  },
+  "validation_boundary": "static source/build-policy/network-order review only; no compilation/daemon/login/RPC/network runtime validation",
+  "acceptance_base_powerpc_commit": "6ee37cd7bb48a9942ee0a78399c2283890bdc5f2"
+}

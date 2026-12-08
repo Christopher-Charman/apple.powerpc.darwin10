@@ -1,0 +1,18 @@
+name: remote_cmds-22.1 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/remote_cmds-22.1-ppc-source-audit.md
+      - patches/remote_cmds-22.1-ppc-source-audit.json
+      - tests/test_remote_cmds_22_1_ppc_source_audit.py
+      - .github/workflows/remote-cmds-22-1-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_remote_cmds_22_1_ppc_source_audit.py' -v
