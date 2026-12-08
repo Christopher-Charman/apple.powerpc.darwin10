@@ -1,0 +1,50 @@
+--- a/src/powerpc/security_crlrefresh-36090/security_crlrefresh.xcodeproj/project.pbxproj
++++ b/src/powerpc/security_crlrefresh-36090/security_crlrefresh.xcodeproj/project.pbxproj
+@@ -140,6 +140,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				BUILD_VARIANTS = debug;
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -163,6 +164,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_cdsa_utils,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-framework\" \"security_ocspd,_profile\" \"-lstdc++\" -pg";
+ 				PRODUCT_NAME = crlrefresh;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -180,6 +182,7 @@
+ 					normal,
+ 					debug,
+ 				);
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -201,6 +204,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_cdsa_utils,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-framework\" \"security_ocspd,_profile\" \"-lstdc++\" -pg";
+ 				PRODUCT_NAME = crlrefresh;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
+@@ -218,6 +222,7 @@
+ 					normal,
+ 					debug,
+ 				);
++				ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 36090;
+ 				EXECUTABLE_PREFIX = "";
+ 				EXECUTABLE_SUFFIX = "";
+@@ -239,6 +244,7 @@
+ 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_cdsa_utils,_profile\" \"-framework\" \"security_cdsa_client,_profile\" \"-framework\" \"security_cdsa_utilities,_profile\" \"-framework\" \"security_utilities,_profile\" \"-framework\" \"security_ocspd,_profile\" \"-lstdc++\" -pg";
+ 				PRODUCT_NAME = crlrefresh;
+ 				SECTORDER_FLAGS = "";
++				VALID_ARCHS = ppc;
+ 				VERSIONING_SYSTEM = "apple-generic";
+ 				WARNING_CFLAGS = (
+ 					"-Wmost",
