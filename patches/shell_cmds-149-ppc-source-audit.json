@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "shell_cmds-149",
+  "acceptance_base_powerpc_commit": "a5453843d42648282100a0107da166032c814bd4",
+  "source_tree": "src/powerpc/shell_cmds-149",
+  "release_tree": "src/releases/10.6.8/shell_cmds-149",
+  "source_tree_sha": "1b779ff4326820080ae694e1b5a900d8ff750fca",
+  "release_tree_sha": "1b779ff4326820080ae694e1b5a900d8ff750fca",
+  "upstream_tag": "shell_cmds-149",
+  "upstream_tag_object": "aa38f3a8ffbd21025deaa8a4d117aea3a14040f6",
+  "upstream_commit": "06f86bf966dccc8c9cb8d234a9887e7d8cea333e",
+  "snow_release_tag_invariant": "shell_cmds-149",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "0afb832051b6514c1d1fe859c0be4344d213095f",
+    "uname/Makefile": "ac34c9a92200d95abb1fd28bef8578b968356bf4",
+    "uname/uname.c": "ddca5fdb8412f54d54c1a665e3421bcf4132fb81",
+    "machine/Makefile": "ef477ec32b6773b6e8dd4b041d25b75829610a33",
+    "machine/machine.c": "687eecce9a847057f91322436d3abef414ca2dba",
+    "CoreOSMakefiles-63/ReleaseControl/BSDCommon.make": "03c21ffda1178da6bf729a5ccb5c371a16805f61",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOSMakefiles-63/Standard/Implicit.make": "c89ad0514415ad0cdb6526633613d492ba72109d"
+  },
+  "architecture_review": {
+    "bsdcommon_recurse_rc_archs": true,
+    "common_make_arch_flags": true,
+    "component_arch_override": false,
+    "uname_ppc32_ppc64_reporting": "powerpc",
+    "machine_uses_compile_time_machine_macro": true,
+    "intel_only_source_selector": false
+  },
+  "validation_boundary": "static source/build-policy/architecture-reporting review only; no compilation, installation, command or runtime validation"
+}
