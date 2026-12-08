@@ -1,0 +1,43 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "python_modules-23",
+  "source_tree": "src/powerpc/python_modules-23",
+  "release_tree": "src/releases/10.6.8/python_modules-23",
+  "source_tree_sha": "44da60d1ea9f06a7f7edbb923cdccdaad3bd7bd7",
+  "release_tree_sha": "44da60d1ea9f06a7f7edbb923cdccdaad3bd7bd7",
+  "upstream_tag": "python_modules-23",
+  "upstream_tag_object": "cb907ca18f042b36145cdb0731a285e625d830f5",
+  "upstream_commit": "c71a53fc5bfd1a689ac6b8e03459c141eaf5a51d",
+  "predecessor_tag": "python_modules-21",
+  "predecessor_commit": "dfd6a28888ae47ff7dc8d97f5386393cad879504",
+  "upstream_commit_count": 1,
+  "snow_release_progression": {
+    "10.6-10.6.7": "python_modules-21",
+    "10.6.8": "python_modules-23"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "GNUmakefile": "e076415f5681ab4b02747d3eb64d2f68a025effb",
+    "Makefile": "017d966ae1c8eb2f0de8a5a93eb1062717daf651",
+    "Makefile.inc": "b2466c3e7e1b29b132de0dc73906ae96b65111ef",
+    "make.pl": "1bc98f349176c4c1afac8c493ddba53632f27ddd",
+    "numpy/Makefile": "4e09d700ec13d6b0dda41b9b4d77b573af840e59",
+    "numpy/numpy-1.5.0b2.tar.gz": "56da695b81fd07a96a5ba3b40773453be6545cfd",
+    "2.5/numpy/Makefile": "821c58d6d3e45ff48075697d1474cf1dc32725bf",
+    "py2app/Makefile": "639179035973c234502d7d8acd863a1e9025d77c",
+    "2.5/py2app/Makefile": "a471b20b66e530aec35a9d2bf54ac185ef6782e9",
+    "llvmgcc42-2118/gcc/config/rs6000/darwin.h": "864e58fbd31beb26bc8413f80b4255244d760fae"
+  },
+  "architecture_review": {
+    "rc_archs_to_rc_cflags": true,
+    "distutils_archflags_from_rc_cflags": true,
+    "python25_filters_only_64bit_arches": true,
+    "python25_ppc32_preserved": true,
+    "py2app_python25_ppc_i386_templates": true,
+    "numpy_apple_universal_sizes": true,
+    "numpy_ppc_ppc64_endian": true,
+    "darwin_gcc_ppc_macros_exclusive": true
+  },
+  "validation_boundary": "static source/package/build-policy/ABI/endian review only; no compilation/Python/NumPy/py2app/runtime validation",
+  "acceptance_base_powerpc_commit": "89a01296223c59f2bcdc231bf40fa87da12cf046"
+}
