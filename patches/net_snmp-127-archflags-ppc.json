@@ -1,0 +1,41 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "net_snmp-127",
+  "source_tree": "src/powerpc/net_snmp-127",
+  "release_tree": "src/releases/10.6.8/net_snmp-127",
+  "release_tree_sha": "04dacf06c43ce7f564e8529779d9a76f6d0e3ba4",
+  "active_tree_sha": "5a9d10ba04539bad143758583c5731a43d6c0b09",
+  "upstream_tag": "net_snmp-127",
+  "upstream_tag_object": "7c922a3ac795b9ad81f0c4e17ed9014714d83886",
+  "upstream_commit": "382d5878493290916f9706798d5900e7e5782c41",
+  "snow_release_tag_invariant": "net_snmp-127",
+  "mutation": "correct-rc-cflags-archflags-propagation",
+  "changed_paths": [
+    "Makefile"
+  ],
+  "release_makefile_blob": "deb878677a3f3fcb690105395c6581b176c74538",
+  "active_makefile_blob": "ed6f0dfae8f8f504adba349cd8ec1d88a6d635c5",
+  "pinned_blobs": {
+    "patches/universal_builds.patch": "6b8df2d5635301357ce3b950cb27a3812e2da659"
+  },
+  "later_apple_reference": {
+    "tag": "net_snmp-151",
+    "tag_object": "4f5e14ab7886bb3f12f423a252675b4ac1638651",
+    "commit": "c281b8390dfddd6af99b608e779ebd9d59a2b715",
+    "makefile_blob": "3fc8e2228dbf18ce68e458905ff65394f0413ab1",
+    "corrected_assignment": "ARCHFLAGS=$(RC_CFLAGS)"
+  },
+  "architecture_review": {
+    "snow_default_archflags": [
+      "ppc",
+      "i386",
+      "x86_64"
+    ],
+    "perl_modules_enabled": true,
+    "universal_build_patch_present": true,
+    "ppc_default_preserved": true,
+    "later_intel_only_default_not_backported": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, Perl XS/module build, binary inspection, SNMP execution or runtime validation",
+  "acceptance_base_powerpc_commit": "aaf9244ad1c138cb9bcb60235be8ef703aec05da"
+}

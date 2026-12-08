@@ -1,0 +1,29 @@
+name: net_snmp-127 PowerPC ARCHFLAGS source regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/net_snmp-127/Makefile
+      - docs/provenance/net_snmp-127-archflags-ppc.md
+      - patches/net_snmp-127-archflags-ppc.patch
+      - patches/net_snmp-127-archflags-ppc.json
+      - tests/test_net_snmp_127_archflags_ppc.py
+      - .github/workflows/net-snmp-127-archflags-ppc.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/net_snmp-127/Makefile
+      - docs/provenance/net_snmp-127-archflags-ppc.md
+      - patches/net_snmp-127-archflags-ppc.patch
+      - patches/net_snmp-127-archflags-ppc.json
+      - tests/test_net_snmp_127_archflags_ppc.py
+      - .github/workflows/net-snmp-127-archflags-ppc.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_net_snmp_127_archflags_ppc.py' -v
