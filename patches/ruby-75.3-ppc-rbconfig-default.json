@@ -1,0 +1,41 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ruby-75.3",
+  "source_tree": "src/powerpc/ruby-75.3",
+  "release_tree": "src/releases/10.6.8/ruby-75.3",
+  "release_tree_sha": "7707805b938e501ac3c45ba72e77b5cd65ddc2c3",
+  "working_tree_sha": "0ca82e65e4988ae50faf7eb9dbcd596545b4e12c",
+  "upstream_tag": "ruby-75.3",
+  "upstream_tag_object": "eff955e0eac8d8d2fd0178b830623add17302f48",
+  "upstream_commit": "ef3b5adcdcaad3505557df519413bcfb010842fa",
+  "leopard_reference": {
+    "tag": "ruby-67.6",
+    "tag_object": "963d5efad10210f79cdd6d671fb19b9192849aad",
+    "commit": "084ac3bf65d7eb03a9e95481a1ef8911cbff3089",
+    "rbconfig_blob": "92bb4a9624060e5db01df6be30ee7c0dd1a8c9da",
+    "fallback_archs": [
+      "ppc",
+      "i386"
+    ]
+  },
+  "mutation": "restore-native-ppc-extension-default",
+  "modified_files": [
+    "patches/rbconfig.diff"
+  ],
+  "pristine_blob": "4ce607e660792e364690436998ef2fb2e0495437",
+  "working_blob": "ae489dcb1b80e543e51e35eaeda06e3ed77092c9",
+  "architecture_review": {
+    "explicit_archflags_precedence": true,
+    "rc_archs_precedence": true,
+    "default_archs": [
+      "ppc"
+    ],
+    "ppc64_explicitly_selectable": true,
+    "ruby_framework_ppc": true,
+    "ruby_framework_ppc64": true,
+    "command_compatibility_ppc32": true,
+    "target_endian_macros": true
+  },
+  "validation_boundary": "static source/build-policy/ABI/endian review only; no compilation/Ruby/extension/runtime validation",
+  "base_powerpc_commit": "72b33fa15d122af9f7d185f94e7ffbe4f6412498"
+}
