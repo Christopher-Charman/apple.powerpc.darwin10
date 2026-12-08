@@ -1,0 +1,29 @@
+--- a/src/powerpc/security_dotmac_tp-38498/security_dotmac_tp.xcodeproj/project.pbxproj
++++ b/src/powerpc/security_dotmac_tp-38498/security_dotmac_tp.xcodeproj/project.pbxproj
+@@ -335,6 +335,8 @@
+ 		C27AD4660987FCE9001272E0 /* Development */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = NO;
+ 				CURRENT_PROJECT_VERSION = 38498;
+ 				FRAMEWORK_SEARCH_PATHS = (
+@@ -356,6 +358,8 @@
+ 		C27AD4670987FCE9001272E0 /* Deployment */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				COPY_PHASE_STRIP = YES;
+ 				CURRENT_PROJECT_VERSION = 38498;
+ 				FRAMEWORK_SEARCH_PATHS = (
+@@ -377,6 +381,8 @@
+ 		C27AD4680987FCE9001272E0 /* Default */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				CURRENT_PROJECT_VERSION = 38498;
+ 				FRAMEWORK_SEARCH_PATHS = (
+ 					/usr/local/SecurityPieces/Frameworks,
