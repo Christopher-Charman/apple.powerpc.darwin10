@@ -1,0 +1,29 @@
+name: security_certtool-36090 PPC32 target
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/security_certtool-36090/security_certtool.xcodeproj/project.pbxproj
+      - docs/provenance/security_certtool-36090-ppc32-target.md
+      - patches/security_certtool-36090-ppc32-target.patch
+      - patches/security_certtool-36090-ppc32-target.json
+      - tests/test_security_certtool_36090_ppc32_target.py
+      - .github/workflows/security-certtool-36090-ppc32-target.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/security_certtool-36090/security_certtool.xcodeproj/project.pbxproj
+      - docs/provenance/security_certtool-36090-ppc32-target.md
+      - patches/security_certtool-36090-ppc32-target.patch
+      - patches/security_certtool-36090-ppc32-target.json
+      - tests/test_security_certtool_36090_ppc32_target.py
+      - .github/workflows/security-certtool-36090-ppc32-target.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_security_certtool_36090_ppc32_target.py' -v
