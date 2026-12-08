@@ -1,0 +1,13 @@
+name: pb_makefiles-1001 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/pb_makefiles-1001-ppc-source-audit.md, patches/pb_makefiles-1001-ppc-source-audit.json, tests/test_pb_makefiles_1001_ppc_source_audit.py, .github/workflows/pb-makefiles-1001-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_pb_makefiles_1001_ppc_source_audit.py' -v
