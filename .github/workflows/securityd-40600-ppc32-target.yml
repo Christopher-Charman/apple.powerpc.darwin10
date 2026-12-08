@@ -1,0 +1,29 @@
+name: securityd-40600 PPC32 native daemon target
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/securityd-40600/securityd.xcodeproj/project.pbxproj
+      - docs/provenance/securityd-40600-ppc32-target.md
+      - patches/securityd-40600-ppc32-target.patch
+      - patches/securityd-40600-ppc32-target.json
+      - tests/test_securityd_40600_ppc32_target.py
+      - .github/workflows/securityd-40600-ppc32-target.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/securityd-40600/securityd.xcodeproj/project.pbxproj
+      - docs/provenance/securityd-40600-ppc32-target.md
+      - patches/securityd-40600-ppc32-target.patch
+      - patches/securityd-40600-ppc32-target.json
+      - tests/test_securityd_40600_ppc32_target.py
+      - .github/workflows/securityd-40600-ppc32-target.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_securityd_40600_ppc32_target.py' -v
