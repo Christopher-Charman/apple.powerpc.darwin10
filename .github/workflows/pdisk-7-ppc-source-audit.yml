@@ -1,0 +1,13 @@
+name: pdisk-7 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/pdisk-7-ppc-source-audit.md, patches/pdisk-7-ppc-source-audit.json, tests/test_pdisk_7_ppc_source_audit.py, .github/workflows/pdisk-7-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_pdisk_7_ppc_source_audit.py' -v
