@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured at the `security_dotmac_tp-38498` frontier represented by PR #354 on 8 December 2026.**
+**Source state measured at the `security_ocspd-55005` frontier represented by PR #359 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -51,8 +51,9 @@ The latest source-reconciliation wave is:
 - PR #351 — `security_certtool-36090`: PowerPC-adapted by explicitly selecting and validating `ppc` on the Development/Deployment/Default native `certtool` executable configurations; PBXProject settings and Snow ECDSA/derive implementation changes remain untouched.
 - PR #352 — `security_crlrefresh-36090`: PowerPC-adapted by explicitly selecting and validating `ppc` on the Development/Deployment/Default native `crlrefresh` executable configurations; its sole implementation source remains byte-identical to the PPC-era predecessor.
 - PR #354 — `security_dotmac_tp-38498`: PowerPC-adapted by explicitly selecting and validating `ppc` on the source-bearing `dotmac_tp.bundle` Development/Deployment/Default configurations; the sibling `security_dotmac_tp.framework` target is headers-only and remains architecture-neutral, while the Snow HTTP Digest implementation change is preserved.
+- PR #359 — `security_ocspd-55005`: normalized the existing PPC correction by moving `ppc`/`VALID_ARCHS = ppc` to all Development/Deployment/Default configurations of the source-bearing `ocspd` native target, restoring PBXProject configurations to Apple's pristine Snow settings and preserving the later OCSP/CRL network rewrite.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `security_ocspd-55005`.
+The next unreconciled 10.6.8 manifest component after this frontier is `security_systemkeychain-39457`.
 
 ## Validation boundary
 
