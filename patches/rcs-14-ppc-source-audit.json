@@ -1,0 +1,27 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "rcs-14",
+  "source_tree": "src/powerpc/rcs-14",
+  "release_tree": "src/releases/10.6.8/rcs-14",
+  "source_tree_sha": "6a4e0fba40bee330e5609fc9f6466b859d472291",
+  "release_tree_sha": "6a4e0fba40bee330e5609fc9f6466b859d472291",
+  "upstream_tag": "rcs-14",
+  "upstream_tag_object": "f3ce25edededeafa074c2f2eca54a535d75f025c",
+  "upstream_commit": "ad6dd3cb367c3702eadd94100614ce5299731362",
+  "snow_release_tag_invariant": "rcs-14",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "bd994bfc36121d8fee7c65792c9fb388ac19cd0c",
+    "rcs/src/conf.sh": "238bf96e45aa32717356f4756fdbf99ef30e07ae",
+    "rcs/src/rcsbase.h": "cfef99d7b7099481d052b099b957c8717bbf9582"
+  },
+  "architecture_review": {
+    "build_system": "GNUSource.make",
+    "component_arch_override": false,
+    "native_type_configuration": true,
+    "cpu_source_selector": false,
+    "textual_revision_format": true
+  },
+  "validation_boundary": "static source/build-policy/type-width review only; no compilation/command/runtime validation",
+  "acceptance_base_powerpc_commit": "d59f86730c8339f00fd80b1632252561fdfde254"
+}
