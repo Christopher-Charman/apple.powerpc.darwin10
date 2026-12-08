@@ -1,0 +1,35 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "system_config-50.1",
+  "acceptance_base_powerpc_commit": "92a0150ec1ece2870d7a254bb8d6c20e221aa87b",
+  "source_tree": "src/powerpc/system_config-50.1",
+  "release_tree": "src/releases/10.6.8/system_config-50.1",
+  "source_tree_sha": "9b068e8ea7be5f10e6afb0b9e6350f5612312206",
+  "release_tree_sha": "9b068e8ea7be5f10e6afb0b9e6350f5612312206",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.6.2": "system_config-49",
+    "10.6.3-10.6.8": "system_config-50.1"
+  },
+  "pinned_blobs": {
+    "system_config.xcodeproj/project.pbxproj": "fd120b0e1d5e0d4612a8f56cc9b26acf8ab2db09",
+    "MacOSX/com.apple.Boot.plist": "c0414d9f163c84cdde8c66999b41270cf78ebd15",
+    "AppleTV/com.apple.Boot.plist": "6d67b4b671b02cd379cc3f29269d06ad739cdfbd",
+    "com.apple.Boot.plist.mxml": "6a86678e351dba897e003288617cbb9c4448eeb6"
+  },
+  "public_system_config_49": {
+    "annotated_tag_sha": "78bd4a389e37e50cedcafc014770d99507167b05",
+    "commit": "0ac8c6c0afa426b03f98128a88de3ed90ca4fe77",
+    "tree": "9ad501135331c9727a71d798231a802d44f76009",
+    "i386_plist_blob": "721d5e37282e66bc771b676e7ab7a8c7bbd350b1"
+  },
+  "architecture_review": {
+    "macosx_target_is_aggregate_data_target": true,
+    "macosx_target_arch_override": false,
+    "macosx_plist_architecture_neutral": true,
+    "appletv_target_is_separate": true,
+    "appletv_x86_64_payload_excluded_from_ppc_acceptance": true,
+    "intel_oriented_manpage_not_used_as_ppc_evidence": true
+  },
+  "validation_boundary": "static project/configuration review only; no boot-loader, boot, kernel-selection or AppleTV runtime validation"
+}
