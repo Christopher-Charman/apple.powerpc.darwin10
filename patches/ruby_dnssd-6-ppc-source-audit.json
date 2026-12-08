@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ruby_dnssd-6",
+  "source_tree": "src/powerpc/ruby_dnssd-6",
+  "release_tree": "src/releases/10.6.8/ruby_dnssd-6",
+  "source_tree_sha": "f0f50f40f12f589be4c4bcfe1ed754ef919498dd",
+  "release_tree_sha": "f0f50f40f12f589be4c4bcfe1ed754ef919498dd",
+  "upstream_tag": "ruby_dnssd-6",
+  "upstream_tag_object": "5cad21103e115d3c76c3894d69154ff6a3136228",
+  "upstream_commit": "632e695bf5bcc381030e5f4ca8660794fb85030a",
+  "snow_release_tag_invariant": "ruby_dnssd-6",
+  "mutation": "none",
+  "depends_on": {
+    "component": "ruby-75.3",
+    "repair": "restore-native-ppc-extension-default",
+    "required_blob": "ae489dcb1b80e543e51e35eaeda06e3ed77092c9"
+  },
+  "pinned_blobs": {
+    "Makefile": "1db5f3d814e3e9a8d0168d7fafe0ec10fc9f6f60",
+    "gems/dnssd-0.6.0.gem": "e0402d30c157821724469da6510ffce13e8990b9"
+  },
+  "architecture_review": {
+    "ruby_mkmf_inherited": true,
+    "component_arch_override": false,
+    "network_order_probes": true,
+    "cpu_selector": false
+  },
+  "validation_boundary": "static source/package/build-policy review only; no compilation/gem/DNS-SD/Ruby/runtime validation",
+  "acceptance_base_powerpc_commit": "e17e4b512046ffaa7b390f71ef767da8220084c7"
+}
