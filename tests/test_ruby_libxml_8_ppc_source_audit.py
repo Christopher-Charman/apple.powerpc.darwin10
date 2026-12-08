@@ -35,11 +35,16 @@ class RubyLibxml8PPCAudit(unittest.TestCase):
             for token in ("ARCHFLAGS","RC_ARCHS","-arch i386","-arch x86_64","-arch ppc"):
                 self.assertNotIn(token,ext)
         finally: inner.close()
-    def test_packaged_linux_build_log_is_not_extension_entrypoint(self):
+    def test_historical_build_residue_is_inert(self):
         meta,inner=gem_parts()
         try:
-            self.assertIn("ext/libxml/build.log",meta)
-            self.assertIn("x86_64-linux",inner.extractfile("ext/libxml/build.log").read().decode("latin-1","replace"))
+            log=inner.extractfile("ext/libxml/build.log").read().decode("latin-1","replace")
+            self.assertIn("No Rakefile found",log)
+            ext=inner.extractfile("ext/libxml/extconf.rb").read().decode("latin-1","replace")
+            executable,residue=ext.split("__END__",1)
+            self.assertIn("create_makefile('libxml_ruby')",executable)
+            self.assertNotIn("x86_64-linux",executable)
+            self.assertIn("x86_64-linux",residue)
             extblock=meta[meta.index("extensions:"):meta.index("extra_rdoc_files:")]
             self.assertEqual(extblock.strip(),"extensions: \n- ext/libxml/extconf.rb")
         finally: inner.close()
@@ -64,5 +69,7 @@ class RubyLibxml8PPCAudit(unittest.TestCase):
         self.assertEqual(m["mutation"],"none")
         self.assertEqual(m["architecture_review"]["gem_platform"],"ruby")
         self.assertTrue(m["architecture_review"]["packaged_build_log_is_inert"])
+        self.assertTrue(m["architecture_review"]["post_end_generated_makefile_is_inert"])
+        self.assertTrue(m["architecture_review"]["executable_extconf_uses_active_ruby_config"])
         self.assertTrue(m["architecture_review"]["system_libxml2_dependency"])
 if __name__=="__main__": unittest.main()
