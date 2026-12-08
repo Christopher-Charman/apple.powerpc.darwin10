@@ -1,0 +1,39 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "screen-19",
+  "release_tree": "src/releases/10.6.8/screen-19",
+  "active_tree": "src/powerpc/screen-19",
+  "release_tree_sha": "2dd45599d05549e3080f44113074e4c3a64f57d0",
+  "active_tree_sha": "b26bebd0a577ca35cebc330116b95fe5cbea231c",
+  "upstream_tag": "screen-19",
+  "upstream_tag_object": "b4f5bf651029b8bdc795edc407d6c49ebdc34875",
+  "upstream_commit": "6f5ae52fa1edab6f0af6b9dd1df79f27121714ce",
+  "mutation": {
+    "kind": "existing accepted xcode architecture correction",
+    "files": ["screen.xcodeproj/project.pbxproj"],
+    "release_blob": "d386d43897b3d76705aa70d7641a5f8fcc3fecfc",
+    "active_blob": "5118c4b030d688b5de1d362070da131fa60154ce",
+    "release_selector": "ARCHS = \"$(ARCHS_STANDARD_32_64_BIT)\";",
+    "powerpc_selector": "ARCHS = ppc;",
+    "patch": "patches/screen-19-ppc-release-arch.patch"
+  },
+  "pinned_pristine_blobs": {
+    "screen/config.h": "0b946d7649e7efaba274f60201aab3f32d69e51d",
+    "screen/configure.in": "34c9372d17fedebb34164da03e028861d87771a8",
+    "screen/pty.c": "502535252c152caaa763f7c8e9a524e25f578bde",
+    "screen/screen.c": "96a53eb318302877fd62b58bfdb7a92ec3b4534b",
+    "screen/window.c": "d09f684be9a539af1643413f021e561a6d8fc820",
+    "screen/tty.c": "688cf621b7009c1f8405d30a3a81dc2ae25f4480"
+  },
+  "architecture_review": {
+    "non_project_source_matches_release": true,
+    "cpu_source_selectors": false,
+    "assembly_source_count": 0,
+    "darwin_user_temp_dir": true,
+    "darwin_run_login": true,
+    "pty_feature_probes": true,
+    "telnet_network_byte_order": "htons"
+  },
+  "validation_boundary": "static source/build-policy/PTY/endian review only; no compilation/linking/PTY/login/runtime validation",
+  "acceptance_base_powerpc_commit": "1529c5fda167c3bfa8f02654bc35a76da794614b"
+}
