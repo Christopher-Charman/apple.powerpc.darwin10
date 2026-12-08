@@ -1,0 +1,13 @@
+name: removefile-17 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/removefile-17-ppc-source-audit.md, patches/removefile-17-ppc-source-audit.json, tests/test_removefile_17_ppc_source_audit.py, .github/workflows/removefile-17-ppc-source-audit.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_removefile_17_ppc_source_audit.py' -v
