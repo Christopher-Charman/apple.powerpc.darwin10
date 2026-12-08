@@ -1,0 +1,32 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "python23-18",
+  "source_tree": "src/powerpc/python23-18",
+  "release_tree": "src/releases/10.6.8/python23-18",
+  "source_tree_sha": "98751c8fcb45ef5272d18bc0a9ce21993985314d",
+  "release_tree_sha": "98751c8fcb45ef5272d18bc0a9ce21993985314d",
+  "upstream_tag": "python23-18",
+  "upstream_tag_object": "0725fe81cd7dc4372d368f1296aa7fdaadb187cc",
+  "upstream_commit": "fc8b72f796d964836b28ac15c4da5bfc16bf6591",
+  "snow_release_tag_invariant": "python23-18",
+  "mutation": "none",
+  "pinned_blobs": {
+    "GNUmakefile": "07d0fdf5641bf601351c4b0b566d50622ec64689",
+    "Makefile": "b7b29ef8d557df310444bbce9e46e6492dfa419d",
+    "Python-2.3.5.tar.bz2": "9291e2a0236590fe1dfb57a5f5bcd301951b6263",
+    "fix/pyconfig.ed": "9afdacbf3795b82d58787aa683c88ae8f12295c7",
+    "fix/Makefile.ed": "d859348b6e94712964116e0d765e66619ca57e2e",
+    "fix/adjustSLF.ed": "886f7a6de7b654b0d2d2ca691ee15b432745f9ff",
+    "fix/configure.ed": "2fbfa599de276379ec9daeff709468bc00b80741"
+  },
+  "architecture_review": {
+    "gnusource_rc_archs": true,
+    "generated_compile_uses_rc_cflags": true,
+    "host_only_arch_restriction_removed": true,
+    "lp64_sizes_per_slice": true,
+    "big_endian_per_slice": true,
+    "installed_arch_flags_unpinned": true
+  },
+  "validation_boundary": "static source/build-policy/ABI/endian review only; no compilation/extension/interpreter/runtime validation",
+  "acceptance_base_powerpc_commit": "d24505199f91c7618a4e974e328285c24bcdbf89"
+}
