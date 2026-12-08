@@ -152,7 +152,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUILD_VARIANTS = debug;
-				CURRENT_PROJECT_VERSION = 36090;
+				ARCHS = ppc;\n				CURRENT_PROJECT_VERSION = 36090;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
@@ -178,7 +178,7 @@
 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_utilities,_profile\"-pg";
 				PRODUCT_NAME = security_authtrampoline;
 				SECTORDER_FLAGS = "";
-				VERSIONING_SYSTEM = "apple-generic";
+				VALID_ARCHS = ppc;\n				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -195,7 +195,7 @@
 					normal,
 					debug,
 				);
-				CURRENT_PROJECT_VERSION = 36090;
+				ARCHS = ppc;\n				CURRENT_PROJECT_VERSION = 36090;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
@@ -219,7 +219,7 @@
 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_utilities,_profile\"-pg";
 				PRODUCT_NAME = security_authtrampoline;
 				SECTORDER_FLAGS = "";
-				VERSIONING_SYSTEM = "apple-generic";
+				VALID_ARCHS = ppc;\n				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -236,7 +236,7 @@
 					normal,
 					debug,
 				);
-				CURRENT_PROJECT_VERSION = 36090;
+				ARCHS = ppc;\n				CURRENT_PROJECT_VERSION = 36090;
 				EXECUTABLE_PREFIX = "";
 				EXECUTABLE_SUFFIX = "";
 				FRAMEWORK_SEARCH_PATHS = /usr/local/SecurityPieces/Frameworks;
@@ -260,7 +260,7 @@
 				OTHER_LDFLAGS_profile = "\"-framework\" \"Security,_profile\" \"-framework\" \"security_utilities,_profile\"-pg";
 				PRODUCT_NAME = security_authtrampoline;
 				SECTORDER_FLAGS = "";
-				VERSIONING_SYSTEM = "apple-generic";
+				VALID_ARCHS = ppc;\n				VERSIONING_SYSTEM = "apple-generic";
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
