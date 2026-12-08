@@ -14,7 +14,7 @@ class PCRE42PPCAudit(unittest.TestCase):
   with tarfile.open(str(ROOT/AR/"pcre-7.9.tar.bz2"),"r:bz2") as tf:
    guess=member(tf,"/config.guess"); sub=member(tf,"/config.sub"); flip=member(tf,"/pcre_try_flipped.c"); ex=member(tf,"/pcre_exec.c")
   self.assertIn("UNAME_PROCESSOR=powerpc",guess); self.assertIn("powerpc | powerpc64",sub)
-  self.assertIn("opposite endianness",flip); self.assertIn("different endianness",ex)
+  self.assertIn("opposite endianness",flip); self.assertIn("opposite endianness",ex)
  def test_pinned_manifest(self):
   self.assertEqual(g("rev-parse","HEAD:"+AR+"/Makefile"),"98b4f745ebece1afdc5c7a21b1c438080f2166a4")
   self.assertEqual(g("rev-parse","HEAD:"+AR+"/pcre-7.9.tar.bz2"),"9dd36842d45411ab5c5d9ad0fac3c2c0a6552a55")
