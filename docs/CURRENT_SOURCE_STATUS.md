@@ -2,18 +2,18 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured at the `security_dotmac_tp-38498` frontier represented by PR #354 on 8 December 2026.**
+**Source state measured at the `security_crlrefresh-36090` frontier represented by PR #352 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | 326 |
 | Active `src/powerpc/` component directories | 367 |
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
-| Baseline component trees currently different from pristine 10.6.8 | 171 |
-| Baseline component trees currently byte-identical to pristine 10.6.8 | 155 |
+| Baseline component trees currently different from pristine 10.6.8 | 170 |
+| Baseline component trees currently byte-identical to pristine 10.6.8 | 156 |
 | Component-level `*-ppc-source-audit.md` records | 50 |
 | Matching source-audit regression tests | 50 |
-| Total provenance documents under `docs/provenance/` | 336 |
+| Total provenance documents under `docs/provenance/` | 335 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -50,9 +50,8 @@ The latest source-reconciliation wave is:
 - PR #350 — `security_certificates-50002`: reviewed unchanged; the component contains only aggregate/legacy packaging targets, shell scripts and certificate/keychain/plist data with no compilable source or Mach-O payload.
 - PR #351 — `security_certtool-36090`: PowerPC-adapted by explicitly selecting and validating `ppc` on the Development/Deployment/Default native `certtool` executable configurations; PBXProject settings and Snow ECDSA/derive implementation changes remain untouched.
 - PR #352 — `security_crlrefresh-36090`: PowerPC-adapted by explicitly selecting and validating `ppc` on the Development/Deployment/Default native `crlrefresh` executable configurations; its sole implementation source remains byte-identical to the PPC-era predecessor.
-- PR #354 — `security_dotmac_tp-38498`: PowerPC-adapted by explicitly selecting and validating `ppc` on the compiled `dotmac_tp.bundle` Development/Deployment/Default configurations; the sibling `security_dotmac_tp.framework` target is headers-only and remains architecture-neutral, while the Snow HTTP Digest source change is preserved.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `security_ocspd-55005`.
+The next unreconciled 10.6.8 manifest component after this frontier is `security_dotmac_tp-38498`.
 
 ## Validation boundary
 
