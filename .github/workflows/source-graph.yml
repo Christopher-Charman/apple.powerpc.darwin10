@@ -108,6 +108,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_ioaudiofamily_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_smb_libsmb_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_smb_431_11_ppc_source_audit.py" -v
+          python3 -m unittest discover -s tests -p "test_srm_6_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_webdavfs_netfs_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_libauto_141_source_dependency.py" -v
           python3 -m unittest discover -s tests -p "test_bless_extractbootblocks_ppc64.py" -v
