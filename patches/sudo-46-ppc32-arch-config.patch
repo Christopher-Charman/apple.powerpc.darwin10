@@ -1,0 +1,23 @@
+--- a/src/powerpc/sudo-46/sudo.xcodeproj/project.pbxproj
++++ b/src/powerpc/sudo-46/sudo.xcodeproj/project.pbxproj
+@@ -616,6 +616,8 @@
+ 		1DEB928B08733DD80010E9CD /* Release */ = {
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
++				ARCHS = ppc;
++				VALID_ARCHS = ppc;
+ 				GCC_C_LANGUAGE_STANDARD = gnu99;
+ 				GCC_OPTIMIZATION_LEVEL = s;
+ 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+--- a/src/powerpc/sudo-46/src/config.h
++++ b/src/powerpc/sudo-46/src/config.h
+@@ -504,7 +504,9 @@
+ #define LOGGING SLOG_SYSLOG
+ 
+ /* Define if sizeof(long) == sizeof(long long). */
++#if defined(__LP64__)
+ #define LONG_IS_QUAD 1
++#endif
+ 
+ /* Define to 1 if you want a two line OTP (S/Key or OPIE) prompt. */
+ /* #undef LONG_OTP_PROMPT */
