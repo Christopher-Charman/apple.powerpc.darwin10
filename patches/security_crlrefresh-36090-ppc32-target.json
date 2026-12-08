@@ -1,0 +1,58 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "security_crlrefresh-36090",
+  "acceptance_base_powerpc_commit": "c30d0aae54815a677f8fdf294547c7d3c4a256d8",
+  "upstream_tag": "security_crlrefresh-36090",
+  "upstream_tag_object": "90bc5dec8c441c3adb8a54d0b2e8e371e37e1b6c",
+  "upstream_commit": "a86efb3d8f6a17c5c6b2168376d7533c102de74b",
+  "predecessor_tag": "security_crlrefresh-31832",
+  "predecessor_tag_object": "4eb3e5c7e7628b240421eb1dadd5ff92987bbc9d",
+  "predecessor_commit": "691ff653c8390f67ba82890206afb1862de0cb9d",
+  "release_tree": "src/releases/10.6.8/security_crlrefresh-36090",
+  "release_tree_sha": "8a3915a821179a91b107805ad0399bd92de1f362",
+  "release_project_blob_sha": "f5d2817a68519bdcf90f6b931c302bbf81a8b292",
+  "active_tree": "src/powerpc/security_crlrefresh-36090",
+  "active_tree_sha": "482a84fafda5e0741fd97b51ae95fe22aeb52543",
+  "active_project_blob_sha": "02795b9004f26a444bc590cd14655c0e56a16187",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "security_crlrefresh.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "source_blobs": {
+    "src/crlRefresh.cpp": "ca3ea209d50a2008bccb8fc9ccb76f9f6c3a6aff"
+  },
+  "accepted_target": {
+    "name": "crlrefresh",
+    "target_id": "4CA1FEB5052A3C6D00F22E42",
+    "product_type": "com.apple.product-type.tool",
+    "configurations": {
+      "Development": "C27AD45C0987FCE9001272E0",
+      "Deployment": "C27AD45D0987FCE9001272E0",
+      "Default": "C27AD45E0987FCE9001272E0"
+    },
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ]
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD4600987FCE9001272E0",
+      "Deployment": "C27AD4610987FCE9001272E0",
+      "Default": "C27AD4620987FCE9001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "security_crlrefresh-31832...security_crlrefresh-36090",
+    "predecessor_source_blob_sha": "ca3ea209d50a2008bccb8fc9ccb76f9f6c3a6aff",
+    "snow_source_blob_sha": "ca3ea209d50a2008bccb8fc9ccb76f9f6c3a6aff",
+    "material_architecture_sensitive_additions_found": false,
+    "review_note": "The implementation source is byte-identical; the upstream Snow delta is project metadata only."
+  },
+  "validation_boundary": "source/build-policy only; no compilation, linking, CRL/ocspd/cache/network/runtime validation",
+  "reviewer": "pending independent source review"
+}
