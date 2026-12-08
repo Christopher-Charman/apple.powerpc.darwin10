@@ -1,0 +1,42 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "syslog-100.2",
+  "acceptance_base_powerpc_commit": "d733fc2b06b3f69bd5cddf3cabb8c30852162c55",
+  "source_tree": "src/powerpc/syslog-100.2",
+  "release_tree": "src/releases/10.6.8/syslog-100.2",
+  "source_tree_sha": "8bd506ec9ed2c22f34cfbeffb656bfdbbae78091",
+  "release_tree_sha": "8bd506ec9ed2c22f34cfbeffb656bfdbbae78091",
+  "mutation": "none",
+  "snow_lineage": {
+    "10.6-10.6.2": "syslog-97.1",
+    "10.6.3": "syslog-100.0.1",
+    "10.6.4-10.6.8": "syslog-100.2"
+  },
+  "historical_ppc_predecessor": {
+    "manifest": "tooling/darwinbuild/plists/9A581.plist",
+    "tag": "syslog-64",
+    "rc_archs": ["ppc", "i386"],
+    "project_override": false
+  },
+  "pinned_blobs": {
+    "Makefile": "ab096dd8480d31d58e4d7234189433efbb11b108",
+    "aslcommon/Makefile": "9bc1604cec0726776e7eff23e743bb26409da3a2",
+    "aslmanager.tproj/Makefile": "9872e69d4e20662288def0aa575be9fb58894086",
+    "syslogd.tproj/Makefile": "6f40d646a4bbfe00ce33cc1f72ef216c119390c0",
+    "util.tproj/Makefile": "895a1166c1710b1c8e1d83d4397a4003575bc122",
+    "CoreOSMakefiles-63/ReleaseControl/BSDCommon.make": "03c21ffda1178da6bf729a5ccb5c371a16805f61",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "Libc-594.9.5/gen/asl_core.c": "b5871f11f7e70c5cf3a1650f7ea2dedcd7034cc4",
+    "tooling/darwinbuild/plists/9A581.plist": "1eb4a2ee0b124855b2b638864f0e234e608bcb64"
+  },
+  "architecture_review": {
+    "bsdcommon_propagates_rc_archs": true,
+    "component_intel_only_override": false,
+    "mig_single_arch_uses_first_rc_arch": true,
+    "component_cpu_selectors": false,
+    "component_endian_selectors": false,
+    "asl_store_conversion_handles_big_endian": true,
+    "historical_leopard_ppc32_scope": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, service launch, ASL database/network logging operation or PowerPC runtime validation"
+}

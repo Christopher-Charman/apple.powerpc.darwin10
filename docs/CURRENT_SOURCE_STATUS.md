@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `swig-4` frontier represented by PR #373 on 8 December 2026.**
+**Source state measured for the `syslog-100.2` frontier represented by PR #374 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 57 |
-| Matching source-audit regression tests | 57 |
-| Total provenance documents under `docs/provenance/` | 345 |
+| Component-level `*-ppc-source-audit.md` records | 58 |
+| Matching source-audit regression tests | 58 |
+| Total provenance documents under `docs/provenance/` | 346 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -61,8 +61,9 @@ The latest source-reconciliation wave is:
 - PR #371 — `sudo-46`: restores the historically evidenced PPC32 product at project scope and makes the checked-in `LONG_IS_QUAD` configure result LP64-conditional, preventing PPC32 quad formatting from being truncated through `unsigned long`.
 - PR #372 — `svk-13`: reviewed unchanged; Snow's versioned-Perl wrapper passes `RC_CFLAGS` as `ARCHFLAGS` to all bundled distributions, matching accepted `perl-63` extension architecture handling and the Leopard PPC32 predecessor.
 - PR #373 — `swig-4`: reviewed unchanged; the same source release spans PowerPC Leopard through Snow, inherits XBS `RC_ARCHS` via `Common.make`, and retains Darwin PowerPC recognition with no CPU/endian selectors in the compiler implementation.
+- PR #374 — `syslog-100.2`: reviewed unchanged; BSDCommon propagates `RC_ARCHS`, component source contains no CPU/endian selectors, and ASL store IDs use Libc conversions with an explicit big-endian path.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `syslog-100.2`.
+The next unreconciled 10.6.8 manifest component after this frontier is `system_cmds-498.2`.
 
 ## Validation boundary
 
