@@ -1,0 +1,25 @@
+name: pyobjc-26 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/pyobjc-26-ppc-source-audit.md
+      - patches/pyobjc-26-ppc-source-audit.json
+      - tests/test_pyobjc_26_ppc_source_audit.py
+      - .github/workflows/pyobjc-26-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/pyobjc-26-ppc-source-audit.md
+      - patches/pyobjc-26-ppc-source-audit.json
+      - tests/test_pyobjc_26_ppc_source_audit.py
+      - .github/workflows/pyobjc-26-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_pyobjc_26_ppc_source_audit.py' -v
