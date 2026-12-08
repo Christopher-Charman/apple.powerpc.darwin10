@@ -1,0 +1,26 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "pam_modules-76",
+  "source_tree": "src/powerpc/pam_modules-76",
+  "release_tree": "src/releases/10.6.8/pam_modules-76",
+  "source_tree_sha": "38ffb8f6fe2216e4f0f2f93a0a5d4dcb8932ca71",
+  "release_tree_sha": "38ffb8f6fe2216e4f0f2f93a0a5d4dcb8932ca71",
+  "upstream_tag": "pam_modules-76",
+  "upstream_tag_object": "77246448eee97cb582ef174254f5f3651a2a625d",
+  "upstream_commit": "c7964a37aa00e9a785f180312e4ff959c5f327dd",
+  "snow_release_tag_invariant": "pam_modules-76",
+  "mutation": "none",
+  "pinned_blobs": {
+    "GNUmakefile": "27f858e1920d53833d54bfddbac9d252cb92cf78",
+    "PAMModule.defs": "6fbd5f065832331d4fab005102db8711c0f160c1"
+  },
+  "architecture_review": {
+    "compile_rc_archs": true,
+    "link_rc_archs": true,
+    "valid_archs_narrowing": false,
+    "shipping_modules_share_defs": true,
+    "intel_only_selector": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, PAM/authentication/directory/runtime validation",
+  "acceptance_base_powerpc_commit": "2b7eac17fd99236bb36caf0dc375f6505ba60e23"
+}
