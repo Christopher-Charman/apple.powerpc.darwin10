@@ -51,9 +51,9 @@ The resulting active component tree is
 `03909179cda156cea5168b101b788ea00ea18f77`. No implementation,
 header, launchd plist or manpage bytes differ from the 10.6.8 release tree.
 
-This supersedes the current-state interpretation in
-`security_ocspd-55005-ppc-deployment-arch.md`; Git history retains the
-earlier PR #114 evidence.
+This supersedes the former Deployment-only current-state record from PR #114;
+that evidence remains available in Git history but is removed from the live
+provenance set so only the normalized native-target policy is current.
 
 Exact current delta:
 `patches/security_ocspd-55005-ppc32-target.patch`.
