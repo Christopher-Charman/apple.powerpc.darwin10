@@ -69,8 +69,8 @@ class Subversion402PPCSourceAudit(unittest.TestCase):
     def test_apple_patches_preserve_architecture_flags(self):
         configure = (ROOT / AR / "files/configure.diff").read_text(encoding="latin-1")
         mk = (ROOT / AR / "files/Makefile.in.diff").read_text(encoding="latin-1")
-        self.assertIn(r"\\$CC \\$RC_CFLAGS -dynamiclib", configure)
-        self.assertIn(r"\\$CC \\$RC_CFLAGS \\$allow_undefined_flag -o \\$lib -bundle", configure)
+        self.assertIn(r"\$CC \$RC_CFLAGS -dynamiclib", configure)
+        self.assertIn(r"\$CC \$RC_CFLAGS \$allow_undefined_flag -o \$lib -bundle", configure)
         self.assertIn("$(CPPFLAGS) $(CFLAGS) $(SWIG_PY_INCLUDES)", mk)
         self.assertIn("$(CPPFLAGS) $(CFLAGS) $(SWIG_RB_INCLUDES)", mk)
         for rel in PATCHES:
