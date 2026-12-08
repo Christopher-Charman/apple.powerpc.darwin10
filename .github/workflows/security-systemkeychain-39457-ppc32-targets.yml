@@ -1,0 +1,29 @@
+name: security_systemkeychain-39457 PPC32 tool targets
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/security_systemkeychain-39457/security_systemkeychain.xcodeproj/project.pbxproj
+      - docs/provenance/security_systemkeychain-39457-ppc32-targets.md
+      - patches/security_systemkeychain-39457-ppc32-targets.patch
+      - patches/security_systemkeychain-39457-ppc32-targets.json
+      - tests/test_security_systemkeychain_39457_ppc32_targets.py
+      - .github/workflows/security-systemkeychain-39457-ppc32-targets.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/security_systemkeychain-39457/security_systemkeychain.xcodeproj/project.pbxproj
+      - docs/provenance/security_systemkeychain-39457-ppc32-targets.md
+      - patches/security_systemkeychain-39457-ppc32-targets.patch
+      - patches/security_systemkeychain-39457-ppc32-targets.json
+      - tests/test_security_systemkeychain_39457_ppc32_targets.py
+      - .github/workflows/security-systemkeychain-39457-ppc32-targets.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_security_systemkeychain_39457_ppc32_targets.py' -v
