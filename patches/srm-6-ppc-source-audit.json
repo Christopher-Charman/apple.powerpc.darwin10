@@ -1,0 +1,32 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "srm-6",
+  "acceptance_base_powerpc_commit": "b9bf4da24b4672b1f98295f70bdb0f249377e717",
+  "source_tree": "src/powerpc/srm-6",
+  "release_tree": "src/releases/10.6.8/srm-6",
+  "source_tree_sha": "4a525f3beaf4a4d74cb857e9276ddaf79d48608b",
+  "release_tree_sha": "4a525f3beaf4a4d74cb857e9276ddaf79d48608b",
+  "upstream_tag": "srm-6",
+  "mutation": "none",
+  "release_tag_invariant": {
+    "10.5.1-10.5.8": "srm-6",
+    "10.6-10.6.8": "srm-6"
+  },
+  "pinned_blobs": {
+    "Makefile": "cbcc074d8fcef63222a186917c75e4787fc96008",
+    "srm.plist": "983f5033627191b2db22952b794cf0d03e67ab05",
+    "srm/src/sunlink.c": "2fab32b322b9b997419d3372eff9f634c9474e82",
+    "CoreOSMakefiles-63/ReleaseControl/GNUSource.make": "21540890c202273d7dd9d80440414bd7b39ea54a",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOSMakefiles-63/Standard/Implicit.make": "c89ad0514415ad0cdb6526633613d492ba72109d"
+  },
+  "architecture_review": {
+    "gnusource_inherits_common_make": true,
+    "rc_archs_become_compiler_arch_flags": true,
+    "component_intel_only_arch_override": false,
+    "implementation_cpu_selectors": false,
+    "implementation_byte_order_selectors": false,
+    "empty_file_verbose_divide_guard_arch_neutral": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, installation, secure-erasure operation, filesystem/media validation or PowerPC runtime validation"
+}
