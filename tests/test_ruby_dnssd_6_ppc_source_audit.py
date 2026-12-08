@@ -13,7 +13,7 @@ def gem_member(path,suffix):
     with tarfile.open(str(path),"r:") as gem:
         data=gem.extractfile("data.tar.gz").read()
     with tarfile.open(fileobj=io.BytesIO(data),mode="r:gz") as tf:
-        name=next(n for n in tf.getnames() if n.endswith(suffix))
+        name=next(n for n in tf.getnames() if n.endswith(suffix.lstrip('/')))
         return tf.extractfile(name).read().decode("latin-1")
 
 class RubyDnssd6PPCAudit(unittest.TestCase):
