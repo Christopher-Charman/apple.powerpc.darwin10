@@ -1,0 +1,32 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "neon-11.1",
+  "source_tree": "src/powerpc/neon-11.1",
+  "release_tree": "src/releases/10.6.8/neon-11.1",
+  "source_tree_sha": "0d1ee793108c0504e06a7cc2ada0d2155dd534c7",
+  "release_tree_sha": "0d1ee793108c0504e06a7cc2ada0d2155dd534c7",
+  "upstream_tag": "neon-11.1",
+  "upstream_tag_object": "79d6af2d479e5ba0debaafee62d208ac80fea70f",
+  "upstream_commit": "4613521debb08701ca30e043728d405daeecd7bd",
+  "snow_release_progression": {
+    "10.6-10.6.4": "neon-11",
+    "10.6.5-10.6.8": "neon-11.1"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "03db085bab51a8c608dc2e69faabbb3452876847",
+    "neon-0.28.6.tar.gz": "d72c8ff91a0b739077f05428e326362d0815f8dd",
+    "files/fix_config.h.ed": "4b51074ee94724d6a4989e8fa6ce7df34a415706",
+    "files/remove_arch_flags.ed": "d46ec620b3013afd0af1698c27356a22112f06cc",
+    "files/configure.diff": "2df6b3f1d26a45cdf4377053871fb4e045d7b817"
+  },
+  "architecture_review": {
+    "configure_receives_rc_cflags": true,
+    "sizeof_long_compile_time_lp64_fix": true,
+    "gnu_config_powerpc_darwin": true,
+    "upstream_big_endian_paths": true,
+    "installed_metadata_arch_flags_removed_only_after_build": true
+  },
+  "validation_boundary": "static source/build-policy/width/endian review only; no compilation/library/WebDAV/TLS/runtime validation",
+  "acceptance_base_powerpc_commit": "34da362fefbbddfe3839dfea0381aaced034a4ad"
+}
