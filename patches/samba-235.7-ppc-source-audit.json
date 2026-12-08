@@ -1,0 +1,50 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "samba-235.7",
+  "source_tree": "src/powerpc/samba-235.7",
+  "release_tree": "src/releases/10.6.8/samba-235.7",
+  "source_tree_sha": "140f872f1aa72438787010dc5e25ff95a0dfbc1f",
+  "release_tree_sha": "140f872f1aa72438787010dc5e25ff95a0dfbc1f",
+  "upstream_tag": "samba-235.7",
+  "upstream_tag_object": "8af53cfbeb109b7f42a32c435b29999c2eeabc68",
+  "upstream_commit": "b291a85933eba214fcc2eae8fbc9412038891f1d",
+  "mutation": "none",
+  "release_progression": {
+    "10.5.1": "samba-187.1",
+    "10.5.2": "samba-187.4",
+    "10.5.3": "samba-187.5",
+    "10.5.4": "samba-187.7",
+    "10.5.5-10.5.8": "samba-187.8",
+    "10.6-10.6.2": "samba-235",
+    "10.6.3": "samba-235.2",
+    "10.6.4": "samba-235.4",
+    "10.6.5-10.6.6": "samba-235.5",
+    "10.6.7": "samba-235.6",
+    "10.6.8": "samba-235.7"
+  },
+  "pinned_blobs": {
+    "Makefile": "74737c84cff918d9d46aee44f668fe1d7a2cc79f",
+    "GNUSource.make": "bfc6c2624ff7a1e73726b122bc9af5d8a6c206a4",
+    "make.common": "91a27928ca13dd701beadf15b3fc2398c8cede45",
+    "config.site.leopard": "a08f63696d0406a41ffbb00ddefaa42088a457be",
+    "patches/series": "9dad1817a0a78ec8441c7718547520c79d95eb82",
+    "patches/fix-wrong-arch-settings": "06190f726af4a984cb2eba401b05471b341785bf",
+    "scripts/push-tree-to-server": "fe8bf1e8851c797b3531e2a682873a42544bbb26",
+    "samba/source/include/byteorder.h": "0eef55730662e97ccb831de6bb37bad00caeee61",
+    "samba/source/configure.in": "402cdc1719fe59901c572c73ddd843c5a931b0c1"
+  },
+  "architecture_review": {
+    "canonical_build_iterates_rc_archs": true,
+    "ppc_configure_translation": "ppc->powerpc",
+    "canonical_build_hardcodes_intel_only": false,
+    "developer_push_script_intel_default_is_release_policy": false,
+    "generic_non_i386_byteorder_path": true,
+    "autoconf_big_endian_probe": true,
+    "config_site_architecture_selector": false,
+    "linux_quota_powerpc_branch_is_darwin_path": false,
+    "assembly_source_count": 0,
+    "fix_wrong_arch_settings_is_cpu_arch_patch": false
+  },
+  "validation_boundary": "static build-policy/source/endian/network-protocol review only; no compilation/configure/Samba/network/runtime validation",
+  "acceptance_base_powerpc_commit": "a88a24a600efcfd8e3ab5d2f92be38306f6c7890"
+}
