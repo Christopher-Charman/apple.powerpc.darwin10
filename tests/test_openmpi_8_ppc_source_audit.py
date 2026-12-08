@@ -28,7 +28,10 @@ class OpenMPI8PPCAudit(unittest.TestCase):
         self.assertIn('host_arch="powerpc-apple-darwin"',s)
         self.assertIn('ppc64)',s)
         self.assertIn('host_arch="powerpc64-apple-darwin"',s)
-        self.assertIn('CFLAGS=\"-arch $arch\"',s)
+        self.assertIn("-arch $arch",s)
+        self.assertIn("CFLAGS=",s)
+        self.assertIn("CXXFLAGS=",s)
+        self.assertIn("OBJCFLAGS=",s)
         self.assertIn("lipo -create",s)
         self.assertIn('echo "#ifdef __ppc__"',s)
         self.assertIn('echo "#ifdef __ppc64__"',s)
@@ -61,7 +64,7 @@ class OpenMPI8PPCAudit(unittest.TestCase):
             self.assertEqual(g("rev-parse","HEAD:"+AR+"/"+path),sha,path)
         m=json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(m["mutation"],"none")
-        self.assertTrue(m["architecture_review"]["ppc64_osx_atomics"])
+        self.assertTrue(m["architecture_review"]["powerpc64_osx_atomics"])
         self.assertTrue(m["architecture_review"]["explicit_big_endian_support"])
 
 if __name__=="__main__":
