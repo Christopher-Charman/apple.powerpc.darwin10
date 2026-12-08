@@ -1,0 +1,30 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "python-44.2",
+  "source_tree": "src/powerpc/python-44.2",
+  "release_tree": "src/releases/10.6.8/python-44.2",
+  "source_tree_sha": "b36102e2b19c49c5b394f2a9185e6ac7bcfbae72",
+  "release_tree_sha": "b36102e2b19c49c5b394f2a9185e6ac7bcfbae72",
+  "upstream_tag": "python-44.2",
+  "upstream_tag_object": "8433c11b2ac66b48b420dc4c0edf994ef4deaa23",
+  "upstream_commit": "2f92c2b8c1dfeb9ed9cbe5f4b5a647cf1deac957",
+  "predecessor_tag": "python-44.1",
+  "upstream_commit_count": 1,
+  "snow_release_progression": {
+    "10.6-10.6.2": "python-44",
+    "10.6.3-10.6.4": "python-44.1",
+    "10.6.5-10.6.8": "python-44.2"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "top_rc_archs_to_rc_cflags": true,
+    "python26_selected_arch_union": true,
+    "python25_filters_only_64bit_arches": true,
+    "python25_ppc32_preserved": true,
+    "distutils_archflags_to_compile_and_link": true,
+    "configure_host_only_arch_removed": true,
+    "final_security_delta_cpu_neutral": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation/extension/interpreter/runtime validation",
+  "acceptance_base_powerpc_commit": "b4ed9730b4ed2412235e924d4a0233dc62d37299"
+}
