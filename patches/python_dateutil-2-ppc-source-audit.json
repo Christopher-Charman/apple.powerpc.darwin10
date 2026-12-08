@@ -1,0 +1,26 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "python_dateutil-2",
+  "source_tree": "src/powerpc/python_dateutil-2",
+  "release_tree": "src/releases/10.6.8/python_dateutil-2",
+  "source_tree_sha": "b12b228b04df8e93f9cc49b4b8207b0709552770",
+  "release_tree_sha": "b12b228b04df8e93f9cc49b4b8207b0709552770",
+  "upstream_tag": "python_dateutil-2",
+  "upstream_tag_object": "b9ff00eadf0ef42eb99e750b9c0aa8abf0f223ad",
+  "upstream_commit": "ec2a81d7325ea99bdcfb83f80f8cc92a771d5be2",
+  "snow_release_tag_invariant": "python_dateutil-2",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "ae10f2b5e48a2d0bb060390b21df6e5b981882a9",
+    "python-dateutil-1.2.tar.gz": "aaf4dea3f8beecad585cc8bb2cc5d0574d91a53f",
+    "python_dateutil.plist": "0235e112f01e81445a1bcc289602019167e71b4b"
+  },
+  "architecture_review": {
+    "pure_python": true,
+    "native_extensions": false,
+    "native_source_files": false,
+    "cpu_specific_implementation": false
+  },
+  "validation_boundary": "static package/source review only; no Python/dateutil/runtime validation",
+  "acceptance_base_powerpc_commit": "1ea963f0c49a7f4e624eb55fb48dc607559c2bb9"
+}
