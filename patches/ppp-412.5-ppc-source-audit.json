@@ -1,0 +1,47 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ppp-412.5",
+  "source_tree": "src/powerpc/ppp-412.5",
+  "release_tree": "src/releases/10.6.8/ppp-412.5",
+  "source_tree_sha": "1309e94b191fe389aa87077074be1bacbbfab198",
+  "release_tree_sha": "1309e94b191fe389aa87077074be1bacbbfab198",
+  "upstream_tag": "ppp-412.5",
+  "upstream_tag_object": "f14ddeba5c3d923eead6b42507fa2c39bc0329ea",
+  "upstream_commit": "3d0dfb4e0352727a059c09f6802bb823c3072c04",
+  "predecessor_tag": "ppp-412.4",
+  "predecessor_commit": "520edf5b5793c425e07e92a3df78476b92ee939c",
+  "upstream_commit_count": 1,
+  "snow_release_progression": {
+    "10.6-10.6.2": "ppp-412",
+    "10.6.3": "ppp-412.0.10",
+    "10.6.4-10.6.6": "ppp-412.3",
+    "10.6.7": "ppp-412.4",
+    "10.6.8": "ppp-412.5"
+  },
+  "mutation": "none",
+  "upstream_changed_files": [
+    "Controller/ppp_manager.c",
+    "PPP_VERSION.h"
+  ],
+  "pinned_blobs": {
+    "Makefile": "1e426f7eb1dba1c7813a87fad4664e48b8095229",
+    "ppp.xcodeproj/project.pbxproj": "b8ff6b65f8fc3031bafb2960a155a20bca24b91b",
+    "Controller/ppp_manager.c": "0c1ddc60fefa4a69d699d103ebb832f7bb825ab3",
+    "PPP_VERSION.h": "d414bcc9298cc639c896df9fc6f3b274de193a7c",
+    "Helpers/pppd/utils.c": "cadec800c6fad735548369e6ff03122d432a3221",
+    "Controller/ppp_socket_server.c": "d6f42a7a0e453828ea47296a2e768e32c8d9cf8b"
+  },
+  "architecture_review": {
+    "desktop_ppc_standard_config_count": 69,
+    "standard_32_config_count": 24,
+    "armv6_config_count": 2,
+    "iphone_sdk_config_count": 3,
+    "native_arch_config_count": 1,
+    "preserve_mixed_platform_boundaries": true,
+    "explicit_powerpc_varargs_path": true,
+    "network_order_serialization": true,
+    "final_delta_architecture_neutral": true
+  },
+  "validation_boundary": "static source/build-policy/target-boundary/network representation review only; no compilation/plugin/kext/session/network/runtime validation",
+  "acceptance_base_powerpc_commit": "3ce07ed094a153b312ae3e68d83feff9069b4db1"
+}
