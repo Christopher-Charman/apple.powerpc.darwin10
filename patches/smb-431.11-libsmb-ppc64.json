@@ -2,6 +2,10 @@
   "target": "10.6.8",
   "source_tree": "src/releases/10.6.8/smb-431.11",
   "source_tree_sha": "4c8663dbb19ef7afb891e6fb5b141e8749a01fbc",
+  "active_tree": "src/powerpc/smb-431.11",
+  "active_tree_sha": "4cf7b0450db2064001a1357224142ee681833af2",
+  "release_project_blob_sha": "436f4c13948cd6c42f8fb191d6c870ad82219c2e",
+  "active_project_blob_sha": "733e0d7751917674eea63df11a7d51eb0b645b4c",
   "upstream_tag": "smb-431.11",
   "upstream_commit": "b47c7310b1791f1c1e0d9783eba37fb01673dbf6",
   "predecessor_tag": "smb-348.7",
@@ -13,5 +17,7 @@
     "45329CD709E23B4200B4975E"
   ],
   "rationale": "Retain the existing PPC32 filesystem/helper restorations and restore PPC64 only to libsmb.a Development/Deployment, matching Leopard's explicit libsmb PPC64 target while leaving mount_smbfs, smbutil, smbfs.kext and load_smbfs PPC32.",
-  "reviewer": "pending independent source review"
+  "reviewer": "independent source review accepted 2026-12-08",
+  "frontier_audit": "docs/provenance/smb-431.11-ppc-source-audit.md",
+  "acceptance_base_powerpc_commit": "4cf295dfb40bfe0e7988b2a4c83c4939fb867eb6"
 }

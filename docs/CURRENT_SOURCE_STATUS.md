@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured at the `securityd-40600` frontier represented by PR #363 on 8 December 2026.**
+**Source state measured for the `smb-431.11` frontier represented by PR #368 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 173 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 153 |
-| Component-level `*-ppc-source-audit.md` records | 50 |
-| Matching source-audit regression tests | 50 |
-| Total provenance documents under `docs/provenance/` | 338 |
+| Component-level `*-ppc-source-audit.md` records | 52 |
+| Matching source-audit regression tests | 52 |
+| Total provenance documents under `docs/provenance/` | 340 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -54,8 +54,10 @@ The latest source-reconciliation wave is:
 - PR #359 — `security_ocspd-55005`: normalized the existing PPC correction by moving `ppc`/`VALID_ARCHS = ppc` to all Development/Deployment/Default configurations of the source-bearing `ocspd` native target, restoring PBXProject configurations to Apple's pristine Snow settings and preserving the later OCSP/CRL network rewrite.
 - PR #361 — `security_systemkeychain-39457`: selected and validated `ppc` across Development/Deployment/Default for all four source-bearing tool targets (`systemkeychain`, `tokenadmin`, `codesign`, `csreq`), while retaining Apple's Snow target modernization, codesigning/keychain source changes, aggregate target, and PBXProject policy.
 - PR #363 — `securityd-40600`: selected and validated `ppc` across all four configurations of the source-bearing native `securityd` daemon target, preserving Apple's Snow authorization/audit/IPC/DTrace modernization, explicit shared-memory byte-order conversion, aggregate targets, and PBXProject policy.
+- PR #365 — `shell_cmds-149`: accepted unchanged after static review confirmed byte identity with pristine Snow, XBS `RC_ARCHS` propagation through `BSDCommon.make`/`Common.make`, and explicit `__ppc__`/`__ppc64__` handling in `uname`.
+- PR #368 — `smb-431.11`: independently revalidated the cumulative PR #64/#145 state without reapplying patches; the active tree differs from pristine only in the Xcode project, with exactly 16 PPC32 validity restorations plus two Leopard-supported PPC64 `libsmb.a` restorations.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `shell_cmds-149`.
+The next unreconciled 10.6.8 manifest component after this frontier is `srm-6`.
 
 ## Validation boundary
 

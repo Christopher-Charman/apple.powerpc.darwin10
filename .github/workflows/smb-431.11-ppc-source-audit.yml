@@ -1,0 +1,38 @@
+name: smb-431.11 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/smb-431.11/smb.xcodeproj/project.pbxproj
+      - docs/provenance/smb-431.11-libsmb-ppc64.md
+      - docs/provenance/smb-431.11-ppc-source-audit.md
+      - patches/smb-431.11-libsmb-ppc64.json
+      - patches/smb-431.11-ppc-source-audit.json
+      - tests/test_smb_ppc_valid_arch.py
+      - tests/test_smb_libsmb_ppc64.py
+      - tests/test_smb_431_11_ppc_source_audit.py
+      - .github/workflows/smb-431.11-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/smb-431.11/smb.xcodeproj/project.pbxproj
+      - docs/provenance/smb-431.11-libsmb-ppc64.md
+      - docs/provenance/smb-431.11-ppc-source-audit.md
+      - patches/smb-431.11-libsmb-ppc64.json
+      - patches/smb-431.11-ppc-source-audit.json
+      - tests/test_smb_ppc_valid_arch.py
+      - tests/test_smb_libsmb_ppc64.py
+      - tests/test_smb_431_11_ppc_source_audit.py
+      - .github/workflows/smb-431.11-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: |
+          python3 -m unittest discover -s tests -p 'test_smb_ppc_valid_arch.py' -v
+          python3 -m unittest discover -s tests -p 'test_smb_libsmb_ppc64.py' -v
+          python3 -m unittest discover -s tests -p 'test_smb_431_11_ppc_source_audit.py' -v
