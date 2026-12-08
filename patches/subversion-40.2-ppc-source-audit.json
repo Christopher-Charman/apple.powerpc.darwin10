@@ -1,0 +1,42 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "subversion-40.2",
+  "acceptance_base_powerpc_commit": "a29a50206e131d2ab103302cd58e878e514a9285",
+  "source_tree": "src/powerpc/subversion-40.2",
+  "release_tree": "src/releases/10.6.8/subversion-40.2",
+  "source_tree_sha": "52301a403c7642652d97d0cae03a377b979763fe",
+  "release_tree_sha": "52301a403c7642652d97d0cae03a377b979763fe",
+  "upstream_version": "1.6.16",
+  "upstream_source_sha1": "c1a050bd8ad2444eb6729b8a7f451960711af2df",
+  "snow_lineage": {
+    "10.6-10.6.1": "subversion-33",
+    "10.6.2-10.6.6": "subversion-35",
+    "10.6.7": "subversion-40.1",
+    "10.6.8": "subversion-40.2"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "4dfa3bce0a03673875045f2539eea21b6a974bc3",
+    "subversion.plist": "87326a6f060acd8e775b750d7306b4627556922e",
+    "subversion/configure.ac": "48e8be483d973c1d24c7f623804809a9ce906157",
+    "subversion/build/config.guess": "f32079abda668e5fc8f8de6f226e7b26384e8a03",
+    "subversion/build/config.sub": "6759825a5b7fcf64476b4398dc0e30b3090b925c",
+    "files/configure.diff": "3f3e950b996a7c4aaf3db0265751f5d0fa9707ad",
+    "files/Makefile.in.diff": "1b215cf42cec34704b22fa97def32974e5be3b43",
+    "files/spawn.diff": "dc64e60cb2d87f89c2a9d8aabcc6129ed8f508fb",
+    "files/xcode.diff": "4aaad84dd97c23067542792a445eabb8c6cb35a4",
+    "files/build_get-py-info.py.diff": "3f7d0a8a791c770eb2dfc652344d1bb435ce3687",
+    "files/fix-build-outputs.mk.ed": "8ade17f28d97b3a22d5f216768100bc25190230d"
+  },
+  "architecture_review": {
+    "gnusource_inherits_xbs_arch_flags": true,
+    "darwin_libtool_links_receive_rc_cflags": true,
+    "swig_compile_paths_receive_cflags": true,
+    "perl_binding_receives_rc_cflags": true,
+    "apple_patch_intel_only_selector": false,
+    "configure_recognizes_powerpc_darwin": true,
+    "config_sub_accepts_powerpc64": true,
+    "berkeley_db_powerpc_branch_disabled_by_package": true
+  },
+  "validation_boundary": "static source/build-configuration review only; no compilation, Apache/binding loading, repository/network operation or PowerPC runtime validation"
+}
