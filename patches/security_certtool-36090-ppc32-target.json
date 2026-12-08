@@ -1,0 +1,64 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "security_certtool-36090",
+  "acceptance_base_powerpc_commit": "23ae368e01afcb189354ba927d2494ffbee3d552",
+  "upstream_tag": "security_certtool-36090",
+  "upstream_tag_object": "f5c5e44e339140e18bc5cb1cf2dcab08f74e0fb4",
+  "upstream_commit": "ff558ff09aa0cd5a914a2d9b265d702dafd179dd",
+  "predecessor_tag": "security_certtool-31828",
+  "predecessor_tag_object": "39b96c821724d9a4b480c3abca1bcf8e5c11b1bd",
+  "predecessor_commit": "8bdd678b22205548893de536d3d88f7a7fdec12d",
+  "release_tree": "src/releases/10.6.8/security_certtool-36090",
+  "release_tree_sha": "01cc67e5318982be96af28751d69d479ed71e35c",
+  "release_project_blob_sha": "19d1652a024ae8c1024666f8fb547f51653d97a9",
+  "active_tree": "src/powerpc/security_certtool-36090",
+  "active_tree_sha": "87843a3b8171196765ba7b4ba755bf16c74dac66",
+  "active_project_blob_sha": "77e7cbf01e4f11d4132dd40f202d6649306f850b",
+  "mutation": "project-build-settings-only",
+  "changed_files": [
+    "security_certtool.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "source_blobs": {
+    "src/CertTool.cpp": "72e883b0cb518458f27e6017a18f3a8ca9117054",
+    "src/CertUI.cpp": "ccb962a53159a6ff2c300566f90063fb5f4cdab2",
+    "src/CertUI.h": "bbda86beccc475a54d0778f2f95be71dd96aa812"
+  },
+  "accepted_target": {
+    "name": "certtool",
+    "target_id": "4CA1FEB5052A3C6D00F22E42",
+    "product_type": "com.apple.product-type.tool",
+    "configurations": {
+      "Development": "C27AD4520987FCE9001272E0",
+      "Deployment": "C27AD4530987FCE9001272E0",
+      "Default": "C27AD4540987FCE9001272E0"
+    },
+    "archs": [
+      "ppc"
+    ],
+    "valid_archs": [
+      "ppc"
+    ]
+  },
+  "project_configuration_boundary": {
+    "changed": false,
+    "configurations": {
+      "Development": "C27AD4560987FCE9001272E0",
+      "Deployment": "C27AD4570987FCE9001272E0",
+      "Default": "C27AD4580987FCE9001272E0"
+    }
+  },
+  "source_delta_review": {
+    "comparator": "security_certtool-31828...security_certtool-36090",
+    "changed_implementation_files": [
+      "src/CertTool.cpp",
+      "src/CertUI.cpp",
+      "src/CertUI.h"
+    ],
+    "material_architecture_sensitive_additions_found": false,
+    "review_note": "The Snow delta adds ECDSA and derive key-usage support plus const-correctness/UI changes. Static review found no CPU selector, endian specialization, pointer-width policy or architecture-specific ABI branch."
+  },
+  "rationale": "The Snow certtool executable inherits host/Xcode architecture in all three native configurations. Explicitly select and validate PPC32 while preserving PBXProject settings and all Snow implementation/header/documentation blobs.",
+  "validation_boundary": "source/build-policy only; no compilation, linking, certificate/key/keychain/CSSM/runtime validation",
+  "reviewer": "pending independent source review"
+}
