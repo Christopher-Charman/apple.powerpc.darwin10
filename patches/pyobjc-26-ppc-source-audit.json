@@ -1,0 +1,33 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "pyobjc-26",
+  "source_tree": "src/powerpc/pyobjc-26",
+  "release_tree": "src/releases/10.6.8/pyobjc-26",
+  "source_tree_sha": "831484b9d6ad1bd6b000d8dcb2317c4aea42e540",
+  "release_tree_sha": "831484b9d6ad1bd6b000d8dcb2317c4aea42e540",
+  "upstream_tag": "pyobjc-26",
+  "upstream_tag_object": "cc7ae0946b1a5a0fe246987bf175d10984394623",
+  "upstream_commit": "714ff78f62317e84efa8da851c545aff32369348",
+  "snow_release_tag_invariant": "pyobjc-26",
+  "mutation": "none",
+  "pinned_blobs": {
+    "GNUmakefile": "36b49125c709c087cf089eae899c4d76913f7499",
+    "Makefile": "0a25765d7f0882ef6c5ffef6e53c432daec0db8c",
+    "pyobjc/pyobjc-core/setup.py": "460d97fab11132d0224f7212c4ddd8af623fd445",
+    "pyobjc/pyobjc-core/libffi-src/include/fficonfig.h": "217249071dcf48672199140a17805c387d5ee05a",
+    "pyobjc/pyobjc-core/libffi-src/include/ffi.h": "3d39064350e9d4dc918a7f99cdf6a72dfe5684c1",
+    "pyobjc/pyobjc-core/Modules/objc/libffi_support.m": "6d973014aa86bb13ce9d06077017d5082df39668",
+    "pyobjc/pyobjc-core/Modules/objc/objc_support.m": "57d742e264b4d2bb2cecd46b2dd63ade4cda8c32"
+  },
+  "architecture_review": {
+    "rc_archs_to_rc_cflags": true,
+    "distutils_archflags_from_rc_cflags": true,
+    "powerpc32_libffi": true,
+    "powerpc64_libffi": true,
+    "big_endian_config": true,
+    "explicit_objc_ppc_abi": true,
+    "recursive_rc_archs_debug_suffix_preserved": true
+  },
+  "validation_boundary": "static source/build-policy/ABI review only; no compilation/Objective-C/FFI/framework/runtime validation",
+  "acceptance_base_powerpc_commit": "b512e2834f3b700810a632cd0be53feb47a3c2cf"
+}
