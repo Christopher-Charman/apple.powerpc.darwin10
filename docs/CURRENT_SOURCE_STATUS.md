@@ -2,18 +2,18 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `subversion-40.2` frontier represented by PR #370 on 8 December 2026.**
+**Source state measured for the `sudo-46` frontier represented by PR #371 on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | 326 |
 | Active `src/powerpc/` component directories | 367 |
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
-| Baseline component trees currently different from pristine 10.6.8 | 173 |
-| Baseline component trees currently byte-identical to pristine 10.6.8 | 153 |
-| Component-level `*-ppc-source-audit.md` records | 54 |
-| Matching source-audit regression tests | 54 |
-| Total provenance documents under `docs/provenance/` | 342 |
+| Baseline component trees currently different from pristine 10.6.8 | 174 |
+| Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
+| Component-level `*-ppc-source-audit.md` records | 55 |
+| Matching source-audit regression tests | 55 |
+| Total provenance documents under `docs/provenance/` | 343 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -58,8 +58,9 @@ The latest source-reconciliation wave is:
 - PR #368 — `smb-431.11`: independently revalidated the cumulative PR #64/#145 state without reapplying patches; the active tree differs from pristine only in the Xcode project, with exactly 16 PPC32 validity restorations plus two Leopard-supported PPC64 `libsmb.a` restorations.
 - PR #369 — `srm-6`: accepted unchanged after confirming exact active/release tree identity, the shared `srm-6` lineage across late Leopard and all Snow manifests, GNU/XBS `RC_ARCHS` propagation, no CPU/endian implementation selectors, and an architecture-neutral guard for the plist's empty-file verbose divide-by-zero fix.
 - PR #370 — `subversion-40.2`: accepted unchanged after confirming exact active/release identity, GNU/XBS architecture propagation, Apple packaging preservation of `RC_CFLAGS`/`CFLAGS` through libtool and language bindings, and upstream Darwin PowerPC/PowerPC64 Autoconf recognition.
+- PR #371 — `sudo-46`: restores the historically evidenced PPC32 product at project scope and makes the checked-in `LONG_IS_QUAD` configure result LP64-conditional, preventing PPC32 quad formatting from being truncated through `unsigned long`.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `sudo-46`.
+The next unreconciled 10.6.8 manifest component after this frontier is `svk-13`.
 
 ## Validation boundary
 

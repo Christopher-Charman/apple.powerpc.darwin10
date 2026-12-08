@@ -1,0 +1,39 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "sudo-46",
+  "acceptance_base_powerpc_commit": "bf03eaded895b94e921e30f95308508ee4bb6317",
+  "release_tree": "src/releases/10.6.8/sudo-46",
+  "release_tree_sha": "1fe1d8854b9c767707d4a942c1c7a1ccb42388f5",
+  "active_tree": "src/powerpc/sudo-46",
+  "active_tree_sha": "cd866e7a022c37f084e0f041ffa8a0b1d44b4c11",
+  "upstream_version": "1.7.0",
+  "upstream_source_sha1": "77bb230148b305e8608a3e552f1747507a84a55c",
+  "patch": "patches/sudo-46-ppc32-arch-config.patch",
+  "changed_paths": [
+    "src/powerpc/sudo-46/sudo.xcodeproj/project.pbxproj",
+    "src/powerpc/sudo-46/src/config.h"
+  ],
+  "release_project_blob_sha": "7fed83daf3ba2cedc53fd1ef84fcfcdb965889df",
+  "active_project_blob_sha": "c05b39af218910facb75cedadbbe28b414a49072",
+  "release_config_h_blob_sha": "764a47142cea974db76e463a4586879f86a5361a",
+  "active_config_h_blob_sha": "505f3f806ab9bdf720292cbb160cedd8411d5417",
+  "historical_ppc_predecessor": {
+    "tag": "sudo-28",
+    "leopard_manifest": "tooling/darwinbuild/plists/9A581.plist",
+    "leopard_manifest_blob_sha": "1eb4a2ee0b124855b2b638864f0e234e608bcb64",
+    "rc_archs": ["ppc", "i386"],
+    "sudo_rc_archs_override": false
+  },
+  "architecture_policy": {
+    "selected": ["ppc"],
+    "valid": ["ppc"],
+    "ppc64_claim": false,
+    "native_targets_inherit_project_release": ["sudo", "visudo"]
+  },
+  "abi_fix": {
+    "macro": "LONG_IS_QUAD",
+    "condition": "__LP64__",
+    "reason": "the checked-in Snow config.h was generated on an LP64 host; Xcode consumes it directly, while PPC32 requires the real unsigned-long-long snprintf path"
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, privilege transition, sudoers parsing, PAM/authentication, command execution or PowerPC runtime validation"
+}

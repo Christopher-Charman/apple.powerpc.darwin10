@@ -504,7 +504,9 @@
 #define LOGGING SLOG_SYSLOG
 
 /* Define if sizeof(long) == sizeof(long long). */
+#if defined(__LP64__)
 #define LONG_IS_QUAD 1
+#endif
 
 /* Define to 1 if you want a two line OTP (S/Key or OPIE) prompt. */
 /* #undef LONG_OTP_PROMPT */
