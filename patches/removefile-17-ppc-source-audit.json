@@ -1,0 +1,28 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "removefile-17",
+  "source_tree": "src/powerpc/removefile-17",
+  "release_tree": "src/releases/10.6.8/removefile-17",
+  "source_tree_sha": "e5faf2488b2b06dc496cf5685aa8565d43e18700",
+  "release_tree_sha": "e5faf2488b2b06dc496cf5685aa8565d43e18700",
+  "upstream_tag": "removefile-17",
+  "upstream_tag_object": "56d8d2c179176327155c742f8074f207be734012",
+  "upstream_commit": "1af066d175f27625025dc3dcf46322cb719152f1",
+  "snow_release_tag_invariant": "removefile-17",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "1780f001647f469c5b5482c78f0447808853a6fd",
+    "removefile_priv.h": "ebd3b835d691baa3d3693cc41153489920d96950",
+    "checkint.h": "512a7563eb75e9fd887502d92c018d18fd9a3a5a",
+    "removefile_sunlink.c": "d93fc90abc3846b441141cce521880c3ca2c1c0f"
+  },
+  "architecture_review": {
+    "build_system": "BSDCommon.make",
+    "cpu_arch_override": false,
+    "fixed_width_api_types": true,
+    "native_off_t": true,
+    "endian_specific_representation": false
+  },
+  "validation_boundary": "static source/build-policy/type-width review only; no compilation/filesystem/runtime validation",
+  "acceptance_base_powerpc_commit": "eac771dbf75de5eba065ea3cf57ea7347efcb380"
+}
