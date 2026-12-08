@@ -1,0 +1,37 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "pyOpenSSL-3",
+  "source_tree": "src/powerpc/pyOpenSSL-3",
+  "release_tree": "src/releases/10.6.8/pyOpenSSL-3",
+  "source_tree_sha": "1d160e5d9a35b617fb2d8d2b2bc48db4becbbc20",
+  "release_tree_sha": "1d160e5d9a35b617fb2d8d2b2bc48db4becbbc20",
+  "upstream_tag": "pyOpenSSL-3",
+  "upstream_tag_object": "1222b6ef91a3c7e3e857864b1b351bb767134b82",
+  "upstream_commit": "3550642236344a05feaa9035b09767b97380b74d",
+  "snow_release_tag_invariant": "pyOpenSSL-3",
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "efa9d78aa77a2490d4be8b8bbb5e26bffcb7612d",
+    "pyOpenSSL-0.7.tar.gz": "ee3946ce6b88af1f4763d2c17c6a3c9290e115a0",
+    "patches/CVSid.patch": "a7b7f0bd5bce79994ff68b41f77f2213c6c4283c",
+    "patches/PyObject.patch": "18c1b581cfc23313f86dd9e46165c36d12bb8e9a",
+    "patches/unused.patch": "bf4855f44a0debea53d428ff1569e8010231c811",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOSMakefiles-63/Standard/Implicit.make": "c89ad0514415ad0cdb6526633613d492ba72109d"
+  },
+  "architecture_review": {
+    "xbs_cflags": true,
+    "xbs_ldflags": true,
+    "distutils_environment": true,
+    "native_extensions": [
+      "OpenSSL.crypto",
+      "OpenSSL.rand",
+      "OpenSSL.SSL"
+    ],
+    "cpu_source_selector": false,
+    "endian_source_selector": false,
+    "apple_patch_stack_cpu_neutral": true
+  },
+  "validation_boundary": "static source/package/build-policy review only; no compilation/link/import/TLS/runtime validation",
+  "acceptance_base_powerpc_commit": "14acaf0b1397956ef32b007974839bbc279a7b3c"
+}
