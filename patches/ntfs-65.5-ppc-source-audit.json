@@ -1,0 +1,56 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "ntfs-65.5",
+  "source_tree": "src/powerpc/ntfs-65.5",
+  "release_tree": "src/releases/10.6.8/ntfs-65.5",
+  "source_tree_sha": "8e3b091e75255e0a7be61c651e781393505a2b1f",
+  "release_tree_sha": "8e3b091e75255e0a7be61c651e781393505a2b1f",
+  "upstream_tag": "ntfs-65.5",
+  "upstream_tag_object": "56c224f2edaaaf490a79635a6e054e8c757054ef",
+  "upstream_commit": "e3bc73000853d4630541e3cac89ae1c314aada49",
+  "predecessor_tag": "ntfs-65.4",
+  "predecessor_commit": "6a5f7b7a8806dd6df549e0140fefe165c04f0816",
+  "upstream_commit_count": 1,
+  "upstream_changed_files": [
+    "kext/Info.plist",
+    "kext/ntfs_dir.c",
+    "kext/ntfs_version.h",
+    "kext/ntfs_vfsops.c",
+    "kext/ntfs_vnops.c",
+    "ntfs.fs/Info.plist",
+    "ntfs.xcodeproj/project.pbxproj"
+  ],
+  "snow_release_progression": {
+    "10.6-10.6.1": "ntfs-64",
+    "10.6.2": "ntfs-65.1",
+    "10.6.3-10.6.4": "ntfs-65.2",
+    "10.6.5-10.6.6": "ntfs-65.4",
+    "10.6.7-10.6.8": "ntfs-65.5"
+  },
+  "mutation": "none",
+  "pinned_blobs": {
+    "ntfs.xcodeproj/project.pbxproj": "1a288a34b22f2e1a303cb1650744e7ec0b36baa6",
+    "kext/ntfs_endian.h": "a87b57869fcfb9e4cbf8b8e924a371516fc793f8",
+    "kext/ntfs_dir.c": "477aa8e7fdcf28f0bab9d699e1f4049aa913b184",
+    "kext/ntfs_vfsops.c": "bf02598f15ea0f45fbf42f0e30dc5e74d5b0e372",
+    "kext/ntfs_vnops.c": "56171af9abc8b7fbcd304a89ee2300707535b9c3"
+  },
+  "architecture_review": {
+    "project_archs": [
+      "x86_64",
+      "i386",
+      "ppc"
+    ],
+    "native_targets": [
+      "ntfs.kext",
+      "ntfs.util",
+      "ntfs.fs",
+      "mount_ntfs"
+    ],
+    "g4_tuning_present": true,
+    "explicit_little_endian_conversion_layer": true,
+    "final_delta_changes_architecture_policy": false
+  },
+  "validation_boundary": "static source/build-policy/disk-representation review only; no compilation/kext/mount/filesystem/utility/runtime validation",
+  "acceptance_base_powerpc_commit": "c9917a78c75a894c0b34de52a1df468544068843"
+}
