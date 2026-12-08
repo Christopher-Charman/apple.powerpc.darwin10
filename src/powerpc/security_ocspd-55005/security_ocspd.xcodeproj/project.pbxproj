@@ -270,6 +270,8 @@
 		C27AD4780987FCE9001272E0 /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				BUILD_VARIANTS = debug;
 				CURRENT_PROJECT_VERSION = 55005;
 				DYLIB_CURRENT_VERSION = 55005;
@@ -306,6 +308,8 @@
 		C27AD4790987FCE9001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				CURRENT_PROJECT_VERSION = 55005;
 				DYLIB_CURRENT_VERSION = 55005;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -338,6 +342,8 @@
 		C27AD47A0987FCE9001272E0 /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
+				VALID_ARCHS = ppc;
 				CURRENT_PROJECT_VERSION = 55005;
 				DYLIB_CURRENT_VERSION = 55005;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -440,7 +446,7 @@
 		C27AD4810987FCE9001272E0 /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = ppc;
+				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
 				CODE_SIGN_IDENTITY = "-";
 				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)";
 				CONFIGURATION_TEMP_DIR = "$(PROJECT_TEMP_DIR)";
