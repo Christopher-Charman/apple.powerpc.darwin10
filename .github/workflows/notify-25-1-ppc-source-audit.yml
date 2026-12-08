@@ -1,0 +1,25 @@
+name: notify-25.1 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/notify-25.1-ppc-source-audit.md
+      - patches/notify-25.1-ppc-source-audit.json
+      - tests/test_notify_25_1_ppc_source_audit.py
+      - .github/workflows/notify-25-1-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/notify-25.1-ppc-source-audit.md
+      - patches/notify-25.1-ppc-source-audit.json
+      - tests/test_notify_25_1_ppc_source_audit.py
+      - .github/workflows/notify-25-1-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_notify_25_1_ppc_source_audit.py' -v
