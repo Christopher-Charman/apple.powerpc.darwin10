@@ -4,7 +4,7 @@ Community reconstruction of Mac OS X 10.6.8 / Darwin 10 for PowerPC G4 and G5 Ma
 
 ## Tracked PowerPC development sources
 
-The editable PowerPC source is under [`src/powerpc/`](src/powerpc/), currently containing the complete 326-project official 10.6.8 source baseline with 17 source-bound PPC restoration patches materialized directly into the working files. The unmodified upstream release snapshots remain under [`src/releases/10.6.8/`](src/releases/10.6.8/). See [working source provenance and coverage](docs/PPC_WORKING_SOURCE_TREE.md).
+The editable PowerPC source is under [`src/powerpc/`](src/powerpc/). As of 8 December 2026, the canonical tree contains **367 active component directories**: all **326 official 10.6.8 baseline projects** plus **41 separately sourced PowerPC/dependency components**. Of the 326 baseline projects, **166 active trees currently differ from pristine 10.6.8** and **160 remain byte-identical**; an unchanged tree is not considered PowerPC-reviewed merely because it is present. The repository currently carries **36 component-level `*-ppc-source-audit.md` records with matching regression tests** for explicit reviewed boundaries. The unmodified upstream release snapshots remain under [`src/releases/10.6.8/`](src/releases/10.6.8/). See the [current source status](docs/CURRENT_SOURCE_STATUS.md) and [working source provenance and coverage](docs/PPC_WORKING_SOURCE_TREE.md).
 
 This is a **development baseline, not a completed PowerPC port**: most components still require source-level compatibility work, and separately published dependencies must be reconciled. No compilation is performed on PowerPC-Darwin.org.
 
@@ -30,7 +30,7 @@ For each component:
 1. Establish the exact official release member and upstream revision; compare successive Apple releases with the Leopard PowerPC baseline and community modifications.
 2. Identify removed PPC/PPC64 paths, build-system exclusions, Mach-O/ABI and big-endian assumptions, kernel/KEXT contracts, framework symbols and cross-component API/IPC changes.
 3. Restore or adapt only demonstrated PowerPC-incompatible changes while retaining compatible later security, correctness and interface fixes. Avoid blanket Leopard rollback.
-4. Commit the **actual complete patched component source** in a tracked working tree, retaining upstream lineage, licenses, patch rationale, contributor attribution and reproducible build instructions.
+4. Track the **actual complete working component source**. If a PowerPC correction is required, commit the patched source and exact rationale. If the correct outcome is **reviewed unchanged**, retain byte identity to the pinned upstream tree and add explicit provenance plus a regression audit that demonstrates why no PPC source change is required.
 5. Validate PPC32 and PPC64 where applicable, linking and dependencies, then test integrated userland, boot and relevant G4/G5 hardware. Record failures and unverified components explicitly.
 
 Source inventory, compatibility probes and historical boot logs are useful evidence, but are **not** proof that all 10.6.8 sources have been patched or that a new bootable release exists.
