@@ -1,0 +1,53 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "security_certificates-50002",
+  "acceptance_base_powerpc_commit": "f56cc359532f97d161daff3f6b4a7dbaacdea233",
+  "source_tree": "src/powerpc/security_certificates-50002",
+  "release_tree": "src/releases/10.6.8/security_certificates-50002",
+  "source_tree_sha": "0fc57a585b04df9cd1db0d11139dbe03f2210cfa",
+  "release_tree_sha": "0fc57a585b04df9cd1db0d11139dbe03f2210cfa",
+  "upstream_tag": "security_certificates-50002",
+  "upstream_tag_object": "b523f61427c920edd648a3bb7e151e72f674033d",
+  "upstream_commit": "25df8b4bb663c8d5819d0ab43ae631a0000a3723",
+  "predecessor_tag": "security_certificates-40570",
+  "predecessor_tag_object": "ea9d880857573ec1e2549b9366b00aa9b4bbad61",
+  "predecessor_commit": "7a79cc543cb091ae1504d5ad31bf8489dd08968f",
+  "upstream_commit_count": 1,
+  "mutation": "none",
+  "pinned_blobs": {
+    "Makefile": "1c73c7e3d83a0c874a21794b718fad3277a3895c",
+    "security_certificates.xcodeproj/project.pbxproj": "557ce350ff92b71c165ecf97cf3daf1823f393e5"
+  },
+  "final_snow_delta_files": [
+    "BuiltKeychains/EVRoots.plist",
+    "BuiltKeychains/SystemRootCertificates.keychain",
+    "BuiltKeychains/SystemTrustSettings.plist",
+    "evroot.config",
+    "otherRoots/TCTrustCenterClass1CA.der",
+    "otherRoots/TCTrustCenterClass2CA.der",
+    "otherRoots/TCTrustCenterClass3CA.der",
+    "otherRoots/TCTrustCenterClass4CA.der",
+    "otherRoots/TCTrustCenterTimeStampingCA.der",
+    "otherRoots/gipCps1.cer",
+    "roots/CNNICEVRoot.der",
+    "roots/Thawte_Personal_Basic_CA.cer",
+    "roots/Thawte_Personal_Freemail_CA.cer",
+    "roots/Thawte_Personal_Premium_CA.cer",
+    "roots/Thawte_Premium_Server_CA.cer",
+    "roots/Thawte_Server_CA.cer",
+    "roots/Thawte_Timestamping_CA.cer",
+    "roots/TrustisFPSRootCA.der",
+    "roots/startcomSHA2.der",
+    "roots/thawte_Primary_Root_CA_G2_ECC.cer",
+    "security_certificates.xcodeproj/project.pbxproj"
+  ],
+  "architecture_review": {
+    "aggregate_target": true,
+    "legacy_make_target": true,
+    "native_target": false,
+    "sources_build_phase": false,
+    "compilable_source_files": false,
+    "macho_payload": false
+  },
+  "validation_boundary": "static source/package/architecture-neutral payload review only; no compilation, keychain loading, certificate-policy, CRL cache, Security.framework or runtime validation"
+}
