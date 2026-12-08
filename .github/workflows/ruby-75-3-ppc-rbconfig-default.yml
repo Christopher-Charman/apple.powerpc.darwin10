@@ -1,0 +1,27 @@
+name: ruby-75.3 PowerPC rbconfig regression
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/ruby-75.3/patches/rbconfig.diff
+      - docs/provenance/ruby-75.3-ppc-rbconfig-default.md
+      - patches/ruby-75.3-ppc-rbconfig-default.json
+      - tests/test_ruby_75_3_ppc_rbconfig_default.py
+      - .github/workflows/ruby-75-3-ppc-rbconfig-default.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/ruby-75.3/patches/rbconfig.diff
+      - docs/provenance/ruby-75.3-ppc-rbconfig-default.md
+      - patches/ruby-75.3-ppc-rbconfig-default.json
+      - tests/test_ruby_75_3_ppc_rbconfig_default.py
+      - .github/workflows/ruby-75-3-ppc-rbconfig-default.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_ruby_75_3_ppc_rbconfig_default.py' -v
