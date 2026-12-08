@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Measured at canonical commit `14acaf0b1397956ef32b007974839bbc279a7b3c` on 8 December 2026.**
+**Measured at canonical commit `89a01296223c59f2bcdc231bf40fa87da12cf046` on 8 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 166 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 160 |
-| Component-level `*-ppc-source-audit.md` records | 36 |
-| Matching source-audit regression tests | 36 |
-| Total provenance documents under `docs/provenance/` | 317 |
+| Component-level `*-ppc-source-audit.md` records | 41 |
+| Matching source-audit regression tests | 41 |
+| Total provenance documents under `docs/provenance/` | 322 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -33,11 +33,11 @@ A source-accepted component is still not equivalent to a built or runtime-accept
 
 The latest merged source-audit wave is:
 
-- PR #327 — `postfix-197.7`: accepted unchanged.
-- PR #328 — `ppp-412.5`: accepted unchanged; desktop Snow targets explicitly retain `ppc`, while embedded/mobile target boundaries remain separate.
-- PR #329 — `procmail-12`: accepted unchanged.
+- PR #333 — `python-44.2`: accepted unchanged; Python 2.6 retains the selected universal architecture set while Python 2.5 deliberately preserves its 32-bit compatibility boundary.
+- PR #334 — `python23-18`: accepted unchanged; Apple’s generated configuration is slice-aware for LP64 sizes and big-endian PowerPC.
+- PR #335 — `python_dateutil-2`: accepted unchanged; the packaged distribution is pure Python with no native extension source.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `pyOpenSSL-3`.
+The next unreconciled 10.6.8 manifest component after this frontier is `python_modules-23`.
 
 ## Validation boundary
 
