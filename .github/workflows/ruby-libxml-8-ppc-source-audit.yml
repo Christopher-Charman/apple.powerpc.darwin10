@@ -1,0 +1,21 @@
+name: ruby_libxml-8 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/ruby_libxml-8-ppc-source-audit.md
+      - patches/ruby_libxml-8-ppc-source-audit.json
+      - tests/test_ruby_libxml_8_ppc_source_audit.py
+      - .github/workflows/ruby-libxml-8-ppc-source-audit.yml
+      - README.md
+      - docs/CURRENT_SOURCE_STATUS.md
+      - docs/PPC_WORKING_SOURCE_TREE.md
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_ruby_libxml_8_ppc_source_audit.py' -v
