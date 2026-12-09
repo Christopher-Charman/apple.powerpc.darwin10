@@ -1,0 +1,29 @@
+name: tcl-87 PowerPC cumulative source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/tcl-87-ppc-source-audit.md
+      - docs/provenance/tcl-87-universal-ppc-arch.md
+      - patches/tcl-87-ppc-source-audit.json
+      - patches/tcl-87-universal-ppc-arch.json
+      - tests/test_tcl_87_ppc_source_audit.py
+      - .github/workflows/tcl-87-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/tcl-87-ppc-source-audit.md
+      - docs/provenance/tcl-87-universal-ppc-arch.md
+      - patches/tcl-87-ppc-source-audit.json
+      - patches/tcl-87-universal-ppc-arch.json
+      - tests/test_tcl_87_ppc_source_audit.py
+      - .github/workflows/tcl-87-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_tcl_87_ppc_source_audit.py' -v
