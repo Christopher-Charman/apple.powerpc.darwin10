@@ -1,0 +1,39 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "tcsh-63.2",
+  "acceptance_base_powerpc_commit": "0cc7a8cc2a6e1cfbf82992fa87b1d917fb473ade",
+  "source_tree": "src/powerpc/tcsh-63.2",
+  "release_tree": "src/releases/10.6.8/tcsh-63.2",
+  "source_tree_sha": "398cebc2b41efbb58e4eae0e902f75b38b5731cd",
+  "release_tree_sha": "398cebc2b41efbb58e4eae0e902f75b38b5731cd",
+  "apple_tag": "tcsh-63.2",
+  "upstream_version": "6.15.00",
+  "upstream_source_sha1": "d24f7bf27e80222a6293b6629c14db547f0b7387",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.8": "tcsh-60",
+    "10.6-10.6.2": "tcsh-63.1",
+    "10.6.3-10.6.8": "tcsh-63.2"
+  },
+  "pinned_blobs": {
+    "Makefile": "52d916770ad2807bbb6c2ace9f1db9809fdfd56f",
+    "tcsh.plist": "d2b904382fe9213fbc20267f24948c6755f83ab3",
+    "patches/host.defs.patch": "41b2c103f974279ac5b6dadb33262864ba77a874",
+    "tcsh/host.defs": "9bd4ddb6484f924d64808fba30a03f3b9d3e1d84",
+    "tcsh/config.guess": "ffcb6435df7fcd13329318849c26ece9bf343019",
+    "tcsh/config.sub": "9ff085efaf7fcd45cacc11aff70bc30fef9099b7",
+    "CoreOSMakefiles-63/ReleaseControl/GNUSource.make": "21540890c202273d7dd9d80440414bd7b39ea54a",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOSMakefiles-63/Standard/Implicit.make": "c89ad0514415ad0cdb6526633613d492ba72109d"
+  },
+  "architecture_review": {
+    "xbs_rc_archs_reach_configure_and_make": true,
+    "wrapper_hardcoded_intel_archs": false,
+    "apple_host_defs_retains_ppc": true,
+    "config_sub_accepts_powerpc": true,
+    "config_sub_accepts_powerpc64": true,
+    "config_guess_darwin_uses_uname_p": true,
+    "wait_fallback_distinguishes_endian_layout": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, shell behavior, job-control, image integration or PowerPC runtime validation"
+}
