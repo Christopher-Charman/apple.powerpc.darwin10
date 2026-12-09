@@ -119,6 +119,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_tcl_87_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_tcp_wrappers_19_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_tcpdump_28_ppc_source_audit.py" -v
+          python3 -m unittest discover -s tests -p "test_tcsh_63_2_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_webdavfs_netfs_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_libauto_141_source_dependency.py" -v
           python3 -m unittest discover -s tests -p "test_bless_extractbootblocks_ppc64.py" -v
