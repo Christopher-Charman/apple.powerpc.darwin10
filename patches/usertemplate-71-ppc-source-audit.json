@@ -1,0 +1,28 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "usertemplate-71",
+  "acceptance_base_powerpc_commit": "56bcc4137207075c216963b05f8ede2ff784caa5",
+  "source_tree": "src/powerpc/usertemplate-71",
+  "release_tree": "src/releases/10.6.8/usertemplate-71",
+  "source_tree_sha": "691c0322371442f6a458d9a10c218ca5761a1633",
+  "release_tree_sha": "691c0322371442f6a458d9a10c218ca5761a1633",
+  "recursive_entries_including_trees": 52,
+  "recursive_blobs": 30,
+  "apple_tag": "usertemplate-71",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.8": "usertemplate-66",
+    "10.6-10.6.8": "usertemplate-71"
+  },
+  "pinned_blobs": {
+    "makefile": "76d07836238f6c629b87e095dbf99a72d75830f5"
+  },
+  "architecture_review": {
+    "native_source_files": 0,
+    "compiler_invocation": false,
+    "architecture_selector": false,
+    "install_only_payload": true,
+    "cpu_specific_install_branch": false
+  },
+  "validation_boundary": "static source/install-policy review only; no image installation, user creation, Finder metadata, permission or PowerPC runtime validation"
+}
