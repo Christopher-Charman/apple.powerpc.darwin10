@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `tcsh-63.2` frontier represented by PR #383 on 9 December 2026.**
+**Source state measured for the `texi2html-5` frontier represented by PR #385 on 9 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 64 |
-| Matching source-audit regression tests | 64 |
-| Total provenance documents under `docs/provenance/` | 352 |
+| Component-level `*-ppc-source-audit.md` records | 65 |
+| Matching source-audit regression tests | 65 |
+| Total provenance documents under `docs/provenance/` | 353 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -68,8 +68,9 @@ The latest source-reconciliation wave is:
 - PR #379 — `tcp_wrappers-19`: reviewed unchanged; XBS propagates `RC_ARCHS` through the selected `macos` build, the built IPv4 net/mask path keeps one network-byte-order representation, and no CPU/endian implementation selector was found.
 - PR #381 — `tcpdump-28`: independently accepts the existing #260 PowerPC packet-alignment correction; the sole differing leaf remains `tcpdump/config.h`, where the guarded `LBL_ALIGN` definition selects the bundled safe unaligned extractors.
 - PR #383 — `tcsh-63.2`: reviewed unchanged; GNU/XBS propagates `RC_ARCHS`, Apple's OS X host table explicitly retains `__ppc__` as `powermac`/`powerpc`, and the bundled Autoconf/wait paths retain PowerPC and endian-generic handling.
+- PR #385 — `texi2html-5`: reviewed unchanged; the exact same source release spans Leopard through Snow, the extracted payload contains no native source, and the installed program is a configured Perl script with no CPU-specific implementation path.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `texi2html-5`.
+The next unreconciled 10.6.8 manifest component after this frontier is `texinfo-17.1`.
 
 ## Validation boundary
 
