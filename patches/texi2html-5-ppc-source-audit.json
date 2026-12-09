@@ -1,0 +1,35 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "texi2html-5",
+  "acceptance_base_powerpc_commit": "ad110f4960dae9c10d8ca6597a8225f387932f47",
+  "source_tree": "src/powerpc/texi2html-5",
+  "release_tree": "src/releases/10.6.8/texi2html-5",
+  "source_tree_sha": "8039a64dd9756558a7550023da15ae2c6449bc19",
+  "release_tree_sha": "8039a64dd9756558a7550023da15ae2c6449bc19",
+  "extracted_source_tree_sha": "5130685d2253894b2f6eafdcb120b419542aa6ed",
+  "extracted_recursive_entries": 132,
+  "apple_tag": "texi2html-5",
+  "upstream_version": "1.70",
+  "upstream_md5": "54f128b42dd93d119adbeb64a80998ee",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.8": "texi2html-5",
+    "10.6-10.6.8": "texi2html-5"
+  },
+  "pinned_blobs": {
+    "Makefile": "7338e616dd8f2e3995999ddef597a6d71c0bf035",
+    "texi2html.plist": "7c41d286959bd918016610f09b28d318dca740e3",
+    "texi2html/texi2html.pl": "2781dc86c2fe777541674fed0dd9b2ada6f6c4eb",
+    "texi2html/Makefile.in": "e3ad2e4bbd3b3d4f5b493d5620525c0301a29196",
+    "texi2html/configure": "96648efa6fee3f947cb47a24485c27964450c5fb"
+  },
+  "architecture_review": {
+    "historical_same_source_ppc32": true,
+    "native_source_files": 0,
+    "installed_program_is_perl_script": true,
+    "configure_substitutes_perl": true,
+    "apple_local_patches": 0,
+    "cpu_specific_source_selector": false
+  },
+  "validation_boundary": "static source/packaging review only; no install, Perl module, document conversion or PowerPC runtime validation"
+}
