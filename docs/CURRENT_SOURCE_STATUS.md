@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `tcl-87` frontier represented by PR #377 on 9 December 2026.**
+**Source state measured for the `tcp_wrappers-19` frontier represented by PR #379 on 9 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 61 |
-| Matching source-audit regression tests | 61 |
-| Total provenance documents under `docs/provenance/` | 349 |
+| Component-level `*-ppc-source-audit.md` records | 62 |
+| Matching source-audit regression tests | 62 |
+| Total provenance documents under `docs/provenance/` | 350 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -65,8 +65,9 @@ The latest source-reconciliation wave is:
 - PR #375 — `system_cmds-498.2`: reviewed unchanged; all 43 Makefiles inherit BSDCommon, and multiple utilities retain explicit PPC/PPC64 source paths with direct Leopard PPC32 precedent.
 - PR #376 — `system_config-50.1`: accepts the architecture-neutral MacOSX boot-plist payload unchanged while explicitly excluding the separate x86_64 AppleTV target and avoiding invented PowerPC boot-plist semantics.
 - PR #377 — `tcl-87`: independently accepts the existing #119 cumulative Tcl state; the sole pristine-to-active path delta remains the five `ReleaseUniversal` architecture restorations to the explicit `i386 x86_64 ppc ppc64` set already declared by their CFLAGS.
+- PR #379 — `tcp_wrappers-19`: reviewed unchanged; XBS propagates `RC_ARCHS` through the selected `macos` build, the built IPv4 net/mask path keeps one network-byte-order representation, and no CPU/endian implementation selector was found.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `tcp_wrappers-19`.
+The next unreconciled 10.6.8 manifest component after this frontier is `tcpdump-28`.
 
 ## Validation boundary
 
