@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `usertemplate-71` frontier represented by PR #395 on 9 December 2026.**
+**Source state measured for the `uucp-11` frontier represented by PR #397 on 9 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 70 |
-| Matching source-audit regression tests | 70 |
-| Total provenance documents under `docs/provenance/` | 358 |
+| Component-level `*-ppc-source-audit.md` records | 71 |
+| Matching source-audit regression tests | 71 |
+| Total provenance documents under `docs/provenance/` | 359 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -74,8 +74,9 @@ The latest source-reconciliation wave is:
 - PR #391 — `tidy-15.3.6`: reviewed unchanged; XBS propagates architecture flags, library/header/dylib paths retain full inherited CFLAGS, command-only EXECFLAGS deliberately strip both `ppc64` and `x86_64`, and the Mac OS X source path is CPU-neutral.
 - PR #393 — `top-67`: independently accepts the existing #113 project-level PowerPC architecture restoration; `libtop` inherits the corrected project `ARCHS = ppc`, while the executable target retains host-native `$(NATIVE_ARCH)` behavior and the source explicitly handles PowerPC/PowerPC64 process types.
 - PR #395 — `usertemplate-71`: reviewed unchanged; the component is an install-only user-template asset payload with no native source, compiler invocation or architecture selector, so no PowerPC source mutation is required.
+- PR #397 — `uucp-11`: reviewed unchanged; GNU/XBS propagates `RC_ARCHS`, the i386 checksum assembly has a generic C fallback selected on PowerPC, and the protocol's little-endian wire values are encoded explicitly byte-by-byte.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `uucp-11`.
+The next unreconciled 10.6.8 manifest component after this frontier is `vim-44`.
 
 ## Validation boundary
 
