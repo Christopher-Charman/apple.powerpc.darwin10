@@ -1,0 +1,49 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "vim-44",
+  "acceptance_base_powerpc_commit": "8633de1a555ca83719bab05f50579dcf0f9e3bc4",
+  "source_tree": "src/powerpc/vim-44",
+  "release_tree": "src/releases/10.6.8/vim-44",
+  "pristine_tree_sha": "fbd5eeb97f1b1d6cf5790755d5cab0474330ef55",
+  "active_tree_sha": "79bb7a2029fb00df38b2e7ba3c1927447fc234f2",
+  "recursive_entry_count": {
+    "active": 2293,
+    "release": 2293
+  },
+  "apple_tag": "vim-44",
+  "mutation": "replace the sole project-level Intel standard 32/64 ARCHS selector with PPC32 for the Xcode build",
+  "patch": "patches/vim-44-ppc-xcode-arch.patch",
+  "changed_leaf_paths": [
+    "vim.xcodeproj/project.pbxproj"
+  ],
+  "pinned_blobs": {
+    "pristine_project": "98b0610879e36e811dd31cfa59c9d93214d537a1",
+    "active_project": "802a2cf7418aae6f99abc57cb73b6e9ebc6d933e",
+    "src/configure.in": "b6c77da98ae81ac1b33327738b5e7a98612dec72",
+    "src/main.aap": "21b617446c5bd00670808a966259fb0b6cf52b4b",
+    "src/INSTALLmac.txt": "81ad970fe8783beea8299b30ce236ffaedf423ca",
+    "src/auto/config.h": "55c372c7b6ac20f4726469afa4fdb42a6277bace",
+    "src/auto/config.mk": "a6eb31698e68cba237f9bd22b7dacf7af411e92a",
+    "src/auto/config.cache": "a053a7acfbcce8da7459ae1b7dc7b826f5dd8ee9",
+    "src/auto/pathdef.c": "df379158158cfe6d471c291574b7afc8d1eaee37"
+  },
+  "release_lineage": {
+    "10.5.8": "vim-39",
+    "10.6-10.6.2": "vim-43",
+    "10.6.3-10.6.8": "vim-44"
+  },
+  "architecture_review": {
+    "project_arch_selector_count_before": 1,
+    "project_arch_selector_after": "ppc",
+    "vim_target_arch_override": false,
+    "xxd_target_arch_override": false,
+    "configure_supports_ppc": true,
+    "main_aap_supports_ppc": true,
+    "install_docs_support_ppc": true,
+    "generated_config_mk_is_architecture_authority": false,
+    "generated_config_cache_is_architecture_authority": false,
+    "pathdef_arch_strings_are_diagnostic_only": true,
+    "config_h_ppc32_wordsize_or_endian_conflict": false
+  },
+  "validation_boundary": "static source/build-setting review only; no compilation, linking, Mach-O, alternate GNU reconfigure, editor/runtime, image or PowerPC hardware validation"
+}
