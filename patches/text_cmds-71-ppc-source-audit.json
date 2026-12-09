@@ -1,0 +1,71 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "text_cmds-71",
+  "acceptance_base_powerpc_commit": "bc261f7bf597776d2c92873f9e6e3f108b0589df",
+  "source_tree": "src/powerpc/text_cmds-71",
+  "release_tree": "src/releases/10.6.8/text_cmds-71",
+  "source_tree_sha": "b7b42dae97abbb5021472fdc6abb38b800527090",
+  "release_tree_sha": "b7b42dae97abbb5021472fdc6abb38b800527090",
+  "apple_tag": "text_cmds-71",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.2": "text_cmds-68",
+    "10.5.3-10.5.8": "text_cmds-69",
+    "10.6-10.6.8": "text_cmds-71"
+  },
+  "built_subprojects": [
+    "banner",
+    "cat",
+    "col",
+    "colrm",
+    "column",
+    "comm",
+    "csplit",
+    "cut",
+    "ed",
+    "expand",
+    "fmt",
+    "fold",
+    "head",
+    "join",
+    "lam",
+    "look",
+    "nl",
+    "paste",
+    "pr",
+    "rev",
+    "rs",
+    "sed",
+    "sort",
+    "split",
+    "tail",
+    "tr",
+    "ul",
+    "unexpand",
+    "uniq",
+    "unvis",
+    "vis",
+    "wc"
+  ],
+  "desktop_conditional_subprojects": [
+    "md5"
+  ],
+  "pinned_blobs": {
+    "Makefile": "c86a022abb654684a46d8aa67be06f8cad93f586",
+    "sort/Makefile": "8b5e6ca0683f5b7656a8cdd51a3ea4051b731758",
+    "sort/config.h": "a0886bed2f29893cea2cf3495a2512fd3e228a9b",
+    "CoreOSMakefiles-63/ReleaseControl/BSDCommon.make": "03c21ffda1178da6bf729a5ccb5c371a16805f61",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8"
+  },
+  "architecture_review": {
+    "all_built_subprojects_use_bsdcommon": true,
+    "xbs_rc_archs_reach_compile_and_link": true,
+    "sort_have_config_h": true,
+    "sort_words_bigendian": 1,
+    "sort_words_bigendian_correct_for_powerpc": true,
+    "darwin_cpu_specific_implementation_selector": false,
+    "architecture_specific_assembly": false,
+    "unrelated_intel_conditional": "sort/system.h AIX PS/2 _AIX && _I386 block-size accounting"
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, utility behavior, locale, OpenSSL, image integration or PowerPC runtime validation"
+}
