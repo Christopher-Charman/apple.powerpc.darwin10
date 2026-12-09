@@ -12,9 +12,9 @@ ACTIVE_TREE = "757fe445778d557bca0e81817c80215cb928bc77"
 PRISTINE_TREE = "8f3ae7a14805d0e2d0013aa87b443183fc49b719"
 ACTIVE_PROJECT = "e20042943dce8edd9159242d235c4f58d8674e14"
 PRISTINE_PROJECT = "f9ce5a56b6560062dc51116ea003dfe5b39ed54b"
-OLD = '\\t\\t\\t\\tARCHS = "$(ARCHS_STANDARD_32_64_BIT)";'
-NEW = '\\t\\t\\t\\tARCHS = "i386 x86_64 ppc ppc64";'
-CFLAGS = '\\t\\t\\t\\tCFLAGS = "-arch i386 -arch x86_64 -arch ppc -arch ppc64 $(CFLAGS)";'
+OLD = '\t\t\t\tARCHS = "$(ARCHS_STANDARD_32_64_BIT)";'
+NEW = '\t\t\t\tARCHS = "i386 x86_64 ppc ppc64";'
+CFLAGS = '\t\t\t\tCFLAGS = "-arch i386 -arch x86_64 -arch ppc -arch ppc64 $(CFLAGS)";'
 MANIFEST = ROOT / "patches/tcl-87-ppc-source-audit.json"
 LEGACY = ROOT / "patches/tcl-87-universal-ppc-arch.json"
 
