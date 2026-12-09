@@ -1,0 +1,40 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "uucp-11",
+  "acceptance_base_powerpc_commit": "2267da18c2287ca04770885ac6388e6b719ca4d3",
+  "source_tree": "src/powerpc/uucp-11",
+  "release_tree": "src/releases/10.6.8/uucp-11",
+  "source_tree_sha": "d73ef028df268cd81c5cac8e43a283763d140189",
+  "release_tree_sha": "d73ef028df268cd81c5cac8e43a283763d140189",
+  "recursive_entries_including_trees": 365,
+  "recursive_blobs": 356,
+  "apple_tag": "uucp-11",
+  "upstream_version": "1.07",
+  "upstream_source_sha1": "e7c93c3aa6468f1b26dd4d9104dbbe8c2949e9ee",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.8": "uucp-10",
+    "10.6-10.6.8": "uucp-11"
+  },
+  "pinned_blobs": {
+    "Makefile": "88f98a8375f49046b4737ebbd0050a038a914acf",
+    "uucp.plist": "030293093645f7916fe87dc45bd8943d54f33bc1",
+    "uucp/proty.c": "0f64dc5f368a6975efa85bdea9af0b5d69f83e20",
+    "uucp/configure.in": "4087ec43b270df770a5f1926e7d3fb4d38881e64",
+    "patches/PR-3996371-conf.diff": "43e848f2d090fcca65064074760dd0f6cd71ae67",
+    "patches/PR-4383204.patch": "b2b17578a7d8ab44b1210f0a2cfef23846a844d7",
+    "patches/PR-4883535.patch": "ecebdc845c8f4a693070b26d265914b7eacce2dc",
+    "patches/PR-4905054.manpages.patch": "17e1011d5d4298b0f673390f72967f7170599bfe",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOSMakefiles-63/ReleaseControl/GNUSource.make": "21540890c202273d7dd9d80440414bd7b39ea54a"
+  },
+  "architecture_review": {
+    "xbs_rc_archs_reach_configure_and_make": true,
+    "i386_checksum_assembly_optional": true,
+    "generic_checksum_fallback_for_powerpc": true,
+    "wire_endian_encoding_byte_explicit": true,
+    "apple_patch_architecture_selectors": false,
+    "x86_64_only_implementation": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, install/setuid, serial/modem, protocol, launchd, image or PowerPC runtime validation"
+}
