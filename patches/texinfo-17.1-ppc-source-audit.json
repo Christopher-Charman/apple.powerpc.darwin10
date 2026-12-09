@@ -1,0 +1,48 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "texinfo-17.1",
+  "acceptance_base_powerpc_commit": "d561d309587b3428b6c389ecf0a771a4d6adac5a",
+  "source_tree": "src/powerpc/texinfo-17.1",
+  "release_tree": "src/releases/10.6.8/texinfo-17.1",
+  "source_tree_sha": "cdbc8505978ada797a6f516985bea6c995737be9",
+  "release_tree_sha": "cdbc8505978ada797a6f516985bea6c995737be9",
+  "apple_tag": "texinfo-17.1",
+  "upstream_version": "4.8",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.8": "texinfo-17",
+    "10.6-10.6.8": "texinfo-17.1"
+  },
+  "archive_provenance": {
+    "blob_sha": "056805e498b085623967cd16e5ad496f81036775",
+    "repository_size_bytes": 1474304,
+    "repository_md5": "5060eb9af4b50ae138454eb8e682fd7d",
+    "plist_upstream_md5": "6ba369bbfe4afaa56122e65b3ee3a68c",
+    "compared_upstream_size_bytes": 1521822,
+    "extracted_file_count_repository": 387,
+    "extracted_file_count_upstream": 387,
+    "differing_paths": [
+      "info/info.c"
+    ],
+    "delta": "adds nonzero exit when errstr is non-null",
+    "architecture_specific": false
+  },
+  "pinned_blobs": {
+    "GNUmakefile": "2475518df45d3640d69018719951789b5f89ecc7",
+    "Makefile": "2f9b654af33278c08bb8f68ae4e19007c02ef8d6",
+    "texinfo.plist": "86b9e66d8986273acedf9c7b915c8f0b58386b7b",
+    "texinfo-4.8.tar.bz2": "056805e498b085623967cd16e5ad496f81036775",
+    "patches/4808658-texindex.c.patch": "aeee4e744ce281c699aaa872677056676fb72fd3",
+    "patches/4832842-html.c.patch": "38043f7719a99efc2886c42e1dcce7de12e5c3d9",
+    "patches/texindex.patch": "afd2dd6250e2e5728c4caa25ca0ec5ab054b06d3"
+  },
+  "architecture_review": {
+    "xbs_rc_archs_reach_configure_and_make": true,
+    "apple_patches_cpu_neutral": true,
+    "archive_info_c_delta_cpu_neutral": true,
+    "config_guess_darwin_powerpc_fallback": true,
+    "config_sub_accepts_powerpc64": true,
+    "gettext_ppc_uses_conservative_generic_sigfpe_path": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, tool runtime, locale, documentation generation, image integration or PowerPC runtime validation"
+}
