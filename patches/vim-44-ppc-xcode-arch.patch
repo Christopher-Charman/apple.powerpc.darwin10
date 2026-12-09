@@ -1,0 +1,11 @@
+--- a/src/powerpc/vim-44/vim.xcodeproj/project.pbxproj
++++ b/src/powerpc/vim-44/vim.xcodeproj/project.pbxproj
+@@ -5052,7 +5052,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
++				ARCHS = ppc;
+ 				CODE_SIGN_IDENTITY = "-";
+ 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";
+ 				DEAD_CODE_STRIPPING = YES;
