@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `text_cmds-71` frontier represented by PR #389 on 9 December 2026.**
+**Source state measured for the `tidy-15.3.6` frontier represented by PR #391 on 9 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 67 |
-| Matching source-audit regression tests | 67 |
-| Total provenance documents under `docs/provenance/` | 355 |
+| Component-level `*-ppc-source-audit.md` records | 68 |
+| Matching source-audit regression tests | 68 |
+| Total provenance documents under `docs/provenance/` | 356 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -71,8 +71,9 @@ The latest source-reconciliation wave is:
 - PR #385 — `texi2html-5`: reviewed unchanged; the exact same source release spans Leopard through Snow, the extracted payload contains no native source, and the installed program is a configured Perl script with no CPU-specific implementation path.
 - PR #387 — `texinfo-17.1`: reviewed unchanged with archive provenance made explicit; the Apple package's stored GNU 4.8 archive differs from the plist-declared upstream MD5 only by an architecture-neutral `info/info.c` error-exit change, while Darwin/Autoconf retains PowerPC discovery and XBS propagates `RC_ARCHS`.
 - PR #389 — `text_cmds-71`: reviewed unchanged; all built command subprojects inherit BSDCommon/XBS architecture flags, and `sort` explicitly builds with its checked-in `WORDS_BIGENDIAN 1` configuration, which is correct for PowerPC.
+- PR #391 — `tidy-15.3.6`: reviewed unchanged; XBS propagates architecture flags, library/header/dylib paths retain full inherited CFLAGS, command-only EXECFLAGS deliberately strip both `ppc64` and `x86_64`, and the Mac OS X source path is CPU-neutral.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `tidy-15.3.6`.
+The next unreconciled 10.6.8 manifest component after this frontier is `top-67`.
 
 ## Validation boundary
 
