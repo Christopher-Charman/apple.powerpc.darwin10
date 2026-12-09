@@ -1,0 +1,27 @@
+name: tcpdump-28 cumulative PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/tcpdump-28-ppc-source-audit.md
+      - docs/provenance/tcpdump-28-ppc-alignment.md
+      - patches/tcpdump-28-ppc-source-audit.json
+      - tests/test_tcpdump_28_ppc_source_audit.py
+      - .github/workflows/tcpdump-28-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/tcpdump-28-ppc-source-audit.md
+      - docs/provenance/tcpdump-28-ppc-alignment.md
+      - patches/tcpdump-28-ppc-source-audit.json
+      - tests/test_tcpdump_28_ppc_source_audit.py
+      - .github/workflows/tcpdump-28-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_tcpdump_28_ppc_source_audit.py' -v

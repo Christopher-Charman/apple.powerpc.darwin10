@@ -7,3 +7,7 @@
 - **Verification:** `python3 -m unittest discover -s tests -p 'test_tcpdump_28_ppc_alignment.py' -v` checks the pristine Git blob, exact patch, architecture guard, safe extractor branch, and real Xcode/packet-reader reachability. The dedicated CI workflow runs this Python source script only. No compile, link, build tool, or hardware test is authorized or claimed.
 
 Sources: [Apple libpcap-23.1](https://github.com/apple-oss-distributions/libpcap/tree/libpcap-23.1), [Apple libpcap-20.2](https://github.com/apple-oss-distributions/libpcap/tree/libpcap-20.2), [Apple libpcap-23](https://github.com/apple-oss-distributions/libpcap/tree/libpcap-23), [Apple tcpdump-28](https://github.com/apple-oss-distributions/tcpdump/tree/tcpdump-28), [Apple tcpdump-27](https://github.com/apple-oss-distributions/tcpdump/tree/tcpdump-27).
+
+## Independent cumulative acceptance — 9 December 2026
+
+The merged #260 correction is now independently rebound to the complete current component state by [`tcpdump-28-ppc-source-audit.md`](tcpdump-28-ppc-source-audit.md). The active tree is `8a75470a8cd892ffd4397e6cdd39c9490b07b7fe`; pristine 10.6.8 remains `45314e6bfba73aa82752e8c12d9cb2fe9292cf91`. Both contain 277 recursive entries and the sole differing leaf is `tcpdump/config.h`, whose exact #260 PowerPC `LBL_ALIGN` guard is pinned by the cumulative regression. No additional tcpdump source mutation is introduced by this acceptance.
