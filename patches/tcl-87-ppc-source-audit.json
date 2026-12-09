@@ -1,0 +1,32 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "tcl-87",
+  "acceptance_base_powerpc_commit": "d238b1ed001ed70111ab784f1720a065da2d8535",
+  "source_tree": "src/powerpc/tcl-87",
+  "release_tree": "src/releases/10.6.8/tcl-87",
+  "active_tree_sha": "757fe445778d557bca0e81817c80215cb928bc77",
+  "release_tree_sha": "8f3ae7a14805d0e2d0013aa87b443183fc49b719",
+  "upstream_tag": "tcl-87",
+  "upstream_commit": "ebda5d20e96b1e1693bf5fd7fa12b2d6ff473c9f",
+  "prior_source_pr": 119,
+  "prior_patch": "patches/tcl-87-universal-ppc-arch.patch",
+  "mutation": "none in this acceptance; validates the existing PR #119 five-configuration architecture restoration",
+  "changed_paths": [
+    "tcl/tcl/macosx/Tcl.xcodeproj/project.pbxproj"
+  ],
+  "pinned_blobs": {
+    "pristine_project": "f9ce5a56b6560062dc51116ea003dfe5b39ed54b",
+    "active_project": "e20042943dce8edd9159242d235c4f58d8674e14"
+  },
+  "architecture_review": {
+    "release_universal_configurations": 5,
+    "universal_archs": "i386 x86_64 ppc ppc64",
+    "matching_explicit_cflags": true,
+    "retained_ppc_sdk_configurations": [
+      "ReleasePPC10.3.9SDK",
+      "ReleasePPC10.2.8SDK"
+    ],
+    "source_delta_paths": 1
+  },
+  "validation_boundary": "static source/build-configuration review only; no compilation, linking, Tcl execution or runtime validation"
+}
