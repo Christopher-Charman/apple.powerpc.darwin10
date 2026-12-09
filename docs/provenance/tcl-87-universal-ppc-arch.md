@@ -14,3 +14,7 @@ Correction: replace the five Intel-standard `ARCHS` selectors with the explicit 
 Affected configurations are ReleaseUniversal, ReleaseUniversal gcc42, ReleaseUniversal llvmgcc42, ReleaseUniversal10.4uSDK, and ReleaseUniversal10.5SDK. The pristine release snapshot is unchanged.
 
 No Tcl compilation or runtime testing is performed on PowerPC-Darwin.org.
+
+## Independent cumulative acceptance — 9 December 2026
+
+The exact #119 correction has now been independently rebound to the complete current component state by [`tcl-87-ppc-source-audit.md`](tcl-87-ppc-source-audit.md). The active tree is `757fe445778d557bca0e81817c80215cb928bc77`; the pristine 10.6.8 tree remains `8f3ae7a14805d0e2d0013aa87b443183fc49b719`. Their only path delta is the Tcl Xcode project described above, and the cumulative audit pins both project blobs and the exact five-setting transformation. No additional Tcl source mutation is introduced by that acceptance.
