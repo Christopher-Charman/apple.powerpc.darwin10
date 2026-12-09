@@ -6,5 +6,6 @@
   "upstream_commit": "87f1e0d9aa8df7d713d8a8d22c4891d3865c9a20",
   "patch": "patches/top-67-ppc-target-arch.patch",
   "rationale": "Replace Snow Leopard's Intel-only standard 32/64 architecture selector with PPC32 in top-67; see docs/provenance/top-67-ppc-target-arch.md.",
-  "reviewer": "pending independent source review"
+  "reviewer": "independently accepted by top-67 cumulative PowerPC source audit",
+  "independent_acceptance": "docs/provenance/top-67-ppc-source-audit.md"
 }

@@ -1,0 +1,43 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "top-67",
+  "acceptance_base_powerpc_commit": "84c6ef3dd11a2643ce98614d240b631e806d806b",
+  "source_tree": "src/powerpc/top-67",
+  "release_tree": "src/releases/10.6.8/top-67",
+  "active_tree_sha": "c0b1bef4912183f6734d6372ff974a9623a67189",
+  "release_tree_sha": "90da75875c3f9987fdf0247a9cf583830582ef35",
+  "recursive_entry_count": {
+    "active": 85,
+    "release": 85
+  },
+  "apple_tag": "top-67",
+  "apple_commit": "87f1e0d9aa8df7d713d8a8d22c4891d3865c9a20",
+  "prior_source_pr": 113,
+  "prior_patch": "patches/top-67-ppc-target-arch.patch",
+  "mutation": "none in this acceptance; validates the existing PR #113 project-level PowerPC architecture restoration",
+  "changed_leaf_paths": [
+    "top.xcodeproj/project.pbxproj"
+  ],
+  "pinned_blobs": {
+    "pristine_project": "d9607246caf342160cc412d3b9e098d0cd4a2988",
+    "active_project": "aef4c27b9a1447057f9850e8446c34a21fd11a67",
+    "pid_c": "6fc1bbfb5cb5a85ddbfc6f6a779e81ebba67aec7",
+    "darwinbuild_9A581": "1eb4a2ee0b124855b2b638864f0e234e608bcb64"
+  },
+  "release_lineage": {
+    "10.5.8": "top-39",
+    "10.6-10.6.8": "top-67"
+  },
+  "architecture_review": {
+    "project_archs_ppc_configurations": 2,
+    "libtop_target_inherits_project_archs": true,
+    "top_target_native_arch_configurations": 2,
+    "top_target_cross_host_ppc_forced": false,
+    "aggregate_builds_top_and_libtop": true,
+    "top_links_libtop_archive": true,
+    "pid_handles_powerpc_and_powerpc64": true,
+    "source_endian_selector": false,
+    "historical_leopard_ppc_product_precedent": true
+  },
+  "validation_boundary": "static source/build-setting review only; no compilation, linking, binary architecture, cross-host Xcode, process-sampling, image or PowerPC runtime validation"
+}
