@@ -16,5 +16,6 @@
     ]
   },
   "rationale": "Restore PPC64 only to the Snow Leopard NetFS WebDAVPlugin and its private webdavlib dependency. WebDAVPlugin already declares PPC64 valid, but both targets select a custom standard architecture macro that omits PPC64. Legacy WebDAV executable/KEXT targets remain unchanged.",
-  "reviewer": "pending independent source review"
+  "reviewer": "independently accepted by webdavfs-293.2 cumulative PowerPC source audit",
+  "independent_acceptance": "docs/provenance/webdavfs-293.2-ppc-source-audit.md"
 }

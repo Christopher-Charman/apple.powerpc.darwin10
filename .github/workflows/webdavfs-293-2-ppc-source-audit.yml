@@ -1,0 +1,29 @@
+name: webdavfs-293.2 cumulative PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/webdavfs-293.2-ppc-source-audit.md
+      - docs/provenance/webdavfs-293.2-netfs-ppc64.md
+      - patches/webdavfs-293.2-ppc-source-audit.json
+      - patches/webdavfs-293.2-netfs-ppc64.json
+      - tests/test_webdavfs_293_2_ppc_source_audit.py
+      - .github/workflows/webdavfs-293-2-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/webdavfs-293.2-ppc-source-audit.md
+      - docs/provenance/webdavfs-293.2-netfs-ppc64.md
+      - patches/webdavfs-293.2-ppc-source-audit.json
+      - patches/webdavfs-293.2-netfs-ppc64.json
+      - tests/test_webdavfs_293_2_ppc_source_audit.py
+      - .github/workflows/webdavfs-293-2-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_webdavfs_293_2_ppc_source_audit.py' -v
