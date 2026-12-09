@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `texinfo-17.1` frontier represented by PR #387 on 9 December 2026.**
+**Source state measured for the `text_cmds-71` frontier represented by PR #389 on 9 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 174 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 152 |
-| Component-level `*-ppc-source-audit.md` records | 66 |
-| Matching source-audit regression tests | 66 |
-| Total provenance documents under `docs/provenance/` | 354 |
+| Component-level `*-ppc-source-audit.md` records | 67 |
+| Matching source-audit regression tests | 67 |
+| Total provenance documents under `docs/provenance/` | 355 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -70,8 +70,9 @@ The latest source-reconciliation wave is:
 - PR #383 — `tcsh-63.2`: reviewed unchanged; GNU/XBS propagates `RC_ARCHS`, Apple's OS X host table explicitly retains `__ppc__` as `powermac`/`powerpc`, and the bundled Autoconf/wait paths retain PowerPC and endian-generic handling.
 - PR #385 — `texi2html-5`: reviewed unchanged; the exact same source release spans Leopard through Snow, the extracted payload contains no native source, and the installed program is a configured Perl script with no CPU-specific implementation path.
 - PR #387 — `texinfo-17.1`: reviewed unchanged with archive provenance made explicit; the Apple package's stored GNU 4.8 archive differs from the plist-declared upstream MD5 only by an architecture-neutral `info/info.c` error-exit change, while Darwin/Autoconf retains PowerPC discovery and XBS propagates `RC_ARCHS`.
+- PR #389 — `text_cmds-71`: reviewed unchanged; all built command subprojects inherit BSDCommon/XBS architecture flags, and `sort` explicitly builds with its checked-in `WORDS_BIGENDIAN 1` configuration, which is correct for PowerPC.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `text_cmds-71`.
+The next unreconciled 10.6.8 manifest component after this frontier is `tidy-15.3.6`.
 
 ## Validation boundary
 
