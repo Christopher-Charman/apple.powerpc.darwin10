@@ -1,0 +1,41 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "webdavfs-293.2",
+  "acceptance_base_powerpc_commit": "32e746924dfab711e069f7efb52b945b9b4e8a84",
+  "source_tree": "src/powerpc/webdavfs-293.2",
+  "release_tree": "src/releases/10.6.8/webdavfs-293.2",
+  "active_tree_sha": "9ca0e39bc4f8af84b6aecc14ff16e9e9dab0ca80",
+  "release_tree_sha": "08f072506c887565f1124dab9854c5a786ee74b6",
+  "recursive_entry_count": {
+    "active": 68,
+    "release": 68
+  },
+  "apple_tag": "webdavfs-293.2",
+  "apple_commit": "9ec2900bb2eac0407910716a1c6f5da6ca56aaa1",
+  "prior_source_pr": 146,
+  "prior_patch": "patches/webdavfs-293.2-netfs-ppc64.patch",
+  "mutation": "none in this acceptance; validates the existing PR #146 NetFS/webdavlib PPC64 restoration",
+  "changed_leaf_paths": [
+    "webdavfs.xcodeproj/project.pbxproj"
+  ],
+  "pinned_blobs": {
+    "pristine_project": "9dfa991f5fb8542f571dd458e73aef939ed28d4a",
+    "active_project": "4a0fcb3ef4bb16bc365aa6f8da7dc45a74de0aa8"
+  },
+  "release_lineage": {
+    "10.5.8": "webdavfs-252.8",
+    "10.6-10.6.1": "webdavfs-291",
+    "10.6.2-10.6.4": "webdavfs-293",
+    "10.6.5-10.6.6": "webdavfs-293.1",
+    "10.6.7-10.6.8": "webdavfs-293.2"
+  },
+  "architecture_review": {
+    "webdavplugin_ppc64_configurations": 2,
+    "webdavlib_ppc64_configurations": 2,
+    "plugin_declares_ppc64_valid": true,
+    "plugin_depends_on_webdavlib": true,
+    "legacy_webdav_targets_widened": false,
+    "affected_sources_cpu_specific": false
+  },
+  "validation_boundary": "static source/build-setting review only; no compilation, linking, NetFS loading, WebDAV/network, Finder, image or PowerPC runtime validation"
+}
