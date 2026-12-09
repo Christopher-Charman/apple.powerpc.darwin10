@@ -1,0 +1,46 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "tcpdump-28",
+  "acceptance_base_powerpc_commit": "efd99c37c84d65bc04b8b5250ff8a90379cf6842",
+  "source_tree": "src/powerpc/tcpdump-28",
+  "release_tree": "src/releases/10.6.8/tcpdump-28",
+  "active_tree_sha": "8a75470a8cd892ffd4397e6cdd39c9490b07b7fe",
+  "release_tree_sha": "45314e6bfba73aa82752e8c12d9cb2fe9292cf91",
+  "recursive_entry_count": {
+    "active": 277,
+    "release": 277
+  },
+  "apple_tag": "tcpdump-28",
+  "apple_commit": "2188cc3f1237aec9c4f8af60482c8a8f62bc2533",
+  "prior_source_pr": 260,
+  "prior_patch": "patches/tcpdump-28-ppc-alignment.patch",
+  "mutation": "none in this acceptance; validates the existing PR #260 PowerPC LBL_ALIGN correction",
+  "changed_leaf_paths": [
+    "tcpdump/config.h"
+  ],
+  "pinned_blobs": {
+    "pristine_config": "e8e9bd818569b5f8282402714f6600b024da1173",
+    "active_config": "af82edd7c1235db46db8083f2768672ede81494d",
+    "xcode_project": "1b1ab5038e3f80ad60025a2491daaa900d58275d",
+    "extract_h": "bab63f205d777027acfe5d536f4fb63321f15c52",
+    "print_ip_c": "2cb018a97a8f4dd963a3471a3529840e848320fd"
+  },
+  "release_lineage": {
+    "10.5.8": "tcpdump-23",
+    "10.6-10.6.2": "tcpdump-27",
+    "10.6.3-10.6.8": "tcpdump-28"
+  },
+  "architecture_review": {
+    "exact_ppc_guard": [
+      "__ppc__",
+      "__ppc64__",
+      "__POWERPC__"
+    ],
+    "lbl_align_selects_packed_accessors": true,
+    "xcode_defines_have_config_h": true,
+    "packet_reader_includes_config_before_extract": true,
+    "packet_reader_uses_extract_16bits": true,
+    "related_libpcap_23_1_no_change": true
+  },
+  "validation_boundary": "static source/build-path review only; no compilation, linking, packet capture, ABI, decoding or PowerPC runtime validation"
+}
