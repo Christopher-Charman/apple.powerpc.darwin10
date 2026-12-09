@@ -46,8 +46,8 @@ class WxWidgets13PPCSourceAudit(unittest.TestCase):
         self.assertIn("#ifdef __LP64__",setup)
         self.assertIn("#define SIZEOF_VOID_P 8",setup)
         self.assertIn("#define SIZEOF_VOID_P 4",setup)
-        self.assertIn("defined(__ppc__) || defined(__ppc64__)",platform)
-        self.assertIn("defined(__i386__) || defined(__x86_64__)",platform)
+        self.assertIn("/defined(__ppc__)/s//& || defined(__ppc64__)/",platform)
+        self.assertIn("/defined(__i386__)/s//& || defined(__x86_64__)/",platform)
 
     def test_bundled_archive_and_metadata_boundary_are_pinned(self):
         top=(ROOT/AR/"GNUmakefile").read_text(encoding="latin-1")
