@@ -40,3 +40,7 @@ The pristine 10.6.8 source remains unchanged. Exact delta: `patches/webdavfs-293
 `tests/test_webdavfs_netfs_ppc64.py` verifies the exact pristine-to-working project delta, the four-config scope, the existing PPC64 validity declaration on the plugin, the plugin-to-library target dependency, and the absence of architecture-specific source branches in the two affected source units.
 
 No compilation, linking, NetFS loading, WebDAV mount, authentication, network, Finder, or hardware validation is performed on PowerPC-Darwin.org.
+
+## Independent cumulative acceptance — 9 December 2026
+
+The merged #146 correction is now independently rebound to the complete current component state by [`webdavfs-293.2-ppc-source-audit.md`](webdavfs-293.2-ppc-source-audit.md). The active tree is `9ca0e39bc4f8af84b6aecc14ff16e9e9dab0ca80`; pristine 10.6.8 remains `08f072506c887565f1124dab9854c5a786ee74b6`. Both contain 68 recursive entries and the sole differing leaf is `webdavfs.xcodeproj/project.pbxproj`; its delta remains exactly the four NetFS/plugin/private-library PPC64 macro widenings recorded above. No additional WebDAV source mutation is introduced by this acceptance.
