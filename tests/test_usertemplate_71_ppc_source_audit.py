@@ -33,7 +33,7 @@ class Usertemplate71PPCSourceAudit(unittest.TestCase):
         self.assertEqual(len(blobs), 30)
 
     def test_payload_has_no_native_source(self):
-        names = [line.split("\t", 1)[1] for line in g("ls-tree", "-r", "--name-only", "HEAD:" + AR).splitlines()]
+        names = g("ls-tree", "-r", "--name-only", "HEAD:" + AR).splitlines()
         native = (".c", ".cc", ".cpp", ".cxx", ".m", ".mm", ".s", ".S", ".asm")
         self.assertFalse([name for name in names if name.endswith(native)])
 
