@@ -1,0 +1,40 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "tidy-15.3.6",
+  "acceptance_base_powerpc_commit": "ef5f2c447999965d77bfc297d6b5a030d24f062c",
+  "source_tree": "src/powerpc/tidy-15.3.6",
+  "release_tree": "src/releases/10.6.8/tidy-15.3.6",
+  "source_tree_sha": "2b5b06e8daf3b227e7a65915a4ef08c0154c3102",
+  "release_tree_sha": "2b5b06e8daf3b227e7a65915a4ef08c0154c3102",
+  "apple_tag": "tidy-15.3.6",
+  "upstream_version": "2006.11.1",
+  "upstream_md5": "1e39fafd6808978871346658c8da1454",
+  "mutation": "none",
+  "release_lineage": {
+    "10.5.1-10.5.2": "tidy-13",
+    "10.5.3-10.5.6": "tidy-14",
+    "10.5.7-10.5.8": "tidy-15.2",
+    "10.6-10.6.4": "tidy-15.3",
+    "10.6.5-10.6.8": "tidy-15.3.6"
+  },
+  "pinned_blobs": {
+    "Makefile": "be9e4b033928f554bc951042e9d868018dc1aa50",
+    "tidy.plist": "c38103825ae42f24409c94c0f45f465415652ce7",
+    "tidy/include/platform.h": "a146e6aa0d7a333c059c525e0bba99f2435066e0",
+    "tidy/build/gmake/Makefile": "766071a883f3a3df5571c9219262d2cf1df0cc08",
+    "CoreOSMakefiles-63/ReleaseControl/Common.make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8"
+  },
+  "architecture_review": {
+    "xbs_rc_archs_reach_component": true,
+    "library_policy_preserves_full_arch_flags": true,
+    "executable_policy_removes": [
+      "ppc64",
+      "x86_64"
+    ],
+    "executable_policy_is_symmetric_32_bit": true,
+    "macos_source_selector": "__APPLE__ && __MACH__",
+    "macos_cpu_specific_implementation_selector": false,
+    "utf16_endian_logic_is_encoding_specific": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, ABI, utility execution, document processing, image integration or PowerPC runtime validation"
+}
