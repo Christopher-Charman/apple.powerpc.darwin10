@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured for the `vim-44` frontier represented by PR #399 on 9 December 2026.**
+**Source state measured for the `webdavfs-293.2` frontier represented by PR #401 on 9 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 175 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 151 |
-| Component-level `*-ppc-source-audit.md` records | 72 |
-| Matching source-audit regression tests | 72 |
-| Total provenance documents under `docs/provenance/` | 360 |
+| Component-level `*-ppc-source-audit.md` records | 73 |
+| Matching source-audit regression tests | 73 |
+| Total provenance documents under `docs/provenance/` | 361 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -76,8 +76,9 @@ The latest source-reconciliation wave is:
 - PR #395 — `usertemplate-71`: reviewed unchanged; the component is an install-only user-template asset payload with no native source, compiler invocation or architecture selector, so no PowerPC source mutation is required.
 - PR #397 — `uucp-11`: reviewed unchanged; GNU/XBS propagates `RC_ARCHS`, the i386 checksum assembly has a generic C fallback selected on PowerPC, and the protocol's little-endian wire values are encoded explicitly byte-by-byte.
 - PR #399 — `vim-44`: restores the sole Xcode project architecture selector from Snow's Intel-only standard 32/64 set to PPC32; both `vim` and `xxd` inherit that project setting, while the bundled configure/aap/install paths independently retain explicit PowerPC support.
+- PR #401 — `webdavfs-293.2`: independently accepts the existing #146 NetFS/plugin PPC64 restoration; the sole project delta remains the four scoped `WebDAVPlugin` / `webdavlib` PPC64 architecture-set widenings, with legacy WebDAV targets unchanged.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `webdavfs-293.2`.
+The next unreconciled 10.6.8 manifest component after this frontier is `wxWidgets-13`.
 
 ## Validation boundary
 
