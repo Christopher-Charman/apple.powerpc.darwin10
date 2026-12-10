@@ -7,3 +7,5 @@ The project has one Release build configuration and explicitly selects `ARCHS_ST
 Correction: select `ARCHS = ppc` in the working Release configuration. The pristine release tree remains byte-for-byte unchanged. Exact delta: `patches/zlib-23.4-ppc-release-arch.patch`; manifest: `patches/zlib-23.4-ppc-release-arch.json`.
 
 `tests/test_zlib_ppc_release_arch.py` verifies the exact release-to-working delta, patch bytes and pinned upstream identity. This is source-only validation; no compilation or linking occurs on PowerPC-Darwin.org.
+
+Independent cumulative acceptance is recorded in [`zlib-23.4-ppc-source-audit.md`](zlib-23.4-ppc-source-audit.md); that review verifies the current active tree still contains only this one scoped source delta.
