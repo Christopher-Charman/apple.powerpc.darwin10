@@ -114,9 +114,9 @@ class Zip111PPCSourceAudit(unittest.TestCase):
             unix_make = [name for name in names if name.endswith("/unix/Makefile") or name == "unix/Makefile"]
             self.assertEqual(len(unix_make), 1)
             zip_unix = archive.read(unix_make[0]).decode("latin-1")
-        self.assertIn("generic:", zip_unix)
-        self.assertNotIn("-arch i386", zip_unix)
-        self.assertNotIn("-arch x86_64", zip_unix)
+        generic = zip_unix.split("\ngeneric:", 1)[1].split("\n\n", 1)[0]
+        self.assertNotIn("-arch i386", generic)
+        self.assertNotIn("-arch x86_64", generic)
 
         with tarfile.open(unzip_path, "r:gz") as archive:
             members = [
@@ -127,9 +127,11 @@ class Zip111PPCSourceAudit(unittest.TestCase):
             extracted = archive.extractfile(members[0])
             self.assertIsNotNone(extracted)
             unzip_unix = extracted.read().decode("latin-1")
-        self.assertIn("macosx:", unzip_unix)
-        self.assertNotIn("-arch i386", unzip_unix)
-        self.assertNotIn("-arch x86_64", unzip_unix)
+        macosx = unzip_unix.split("\nmacosx:", 1)[1].split("\n\n", 1)[0]
+        self.assertIn("$(LOC)", macosx)
+        self.assertNotIn("-arch i386", macosx)
+        self.assertNotIn("-arch x86_64", macosx)
+        self.assertIn("-arch i386", unzip_unix)  # unrelated legacy targets exist; not selected
 
     def test_stale_readme_does_not_override_actual_zip_3_source(self):
         readme = (ROOT / AR / "README").read_text()
@@ -145,7 +147,7 @@ class Zip111PPCSourceAudit(unittest.TestCase):
         self.assertTrue(m["architecture_review"]["unzip_passes_rc_cflags_to_compile_and_link"])
         self.assertTrue(m["architecture_review"]["leopard_wrapper_has_same_ppc_build_route"])
         self.assertTrue(m["architecture_review"]["archive_sha1_matches_plist"])
-        self.assertTrue(m["architecture_review"]["selected_archive_makefiles_have_no_hardcoded_intel_arch"])
+        self.assertTrue(m["architecture_review"]["selected_archive_target_blocks_have_no_hardcoded_intel_arch"])
         self.assertTrue(m["architecture_review"]["stale_readme_version_not_build_authority"])
         self.assertEqual(m["metadata_discrepancy"]["effective_zip_version"], "3.0")
         self.assertFalse(m["architecture_review"]["intel_only_selector"])
