@@ -6,6 +6,13 @@ on:
       - docs/provenance/zsh-53-ppc-source-audit.md
       - patches/zsh-53-ppc-source-audit.json
       - tests/test_zsh_53_ppc_source_audit.py
+      - patches/zsh-53-ppc32-configure-arch.patch
+      - src/powerpc/zsh-53/Makefile
+      - src/powerpc/CoreOSMakefiles-63/ReleaseControl/Common.make
+      - src/powerpc/CoreOSMakefiles-63/ReleaseControl/GNUSource.make
+      - src/powerpc/CoreOSMakefiles-63/Standard/Implicit.make
+      - tooling/darwinbuild/plists/9A581.plist
+      - tooling/darwinbuild/plists/10A432.plist
       - .github/workflows/zsh-53-ppc-source-audit.yml
   push:
     branches: [PowerPC]
@@ -13,6 +20,13 @@ on:
       - docs/provenance/zsh-53-ppc-source-audit.md
       - patches/zsh-53-ppc-source-audit.json
       - tests/test_zsh_53_ppc_source_audit.py
+      - patches/zsh-53-ppc32-configure-arch.patch
+      - src/powerpc/zsh-53/Makefile
+      - src/powerpc/CoreOSMakefiles-63/ReleaseControl/Common.make
+      - src/powerpc/CoreOSMakefiles-63/ReleaseControl/GNUSource.make
+      - src/powerpc/CoreOSMakefiles-63/Standard/Implicit.make
+      - tooling/darwinbuild/plists/9A581.plist
+      - tooling/darwinbuild/plists/10A432.plist
       - .github/workflows/zsh-53-ppc-source-audit.yml
 permissions: {contents: read}
 jobs:
