@@ -1,11 +1,10 @@
 {
   "target": "10.6.8 PowerPC reconstruction",
   "component": "zlib-23.4",
-  "acceptance_base_powerpc_commit": "e58a2f2f75d95ab17489276a0a8adb2ec480e8ad",
-  "prior_source_pr": 111,
+  "acceptance_base_powerpc_commit": "26f47732e7ba2d9a8f5d3c1c2fd6460f9c4ecc60",
   "source_tree": "src/powerpc/zlib-23.4",
   "release_tree": "src/releases/10.6.8/zlib-23.4",
-  "source_tree_sha": "1891f3980c2cd5b0ffdc8eae159167fe67b5cb1c",
+  "source_tree_sha": "063cbbd5cf45ecbfc80f5d076e04ecee89f0f67d",
   "release_tree_sha": "8629af342e92903696cb2748281e70dff1905f93",
   "recursive_entry_count": 249,
   "recursive_blob_count": 212,
@@ -13,7 +12,7 @@
     "zlib.xcodeproj/project.pbxproj"
   ],
   "pinned_blobs": {
-    "active_project": "45d53dd6a229d3a37b5f9fb6da087d0fc4f8b4cb",
+    "active_project": "944fa603a9872b72f986c8e5e61179cbcfc6a8ab",
     "release_project": "f54fcc6d636f89cf40a90bc59f28152b9a5f58fa",
     "Makefile": "daddae23b65d6879950e7ebbd06d9d36ebdea371",
     "GNUmakefile": "962c4a9ee39e22c384c68f79c143fa412fb910a5",
@@ -31,16 +30,30 @@
     "10.6.3": "zlib-23.0.1",
     "10.6.4-10.6.8": "zlib-23.4"
   },
-  "mutation": "existing PR #111 only; no new source mutation",
+  "mutation": "PR #111 PPC32 restoration plus subsequent PPC64 width restoration; implementation source unchanged",
   "architecture_review": {
     "xcode_release_ppc32_restoration_count": 1,
-    "ppc64_target_inferred": false,
+    "xcode_release_ppc64_restoration_count": 1,
+    "final_xcode_archs": [
+      "ppc",
+      "ppc64"
+    ],
+    "snow_pristine_is_32_64_product": true,
+    "leopard_zlib18_explicit_ppc64_precedent": true,
     "bundled_makefile_contains_ppc": true,
     "bundled_makefile_contains_i386": true,
     "bundled_makefile_contains_x86_64": true,
+    "bundled_makefile_is_not_xcode_architecture_authority": true,
+    "arm_optimized_paths_are_architecture_guarded": true,
     "core_cpu_implementation_split": false,
     "checked_in_host_endian_override": false
   },
   "historical_provenance": "docs/provenance/zlib-23.4-ppc-release-arch.md",
-  "validation_boundary": "static source/build-setting review only; no compilation, linking, compression runtime, image integration or PowerPC hardware validation"
+  "validation_boundary": "static source/build-setting review only; no compilation, linking, compression runtime, image integration or PowerPC hardware validation",
+  "prior_source_prs": [
+    111,
+    414
+  ],
+  "incremental_ppc64_provenance": "docs/provenance/zlib-23.4-ppc64-release-arch.md",
+  "incremental_ppc64_patch": "patches/zlib-23.4-ppc64-release-arch.patch"
 }
