@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `c5fd1547bbce96deadbbc8e1b3d76778a4b400f2` after merged PR #404 (`wxWidgets-13`) on 10 December 2026.**
+**Source state measured from canonical `PowerPC` at `c1007e057be0d296942d564ef0a30459429b9b8b` after merged PR #407 (`xar-36.2`) on 10 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 175 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 151 |
-| Component-level `*-ppc-source-audit.md` records | 74 |
-| Matching source-audit regression tests | 74 |
-| Total provenance documents under `docs/provenance/` | 362 |
+| Component-level `*-ppc-source-audit.md` records | 75 |
+| Matching source-audit regression tests | 75 |
+| Total provenance documents under `docs/provenance/` | 363 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -80,7 +80,9 @@ The latest source-reconciliation wave is:
 
 - PR #404 — `wxWidgets-13`: reviewed unchanged. The Snow wrapper propagates XBS architecture flags into wxWidgets and wxPython native builds; Apple's fix set explicitly handles PPC/PPC64, endianness and LP64 width selection while avoiding an Intel-only target boundary.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `xar-36.2`.
+- PR #407 — `xar-36.2`: reviewed unchanged against the exact Apple tag tree; Leopard and Snow retain a bounded PPC32 product path, while LZMA/Mach-O and archive endian handling preserve explicit PowerPC/PPC64 data semantics.
+
+The next unreconciled 10.6.8 manifest component after this frontier is `xelf-1`.
 
 ## Validation boundary
 
