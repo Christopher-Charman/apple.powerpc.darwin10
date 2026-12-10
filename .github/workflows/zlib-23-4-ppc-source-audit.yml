@@ -8,6 +8,11 @@ on:
       - patches/zlib-23.4-ppc-source-audit.json
       - patches/zlib-23.4-ppc-release-arch.json
       - tests/test_zlib_23_4_ppc_source_audit.py
+      - tests/test_zlib_23_4_ppc64_release_arch.py
+      - docs/provenance/zlib-23.4-ppc64-release-arch.md
+      - patches/zlib-23.4-ppc64-release-arch.json
+      - patches/zlib-23.4-ppc64-release-arch.patch
+      - src/powerpc/zlib-23.4/zlib.xcodeproj/project.pbxproj
       - .github/workflows/zlib-23-4-ppc-source-audit.yml
   push:
     branches: [PowerPC]
@@ -17,6 +22,11 @@ on:
       - patches/zlib-23.4-ppc-source-audit.json
       - patches/zlib-23.4-ppc-release-arch.json
       - tests/test_zlib_23_4_ppc_source_audit.py
+      - tests/test_zlib_23_4_ppc64_release_arch.py
+      - docs/provenance/zlib-23.4-ppc64-release-arch.md
+      - patches/zlib-23.4-ppc64-release-arch.json
+      - patches/zlib-23.4-ppc64-release-arch.patch
+      - src/powerpc/zlib-23.4/zlib.xcodeproj/project.pbxproj
       - .github/workflows/zlib-23-4-ppc-source-audit.yml
 permissions: {contents: read}
 jobs:
@@ -27,3 +37,4 @@ jobs:
       - uses: actions/checkout@v4
         with: {submodules: false}
       - run: python3 -m unittest discover -s tests -p 'test_zlib_23_4_ppc_source_audit.py' -v
+      - run: python3 -m unittest discover -s tests -p 'test_zlib_23_4_ppc64_release_arch.py' -v
