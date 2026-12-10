@@ -1,0 +1,71 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "zip-11.1",
+  "acceptance_base_powerpc_commit": "7f956f953013c630f88f042c9c7f5e6a4206f382",
+  "source_tree": "src/powerpc/zip-11.1",
+  "release_tree": "src/releases/10.6.8/zip-11.1",
+  "source_tree_sha": "4e728861d6b1a36ecefc34448a536cfaa59ad6b9",
+  "release_tree_sha": "4e728861d6b1a36ecefc34448a536cfaa59ad6b9",
+  "apple_tag": {
+    "name": "zip-11.1",
+    "annotated_tag_sha": "fdbbdc8e8d31d53102abaa651e856f215d1757c0",
+    "commit_sha": "18276af6ea95b30195c29dcaae86afada9ce78ba",
+    "tree_sha": "4e728861d6b1a36ecefc34448a536cfaa59ad6b9"
+  },
+  "recursive_blob_count": 11,
+  "pinned_blobs": {
+    "Makefile": "7d53284c9b807325c6c4c30f7b5893bffe541d46",
+    "zip/Makefile": "ad0484da9a0eea042f51b792d16b58fbeb088bec",
+    "zip/patch-Apple": "9d9236b2b83f029e515ca8edb996e22ba8dcf8a5",
+    "zip/zip30.zip": "e7e3ad8e68dfe052fb3d052c2e2bd2b513910a1c",
+    "unzip/Makefile": "fc2bd8358b7733f6e5011ecf3a09e5f6cc2ebbbf",
+    "unzip/patch-unix_unix.c": "2d7827df0d6ed8194b012c91546a952cf249ce4f",
+    "unzip/patch-quarantine": "88340a91fe95fd21ddd6b4a7f2fe3e715949ba86",
+    "unzip/patch-CVE-2008-0888": "278dcd377c731a7be45c976c7b235998a12e04ac",
+    "unzip/unzip552.tar.gz": "ef39c84a52fd0263a028953707818cb1037b0edb",
+    "README": "875da60c19740e6f6338282e73d35ff0afb98e9d",
+    "zip.plist": "70e6bfefb764a9d563411df58b8d68daa547cf02"
+  },
+  "release_lineage": {
+    "10.5.1-10.5.8": "zip-9",
+    "10.6-10.6.8": "zip-11.1"
+  },
+  "historical_ppc_predecessor": {
+    "tag": "zip-9",
+    "annotated_tag_sha": "001b6ad1db2af912eadc6144174d1fe7ec0693e2",
+    "commit_sha": "e4ff4640aa624178c632bb42961b3685cbe488f7",
+    "tree_sha": "46f603580016f4e2de0b8ed3096a273939c81cd4"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "top_wrapper_uses_coreos_standard_make": true,
+    "zip_passes_rc_cflags_to_compile_and_link": true,
+    "unzip_passes_rc_cflags_to_compile_and_link": true,
+    "leopard_wrapper_has_same_ppc_build_route": true,
+    "apple_patches_cpu_neutral": true,
+    "intel_only_selector": false,
+    "archive_sha1_matches_plist": true,
+    "stale_readme_version_not_build_authority": true,
+    "selected_archive_target_blocks_have_no_hardcoded_intel_arch": true,
+    "unselected_upstream_targets_may_be_arch_specific": true,
+    "selected_archive_targets_have_no_hardcoded_intel_arch": true
+  },
+  "validation_boundary": "static wrapper/patch/source-archive review only; no compilation, archive execution, quarantine/CVE runtime, image integration or PowerPC hardware validation",
+  "published_archives": {
+    "zip/zip30.zip": {
+      "version": "3.0",
+      "sha1": "4f244128ee8fa3fc07eedfee3d4ac634dcabd492",
+      "selected_target": "unix/Makefile:generic"
+    },
+    "unzip/unzip552.tar.gz": {
+      "version": "5.52",
+      "sha1": "1831bd59b9e607a69052f83b263384895e2d4a19",
+      "selected_target": "unix/Makefile:macosx"
+    }
+  },
+  "metadata_discrepancy": {
+    "README_zip_version": "2.32",
+    "effective_zip_version": "3.0",
+    "authority": "zip/Makefile + zip.plist + zip30.zip"
+  }
+}
