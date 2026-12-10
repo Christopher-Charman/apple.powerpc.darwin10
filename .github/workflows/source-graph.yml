@@ -128,7 +128,8 @@ jobs:
           python3 -m unittest discover -s tests -p "test_usertemplate_71_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_uucp_11_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_vim_44_ppc_source_audit.py" -v
-          python3 -m unittest discover -s tests -p "test_webdavfs_293_2_ppc_source_audit.py" -v\n          python3 -m unittest discover -s tests -p "test_wxwidgets_13_ppc_source_audit.py" -v
+          python3 -m unittest discover -s tests -p "test_webdavfs_293_2_ppc_source_audit.py" -v
+          python3 -m unittest discover -s tests -p "test_wxwidgets_13_ppc_source_audit.py" -v
           python3 -m unittest discover -s tests -p "test_webdavfs_netfs_ppc64.py" -v
           python3 -m unittest discover -s tests -p "test_libauto_141_source_dependency.py" -v
           python3 -m unittest discover -s tests -p "test_bless_extractbootblocks_ppc64.py" -v
