@@ -1,0 +1,36 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "zlib-23.4",
+  "prior_source_prs": [
+    111,
+    414
+  ],
+  "pristine_tree_sha": "8629af342e92903696cb2748281e70dff1905f93",
+  "prior_active_tree_sha": "1891f3980c2cd5b0ffdc8eae159167fe67b5cb1c",
+  "project_path": "src/powerpc/zlib-23.4/zlib.xcodeproj/project.pbxproj",
+  "pristine_selector": "ARCHS = \"$(ARCHS_STANDARD_32_64_BIT)\";",
+  "prior_selector": "ARCHS = ppc;",
+  "final_selector": "ARCHS = \"ppc ppc64\";",
+  "rationale": "Preserve Snow's explicit 32/64 zlib product policy with the PowerPC 32/64 pair; Leopard zlib-18 explicitly built ppc and ppc64.",
+  "leopard_darwinbuild": {
+    "file": "tooling/darwinbuild/plists/9A581.plist",
+    "zlib_version": "18",
+    "RC_ARCHS": "ppc ppc64 i386 x86_64"
+  },
+  "snow_darwinbuild": {
+    "base_file": "tooling/darwinbuild/plists/10A432.plist",
+    "initial_zlib_version": "22",
+    "global_RC_ARCHS": "i386 x86_64",
+    "later_zlib_23_4_delta_file": "tooling/darwinbuild/plists/10F569.plist"
+  },
+  "architecture_review": {
+    "pristine_xcode_is_32_64_product": true,
+    "leopard_zlib_has_ppc64_precedent": true,
+    "core_cpu_implementation_split": false,
+    "checked_in_host_endian_override": false,
+    "arm_optimized_paths_are_guarded": true,
+    "ppc64_restoration_scoped_to_xcode_build_policy": true
+  },
+  "patch": "patches/zlib-23.4-ppc64-release-arch.patch",
+  "validation_boundary": "source/build-policy only; no compilation, linking, compression runtime, image integration or PowerPC hardware validation"
+}

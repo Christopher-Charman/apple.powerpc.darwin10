@@ -17,14 +17,13 @@ NEW = "\t\t\t\tARCHS = ppc;"
 
 
 class ZlibPowerPCReleaseArchitectureTests(unittest.TestCase):
-    def test_exact_release_delta_and_patch(self):
+    def test_historical_pr111_patch_remains_exact(self):
         upstream = UPSTREAM.read_text()
-        working = WORKING.read_text()
         self.assertEqual(upstream.count(OLD), 1)
-        self.assertEqual(working, upstream.replace(OLD, NEW, 1))
+        ppc32_stage = upstream.replace(OLD, NEW, 1)
         expected_patch = "".join(difflib.unified_diff(
             upstream.splitlines(keepends=True),
-            working.splitlines(keepends=True),
+            ppc32_stage.splitlines(keepends=True),
             fromfile="a/src/powerpc/" + str(RELATIVE),
             tofile="b/src/powerpc/" + str(RELATIVE),
         ))
@@ -34,9 +33,11 @@ class ZlibPowerPCReleaseArchitectureTests(unittest.TestCase):
         self.assertEqual(manifest["source_tree_sha"], "8629af342e92903696cb2748281e70dff1905f93")
         self.assertEqual(manifest["upstream_commit"], "5d9eb085df507d15bb537b217e336693f3f368a9")
 
-    def test_release_selects_ppc(self):
+    def test_final_working_tree_is_a_later_width_restoration(self):
+        upstream = UPSTREAM.read_text()
         working = WORKING.read_text()
-        self.assertEqual(working.count(NEW), 1)
+        self.assertNotEqual(working, upstream.replace(OLD, NEW, 1))
+        self.assertIn('ARCHS = "ppc ppc64";', working)
         self.assertNotIn("ARCHS_STANDARD_32_64_BIT", working)
 
 

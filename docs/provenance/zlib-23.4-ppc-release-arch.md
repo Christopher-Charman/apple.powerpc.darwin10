@@ -8,4 +8,4 @@ Correction: select `ARCHS = ppc` in the working Release configuration. The prist
 
 `tests/test_zlib_ppc_release_arch.py` verifies the exact release-to-working delta, patch bytes and pinned upstream identity. This is source-only validation; no compilation or linking occurs on PowerPC-Darwin.org.
 
-Independent cumulative acceptance is recorded in [`zlib-23.4-ppc-source-audit.md`](zlib-23.4-ppc-source-audit.md); that review verifies the current active tree still contains only this one scoped source delta.
+PR #414 independently accepted this PPC32 stage. The final PowerPC working state was subsequently widened to the historically evidenced PPC32/PPC64 pair; see [`zlib-23.4-ppc64-release-arch.md`](zlib-23.4-ppc64-release-arch.md) and the cumulative [`zlib-23.4-ppc-source-audit.md`](zlib-23.4-ppc-source-audit.md).

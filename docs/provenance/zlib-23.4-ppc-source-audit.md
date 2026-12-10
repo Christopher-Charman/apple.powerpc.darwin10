@@ -1,81 +1,83 @@
 # zlib-23.4: cumulative PowerPC source acceptance
 
-Acceptance source base: canonical `PowerPC` commit
-`e58a2f2f75d95ab17489276a0a8adb2ec480e8ad` after merged PR #412.
-
-The canonical working tree already contains the scoped PPC32 Release-architecture
-restoration merged by PR #111. This acceptance does **not** widen that correction.
-It independently pins the complete current `zlib-23.4` state against pristine
-Snow Leopard 10.6.8.
+Final acceptance base: canonical `PowerPC` after merged PR #414, extended by
+the separately evidenced PPC64 Release-width restoration in this change.
 
 ## Exact cumulative state
 
-- pristine 10.6.8 tree:
+- pristine Apple 10.6.8 / public `zlib-23.4` tree:
   `8629af342e92903696cb2748281e70dff1905f93`
-- active PowerPC tree:
-  `1891f3980c2cd5b0ffdc8eae159167fe67b5cb1c`
-- both trees contain 249 recursive entries, including 212 blobs
+- final active PowerPC tree:
+  `063cbbd5cf45ecbfc80f5d076e04ecee89f0f67d`
+- both trees contain 249 recursive entries / 212 blobs
 - sole differing leaf:
   `zlib.xcodeproj/project.pbxproj`
 - pristine project blob:
   `f54fcc6d636f89cf40a90bc59f28152b9a5f58fa`
-- active project blob:
-  `45d53dd6a229d3a37b5f9fb6da087d0fc4f8b4cb`
+- final active project blob:
+  `944fa603a9872b72f986c8e5e61179cbcfc6a8ab`
 
-The leaf delta remains exactly the one configuration-local change recorded by
-PR #111:
+The complete pristine-to-active leaf delta is:
 
 `ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";`
 
-becomes:
+→
 
-`ARCHS = ppc;`
+`ARCHS = "ppc ppc64";`
 
-No other zlib source or build file differs from Apple's 10.6.8 package.
+No implementation source differs from Apple's 10.6.8 package.
 
-## Upstream identity and release lineage
+## Provenance chain
 
-The pristine tree is exactly Apple's public `zlib-23.4` tag tree:
+The cumulative state deliberately preserves two historical stages:
 
-- annotated tag: `7a6552c58aa419096ec36e5fd7ca68441b5de69f`
-- commit: `5d9eb085df507d15bb537b217e336693f3f368a9`
-- tree: `8629af342e92903696cb2748281e70dff1905f93`
+1. PR #111 restored PPC32 by changing Snow's Intel-only standard 32/64
+   selector to `ARCHS = ppc`.
+2. PR #414 independently accepted that conservative PPC32 cumulative state.
+3. The subsequent PPC64 correction restores the second PowerPC width because
+   the pristine Snow target is explicitly a 32/64 product and Leopard
+   `zlib-18` explicitly built `ppc ppc64 i386 x86_64`.
 
-Apple's release manifests select:
+The original #111 patch remains historical provenance. The incremental
+PPC32→PPC32/PPC64 patch is
+`patches/zlib-23.4-ppc64-release-arch.patch`.
+
+## Release lineage and architecture evidence
+
+Apple release manifests select:
 
 - Leopard 10.5.1–10.5.8: `zlib-18`;
 - Snow 10.6–10.6.2: `zlib-22`;
 - Snow 10.6.3: `zlib-23.0.1`;
 - Snow 10.6.4–10.6.8: `zlib-23.4`.
 
-The Leopard `zlib-18` wrapper already builds through
-`CoreOS/ReleaseControl/GNUSource.make`, giving a direct historical PowerPC
-build route for the same zlib 1.2.3 source family.
+Leopard 9A581 gives direct PPC64 product precedent:
+`zlib-18` has a project-specific
+`RC_ARCHS = "ppc ppc64 i386 x86_64"` override.
 
-## Architecture boundary
+Snow's pristine Xcode target replaces that with
+`ARCHS_STANDARD_32_64_BIT`, preserving two widths but mapping them to the
+Intel family. Restoring `ppc ppc64` therefore preserves the Snow product's
+width policy rather than inventing a new 64-bit library class.
 
-The Snow package has two relevant build paths:
+The implementation remains portable across that boundary:
 
-- the Xcode Release configuration in pristine `zlib-23.4` selects
-  `ARCHS_STANDARD_32_64_BIT`, which in the Snow Xcode generation is the
-  Intel standard 32/64 set and omits PowerPC;
-- the bundled zlib Makefile itself already carries
-  `-arch ppc -arch i386 -arch x86_64` in both `CFLAGS` and
-  `LDSHARED`.
-
-PR #111 therefore restores the missing PPC32 Xcode product selection without
-inventing a PPC64 zlib target or changing the portable library implementation.
-
-The reviewed zlib core has no `__ppc__` versus `__i386__` implementation
-split and no checked-in `WORDS_BIGENDIAN` / `BYTE_ORDER` host override.
-PowerPC references in the source are portability/performance comments or
-non-Darwin auxiliary build material, not an Intel-only Darwin code path.
+- core C source has no PPC-vs-Intel implementation selector or checked-in
+  host-endian override;
+- `adler32.c` / `inffast.c` select ARM optimization only under ARM
+  architecture macros;
+- the two ARM assembly sources are guarded on `_ARM_ARCH_6` and already
+  coexist in Snow's non-ARM Xcode Sources phase;
+- the root GNU/XBS wrapper is a separate `RC_ARCHS`-driven path.
+  The checked-in generated `zlib/Makefile` is not the Xcode architecture
+  authority and its historical `ppc i386 x86_64` flags do not establish a
+  deliberate PPC64 exclusion.
 
 ## Acceptance
 
-The existing #111 restoration is accepted as the complete cumulative PowerPC
-working state for `zlib-23.4`. The historical patch/provenance is bound to
-this independent acceptance. No additional zlib source mutation is introduced.
+The final cumulative working state is accepted as the PowerPC 32/64 zlib
+source/build-policy restoration. The immutable release snapshot remains
+unchanged.
 
 This is static source/build-setting validation only. It does not claim
 successful compilation, linking, compression/decompression behavior, ABI
