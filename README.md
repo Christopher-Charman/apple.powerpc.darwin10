@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after acceptance of `xar-36.2`.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after acceptance of `xelf-1`.
 
 | Source measure | Current state |
 | --- | ---: |
@@ -13,9 +13,9 @@ The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public sour
 | Additional dependency/donor components beyond the 10.6.8 baseline | **41** |
 | Baseline trees currently different from pristine 10.6.8 | **175** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **151** |
-| Explicit component-level PowerPC source-audit records | **75** |
-| Ordered manifest frontier reviewed through | **`xar-36.2`** |
-| Next unreconciled manifest component | **`xelf-1`** |
+| Explicit component-level PowerPC source-audit records | **76** |
+| Ordered manifest frontier reviewed through | **`xelf-1`** |
+| Next unreconciled manifest component | **`zip-11.1`** |
 
 These are **source-state facts, not build or runtime claims**. An unchanged source tree is not considered PowerPC-reviewed merely because it is present. Source acceptance does not imply successful compilation, linking, image integration, boot, or G4/G5 hardware validation. **No compilation is performed on PowerPC-Darwin.org.**
 
