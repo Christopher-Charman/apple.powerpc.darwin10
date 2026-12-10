@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `26f47732e7ba2d9a8f5d3c1c2fd6460f9c4ecc60` after merged PR #414 (`zlib-23.4`) on 10 December 2026.**
+**Source state measured from canonical `PowerPC` at `2ba41941afc84a127ddff7ce8629b63d414e25e7` after merged PR #417 (final `zlib-23.4` PPC32/PPC64 source state) on 10 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 151 |
 | Component-level `*-ppc-source-audit.md` records | 78 |
 | Matching source-audit regression tests | 78 |
-| Total provenance documents under `docs/provenance/` | 366 |
+| Total provenance documents under `docs/provenance/` | 367 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -84,7 +84,8 @@ The latest source-reconciliation wave is:
 
 - PR #412 — `zip-11.1`: reviewed unchanged against Apple's exact tag tree. XBS `RC_CFLAGS` remains the selected zip/unzip architecture path; the audit also opens and pins the exact published source archives, records the stale Zip 2.32 README metadata, and verifies the effective Zip 3.0 source authority without executing it.
 
-- PR #414 — `zlib-23.4`: cumulative acceptance of the existing #111 PPC32 Release restoration. The active tree differs from Apple's exact tag in one project-file leaf only; the bundled zlib Makefile already carries PPC, i386 and x86_64 slices and no PPC64 target is inferred.
+- PR #414 — `zlib-23.4`: independently accepts the historical #111 PPC32 restoration as an intermediate cumulative stage.
+- PR #417 — `zlib-23.4`: completes that source/build-policy restoration by preserving Snow's explicit 32/64 library intent as `ppc ppc64`; Leopard `zlib-18` supplies direct PPC64 product precedent, ARM-optimized sources remain architecture-guarded, and the sole pristine-to-active leaf remains the Xcode project.
 
 The next unreconciled 10.6.8 manifest component after this frontier is `zsh-53`.
 
