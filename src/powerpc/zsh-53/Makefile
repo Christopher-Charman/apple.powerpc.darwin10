@@ -17,6 +17,11 @@ Patches = utmpx_ut_user.patch no_strip.patch arg_zero.patch \
           configure-traditional-cpp.patch utils.c.patch \
           PR-6370391.patch
 
+# Keep configure-generated ABI results consistent across the universal build.
+# Leopard's shipped zsh used the same-width ppc/i386 pair; Snow's mixed
+# i386/x86_64 pair shares one config.h and is not a safe template for PPC64.
+override RC_ARCHS := ppc i386
+
 # It's a GNU Source project
 include $(MAKEFILEPATH)/CoreOS/ReleaseControl/GNUSource.make
 
