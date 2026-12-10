@@ -45,8 +45,9 @@
     "apple_patches_cpu_neutral": true,
     "intel_only_selector": false,
     "archive_sha1_matches_plist": true,
-    "selected_archive_makefiles_have_no_hardcoded_intel_arch": true,
-    "stale_readme_version_not_build_authority": true
+    "stale_readme_version_not_build_authority": true,
+    "selected_archive_target_blocks_have_no_hardcoded_intel_arch": true,
+    "unselected_upstream_targets_may_be_arch_specific": true
   },
   "validation_boundary": "static wrapper/patch/source-archive review only; no compilation, archive execution, quarantine/CVE runtime, image integration or PowerPC hardware validation",
   "published_archives": {
