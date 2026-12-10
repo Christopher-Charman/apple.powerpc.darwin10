@@ -22,7 +22,9 @@
     "unzip/patch-unix_unix.c": "2d7827df0d6ed8194b012c91546a952cf249ce4f",
     "unzip/patch-quarantine": "88340a91fe95fd21ddd6b4a7f2fe3e715949ba86",
     "unzip/patch-CVE-2008-0888": "278dcd377c731a7be45c976c7b235998a12e04ac",
-    "unzip/unzip552.tar.gz": "ef39c84a52fd0263a028953707818cb1037b0edb"
+    "unzip/unzip552.tar.gz": "ef39c84a52fd0263a028953707818cb1037b0edb",
+    "README": "875da60c19740e6f6338282e73d35ff0afb98e9d",
+    "zip.plist": "70e6bfefb764a9d563411df58b8d68daa547cf02"
   },
   "release_lineage": {
     "10.5.1-10.5.8": "zip-9",
@@ -41,7 +43,27 @@
     "unzip_passes_rc_cflags_to_compile_and_link": true,
     "leopard_wrapper_has_same_ppc_build_route": true,
     "apple_patches_cpu_neutral": true,
-    "intel_only_selector": false
+    "intel_only_selector": false,
+    "archive_sha1_matches_plist": true,
+    "selected_archive_makefiles_have_no_hardcoded_intel_arch": true,
+    "stale_readme_version_not_build_authority": true
   },
-  "validation_boundary": "static wrapper/patch/source-archive review only; no compilation, archive execution, quarantine/CVE runtime, image integration or PowerPC hardware validation"
+  "validation_boundary": "static wrapper/patch/source-archive review only; no compilation, archive execution, quarantine/CVE runtime, image integration or PowerPC hardware validation",
+  "published_archives": {
+    "zip/zip30.zip": {
+      "version": "3.0",
+      "sha1": "4f244128ee8fa3fc07eedfee3d4ac634dcabd492",
+      "selected_target": "unix/Makefile:generic"
+    },
+    "unzip/unzip552.tar.gz": {
+      "version": "5.52",
+      "sha1": "1831bd59b9e607a69052f83b263384895e2d4a19",
+      "selected_target": "unix/Makefile:macosx"
+    }
+  },
+  "metadata_discrepancy": {
+    "README_zip_version": "2.32",
+    "effective_zip_version": "3.0",
+    "authority": "zip/Makefile + zip.plist + zip30.zip"
+  }
 }
