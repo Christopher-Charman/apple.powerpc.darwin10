@@ -1,4 +1,4 @@
-"""Cumulative source audit for zlib-23.4 PPC32 Release restoration."""
+"""Cumulative source audit for zlib-23.4 PPC32/PPC64 Release restoration."""
 import json
 import subprocess
 import unittest
@@ -7,13 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 AR = "src/powerpc/zlib-23.4"
 RR = "src/releases/10.6.8/zlib-23.4"
-TREE_ACTIVE = "1891f3980c2cd5b0ffdc8eae159167fe67b5cb1c"
+TREE_ACTIVE = "063cbbd5cf45ecbfc80f5d076e04ecee89f0f67d"
 TREE_RELEASE = "8629af342e92903696cb2748281e70dff1905f93"
 LEAF = "zlib.xcodeproj/project.pbxproj"
-PROJECT_ACTIVE = "45d53dd6a229d3a37b5f9fb6da087d0fc4f8b4cb"
+PROJECT_ACTIVE = "944fa603a9872b72f986c8e5e61179cbcfc6a8ab"
 PROJECT_RELEASE = "f54fcc6d636f89cf40a90bc59f28152b9a5f58fa"
 OLD = 'ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";'
-NEW = "ARCHS = ppc;"
+NEW = 'ARCHS = "ppc ppc64";'
 MANIFEST = ROOT / "patches/zlib-23.4-ppc-source-audit.json"
 LEGACY = ROOT / "patches/zlib-23.4-ppc-release-arch.json"
 
@@ -41,7 +41,7 @@ class Zlib234PPCSourceAudit(unittest.TestCase):
         self.assertEqual(len(g("ls-tree", "-r", "-t", "HEAD:" + RR).splitlines()), 249)
         self.assertEqual(len(g("ls-tree", "-r", "HEAD:" + RR).splitlines()), 212)
 
-    def test_delta_remains_exact_ppc32_release_restoration(self):
+    def test_delta_is_exact_ppc32_ppc64_release_restoration(self):
         pristine = (ROOT / RR / LEAF).read_text()
         active = (ROOT / AR / LEAF).read_text()
         self.assertEqual(pristine.count(OLD), 1)
@@ -79,9 +79,9 @@ class Zlib234PPCSourceAudit(unittest.TestCase):
 
     def test_acceptance_binds_historical_pr111(self):
         m = json.loads(MANIFEST.read_text())
-        self.assertEqual(m["prior_source_pr"], 111)
+        self.assertEqual(m["prior_source_prs"], [111, 414])
         self.assertEqual(m["changed_leaf_paths"], [LEAF])
-        self.assertEqual(m["mutation"], "existing PR #111 only; no new source mutation")
+        self.assertIn("PPC64 width restoration", m["mutation"])
         self.assertEqual(m["architecture_review"]["xcode_release_ppc32_restoration_count"], 1)
         self.assertFalse(m["architecture_review"]["ppc64_target_inferred"])
 
