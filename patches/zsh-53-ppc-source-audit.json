@@ -1,0 +1,39 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "zsh-53",
+  "acceptance_base_powerpc_commit": "b58d96fee901f162178c1de36ec08f2e3d978c71",
+  "source_tree": "src/powerpc/zsh-53",
+  "release_tree": "src/releases/10.6.8/zsh-53",
+  "source_tree_sha": "b8e07e488ab78708a41886e2ac896474955b2c5f",
+  "release_tree_sha": "b8e07e488ab78708a41886e2ac896474955b2c5f",
+  "recursive_entry_count": 1319,
+  "recursive_blob_count": 1250,
+  "apple_tag": {
+    "name": "zsh-53",
+    "annotated_tag_sha": "fce73dcfdc637f7c7c2d85205e5caf3aebc9cda0",
+    "commit_sha": "b9009abf0561eaaad12e2ae4d32fe3e17b722fe6",
+    "tree_sha": "b8e07e488ab78708a41886e2ac896474955b2c5f"
+  },
+  "published_source": {
+    "version": "4.3.9",
+    "file": "zsh-4.3.9.tar.bz2",
+    "git_blob_sha": "7a647275f908c310948e2076cbf910e536f49ce2",
+    "bytes": 2659602,
+    "sha1": "7c80e1ad6b311ee5877172a1a7e0161a9a60da70"
+  },
+  "release_lineage": {
+    "10.5.1-10.5.8": "zsh-48",
+    "10.6-10.6.8": "zsh-53"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "gnusource_xbs_architecture_route": true,
+    "apple_patch_set_cpu_neutral": true,
+    "darwin_config_guess_preserves_powerpc": true,
+    "config_sub_accepts_powerpc": true,
+    "config_sub_accepts_powerpc64": true,
+    "darwin_module_link_path_cpu_neutral": true,
+    "intel_only_selector": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, shell/module execution, image integration or PowerPC hardware validation"
+}
