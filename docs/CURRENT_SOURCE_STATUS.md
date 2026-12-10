@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `7f956f953013c630f88f042c9c7f5e6a4206f382` after merged PR #410 (`xelf-1`) on 10 December 2026.**
+**Source state measured from canonical `PowerPC` at `e58a2f2f75d95ab17489276a0a8adb2ec480e8ad` after merged PR #412 (`zip-11.1`) on 10 December 2026.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -11,9 +11,9 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
 | Baseline component trees currently different from pristine 10.6.8 | 175 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 151 |
-| Component-level `*-ppc-source-audit.md` records | 76 |
-| Matching source-audit regression tests | 76 |
-| Total provenance documents under `docs/provenance/` | 364 |
+| Component-level `*-ppc-source-audit.md` records | 77 |
+| Matching source-audit regression tests | 77 |
+| Total provenance documents under `docs/provenance/` | 365 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -82,7 +82,9 @@ The latest source-reconciliation wave is:
 - PR #407 — `xar-36.2`: reviewed unchanged with PPC32 build-policy scope; Snow retains `ppc` in the Xcode architecture set, the implementation recognizes PPC/PPC64 and byte-swaps opposite-endian Mach-O metadata, and no unsupported PPC64 product target is invented.
 - PR #410 — `xelf-1`: reviewed unchanged; the exact same release spans PowerPC Leopard through Snow, XBS supplies the build architectures, and post-install policy removes `ppc64` and `x86_64` symmetrically so the historical flex command remains a PPC32/i386 tool rather than an Intel-only one.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `zip-11.1`.
+- PR #412 — `zip-11.1`: reviewed unchanged against Apple's exact tag tree. XBS `RC_CFLAGS` remains the selected zip/unzip architecture path; the audit also opens and pins the exact published source archives, records the stale Zip 2.32 README metadata, and verifies the effective Zip 3.0 source authority without executing it.
+
+The next unreconciled 10.6.8 manifest component after this frontier is `zlib-23.4`.
 
 ## Validation boundary
 
