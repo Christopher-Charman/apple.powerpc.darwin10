@@ -1,13 +1,28 @@
 {
   "target": "10.6.8 PowerPC reconstruction",
   "component": "zsh-53",
-  "acceptance_base_powerpc_commit": "b58d96fee901f162178c1de36ec08f2e3d978c71",
   "source_tree": "src/powerpc/zsh-53",
   "release_tree": "src/releases/10.6.8/zsh-53",
-  "source_tree_sha": "b8e07e488ab78708a41886e2ac896474955b2c5f",
+  "source_tree_sha": "68674dd9924d87afb0429eff5babf6fa07d5f23e",
   "release_tree_sha": "b8e07e488ab78708a41886e2ac896474955b2c5f",
   "recursive_entry_count": 1319,
   "recursive_blob_count": 1250,
+  "changed_leaf_paths": [
+    "Makefile"
+  ],
+  "pinned_blobs": {
+    "active_Makefile": "dcbbea5d6bf14caa2c1ab8890bb361440fc6c194",
+    "release_Makefile": "c8eae8a193b5f4853e23dec65adedcf23da076ef",
+    "CoreOS_Common_make": "0c5fda20e757bd6ca92d9d7487a0356bd59dbcd8",
+    "CoreOS_GNUSource_make": "21540890c202273d7dd9d80440414bd7b39ea54a",
+    "CoreOS_Implicit_make": "c89ad0514415ad0cdb6526633613d492ba72109d",
+    "configure_ac": "8fb4843e0bcc89213d12d91b34ba6d4d21ad1d88",
+    "Src_zsh_h": "12dee443fdbe0faca58b7187cb618cbbb533c54e",
+    "Src_glob_c": "f8d7b5ad0310191eea4ca731347461fd58b7a470",
+    "leopard_9A581": "1eb4a2ee0b124855b2b638864f0e234e608bcb64",
+    "snow_10A432": "9f30fba0f1cac18bfafc1745deda19921bd34f80",
+    "zsh_plist": "cc724e6cadd2702418fb3e1e5980a691a4aa2e40"
+  },
   "apple_tag": {
     "name": "zsh-53",
     "annotated_tag_sha": "fce73dcfdc637f7c7c2d85205e5caf3aebc9cda0",
@@ -25,15 +40,21 @@
     "10.5.1-10.5.8": "zsh-48",
     "10.6-10.6.8": "zsh-53"
   },
-  "mutation": "none",
+  "mutation": "Constrain zsh-53 GNU/XBS build to override RC_ARCHS := ppc i386 so one shared configure result is ABI-width consistent.",
   "architecture_review": {
-    "gnusource_xbs_architecture_route": true,
+    "gnusource_single_configure_directory": true,
+    "xbs_arch_flags_enter_configure_cflags": true,
+    "zsh_configure_has_runtime_width_probes": true,
+    "generated_width_results_affect_compiled_layout": true,
+    "leopard_zsh_arch_pair": "ppc i386",
+    "snow_zsh_arch_pair": "i386 x86_64",
+    "final_arch_pair": "ppc i386",
+    "ppc64_product_claimed": false,
+    "endian_configure_result": false,
     "apple_patch_set_cpu_neutral": true,
     "darwin_config_guess_preserves_powerpc": true,
-    "config_sub_accepts_powerpc": true,
-    "config_sub_accepts_powerpc64": true,
-    "darwin_module_link_path_cpu_neutral": true,
-    "intel_only_selector": false
+    "config_sub_accepts_powerpc64": true
   },
-  "validation_boundary": "static source/build-policy review only; no compilation, shell/module execution, image integration or PowerPC hardware validation"
+  "patch": "patches/zsh-53-ppc32-configure-arch.patch",
+  "validation_boundary": "static source/build-policy review only; no compilation, configure execution, shell/module execution, image integration or PowerPC hardware validation"
 }
