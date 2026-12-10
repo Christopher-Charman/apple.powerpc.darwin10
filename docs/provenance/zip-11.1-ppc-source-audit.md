@@ -45,13 +45,27 @@ The component deliberately stores the upstream programs as pinned published
 archives and applies Apple's local changes during the build:
 
 - `zip/zip30.zip`, Git blob
-  `e7e3ad8e68dfe052fb3d052c2e2bd2b513910a1c`;
+  `e7e3ad8e68dfe052fb3d052c2e2bd2b513910a1c`, SHA-1
+  `4f244128ee8fa3fc07eedfee3d4ac634dcabd492` as declared by `zip.plist`;
 - `unzip/unzip552.tar.gz`, Git blob
-  `ef39c84a52fd0263a028953707818cb1037b0edb`.
+  `ef39c84a52fd0263a028953707818cb1037b0edb`, SHA-1
+  `1831bd59b9e607a69052f83b263384895e2d4a19` as declared by `zip.plist`.
 
-The source audit therefore locks the exact Apple archives and reviews the
-Apple wrapper/patch boundary rather than pretending those archive blobs are
-already exploded working files.
+The regression opens both exact archives without executing them. It confirms
+the Zip payload contains the `unix/Makefile` selected by Apple's `generic`
+build and the UnZip payload contains the `unix/Makefile` selected by Apple's
+`macosx` build. Those selected upstream makefiles contain no hard-coded
+`-arch i386` or `-arch x86_64` selector; Apple supplies architecture flags
+through `RC_CFLAGS` from the outer wrappers.
+
+The checked-in component `README` is stale metadata: it still says
+`Zip 2.32`, while `zip/Makefile`, `zip.plist`, and the actual bundled
+`zip30.zip` all identify Zip 3.0. The audit records that discrepancy rather
+than treating the README text as source-version authority.
+
+The source audit therefore locks and inspects the exact Apple archives and
+reviews the Apple wrapper/patch boundary rather than pretending those archive
+blobs are already exploded working files.
 
 The checked-in Apple patches are CPU-neutral:
 
