@@ -2,18 +2,18 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `2ba41941afc84a127ddff7ce8629b63d414e25e7` after merged PR #417 (final `zlib-23.4` PPC32/PPC64 source state) on 10 December 2026.**
+**Source state measured from canonical `PowerPC` at `353d0b296f24f5259e5d70295334c93cd4ac0c3a` after merged PR #419 (`zsh-53`) on 10 December 2026. The ordered Apple 10.6.8 manifest source-reconciliation sequence is complete; dependency/donor closure remains active.**
 
 | Measure | Current value |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | 326 |
 | Active `src/powerpc/` component directories | 367 |
 | Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
-| Baseline component trees currently different from pristine 10.6.8 | 175 |
-| Baseline component trees currently byte-identical to pristine 10.6.8 | 151 |
-| Component-level `*-ppc-source-audit.md` records | 78 |
-| Matching source-audit regression tests | 78 |
-| Total provenance documents under `docs/provenance/` | 367 |
+| Baseline component trees currently different from pristine 10.6.8 | 176 |
+| Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
+| Component-level `*-ppc-source-audit.md` records | 79 |
+| Matching source-audit regression tests | 79 |
+| Total provenance documents under `docs/provenance/` | 368 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -86,8 +86,9 @@ The latest source-reconciliation wave is:
 
 - PR #414 — `zlib-23.4`: independently accepts the historical #111 PPC32 restoration as an intermediate cumulative stage.
 - PR #417 — `zlib-23.4`: completes that source/build-policy restoration by preserving Snow's explicit 32/64 library intent as `ppc ppc64`; Leopard `zlib-18` supplies direct PPC64 product precedent, ARM-optimized sources remain architecture-guarded, and the sole pristine-to-active leaf remains the Xcode project.
+- PR #419 — `zsh-53`: restores an ABI-consistent PPC32 GNU/XBS build policy with `override RC_ARCHS := ppc i386`. Snow's wrapper performs one configure pass for all requested slices while zsh generates width-sensitive `config.h` results; Leopard's shipped `ppc i386` pair provides the same-width PowerPC precedent. PPC64 zsh is not claimed.
 
-The next unreconciled 10.6.8 manifest component after this frontier is `zsh-53`.
+**Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
 ## Validation boundary
 

@@ -4,20 +4,20 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after final PowerPC 32/64 source acceptance of `zlib-23.4`.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after PowerPC source acceptance of `zsh-53`, completing the ordered Apple 10.6.8 manifest reconciliation sequence.
 
 | Source measure | Current state |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | **326** |
 | Active component directories under `src/powerpc/` | **367** |
 | Additional dependency/donor components beyond the 10.6.8 baseline | **41** |
-| Baseline trees currently different from pristine 10.6.8 | **175** |
-| Baseline trees still byte-identical to pristine 10.6.8 | **151** |
-| Explicit component-level PowerPC source-audit records | **78** |
-| Ordered Apple 10.6.8 manifest reviewed through | **`zlib-23.4`** |
-| Next unreconciled manifest component | **`zsh-53`** |
+| Baseline trees currently different from pristine 10.6.8 | **176** |
+| Baseline trees still byte-identical to pristine 10.6.8 | **150** |
+| Explicit component-level PowerPC source-audit records | **79** |
+| Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
+| Remaining source objective | **Dependency/donor closure and unresolved target reconciliation** |
 
-These are **source-state facts, not build or runtime claims**. An unchanged source tree is not considered PowerPC-reviewed merely because it is present. Source acceptance does not imply successful compilation, linking, image integration, boot, or G4/G5 hardware validation. **No compilation is performed on PowerPC-Darwin.org.**
+These are **source-state facts, not build or runtime claims**. Completion of the ordered Apple 10.6.8 manifest sequence does **not** mean the full PowerPC source tree is complete: separately published dependencies, historical donor components, unavailable/private interfaces, and target-specific unresolved boundaries still require closure. An unchanged source tree is not considered PowerPC-reviewed merely because it is present. Source acceptance does not imply successful compilation, linking, image integration, boot, or G4/G5 hardware validation. **No compilation is performed on PowerPC-Darwin.org.**
 
 For the authoritative point-in-time detail, see [current source status](docs/CURRENT_SOURCE_STATUS.md) and [working source provenance and coverage](docs/PPC_WORKING_SOURCE_TREE.md).
 
