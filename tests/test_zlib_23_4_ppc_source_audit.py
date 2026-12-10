@@ -83,7 +83,10 @@ class Zlib234PPCSourceAudit(unittest.TestCase):
         self.assertEqual(m["changed_leaf_paths"], [LEAF])
         self.assertIn("PPC64 width restoration", m["mutation"])
         self.assertEqual(m["architecture_review"]["xcode_release_ppc32_restoration_count"], 1)
-        self.assertFalse(m["architecture_review"]["ppc64_target_inferred"])
+        self.assertEqual(m["architecture_review"]["xcode_release_ppc64_restoration_count"], 1)
+        self.assertEqual(m["architecture_review"]["final_xcode_archs"], ["ppc", "ppc64"])
+        self.assertTrue(m["architecture_review"]["leopard_zlib18_explicit_ppc64_precedent"])
+        self.assertTrue(m["architecture_review"]["arm_optimized_paths_are_architecture_guarded"])
 
         legacy = json.loads(LEGACY.read_text())
         self.assertEqual(
