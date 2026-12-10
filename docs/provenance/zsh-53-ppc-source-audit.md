@@ -1,29 +1,86 @@
-# zsh-53: reviewed unchanged PowerPC source
+# zsh-53: restore an ABI-consistent PPC32 configure architecture policy
 
-Acceptance source base: canonical `PowerPC` commit `b58d96fee901f162178c1de36ec08f2e3d978c71` after the zlib-23.4 public-status synchronization.
+Acceptance source base: canonical `PowerPC` after the zlib-23.4 source
+frontier. This record supersedes the initial unchanged-source proposal on this
+branch after deeper review of Apple's actual GNU/XBS configure path.
 
-The active and pristine Apple 10.6.8 `zsh-53` trees are byte-identical at `b8e07e488ab78708a41886e2ac896474955b2c5f`. This is also the exact tree of Apple's public `zsh-53` tag: annotated tag `fce73dcfdc637f7c7c2d85205e5caf3aebc9cda0`, commit `b9009abf0561eaaad12e2ae4d32fe3e17b722fe6`. The package has 1,319 recursive entries, including 1,250 blobs.
+## Exact source state
 
-## Release lineage
+- pristine Apple 10.6.8 / public `zsh-53` tree:
+  `b8e07e488ab78708a41886e2ac896474955b2c5f`
+- active PowerPC tree:
+  `68674dd9924d87afb0429eff5babf6fa07d5f23e`
+- both trees contain 1,319 recursive entries / 1,250 blobs
+- sole differing leaf: `Makefile`
+- pristine Makefile blob:
+  `c8eae8a193b5f4853e23dec65adedcf23da076ef`
+- active Makefile blob:
+  `dcbbea5d6bf14caa2c1ab8890bb361440fc6c194`
 
-Every Leopard 10.5.1–10.5.8 manifest selects `zsh-48`; every Snow Leopard 10.6–10.6.8 manifest selects `zsh-53`. Both Apple wrappers build through `CoreOS/ReleaseControl/GNUSource.make`, retaining the XBS architecture route used by shipped PowerPC Leopard.
+The source/archive payload and all eight Apple source patches remain unchanged.
 
-## Published source and Apple patch boundary
+## Demonstrated Snow build-policy defect
 
-Apple pins upstream zsh 4.3.9 as `zsh-4.3.9.tar.bz2` (Git blob `7a647275f908c310948e2076cbf910e536f49ce2`, 2,659,602 bytes). `zsh.plist` declares SHA-1 `7c80e1ad6b311ee5877172a1a7e0161a9a60da70`. The wrapper extracts this archive and applies eight checked-in Apple patches with zero fuzz; its post-configure `config.h.ed` only disables RLIMIT_RSS and poll facilities.
+The accepted `CoreOSMakefiles-63` path does **not** configure GNU sources
+separately per architecture:
 
-The patch set covers Darwin utmp naming, strip behavior, argv[0] validation, documentation selection, Subversion completion syntax, Darwin preprocessor behavior, a path-length guard, and a signal diagnostic. None selects Intel over PowerPC or introduces a CPU-width/endian constant.
+- `Common.make` sets `BuildDirectory = $(OBJROOT)`;
+- `CC_Archs = $(RC_ARCHS:%=-arch %)`;
+- `Implicit.make` folds `CC_Archs` into `CFLAGS`;
+- `GNUSource.make` has one `ConfigStamp` and runs one
+  `cd $(BuildDirectory) ... $(Configure)` invocation.
 
-## Architecture and Darwin configuration review
+That matters for zsh. Its configure logic executes ABI-width probes and writes
+the results into the one shared generated `config.h`, including:
 
-The wrapper does not replace XBS architecture selection with an Intel-only list, and its strip stage does not remove a PowerPC slice. The bundled GNU configuration machinery remains explicitly PowerPC-capable: `config.guess` handles Darwin via `uname -p` with historical `unknown` fallback to `powerpc`; `config.sub` accepts `powerpc`, `powerpc64`, and Darwin tuples; and the Darwin loadable-module path in `configure` uses the selected compiler with Darwin bundle flags rather than an Intel-specific linker path.
+- `LONG_IS_64_BIT` from `sizeof(long)`;
+- `OFF_T_IS_64_BIT` from `sizeof(off_t)`;
+- `INO_T_IS_64_BIT` from `sizeof(ino_t)`;
+- `RLIM_T_IS_LONG_LONG` from the relative width of `rlim_t` and `long`.
 
-Apple's `configure-traditional-cpp.patch` removes an OS-wide Darwin `-traditional-cpp` rule and is architecture-neutral. The remaining patches are likewise CPU-neutral.
+These are not advisory values. `Src/zsh.h` uses `LONG_IS_64_BIT` to choose
+the `zlong` / padding model, and `Src/glob.c` branches on the long/off_t
+width results.
 
-## Acceptance
+Snow 10A432 globally supplies `RC_ARCHS = "i386 x86_64"`; its zsh-53 block
+has no project override. One universal configure executable can therefore
+record one width result for two different ABIs and reuse it for both slices.
 
-Mutation: **none**. Apple's exact `zsh-53` source is accepted unchanged for the PowerPC working tree.
+## PowerPC correction and historical boundary
 
-This is static source/build-policy reconciliation only. It does not claim successful compilation, shell or module loading, interactive/completion behavior, image integration, or G4/G5 runtime validation.
+Leopard 9A581 globally supplies `RC_ARCHS = "ppc i386"`; its shipped zsh-48
+block likewise has no project override. Both slices are 32-bit, so the
+configure-generated width results are consistent across the historical
+universal product.
 
-No compilation is performed on PowerPC-Darwin.org.
+The Snow zsh-53 wrapper now sets, before including `GNUSource.make`:
+
+`override RC_ARCHS := ppc i386`
+
+The `override` form is intentional: this project-specific ABI constraint must
+not be defeated by an inherited or command-line Snow architecture set. It
+retains a same-width Intel build-host slice while restoring PPC32, matching the
+known Leopard product boundary.
+
+This correction does **not** claim a PPC64 zsh product. A future PPC64 zsh
+would require a separate per-architecture configure/build design so 32-bit and
+64-bit generated configuration are not shared.
+
+No endian configure result is frozen by this choice: the reviewed zsh
+configure sources contain no `AC_C_BIGENDIAN` / `WORDS_BIGENDIAN` policy.
+
+## Preserved source identity
+
+The exact zsh 4.3.9 archive remains pinned by `zsh.plist` SHA-1
+`7c80e1ad6b311ee5877172a1a7e0161a9a60da70`. Apple's patch set remains
+CPU-neutral; Darwin `config.guess` and `config.sub` retain PowerPC /
+PowerPC64 recognition. Those facts are useful source-portability evidence, but
+they are not sufficient by themselves to make Snow's pristine mixed-width
+wrapper safe.
+
+Exact source patch:
+`patches/zsh-53-ppc32-configure-arch.patch`.
+
+This is source/build-policy validation only. No compilation, configure
+execution, shell/module execution, image integration, or G4/G5 runtime
+validation is performed on PowerPC-Darwin.org.
