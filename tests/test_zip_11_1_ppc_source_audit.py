@@ -1,7 +1,11 @@
 """Static source audit for Apple's unchanged zip-11.1 PowerPC path."""
+import hashlib
 import json
+import plistlib
 import subprocess
+import tarfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +36,8 @@ class Zip111PPCSourceAudit(unittest.TestCase):
     def test_pinned_wrapper_patch_and_archive_blobs(self):
         expected = {
             "Makefile": "7d53284c9b807325c6c4c30f7b5893bffe541d46",
+            "README": "875da60c19740e6f6338282e73d35ff0afb98e9d",
+            "zip.plist": "70e6bfefb764a9d563411df58b8d68daa547cf02",
             "zip/Makefile": "ad0484da9a0eea042f51b792d16b58fbeb088bec",
             "zip/patch-Apple": "9d9236b2b83f029e515ca8edb996e22ba8dcf8a5",
             "zip/zip30.zip": "e7e3ad8e68dfe052fb3d052c2e2bd2b513910a1c",
@@ -76,6 +82,61 @@ class Zip111PPCSourceAudit(unittest.TestCase):
             for token in forbidden:
                 self.assertNotIn(token, data, path + " contains " + token)
 
+
+    def test_published_archives_and_selected_makefiles(self):
+        zip_path = ROOT / AR / "zip/zip30.zip"
+        unzip_path = ROOT / AR / "unzip/unzip552.tar.gz"
+
+        self.assertEqual(
+            hashlib.sha1(zip_path.read_bytes()).hexdigest(),
+            "4f244128ee8fa3fc07eedfee3d4ac634dcabd492",
+        )
+        self.assertEqual(
+            hashlib.sha1(unzip_path.read_bytes()).hexdigest(),
+            "1831bd59b9e607a69052f83b263384895e2d4a19",
+        )
+
+        plist = plistlib.loads((ROOT / AR / "zip.plist").read_bytes())
+        by_project = {entry["OpenSourceProject"]: entry for entry in plist}
+        self.assertEqual(by_project["zip"]["OpenSourceVersion"], "3.0")
+        self.assertEqual(
+            by_project["zip"]["OpenSourceSHA1"],
+            "4f244128ee8fa3fc07eedfee3d4ac634dcabd492",
+        )
+        self.assertEqual(by_project["unzip"]["OpenSourceVersion"], "5.52")
+        self.assertEqual(
+            by_project["unzip"]["OpenSourceSHA1"],
+            "1831bd59b9e607a69052f83b263384895e2d4a19",
+        )
+
+        with zipfile.ZipFile(zip_path) as archive:
+            names = archive.namelist()
+            unix_make = [name for name in names if name.endswith("/unix/Makefile") or name == "unix/Makefile"]
+            self.assertEqual(len(unix_make), 1)
+            zip_unix = archive.read(unix_make[0]).decode("latin-1")
+        self.assertIn("generic:", zip_unix)
+        self.assertNotIn("-arch i386", zip_unix)
+        self.assertNotIn("-arch x86_64", zip_unix)
+
+        with tarfile.open(unzip_path, "r:gz") as archive:
+            members = [
+                member for member in archive.getmembers()
+                if member.isfile() and (member.name.endswith("/unix/Makefile") or member.name == "unix/Makefile")
+            ]
+            self.assertEqual(len(members), 1)
+            extracted = archive.extractfile(members[0])
+            self.assertIsNotNone(extracted)
+            unzip_unix = extracted.read().decode("latin-1")
+        self.assertIn("macosx:", unzip_unix)
+        self.assertNotIn("-arch i386", unzip_unix)
+        self.assertNotIn("-arch x86_64", unzip_unix)
+
+    def test_stale_readme_does_not_override_actual_zip_3_source(self):
+        readme = (ROOT / AR / "README").read_text()
+        zip_make = (ROOT / AR / "zip/Makefile").read_text()
+        self.assertIn("Zip 2.32", readme)
+        self.assertIn("VERSION\t\t= 3.0", zip_make)
+
     def test_manifest_records_bounded_unchanged_acceptance(self):
         m = json.loads(MANIFEST.read_text())
         self.assertEqual(m["mutation"], "none")
@@ -83,6 +144,10 @@ class Zip111PPCSourceAudit(unittest.TestCase):
         self.assertTrue(m["architecture_review"]["zip_passes_rc_cflags_to_compile_and_link"])
         self.assertTrue(m["architecture_review"]["unzip_passes_rc_cflags_to_compile_and_link"])
         self.assertTrue(m["architecture_review"]["leopard_wrapper_has_same_ppc_build_route"])
+        self.assertTrue(m["architecture_review"]["archive_sha1_matches_plist"])
+        self.assertTrue(m["architecture_review"]["selected_archive_makefiles_have_no_hardcoded_intel_arch"])
+        self.assertTrue(m["architecture_review"]["stale_readme_version_not_build_authority"])
+        self.assertEqual(m["metadata_discrepancy"]["effective_zip_version"], "3.0")
         self.assertFalse(m["architecture_review"]["intel_only_selector"])
 
 if __name__ == "__main__":
