@@ -1,14 +1,42 @@
 # Snow Leopard 10.6.8 for PowerPC — Darwin 10 source development
 
-Community reconstruction of Mac OS X 10.6.8 / Darwin 10 for PowerPC G4 and G5 Macs. The goal is a **reproducible, fully PowerPC-adapted source tree**, with validated kernel, userland, libraries, services, build tools and supported drivers, leading to a functional, independently tested system.
+Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerPC G4 and G5 Macs. The objective is a **reproducible, fully PowerPC-adapted source tree** with reviewable provenance across kernel, userland, libraries, services, build tools and supported drivers, leading to independently tested system builds.
 
-## Tracked PowerPC development sources
+## Current project state
 
-The editable PowerPC source is under [`src/powerpc/`](src/powerpc/). As of 9 December 2026, the canonical tree contains **367 active component directories**: all **326 official 10.6.8 baseline projects** plus **41 separately sourced PowerPC/dependency components**. Of the 326 baseline projects, **174 active trees currently differ from pristine 10.6.8** and **152 remain byte-identical**; an unchanged tree is not considered PowerPC-reviewed merely because it is present. The repository currently carries **73 component-level `*-ppc-source-audit.md` records with matching regression tests** for explicit reviewed boundaries. The unmodified upstream release snapshots remain under [`src/releases/10.6.8/`](src/releases/10.6.8/). See the [current source status](docs/CURRENT_SOURCE_STATUS.md) and [working source provenance and coverage](docs/PPC_WORKING_SOURCE_TREE.md). The ordered 10.6.8 manifest frontier is reviewed through `webdavfs-293.2`; the next unreconciled component is `wxWidgets-13`.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after acceptance of `webdavfs-293.2`.
 
-This is a **development baseline, not a completed PowerPC port**: source reconciliation is active and incomplete, remaining unreconciled components and dependency edges still require review, and source acceptance does not imply successful compilation, image integration, boot, or G4/G5 runtime validation. No compilation is performed on PowerPC-Darwin.org.
+| Source measure | Current state |
+| --- | ---: |
+| Official Apple 10.6.8 baseline projects | **326** |
+| Active component directories under `src/powerpc/` | **367** |
+| Additional dependency/donor components beyond the 10.6.8 baseline | **41** |
+| Baseline trees currently different from pristine 10.6.8 | **175** |
+| Baseline trees still byte-identical to pristine 10.6.8 | **151** |
+| Explicit component-level PowerPC source-audit records | **73** |
+| Ordered manifest frontier reviewed through | **`webdavfs-293.2`** |
+| Next unreconciled manifest component | **`wxWidgets-13`** |
 
-**Development branch:** [`PowerPC`](../../tree/PowerPC) is the canonical PowerPC development tree. **`main`** is a repository reference/landing branch, not the completed patched source distribution. See the [development-tree contract](../../blob/PowerPC/docs/POWERPC_DEVELOPMENT_TREE.md) and [Darwin 9–10 source selection policy](../../blob/PowerPC/docs/DARWIN_9_10_SOURCE_POLICY.md).
+These are **source-state facts, not build or runtime claims**. An unchanged source tree is not considered PowerPC-reviewed merely because it is present. Source acceptance does not imply successful compilation, linking, image integration, boot, or G4/G5 hardware validation. **No compilation is performed on PowerPC-Darwin.org.**
+
+For the authoritative point-in-time detail, see [current source status](docs/CURRENT_SOURCE_STATUS.md) and [working source provenance and coverage](docs/PPC_WORKING_SOURCE_TREE.md).
+
+## Repository map
+
+- [`src/powerpc/`](src/powerpc/) — editable PowerPC working component trees.
+- [`src/releases/10.6.8/`](src/releases/10.6.8/) — immutable upstream 10.6.8 release snapshots used for comparison.
+- [`docs/provenance/`](docs/provenance/) — component provenance, source-audit and correction records.
+- [`docs/CURRENT_SOURCE_STATUS.md`](docs/CURRENT_SOURCE_STATUS.md) — concise current reconciliation state and ordered frontier.
+- [`docs/PPC_WORKING_SOURCE_TREE.md`](docs/PPC_WORKING_SOURCE_TREE.md) — working-tree coverage and provenance model.
+- [`CONTRIBUTING.md`](../../blob/PowerPC/CONTRIBUTING.md) — contribution and evidence requirements.
+
+The [development-tree contract](../../blob/PowerPC/docs/POWERPC_DEVELOPMENT_TREE.md) defines what belongs in the working tree, and the [Darwin 9–10 source selection policy](../../blob/PowerPC/docs/DARWIN_9_10_SOURCE_POLICY.md) defines how Snow Leopard, Leopard and separately published donor sources are reconciled. The `main` branch is a repository reference/landing branch, not a completed PowerPC-patched distribution.
+
+## What this repository does — and does not — claim
+
+This repository is the source-development and provenance record for the Snow Leopard PowerPC reconstruction. It tracks exact Apple releases, separately sourced dependencies, demonstrated PowerPC corrections, reviewed-unchanged components, and unresolved boundaries.
+
+It is **not** itself a statement that a new bootable 10.6.8 image has been produced from the current branch. Historical/community images and hardware results remain separate evidence until their exact source, build and runtime lineage is reconciled. Readers looking for public test images, installation guidance or machine-specific reports should use the MacRumors community hub linked below.
 
 ## Contributing
 
@@ -26,7 +54,7 @@ The WikiPost documents selected boot-to-Aqua and hardware-specific graphics resu
 
 ## Source-tree engineering
 
-The `PowerPC` branch preserves pinned official Apple Darwin 9/10 release inputs and historical donor sources. Its 10.6.8 Apple OSS graph contains 353 component gitlinks; **gitlinks are not patched, checked-out working trees**. Full official release snapshots and manifests support source-level comparison. These inputs are distinct from the future integrated PowerPC-patched output.
+The `PowerPC` branch preserves pinned official Apple Darwin 9/10 release inputs and historical donor sources. Its archival 10.6.8 Apple OSS graph contains 353 component gitlinks; that repository-structure count is distinct from the **326 official baseline projects** used for source reconciliation above. **Gitlinks are not patched, checked-out working trees.** Full official release snapshots and manifests support source-level comparison. These inputs are distinct from the future integrated PowerPC-patched output.
 
 For each component:
 1. Establish the exact official release member and upstream revision; compare successive Apple releases with the Leopard PowerPC baseline and community modifications.
