@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after acceptance of `zlib-23.4`.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after final PowerPC 32/64 source acceptance of `zlib-23.4`.
 
 | Source measure | Current state |
 | --- | ---: |
