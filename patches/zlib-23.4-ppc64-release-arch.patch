@@ -1,0 +1,11 @@
+--- a/src/powerpc/zlib-23.4/zlib.xcodeproj/project.pbxproj
++++ b/src/powerpc/zlib-23.4/zlib.xcodeproj/project.pbxproj
+@@ -239,7 +239,7 @@
+ 			isa = XCBuildConfiguration;
+ 			buildSettings = {
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+-				ARCHS = ppc;
++				ARCHS = "ppc ppc64";
+ 				CODE_SIGN_IDENTITY = "-";
+ 				CURRENT_PROJECT_VERSION = "$(RC_ProjectSourceVersion)";
+ 				DEAD_CODE_STRIPPING = YES;
