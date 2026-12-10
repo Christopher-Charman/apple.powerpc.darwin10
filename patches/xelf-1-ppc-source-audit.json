@@ -1,0 +1,35 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "xelf-1",
+  "acceptance_base_powerpc_commit": "c1007e057be0d296942d564ef0a30459429b9b8b",
+  "source_tree": "src/powerpc/xelf-1",
+  "release_tree": "src/releases/10.6.8/xelf-1",
+  "source_tree_sha": "5f8d9e9fa8a6b330d925f675a502936d603a57f4",
+  "release_tree_sha": "5f8d9e9fa8a6b330d925f675a502936d603a57f4",
+  "apple_tag": {
+    "name": "xelf-1",
+    "annotated_tag_sha": "1dca42262cf4b78193f2c187a7b855c8255dbfe3",
+    "commit_sha": "4735b3079ab065c6f266c891bef1ced05d8db14b",
+    "tree_sha": "5f8d9e9fa8a6b330d925f675a502936d603a57f4"
+  },
+  "recursive_blob_count": 97,
+  "pinned_blobs": {
+    "Makefile": "a058dc86e57686a4a3809cfb5fa3c51b37409c16",
+    "flex/Makefile.in": "78a73154d8db07bc3a2367e05cba99ab3e6515af",
+    "flex/conf.in": "21f1ad439d052f5c94eedb347696e920ccdb04f3",
+    "lex.sh": "13aec6c1f9bf0ff0c985dcc8b48dd4882e141eca"
+  },
+  "release_lineage": {
+    "10.5.1-10.5.8": "xelf-1",
+    "10.6-10.6.8": "xelf-1"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "inherits_xbs_rc_archs": true,
+    "ppc32_shipped_continuity": true,
+    "removes_ppc64_and_x86_64_symmetrically": true,
+    "intel_only_selector": false,
+    "lex_wrapper_cpu_neutral": true
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, generated-code execution, toolchain integration, image integration or PowerPC hardware validation"
+}
