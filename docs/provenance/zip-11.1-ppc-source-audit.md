@@ -54,9 +54,12 @@ archives and applies Apple's local changes during the build:
 The regression opens both exact archives without executing them. It confirms
 the Zip payload contains the `unix/Makefile` selected by Apple's `generic`
 build and the UnZip payload contains the `unix/Makefile` selected by Apple's
-`macosx` build. Those selected upstream makefiles contain no hard-coded
-`-arch i386` or `-arch x86_64` selector; Apple supplies architecture flags
-through `RC_CFLAGS` from the outer wrappers.
+`macosx` build. Those **selected target blocks** contain no hard-coded `-arch i386` or
+`-arch x86_64` selector; Apple supplies architecture flags through
+`RC_CFLAGS` from the outer wrappers. The full upstream UnZip makefile does
+contain architecture-specific rules for unrelated legacy targets (for example
+NeXT `nextfat`); those are not selected by Apple's `macosx` build and are not
+part of the accepted Darwin build path.
 
 The checked-in component `README` is stale metadata: it still says
 `Zip 2.32`, while `zip/Makefile`, `zip.plist`, and the actual bundled
