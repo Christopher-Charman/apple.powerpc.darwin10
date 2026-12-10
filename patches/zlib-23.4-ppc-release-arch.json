@@ -6,5 +6,6 @@
   "upstream_commit": "5d9eb085df507d15bb537b217e336693f3f368a9",
   "patch": "patches/zlib-23.4-ppc-release-arch.patch",
   "rationale": "Replace Snow Leopard's Intel-only standard 32/64 Release architecture selector with PPC32 in the tracked zlib working source; see docs/provenance/zlib-23.4-ppc-release-arch.md.",
-  "reviewer": "pending independent source review"
+  "reviewer": "independently accepted by zlib-23.4 cumulative PowerPC source audit",
+  "independent_acceptance": "docs/provenance/zlib-23.4-ppc-source-audit.md"
 }

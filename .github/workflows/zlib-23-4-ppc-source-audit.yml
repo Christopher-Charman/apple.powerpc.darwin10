@@ -1,0 +1,29 @@
+name: zlib-23.4 PowerPC source audit
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/zlib-23.4-ppc-source-audit.md
+      - docs/provenance/zlib-23.4-ppc-release-arch.md
+      - patches/zlib-23.4-ppc-source-audit.json
+      - patches/zlib-23.4-ppc-release-arch.json
+      - tests/test_zlib_23_4_ppc_source_audit.py
+      - .github/workflows/zlib-23-4-ppc-source-audit.yml
+  push:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/zlib-23.4-ppc-source-audit.md
+      - docs/provenance/zlib-23.4-ppc-release-arch.md
+      - patches/zlib-23.4-ppc-source-audit.json
+      - patches/zlib-23.4-ppc-release-arch.json
+      - tests/test_zlib_23_4_ppc_source_audit.py
+      - .github/workflows/zlib-23-4-ppc-source-audit.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_zlib_23_4_ppc_source_audit.py' -v
