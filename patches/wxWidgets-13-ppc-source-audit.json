@@ -1,0 +1,41 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "wxWidgets-13",
+  "acceptance_base_powerpc_commit": "afb3978218c8df384b396c4b67d06407829e4735",
+  "source_tree": "src/powerpc/wxWidgets-13",
+  "release_tree": "src/releases/10.6.8/wxWidgets-13",
+  "source_tree_sha": "91f0c4e39d1bccd4496e9df3c90a8d191304a86c",
+  "release_tree_sha": "91f0c4e39d1bccd4496e9df3c90a8d191304a86c",
+  "recursive_blob_count": 16,
+  "apple_tag": "wxWidgets-13",
+  "bundled_source": {
+    "file": "wxPython-src-2.8.8.1.tar.bz2",
+    "git_blob_sha": "fcbccdef44f7ddd28d1602f676c39f40fd687873",
+    "bytes": 27712841
+  },
+  "pinned_blobs": {
+    "GNUmakefile": "d74904fb6ac2212c380d84a7f5eed77209dcbe86",
+    "Makefile": "5104abe70ddd919fa009fe9587d4342265757e15",
+    "Makefile.wxPython": "2f9e234e0fdef61afa2bfe10738cc02e8c108b17",
+    "fix_tree": "3307229f14b9db3ce65c483845ec634cd889c93c",
+    "fix/configure.ed": "5c2d1e3319a7b2536d6efc9073319c1bd6a8aee6",
+    "fix/platform.h.ed": "604130e59d02ef17e78e2c6330062c3e71c185c1",
+    "fix/setup.h.ed": "ebe6897e43c33c67a6841a43d6025edac17c0aef"
+  },
+  "release_lineage": {
+    "10.5.1-10.5.8": "wxWidgets-11",
+    "10.6-10.6.8": "wxWidgets-13"
+  },
+  "mutation": "none",
+  "architecture_review": {
+    "gnu_wrapper_inherits_xbs_architecture_flags": true,
+    "wxpython_uses_rc_cflags_as_archflags": true,
+    "ppc32_macro": true,
+    "ppc64_macro": true,
+    "big_endian_is_per_architecture": true,
+    "pointer_and_long_width_are_lp64_conditional": true,
+    "platform_header_extends_ppc64": true,
+    "intel_only_selector": false
+  },
+  "validation_boundary": "static source/build-policy review only; no compilation, linking, Python extension loading, GUI/media runtime, image integration or PowerPC hardware validation"
+}
