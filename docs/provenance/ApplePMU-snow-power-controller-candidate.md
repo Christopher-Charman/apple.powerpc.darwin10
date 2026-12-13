@@ -62,7 +62,7 @@ The candidate power controller now:
 - bounds PMU selectors to **1 and 2**, because those are the selectors exposed
   by Apple's published historical PMU battery path rather than inventing
   additional wire identities;
-- creates the already-bounded reconstructed `IOPMUPowerSource` objects;
+- creates the already-bounded reconstructed ApplePMUPowerSource objects, each a distinct subclass of Snow's public IOPMPowerSource;
 - attaches, starts and registers each source using Snow's own battery-provider
   lifecycle;
 - performs an initial state publication and subsequent
