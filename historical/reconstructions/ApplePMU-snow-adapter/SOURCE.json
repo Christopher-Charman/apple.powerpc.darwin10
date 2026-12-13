@@ -130,6 +130,10 @@
     "ApplePMUUserClient.h": {
       "blob": "3dbf55452e87f0b8004c79e94247fd38dd636c1d",
       "role": "non-active ApplePMU user-client declaration"
+    },
+    "README.md": {
+      "blob": "0fd40abf82eb663393efbe21162cabbe88247286",
+      "role": "candidate status/frontier documentation; non-build input"
     }
   },
   "apple_snow_userclient_authority": {
