@@ -137,7 +137,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "f61fd264a77b897d003bbcdc9b8c8fde2b46bd16",
+      "blob": "e5ce9d9fcc293c02795f560b90bfbadf47b15591",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
@@ -318,6 +318,7 @@
       "SMBusHighCharge bit is not mapped to Snow ExternalChargeCapable without Apple evidence",
       "manufacturer/model/serial/cycle metadata",
       "power-source construction count/topology until the power controller is reconstructed"
-    ]
+    ],
+    "document": "docs/provenance/ApplePMU-snow-power-source-candidate.md"
   }
 }
