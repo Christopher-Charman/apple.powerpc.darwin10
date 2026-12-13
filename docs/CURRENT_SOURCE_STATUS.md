@@ -104,10 +104,14 @@ interrupt bracket around Snow's processor-speed-change sleep. It remains a
 non-active reconstruction candidate. The generic Snow user-client compatibility
 layer is now also represented from Apple's published AppleCuda behavior:
 root-only PMU cookie `0x0101BEEF`, legacy AutoWake/AutoPower redirects,
-root-domain SleepNow, and FileServer restart-on-power-loss. The remaining
-provider-source frontier is the PMU-side root-domain AutoWake/AutoPower timer
-programming plus active build/personality integration; no provider, build,
-runtime or hardware acceptance is claimed. See
+root-domain SleepNow, and FileServer restart-on-power-loss. The Snow
+AutoWakeSeconds hardware path is now also bounded: relative scheduler seconds
+are added to the current PMU RTC and programmed through the absolute `0x80`
+wake timer, while zero disables it through `0x82`. AppleCuda establishes that
+scheduled power-on is a distinct controller operation, so AutoPowerSeconds is
+not mapped onto the wake timer. The remaining provider-source frontier is the
+PMU scheduled-power-on/startup-timer mapping plus active build/personality
+integration; no provider, build, runtime or hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
