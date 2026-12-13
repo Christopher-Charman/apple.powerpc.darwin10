@@ -137,10 +137,14 @@ The non-active candidate now also carries an explicit ppc-only
 `ApplePMU.xcodeproj` and the pinned ApplePMU personality
 (`com.apple.driver.ApplePMU`, `ApplePMU` / `AppleVIADevice` / `pmu`).
 Its source phase contains only the five later provider-side components and
-excludes the historical ADB/NVRAM children. The remaining provider-source
-frontier is the PMU scheduled-power-on/startup-timer mapping; the build frontier
-is actual PowerPC compile/link compatibility validation of this isolated
-target. No provider, canonical build, runtime or hardware acceptance is
+excludes the historical ADB/NVRAM children. Linker preflight now retains
+`com.apple.kernel.6.0` for the restored Snow PPC compatibility symbols and adds
+`com.apple.kpi.private = 8.0` for the controller's direct
+`IOPlatformExpert::numBatteriesSupported` dependency; IOKit supplies the
+remaining power-source/workloop/root-domain interface surface. The remaining
+provider-source frontier is the PMU scheduled-power-on/startup-timer mapping;
+the build frontier is actual PowerPC compile/link compatibility validation of
+this isolated target. No provider, canonical build, runtime or hardware acceptance is
 claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
