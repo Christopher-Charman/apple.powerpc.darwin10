@@ -426,6 +426,8 @@ SUPERPROJECT_SUCCESSORS = {
     'SecurityNssAsn1': ('a76a5c9b12ceb7f89b14e0c402619f3f6a337a67', 'src/releases/10.6.8/libsecurity_asn1-36064', 'src/powerpc/libsecurity_asn1-36064'),
     'SecurityNssPkcs12': ('3725d4db874f94eaf38d49013e3791f3c6fe265f', 'src/releases/10.6.8/libsecurity_pkcs12-40627', 'src/powerpc/libsecurity_pkcs12-40627'),
     'SecurityNssSmime': ('6db8f04ac249d6fd042a5d6c59c98f98bc1f667d', 'src/releases/10.6.8/libsecurity_smime-36873', 'src/powerpc/libsecurity_smime-36873'),
+    'TwistedWords': ('05003880f401dd78216d3c9a631d2a48a10c2413', 'src/releases/10.6.8/Twisted-9', 'src/powerpc/Twisted-9'),
+    'TwistedXish': ('ad01d7a6ed407ae1a10b69bbb0dc8712b5278ac9', 'src/releases/10.6.8/Twisted-9', 'src/powerpc/Twisted-9'),
 }
 EXCLUDED = ('src/xnu/', 'src/apple-distributions-macos11/')
 
