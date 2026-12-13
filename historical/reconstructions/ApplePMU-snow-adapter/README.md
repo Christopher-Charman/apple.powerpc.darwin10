@@ -58,9 +58,10 @@ Darwin 1.0 donor:
 
 The candidate therefore no longer instantiates private ADB or NVRAM controller
 children. The external later ADB controller can consume the candidate's
-mask/payload dispatcher, while RTC remains provider-side. The later
-power-controller and `IOPMPowerSource` behavior remain reconstruction work.
-See `docs/provenance/ApplePMU-later-provider-layout.md`.
+mask/payload dispatcher, while RTC remains provider-side. Bounded Snow reconstructions of the later
+power-source and power-controller classes are now present but remain unwired
+non-active candidate source. See
+`docs/provenance/ApplePMU-later-provider-layout.md`.
 
 ## Snow power-source reconstruction
 
@@ -80,11 +81,38 @@ finishes through `IOPMPowerSource::updateStatus()`.
 
 It deliberately does **not** infer Snow `ExternalChargeCapable` from the
 corroborating `SMBusHighCharge` bit, and it is not yet constructed by
-ApplePMU. Battery topology, environment interrupts, lid/AC notifications and
-power-source lifecycle belong to the still-unresolved later
-`IOPMUPwrController` reconstruction.
+ApplePMU.
 
 See `docs/provenance/ApplePMU-snow-power-source-candidate.md`.
+
+## Snow power-controller reconstruction
+
+The historical `IOPMUPwrController` donor used the removed
+`IOPwrController` API. Its candidate copy is now adapted to Snow as an
+`IOService` using published Apple PowerPC power-management interfaces.
+
+The candidate:
+
+- asks the platform expert for `numBatteriesSupported()`, bounded to the two
+  PMU battery selectors recovered from Apple source;
+- initializes, attaches, starts and registers reconstructed
+  `IOPMPowerSource` children using the lifecycle pattern published by Snow's
+  AppleSmartBatteryManager;
+- registers for `kPMUenvironmentInt` on interrupt-driven machines;
+- reads `kPMUreadExtSwitches` and publishes `AppleExtSwitchBootState`;
+- uses Apple's Snow PowerPC clamshell, AC, front-panel and battery event masks;
+- maps AC transitions to the same root-domain
+  `kIOPMSetACAdaptorConnected` semantics used by AppleSmartBattery;
+- tears down the PMU client and attached power-source children explicitly.
+
+For machines advertising `kPMEnvironEventsPolledMask`, the candidate does
+not invent a timer cadence. It publishes
+`ApplePMUEnvironmentPollingRequired = true` and keeps polling as an explicit
+source boundary.
+
+The controller is **not yet constructed by ApplePMU**, so this remains a
+reviewable lifecycle reconstruction rather than an active provider path. See
+`docs/provenance/ApplePMU-snow-power-controller-candidate.md`.
 
 ## Snow user-client compatibility
 
@@ -134,11 +162,12 @@ Promotion into `src/powerpc/` still requires source-level compatibility review
 against Snow's complete IOKit/PowerPC build environment, an explicit build
 target/personality, and then compile/link validation on the later PowerPC
 toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
-Remaining source closure is the later provider-side `IOPMUPwrController`
-environment/lifecycle behavior and wiring of the reconstructed power sources,
-the distinct PMU scheduled-power-on/startup-timer mapping, explicit non-active
-build target/personality integration, and then compile/link validation on the
-later PowerPC toolchain.
+Remaining source closure is provider-side construction/wiring of the
+reconstructed `IOPMUPwrController`, the environment polling cadence required
+by `kPMEnvironEventsPolledMask` platforms, the distinct PMU
+scheduled-power-on/startup-timer mapping, explicit non-active build
+target/personality integration, and then compile/link validation on the later
+PowerPC toolchain.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
 power-source publication, external PMU-backed ADB, I2C, PC Card eject, and
