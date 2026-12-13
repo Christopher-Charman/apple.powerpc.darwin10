@@ -27,7 +27,8 @@ The candidate now supplies the mapped later service contract:
 - bridges the published `sendMiscCommand` parameter block to Apple's original
   synchronous PMU transport;
 - supports multi-client `registerForPMUInterrupts` /
-  `deRegisterClient`;
+  `deRegisterClient` and reprograms the PMU hardware interrupt-enable byte as
+  Apple's historical baseline OR the union of registered later-client masks;
 - strips the historical interrupt-mask byte before invoking later callbacks,
   passing that byte separately as the callback mask;
 - implements `sleepNow` as Apple's `0x7F` request with the four-byte
