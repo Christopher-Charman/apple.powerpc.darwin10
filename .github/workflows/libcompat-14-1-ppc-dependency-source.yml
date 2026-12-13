@@ -1,0 +1,20 @@
+name: Libcompat-14.1 PowerPC dependency source
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/Libcompat-14.1/**
+      - docs/provenance/Libcompat-14.1-snow-source.md
+      - patches/Libcompat-14.1-snow-source.json
+      - tests/test_libcompat_dependency_source.py
+      - tools/verify_source_graph.py
+      - .github/workflows/libcompat-14-1-ppc-dependency-source.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_libcompat_dependency_source.py' -v
+      - run: python3 tools/verify_source_graph.py
