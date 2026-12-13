@@ -146,14 +146,22 @@ speed packet and PMU interrupt bracket. Exact commits and blobs are recorded in
 ## Remaining before active-source promotion
 
 Promotion into `src/powerpc/` still requires source-level compatibility review
-against Snow's complete IOKit/PowerPC build environment, an explicit build
-target/personality, and then compile/link validation on the later PowerPC
-toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
-The later provider-side `IOPMUPwrController` environment lifecycle and
-power-source wiring are now represented in the non-active candidate. Remaining
-source closure is the distinct PMU scheduled-power-on/startup-timer mapping and
-explicit non-active build target/personality integration, followed by
-compile/link validation on the later PowerPC toolchain.
+against Snow's complete IOKit/PowerPC build environment and compile/link
+validation on the later PowerPC toolchain. The generic Snow ApplePMU
+user-client compatibility surface and the later provider-side
+`IOPMUPwrController` environment/power-source lifecycle are represented.
+
+The candidate now also carries a **non-active** `ApplePMU.xcodeproj` and
+`Info-ApplePMU.plist`. The target is ppc-only and contains exactly the later
+provider-side sources: `pmu.cpp`, `ApplePMUUserClient.cpp`,
+`IOPMURTCController.cpp`, `IOPMUPwrController.cpp`, and
+`IOPMUPowerSource.cpp`. The retained historical ADB and NVRAM controller
+files are deliberately absent from the build phase. This is build metadata,
+not a build-success claim.
+
+Remaining source closure is the distinct PMU scheduled-power-on/startup-timer
+mapping. The build frontier is now actual PowerPC compile/link compatibility
+validation of the isolated target.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
 power-source publication, external PMU-backed ADB, I2C, PC Card eject, and
