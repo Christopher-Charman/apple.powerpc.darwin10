@@ -61,13 +61,16 @@ The candidate therefore no longer instantiates private ADB or NVRAM controller
 children. The external later ADB controller can consume the candidate's
 mask/payload dispatcher, while RTC remains provider-side. The later
 `IOPMUPwrController` lifecycle is now reconstructed as a non-active
-provider-side child and wires the bounded `IOPMPowerSource` objects described
-below. See `docs/provenance/ApplePMU-later-provider-layout.md`.
+provider-side child and wires the bounded ApplePMUPowerSource objects described
+below.
 
 ## Snow power-source reconstruction
 
-The later closed provider also contains `IOPMUPowerSource`. A bounded
-non-active reconstruction is now present as `IOPMUPowerSource.cpp/.h`.
+The later closed provider also contains an IOPMUPowerSource.cpp/.h component.
+The bounded non-active reconstruction retains those component filenames but
+defines ApplePMUPowerSource as a distinct subclass of Snow's IOPMPowerSource;
+this avoids the C++ self-inheritance collision exposed during compile-surface
+review.
 
 Apple's historical PMU source remains protocol authority for
 `kPMUGetSOB` and its response families; Snow XNU's public
