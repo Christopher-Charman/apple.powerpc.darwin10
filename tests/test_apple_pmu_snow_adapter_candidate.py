@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "e0697cb472326f543a551e3c34293d5f917f3a51"
+EXPECTED_TREE = "ae940634b0fd1d928f61d8855b17905a3f563c7d"
 
 DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
 DONOR_CODE_FILES = {
@@ -188,6 +188,30 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         self.assertIn("ApplePMUUserClient::withTask", source)
         self.assertIn("ApplePMUUserClient::setProperties", userclient)
+
+    def test_snow_autowake_setting_programs_only_the_pmu_wake_timer(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        header = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text(encoding="utf-8"))
+
+        self.assertIn("kIOPMSettingAutoWakeSecondsKey", source)
+        self.assertIn("gPMAutoWakeSymbol", source)
+        self.assertIn("setWakeTime(UInt32 secondsFromNow)", source)
+        self.assertIn("setWakeTime(UInt32 secondsFromNow)", header)
+        self.assertIn("PMU_PE_read_write_time_of_day(kPEReadTOD, &currentTime)", source)
+        self.assertIn("0xFFFFFFFFU - current", source)
+        for shift in ("wakeTime >> 24", "wakeTime >> 16", "wakeTime >> 8"):
+            self.assertIn(shift, source)
+        self.assertIn("sendMiscCommand(kPMUtimerSet", source)
+        self.assertIn("sendMiscCommand(kPMUtimerDisable", source)
+
+        # AppleCuda proves wake and power-on are distinct; do not register
+        # AutoPowerSeconds until the PMU startup-timer wire path is recovered.
+        self.assertNotIn("kIOPMSettingAutoPowerSecondsKey", source)
+        self.assertIn(
+            "root-domain AutoPowerSeconds hardware callback",
+            manifest["userclient_compatibility"]["deliberately_unimplemented"],
+        )
 
     def test_boolean_userclient_properties_reject_empty_osdata(self):
         userclient = (
