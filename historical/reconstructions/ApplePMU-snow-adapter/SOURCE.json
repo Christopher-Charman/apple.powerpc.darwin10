@@ -54,11 +54,12 @@
       ]
     },
     "pmumisc.h": {
-      "blob": "cb23451368f856c23232f2cd573cf1b82a3f7885",
+      "blob": "db8fcea55aa8a5a820e2babf21c70cc9000c3764",
       "delta": [
         "symbolic kPMUcpuSpeed = 0x7D reconstruction constant",
         "symbolic timer-disable 0x82 and power-up-events 0x8F identities",
-        "power-up/wake-event subcommands and event-bit identities from pinned later interface evidence"
+        "power-up/wake-event subcommands and event-bit identities from pinned later interface evidence",
+        "restore required enum separator after kPMUpowerUpEvents = 0x8F for C++ compilation"
       ]
     },
     "IOPMUPwrController.cpp": {
@@ -151,7 +152,7 @@
   "implementation_boundaries": [
     "Apple source remains implementation authority where available",
     "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
-    "candidate is intentionally outside src/powerpc until scheduled-power-on and explicit build/personality closure are complete",
+    "candidate is intentionally outside src/powerpc until scheduled-power-on source closure and PowerPC compile/link validation are complete",
     "later Apple XNU component layout is authoritative: external IOPMUADBController, disabled PMU NVRAM child, provider-side RTC/power source/power controller",
     "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; AutoWakeSeconds is reconstructed, while AutoPowerSeconds/private power-on hardware mapping remains unresolved"
   ],
@@ -542,5 +543,24 @@
       "load/runtime/hardware validation"
     ],
     "document": "docs/provenance/ApplePMU-snow-build-target-candidate.md"
+  },
+  "compile_preflight": {
+    "status": "source-level preflight only; not a PowerPC compile claim",
+    "corrections": [
+      {
+        "file": "pmumisc.h",
+        "issue": "kPMUpowerUpEvents = 0x8F was followed directly by kPMUsoundSet without the required enum comma",
+        "consequence": "the non-active ApplePMU target would fail C/C++ parsing before semantic compilation",
+        "correction": "restore the comma after the 0x8F enumerator",
+        "regression": "tests/test_apple_pmu_build_target_candidate.py"
+      },
+      {
+        "file": ".github/workflows/applepmu-snow-adapter-source.yml",
+        "issue": "ApplePMU development-branch pull filter was duplicated and push coverage omitted the build-target regression path",
+        "consequence": "focused source regression coverage could drift across branch and push events",
+        "correction": "deduplicate the branch selector, run on ApplePMU development pushes, and include the build-target regression path"
+      }
+    ],
+    "boundary": "actual PowerPC compiler/linker validation remains unclaimed and requires the later PowerPC toolchain"
   }
 }

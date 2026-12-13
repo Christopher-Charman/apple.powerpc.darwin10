@@ -101,7 +101,7 @@ enum {
     // command table and pinned OpenPMU interface evidence.
     kPMUtimerDisable	= 0x82,
     kPMUtimerRead	= 0x88,		// read the wakeup timer setting
-    kPMUpowerUpEvents	= 0x8F
+    kPMUpowerUpEvents	= 0x8F,
 
     kPMUsoundSet		= 0x90,		// sound power control
     kPMUSetDFAC		= 0x91,		// set DFAC register (DBLite)
