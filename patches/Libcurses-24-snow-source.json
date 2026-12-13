@@ -1,0 +1,17 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/powerpc/Libcurses-24",
+  "source_tree_sha": "113107c2b4288ae0c08544e1e735796c59df9732",
+  "snow_leopard_superproject_path": "src/apple-darwin-10.6.8/Libcurses",
+  "snow_leopard_gitlink_commit": "fc65992abf54a403bd2cd5aa1a0b24531b214f02",
+  "upstream_repository": "https://github.com/apple-oss-distributions/Libcurses",
+  "upstream_tag": "Libcurses-24",
+  "upstream_commit": "fc65992abf54a403bd2cd5aa1a0b24531b214f02",
+  "provenance_class": "snow-leopard-superproject-dependency",
+  "release_manifest_member": false,
+  "tracked_blobs": 52,
+  "mutation": "none",
+  "build_architecture_provider": "src/powerpc/pb_makefiles-1001",
+  "rationale": "Materialize the exact Libcurses source pinned by Apple's Darwin 10.6.8 superproject. The source has no explicit CPU/endian/LP64 selector and delegates architecture selection to Apple's Project Builder pb_makefiles layer.",
+  "reviewer": "pending independent source review"
+}

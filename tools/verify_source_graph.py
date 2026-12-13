@@ -35,6 +35,7 @@ EXPECTED = {
     'src/powerpc/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/powerpc/configd_plugins-75': ('1fe3c89ae20b91a4267965d330ffd3ef88a6be14', 26),
     'src/powerpc/Libcompat-14.1': ('51219711ca96ada022b6290d49dfb9d6241dc271', 28),
+    'src/powerpc/Libcurses-24': ('113107c2b4288ae0c08544e1e735796c59df9732', 52),
     'src/powerpc/pbx_jamfiles-874': ('f56fc0342e6814410ad596343c958905aa9db30a', 14),
     'src/powerpc/project_makefiles-126': ('f0471e012c1d479b5f648a1bee4a503678503889', 33),
     'src/releases/10.5.8/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
