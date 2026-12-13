@@ -273,7 +273,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn("kPMUwakeUpOnACInsert", source)
         self.assertIn('publishFeature("FileServer")', source)
         self.assertIn("gPMRestartPowerLossSymbol", source)
-        self.assertNotIn("gPMAutoWakeSymbol", source)
+        self.assertIn("gPMAutoWakeSymbol", source)
         self.assertNotIn("gPMAutoPowerSymbol", source)
 
     def test_userclient_manifest_preserves_timer_hardware_boundary(self):
@@ -294,8 +294,8 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             compatibility["implemented"],
         )
         self.assertIn(
-            "root-domain AutoWakeSeconds hardware callback",
-            compatibility["deliberately_unimplemented"],
+            "root-domain AutoWakeSeconds callback",
+            compatibility["implemented"],
         )
         self.assertIn(
             "root-domain AutoPowerSeconds hardware callback",
