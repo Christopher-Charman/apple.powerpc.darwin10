@@ -183,11 +183,11 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn("new ApplePMUPowerSource", controller)
         create_sources = controller[
             controller.index("IOPMUPwrController::createPowerSources"):
-            controller.index("IOPMUPwrController::destroyPowerSources"),
+            controller.index("IOPMUPwrController::destroyPowerSources")
         ]
         destroy_sources = controller[
             controller.index("IOPMUPwrController::destroyPowerSources"):
-            controller.index("IOPMUPwrController::createDeferredRefresh"),
+            controller.index("IOPMUPwrController::createDeferredRefresh")
         ]
         self.assertIn("ApplePMUPowerSource *source;", create_sources)
         self.assertIn("IOPMPowerSource *source;", destroy_sources)
@@ -226,7 +226,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         handler = controller[
             controller.index("IOPMUPwrController::handleEnvInterrupt"):
-            controller.index("IOPMUPwrController::getInitialSwitchState"),
+            controller.index("IOPMUPwrController::getInitialSwitchState")
         ]
         self.assertIn("kIOPMClamshellClosed", handler)
         self.assertIn("kIOPMClamshellOpened", handler)
@@ -237,14 +237,14 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         deferred = controller[
             controller.index("IOPMUPwrController::powerUpdateTimerFired"):
-            controller.index("IOPMUPwrController::updatePowerSources"),
+            controller.index("IOPMUPwrController::updatePowerSources")
         ]
         self.assertIn("controller->updatePowerSources()", deferred)
         self.assertIn("kIOPMPowerEmergency", deferred)
 
         availability = controller[
             controller.index("IOPMUPwrController::powerAvailable"):
-            controller.index("IOPMUPwrController::powerCallback"),
+            controller.index("IOPMUPwrController::powerCallback")
         ]
         self.assertNotIn("updatePowerSources()", availability)
 
