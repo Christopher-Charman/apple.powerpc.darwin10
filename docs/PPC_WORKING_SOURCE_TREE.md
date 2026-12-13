@@ -42,10 +42,13 @@ root-domain contracts. It creates at most the two Apple-published PMU battery
 selectors, wires reconstructed `ApplePMUPowerSource` children as distinct
 subclasses of Snow's public `IOPMPowerSource`, registers the environment
 interrupt path, and defers PMU battery I/O off the transport workloop.
-The remaining provider frontier is the PMU scheduled-power-on/startup-timer
-mapping plus active build/personality integration, followed by
-compile/link and PowerPC runtime validation. No active ApplePMU provider is
-accepted yet. See
+The isolated candidate now also contains a ppc-only ApplePMU KEXT target
+and the pinned ApplePMU/AppleVIADevice/pmu personality. Its source phase contains
+only the five later provider components and excludes the historical ADB/NVRAM
+children. The remaining provider-source frontier is the PMU scheduled-power-on/
+startup-timer mapping; the next build frontier is PowerPC compile/link
+validation of that non-active target. No active ApplePMU provider is accepted
+yet. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
