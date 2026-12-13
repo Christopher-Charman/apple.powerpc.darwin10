@@ -1,5 +1,6 @@
 """Guard the native Darwin 10 PowerPC ApplePMU build harness."""
 
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -8,6 +9,14 @@ SCRIPT = ROOT / "tools/native-applepmu-ppc-build.sh"
 
 
 class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
+    def test_harness_is_posix_shell_syntax_valid(self):
+        result = subprocess.run(
+            ["sh", "-n", str(SCRIPT)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_harness_requires_native_darwin10_powerpc(self):
         script = SCRIPT.read_text(encoding="utf-8")
         self.assertIn('[ "$(uname -s)" = Darwin ]', script)
