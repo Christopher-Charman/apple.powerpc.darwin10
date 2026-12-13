@@ -137,8 +137,16 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "f61fd264a77b897d003bbcdc9b8c8fde2b46bd16",
+      "blob": "e5ce9d9fcc293c02795f560b90bfbadf47b15591",
       "role": "candidate status/frontier documentation; non-build input"
+    },
+    "IOPMUPowerSource.cpp": {
+      "blob": "8fb2738bea46aa32b033472028d90a088bbbb3ba",
+      "role": "non-active Snow-compatible PMU battery publication candidate using Apple kPMUGetSOB transport and Snow IOPMPowerSource API"
+    },
+    "IOPMUPowerSource.h": {
+      "blob": "5727d4c40388ef53c44f21e0b8f81891b61d89ba",
+      "role": "non-active IOPMUPowerSource declaration; not yet wired into ApplePMU"
     }
   },
   "apple_snow_userclient_authority": {
@@ -230,7 +238,8 @@
     "current_candidate_provider_side": [
       "pmu.cpp",
       "ApplePMUUserClient.cpp",
-      "IOPMURTCController.cpp"
+      "IOPMURTCController.cpp",
+      "IOPMUPowerSource.cpp"
     ],
     "retained_but_not_provider_build_inputs": [
       "IOPMUADBController.cpp",
@@ -243,10 +252,73 @@
     "external_adb_provider": "src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/IOPMUADBController.cpp waits for ApplePMU and consumes registerForPMUInterrupts/deRegisterClient/sendMiscCommand",
     "nvram_boundary": "later Apple XNU disables IOPMUNVRAMController; do not port the obsolete PMU NVRAM child into the Snow provider",
     "unresolved_provider_side": [
-      "later IOPMUPwrController-compatible behavior",
-      "later IOPMUPowerSource-compatible battery publication",
+      "later IOPMUPwrController-compatible environment/power-source lifecycle",
+      "wiring reconstructed IOPMUPowerSource instances from the provider controller",
       "scheduled power-on/startup timer wire mapping",
       "explicit non-active KEXT build target/personality"
     ]
+  },
+  "snow_power_source_authority": {
+    "xnu": {
+      "header_path": "src/powerpc/xnu-1504.15.3/iokit/IOKit/pwr_mgt/IOPMPowerSource.h",
+      "header_blob": "ed6891819eb766ec46b9842ebc735723839a85b4",
+      "implementation_path": "src/powerpc/xnu-1504.15.3/iokit/Kernel/IOPMPowerSource.cpp",
+      "implementation_blob": "e6a11fc07469d1596b08f763fe73c4aa5549c7c0",
+      "established": [
+        "subclasses initialize through IOPMPowerSource::init()",
+        "battery state is published through protected setters",
+        "property changes are committed with updateStatus()",
+        "legacy battery information can be supplied through setLegacyIOBatteryInfo()"
+      ]
+    },
+    "apple_smart_battery": {
+      "path": "src/powerpc/PowerManagement-211.14/AppleSmartBatteryManager/AppleSmartBattery.cpp",
+      "blob": "2391947148b576904cf5bd076f92498184720788",
+      "established": [
+        "Snow Apple battery drivers publish installed/AC/charging/capacity/time/amperage/voltage through IOPMPowerSource setters",
+        "legacy IOBatteryInfo is rebuilt from the same Snow power-source properties"
+      ]
+    },
+    "historical_apple_pmu": {
+      "pmu_blob": "4330380c813f396e14fec32ea1a76df276c628ba",
+      "pmumisc_blob": "3d13b496fcc7b7a060425d641496e3a848f01773",
+      "established": [
+        "kPMUGetSOB is the Apple PMU Smarts-of-Battery command",
+        "Apple's historical serializer queries battery indices 1 and 2",
+        "response formats 3/4 use byte capacities while format 5 uses 16-bit big-endian capacities"
+      ]
+    }
+  },
+  "pmu_power_source_reconstruction": {
+    "status": "source candidate only; not constructed by ApplePMU yet",
+    "response_interpretation_evidence": {
+      "repo": "OpenDarwin-CVS/XPostFacto",
+      "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
+      "files": {
+        "OpenPMUPowerSource.cpp": "e884673af6cb2f77763d9c2791374cddcc39ab94",
+        "OpenPMUPowerSource.h": "43edc37a7757d31040f68e200a34e706f0cf8508"
+      },
+      "role": "behavioral evidence only for closed later Apple provider fields/flags"
+    },
+    "implemented": [
+      "battery index validation",
+      "kPMUGetSOB query",
+      "response length validation",
+      "response formats 3, 4 and 5",
+      "explicit signed 8-bit/16-bit current decoding",
+      "battery-installed and charger-present state",
+      "charging state only when charger is present and PMU current is positive",
+      "current/max capacity, signed amperage and voltage publication",
+      "discharge minutes-to-empty using Snow minute units",
+      "warning/critical state without inventing undocumented thresholds beyond the corroborated 10-minute warning",
+      "legacy IOBatteryInfo dictionary from Snow power-source properties",
+      "Snow IOPMPowerSource::updateStatus() notification path"
+    ],
+    "deliberately_not_inferred": [
+      "SMBusHighCharge bit is not mapped to Snow ExternalChargeCapable without Apple evidence",
+      "manufacturer/model/serial/cycle metadata",
+      "power-source construction count/topology until the power controller is reconstructed"
+    ],
+    "document": "docs/provenance/ApplePMU-snow-power-source-candidate.md"
   }
 }

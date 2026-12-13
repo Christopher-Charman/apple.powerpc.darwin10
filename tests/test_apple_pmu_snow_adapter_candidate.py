@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "2f7a443ada42b188d3266410d8b267f1f21ba4c4"
+EXPECTED_TREE = "718f06006a3fcacd2b2954fc126168ac3fd23098"
 
 DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
 DONOR_CODE_FILES = {
@@ -98,6 +98,60 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn('serviceMatching("ApplePMU")', external_adb)
         self.assertIn('"registerForPMUInterrupts"', external_adb)
         self.assertIn('"sendMiscCommand"', external_adb)
+
+    def test_snow_pmu_power_source_candidate_is_bounded(self):
+        source = (
+            CANDIDATE / "IOPMUPowerSource.cpp"
+        ).read_text(encoding="latin-1")
+        header = (
+            CANDIDATE / "IOPMUPowerSource.h"
+        ).read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertIn(
+            "class IOPMUPowerSource : public IOPMPowerSource",
+            header,
+        )
+        self.assertIn("super::init()", source)
+        self.assertIn("sendMiscCommand(kPMUGetSOB", source)
+        self.assertIn("length < 6", source)
+        self.assertIn("length < 10", source)
+        self.assertIn("case 3:", source)
+        self.assertIn("case 4:", source)
+        self.assertIn("case 5:", source)
+        self.assertIn("(SInt8)batteryInfo[4]", source)
+        self.assertIn("(SInt16)", source)
+
+        for setter in (
+            "setExternalConnected",
+            "setBatteryInstalled",
+            "setIsCharging",
+            "setAtWarnLevel",
+            "setAtCriticalLevel",
+            "setCurrentCapacity",
+            "setMaxCapacity",
+            "setTimeRemaining",
+            "setAmperage",
+            "setVoltage",
+            "setLegacyIOBatteryInfo",
+        ):
+            self.assertIn(setter, source)
+
+        self.assertIn("super::updateStatus()", source)
+        self.assertNotIn("setExternalChargeCapable(", source)
+
+        provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        self.assertNotIn("new IOPMUPowerSource", provider)
+
+        power = manifest["pmu_power_source_reconstruction"]
+        self.assertIn(
+            "SMBusHighCharge bit is not mapped",
+            power["deliberately_not_inferred"][0],
+        )
+        self.assertEqual(
+            power["status"],
+            "source candidate only; not constructed by ApplePMU yet",
+        )
 
     def test_later_service_identity_and_platform_functions_are_present(self):
         source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
