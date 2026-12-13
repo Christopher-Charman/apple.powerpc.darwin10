@@ -117,7 +117,11 @@ internal ADB or NVRAM children. The later provider-side
 `IOPMUPwrController` lifecycle is now also reconstructed: it uses Snow's
 platform-expert battery count, bounds selectors to Apple's published PMU slots
 1 and 2, constructs/attaches/starts/registers the bounded
-`IOPMUPowerSource` children, registers the PMU environment callback, publishes
+`ApplePMUPowerSource` children (distinct subclasses of Snow's public `IOPMPowerSource`),
+registers the PMU environment callback, publishes the initial external-switch state,
+and defers battery refreshes off ApplePMU's transport workloop. Lid transitions,
+front-panel presses and low-power conditions are routed through Snow's clamshell,
+power-button and power-emergency notifications.
 the initial external-switch state, and refreshes power sources/lid/AC/front-
 panel/battery notifications through Snow's power APIs. The remaining
 provider-source frontier is the PMU scheduled-power-on/startup-timer mapping
