@@ -149,6 +149,31 @@ struct PMUrequest {
 typedef struct PMUrequest PMUrequest;
 
 
+// Later Leopard/Snow ApplePMU client ABI recovered from published Apple
+// consumers.  These declarations are reconstruction-only until the provider
+// is promoted out of historical/reconstructions/.
+struct PMUSendMiscCommandParameterBlock {
+    int         command;
+    IOByteCount sLength;
+    UInt8 *     sBuffer;
+    IOByteCount *rLength;
+    UInt8 *     rBuffer;
+};
+
+typedef void (*PMUInterruptCallback)(
+    IOService * client,
+    UInt8 interruptMask,
+    UInt32 length,
+    UInt8 * buffer);
+
+struct PMUInterruptClient {
+    PMUInterruptClient * next;
+    UInt8 interruptMask;
+    IOService * client;
+    PMUInterruptCallback callback;
+};
+
+
 class ApplePMU : IOService
 {
 OSDeclareDefaultStructors(ApplePMU)
@@ -206,12 +231,23 @@ UInt8		firstChar;
 mach_timespec_t	adb_read_timeout;	// timeout on read to absent adb device
 AbsoluteTime	SR_to_ack_transition_delay;
 
+// Later client ABI state.  The historical PMU wire protocol remains unchanged.
+PMUInterruptClient * pmuClientList;
+IOLock * pmuClientLock;
+bool pmuPreparedForSleep;
+
 void timeoutOccurred ( void );
 void DisablePMUInterrupt ( void );
 void EnablePMUInterrupt ( void );
 void AcknowledgePMUInterrupt ( void );
 void DisableSRInterrupt ( void );
 void EnableSRInterrupt ( void );
+void removeAllPMUClients ( void );
+IOReturn sleepNow ( void );
+IOReturn setSpeedNow ( UInt32 lowSpeed );
+IOReturn cpuReset ( void );
+IOReturn prepareForSleep ( void );
+IOReturn recoverFromSleep ( void );
 static bool serializeBatteryInfo( void * target, void * ref, OSSerialize * s );
 
 protected:
@@ -229,8 +265,17 @@ void enqueueCommand ( PMUrequest * theRequest );
 void registerForADBInterrupts ( ADB_callback_func client, IOService * caller );
 void registerForPowerInterrupts ( pmCallback_func buttonHandler, IOService * caller );
 void registerForClockInterrupts ( pmCallback_func tickHandler, IOService * caller );
+bool registerForPMUInterrupts ( UInt8 interruptMask,
+                                PMUInterruptCallback callback,
+                                IOService * caller );
+bool deRegisterClient ( IOService * caller, UInt8 interruptMask );
+void dispatchPMUInterrupts ( UInt8 interruptMask, UInt32 length, UInt8 * buffer );
 IOReturn sendMiscCommand ( UInt32 Command, IOByteCount  SLength,
 			UInt8 * SBuffer, IOByteCount * RLength, UInt8 * RBuffer );
+virtual IOReturn callPlatformFunction ( const OSSymbol * functionName,
+                                        bool waitForFunction,
+                                        void * param1, void * param2,
+                                        void * param3, void * param4 );
 //void serviceShiftRegister ( void );
 void servicePMU ( void );
 void StartPMUTransmission ( PMUrequest * plugInMessage );
