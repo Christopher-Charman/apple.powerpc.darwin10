@@ -439,10 +439,12 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         for key in ("FileServer", "SleepNow"):
             start = userclient.index(f'getObject("{key}")')
-            end = userclient.index("    }", start) + 5
+            next_property = userclient.find("dict->getObject(", start + 1)
+            end = next_property if next_property != -1 else len(userclient)
             branch = userclient[start:end]
             self.assertIn("getLength() < sizeof(UInt8)", branch)
             self.assertIn("return kIOReturnBadArgument;", branch)
+            self.assertIn("getBytesNoCopy()", branch)
             self.assertLess(
                 branch.index("getLength() < sizeof(UInt8)"),
                 branch.index("getBytesNoCopy()"),
