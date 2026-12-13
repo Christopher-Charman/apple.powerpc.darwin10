@@ -20,7 +20,7 @@
   },
   "modified_files": {
     "pmu.cpp": {
-      "blob": "dea8dda0cf7a68998fd65048e21738ed4e5456e3",
+      "blob": "35ff6e091463a7b48329fa8f8dcf145bd9eefc60",
       "delta": [
         "publish later IOPMU resource identity",
         "later callPlatformFunction dispatcher",
@@ -35,18 +35,20 @@
         "restart-on-power-loss feature/PM-setting registration",
         "0x8F power-up-event read/modify/write for FileServer mode",
         "root-domain AutoWakeSeconds callback with 0x80 absolute PMU wake timer / 0x82 disable",
-        "later provider component split: do not instantiate private IOPMUADBController or obsolete IOPMUNVRAMController"
+        "later provider component split: do not instantiate private IOPMUADBController or obsolete IOPMUNVRAMController",
+        "construct/attach/start reconstructed provider-side IOPMUPwrController"
       ]
     },
     "pmupriv.h": {
-      "blob": "ffb0b8eebdc41a292dba0fc1f376a486e1063bb0",
+      "blob": "2588b91bfde714ee81b9feac793afee44be9b1a7",
       "delta": [
         "later sendMisc parameter block",
         "later PMU interrupt callback/client types",
         "adapter state and method declarations",
         "Snow IOUserClient/newUserClient and Energy Saver compatibility hooks",
         "scheduled-wake adapter declaration",
-        "remove obsolete internal ADB/NVRAM child pointer state"
+        "remove obsolete internal ADB/NVRAM child pointer state",
+        "provider-side IOPMUPwrController state"
       ]
     },
     "pmumisc.h": {
@@ -56,6 +58,27 @@
         "symbolic timer-disable 0x82 and power-up-events 0x8F identities",
         "power-up/wake-event subcommands and event-bit identities from pinned later interface evidence"
       ]
+    },
+    "IOPMUPwrController.cpp": {
+      "blob": "9521c6ff9416e53440613c3aa97b6404871ea99d",
+      "delta": [
+        "Snow IOService lifecycle reconstruction",
+        "Snow platform-expert battery count with Apple-published PMU selector bound 1..2",
+        "construct/attach/start/register reconstructed IOPMUPowerSource children",
+        "kPMUenvironmentInt registration and deregistration",
+        "initial kPMUreadExtSwitches publication as AppleExtSwitchBootState",
+        "clamshell/AC/front-panel/battery event handling through Snow root-domain notifications",
+        "event-driven power-source refresh using Snow IOPMPowerSource accessors"
+      ]
+    },
+    "IOPMUPwrController.h": {
+      "blob": "2b33a7ed9a686b274174f9b16db4c6d34592f6e7",
+      "delta": [
+        "Snow IOService controller declaration",
+        "power-source list and platform-expert state",
+        "later ApplePMU environment callback declaration",
+        "bounded source lifecycle helpers"
+      ]
     }
   },
   "unchanged_donor_files": [
@@ -63,8 +86,6 @@
     "IOPMUADBController.h",
     "IOPMUNVRAMController.cpp",
     "IOPMUNVRAMController.h",
-    "IOPMUPwrController.cpp",
-    "IOPMUPwrController.h",
     "IOPMURTCController.cpp",
     "IOPMURTCController.h",
     "pmu.h",
@@ -95,7 +116,9 @@
       "OpenPMU.h": "dc45c801dfd3a9085875e1fe4f8eb09e8d67c500",
       "OpenPMUUserClient.cpp": "5dab6a023e19a1264671c81e344630042c731127",
       "OpenPMUPowerSource.cpp": "e884673af6cb2f77763d9c2791374cddcc39ab94",
-      "OpenPMUPowerSource.h": "43edc37a7757d31040f68e200a34e706f0cf8508"
+      "OpenPMUPowerSource.h": "43edc37a7757d31040f68e200a34e706f0cf8508",
+      "OpenPMUPwrController.cpp": "ad3eba3197d8e6b6e1421b947dbd65c23f1b7115",
+      "OpenPMUPwrController.h": "e7e9a8eecaf63c667cf2714d024c89e8a343f0b4"
     },
     "role": "later ABI and behavioral reconstruction evidence only; not Snow source authority",
     "observed_wake_timer": "OpenPMU programs kPMUtimerSet 0x80 with a four-byte absolute 1904-epoch wake time and uses kPMUtimerDisable 0x82 to clear it"
@@ -123,7 +146,7 @@
   "implementation_boundaries": [
     "Apple source remains implementation authority where available",
     "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
-    "candidate is intentionally outside src/powerpc until provider-side power-source/controller, scheduled-power-on and build closure are complete",
+    "candidate is intentionally outside src/powerpc until scheduled-power-on and explicit build/personality closure are complete",
     "later Apple XNU component layout is authoritative: external IOPMUADBController, disabled PMU NVRAM child, provider-side RTC/power source/power controller",
     "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; AutoWakeSeconds is reconstructed, while AutoPowerSeconds/private power-on hardware mapping remains unresolved"
   ],
@@ -137,7 +160,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "e5ce9d9fcc293c02795f560b90bfbadf47b15591",
+      "blob": "3f0df7c9349d8eb450c06c8ef111a9afb7a9f363",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
@@ -146,7 +169,7 @@
     },
     "IOPMUPowerSource.h": {
       "blob": "5727d4c40388ef53c44f21e0b8f81891b61d89ba",
-      "role": "non-active IOPMUPowerSource declaration; not yet wired into ApplePMU"
+      "role": "non-active IOPMUPowerSource declaration; constructed only by the non-active reconstructed IOPMUPwrController"
     }
   },
   "apple_snow_userclient_authority": {
@@ -239,21 +262,18 @@
       "pmu.cpp",
       "ApplePMUUserClient.cpp",
       "IOPMURTCController.cpp",
+      "IOPMUPwrController.cpp",
       "IOPMUPowerSource.cpp"
     ],
     "retained_but_not_provider_build_inputs": [
       "IOPMUADBController.cpp",
       "IOPMUADBController.h",
       "IOPMUNVRAMController.cpp",
-      "IOPMUNVRAMController.h",
-      "IOPMUPwrController.cpp",
-      "IOPMUPwrController.h"
+      "IOPMUNVRAMController.h"
     ],
     "external_adb_provider": "src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/IOPMUADBController.cpp waits for ApplePMU and consumes registerForPMUInterrupts/deRegisterClient/sendMiscCommand",
     "nvram_boundary": "later Apple XNU disables IOPMUNVRAMController; do not port the obsolete PMU NVRAM child into the Snow provider",
     "unresolved_provider_side": [
-      "later IOPMUPwrController-compatible environment/power-source lifecycle",
-      "wiring reconstructed IOPMUPowerSource instances from the provider controller",
       "scheduled power-on/startup timer wire mapping",
       "explicit non-active KEXT build target/personality"
     ]
@@ -290,7 +310,7 @@
     }
   },
   "pmu_power_source_reconstruction": {
-    "status": "source candidate only; not constructed by ApplePMU yet",
+    "status": "source candidate; constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
     "response_interpretation_evidence": {
       "repo": "OpenDarwin-CVS/XPostFacto",
       "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
@@ -312,13 +332,85 @@
       "discharge minutes-to-empty using Snow minute units",
       "warning/critical state without inventing undocumented thresholds beyond the corroborated 10-minute warning",
       "legacy IOBatteryInfo dictionary from Snow power-source properties",
-      "Snow IOPMPowerSource::updateStatus() notification path"
+      "Snow IOPMPowerSource::updateStatus() notification path",
+      "construction count from Snow IOPlatformExpert, bounded to Apple-published PMU battery selectors 1 and 2",
+      "Snow attach/start/register service lifecycle through reconstructed IOPMUPwrController",
+      "event-driven refresh from PMU environment interrupts"
     ],
     "deliberately_not_inferred": [
       "SMBusHighCharge bit is not mapped to Snow ExternalChargeCapable without Apple evidence",
-      "manufacturer/model/serial/cycle metadata",
-      "power-source construction count/topology until the power controller is reconstructed"
+      "manufacturer/model/serial/cycle metadata"
     ],
     "document": "docs/provenance/ApplePMU-snow-power-source-candidate.md"
+  },
+  "snow_power_controller_authority": {
+    "historical_apple_pmu": {
+      "paths": [
+        "historical/donors/ApplePMU-xnu-1.1/IOPMUPwrController.cpp",
+        "historical/donors/ApplePMU-xnu-1.1/IOPMUPwrController.h"
+      ],
+      "blobs": {
+        "IOPMUPwrController.cpp": "571f45578b4813e655b50b712e2c96aa90ec46ef",
+        "IOPMUPwrController.h": "f81e4e6ad556d53a388d10321bdde6dde823f807"
+      },
+      "established": "provider-side controller relationship and ApplePMU driver ownership"
+    },
+    "snow_xnu": {
+      "files": {
+        "IOPlatformExpert.h": "f75a3e3ab834d388d0bcfbab6713be900327d8a6",
+        "IOPMPowerSourceList.h": "cb1c8ea37e387081e2a1b93c2707d91b3237cc0f",
+        "IOPMPowerSourceList.cpp": "a933ebf767eea42c866e5c98967e8f28088dd663",
+        "IOPMPowerSource.h": "ed6891819eb766ec46b9842ebc735723839a85b4",
+        "IOPMDeprecated.h": "3bee01a3b0908c2183e67bbcd1cc1620dbfe1b99"
+      },
+      "established": [
+        "platform expert supplies supported battery count",
+        "Snow retains IOPMPowerSourceList and IOPMPowerSource registry APIs",
+        "PowerPC environment-event and private feature masks remain defined"
+      ]
+    },
+    "snow_powermanagement": {
+      "files": {
+        "AppleSmartBatteryManager.cpp": "e6942264eb3eed3cfee3ba10f71db54e7f1f4bbd",
+        "BatteryFakerKEXT.cpp": "caee0c099bd89627c1f22ab79c8243a8a11618b1"
+      },
+      "established": "Snow battery providers create, attach, start and register IOPMPowerSource children"
+    },
+    "openpmu_behavioral_evidence": {
+      "repo": "OpenDarwin-CVS/XPostFacto",
+      "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
+      "files": {
+        "OpenPMUPwrController.cpp": "ad3eba3197d8e6b6e1421b947dbd65c23f1b7115",
+        "OpenPMUPwrController.h": "e7e9a8eecaf63c667cf2714d024c89e8a343f0b4"
+      },
+      "role": "behavioral evidence only; not Snow source authority",
+      "observed": [
+        "environment interrupt registration",
+        "platform-expert battery count",
+        "initial external-switch publication",
+        "lid/AC/front-panel/battery event handling",
+        "power-source refresh on environment changes"
+      ]
+    }
+  },
+  "pmu_power_controller_reconstruction": {
+    "status": "source candidate only; provider-side child is wired inside the non-active ApplePMU reconstruction",
+    "implemented": [
+      "IOService init/start/stop lifecycle",
+      "platform-expert battery count bounded to selectors 1 and 2",
+      "IOPMPowerSourceList construction and teardown",
+      "IOPMPowerSource attach/start/register lifecycle",
+      "initial source update and PMU environment-driven refresh",
+      "kPMUenvironmentInt registration/deregistration",
+      "kPMUreadExtSwitches initial state published as AppleExtSwitchBootState",
+      "Snow clamshell/AC/front-panel/battery root-domain notifications",
+      "battery availability check through Snow IOPMPowerSource accessors"
+    ],
+    "deliberately_unimplemented": [
+      "scheduled power-on/startup-timer wire mapping",
+      "active KEXT target/personality",
+      "compile/link/runtime/hardware validation"
+    ],
+    "document": "docs/provenance/ApplePMU-snow-power-controller-candidate.md"
   }
 }
