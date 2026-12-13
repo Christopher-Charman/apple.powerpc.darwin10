@@ -99,6 +99,12 @@ queueTail = NULL;
 PGE_ISR_state = kPMUidle;
 adb_reading = false;
 PMU_int_pending = false;
+pmuClientList = NULL;
+pmuClientLock = IOLockAlloc();
+pmuPreparedForSleep = false;
+if ( pmuClientLock == NULL ) {
+    return false;
+}
 
 adb_read_timeout.tv_sec = 0;
 adb_read_timeout.tv_nsec = 100000000;
@@ -263,6 +269,10 @@ if ( !ourPwrinterface->init(ourRegEntry,this) ) {
     publishResource( "IOiic0", this );
     publishResource( "IORTC", this );
 
+    // Later Leopard/Snow clients wait on this resource before issuing
+    // sleep/speed platform functions.
+    publishResource( "IOPMU", this );
+
     OSSerializer * infoSerializer = OSSerializer::forTarget(
                 (void *) this, &serializeBatteryInfo );
     if( infoSerializer) {
@@ -330,6 +340,13 @@ if ( ourNVRAMinterface ) {
 if ( ourRTCinterface ) {
 	ourRTCinterface->release();
 }
+
+removeAllPMUClients();
+if ( pmuClientLock ) {
+    IOLockFree( pmuClientLock );
+    pmuClientLock = NULL;
+}
+
 /*
 if ( ourPwrinterface ) {
 	ourPwrinterface->release();
@@ -613,6 +630,166 @@ RTCid = caller;
 
 
 // **********************************************************************************
+// registerForPMUInterrupts / deRegisterClient
+//
+// Later Apple clients register by interrupt-mask and receive the mask separately
+// from the PMU payload. The list is protected while modified; callbacks are made
+// outside the lock so a callback may safely deregister itself.
+// **********************************************************************************
+bool ApplePMU::registerForPMUInterrupts ( UInt8 interruptMask,
+                                          PMUInterruptCallback callback,
+                                          IOService * caller )
+{
+PMUInterruptClient * newClient;
+
+if ( (interruptMask == 0) || (callback == NULL) || (caller == NULL) ||
+     (pmuClientLock == NULL) ) {
+    return false;
+}
+
+newClient = (PMUInterruptClient *)IOMalloc(sizeof(PMUInterruptClient));
+if ( newClient == NULL ) {
+    return false;
+}
+
+newClient->interruptMask = interruptMask;
+newClient->client = caller;
+newClient->callback = callback;
+
+IOLockLock(pmuClientLock);
+newClient->next = pmuClientList;
+pmuClientList = newClient;
+IOLockUnlock(pmuClientLock);
+
+return true;
+}
+
+
+bool ApplePMU::deRegisterClient ( IOService * caller, UInt8 interruptMask )
+{
+PMUInterruptClient * client;
+PMUInterruptClient * previous = NULL;
+PMUInterruptClient * removed = NULL;
+
+if ( (caller == NULL) || (pmuClientLock == NULL) ) {
+    return false;
+}
+
+IOLockLock(pmuClientLock);
+for ( client = pmuClientList; client != NULL; client = client->next ) {
+    if ( (client->client == caller) && (client->interruptMask == interruptMask) ) {
+        if ( previous == NULL ) {
+            pmuClientList = client->next;
+        }
+        else {
+            previous->next = client->next;
+        }
+        removed = client;
+        break;
+    }
+    previous = client;
+}
+IOLockUnlock(pmuClientLock);
+
+if ( removed != NULL ) {
+    IOFree(removed, sizeof(PMUInterruptClient));
+    return true;
+}
+
+return false;
+}
+
+
+void ApplePMU::removeAllPMUClients ( void )
+{
+PMUInterruptClient * client;
+PMUInterruptClient * nextClient;
+
+if ( pmuClientLock == NULL ) {
+    return;
+}
+
+IOLockLock(pmuClientLock);
+client = pmuClientList;
+pmuClientList = NULL;
+IOLockUnlock(pmuClientLock);
+
+while ( client != NULL ) {
+    nextClient = client->next;
+    IOFree(client, sizeof(PMUInterruptClient));
+    client = nextClient;
+}
+}
+
+
+void ApplePMU::dispatchPMUInterrupts ( UInt8 interruptMask,
+                                       UInt32 length,
+                                       UInt8 * buffer )
+{
+struct DispatchEntry {
+    IOService * client;
+    PMUInterruptCallback callback;
+};
+
+PMUInterruptClient * registeredClient;
+DispatchEntry * dispatchList;
+UInt32 matchCount = 0;
+UInt32 dispatchCount = 0;
+UInt32 index;
+
+if ( (pmuClientLock == NULL) || (interruptMask == 0) ) {
+    return;
+}
+
+// Count a snapshot first so allocation never occurs while the lock is held.
+IOLockLock(pmuClientLock);
+for ( registeredClient = pmuClientList;
+      registeredClient != NULL;
+      registeredClient = registeredClient->next ) {
+    if ( registeredClient->interruptMask & interruptMask ) {
+        matchCount++;
+    }
+}
+IOLockUnlock(pmuClientLock);
+
+if ( matchCount == 0 ) {
+    return;
+}
+
+dispatchList = (DispatchEntry *)IOMalloc(sizeof(DispatchEntry) * matchCount);
+if ( dispatchList == NULL ) {
+    return;
+}
+
+// A registration made after the first pass need not receive this already
+// pending interrupt. Retain snapshotted clients so deregistration during a
+// callback cannot invalidate the object before this dispatch completes.
+IOLockLock(pmuClientLock);
+for ( registeredClient = pmuClientList;
+      (registeredClient != NULL) && (dispatchCount < matchCount);
+      registeredClient = registeredClient->next ) {
+    if ( registeredClient->interruptMask & interruptMask ) {
+        dispatchList[dispatchCount].client = registeredClient->client;
+        dispatchList[dispatchCount].callback = registeredClient->callback;
+        dispatchList[dispatchCount].client->retain();
+        dispatchCount++;
+    }
+}
+IOLockUnlock(pmuClientLock);
+
+for ( index = 0; index < dispatchCount; index++ ) {
+    (*dispatchList[index].callback)(dispatchList[index].client,
+                                    interruptMask,
+                                    length,
+                                    buffer);
+    dispatchList[index].client->release();
+}
+
+IOFree(dispatchList, sizeof(DispatchEntry) * matchCount);
+}
+
+
+// **********************************************************************************
 // buttonInput
 //
 // The PGE has interrupted with Brightness/Contrast data.  We package this up and send
@@ -744,6 +921,147 @@ return kPMUNoError;
 
 
 // **********************************************************************************
+// Later Leopard/Snow ApplePMU platform-function adapter
+// **********************************************************************************
+IOReturn ApplePMU::sleepNow ( void )
+{
+UInt8 sleepSignature[4] = { 'M', 'A', 'T', 'T' };
+UInt8 reply = 0;
+IOByteCount replyLength = 0;
+IOReturn result;
+
+do {
+    reply = 0;
+    replyLength = 0;
+    result = sendMiscCommand(kPMUsleepReq, sizeof(sleepSignature),
+                             sleepSignature, &replyLength, &reply);
+    if ( result != kIOReturnSuccess ) {
+        return result;
+    }
+} while ( reply != kPMUsleepAck );
+
+return kIOReturnSuccess;
+}
+
+
+IOReturn ApplePMU::setSpeedNow ( UInt32 lowSpeed )
+{
+UInt8 speedCommand[5] = { 'W', 'O', 'O', 'F', 0 };
+UInt8 reply[256];
+IOByteCount replyLength = 0;
+
+if ( lowSpeed > 1 ) {
+    return kIOReturnBadArgument;
+}
+
+// Apple CPU callers define 0 as fast/high and 1 as slow/low. Independent
+// PowerMac PMU implementations corroborate the 0x7D + WOOF + selector packet.
+// The platform CPU driver, not ApplePMU, performs the low-level sleep/reset
+// transition after this command has completed.
+speedCommand[4] = (UInt8)lowSpeed;
+
+return sendMiscCommand(kPMUcpuSpeed, sizeof(speedCommand),
+                       speedCommand, &replyLength, reply);
+}
+
+
+IOReturn ApplePMU::cpuReset ( void )
+{
+IOByteCount replyLength = 0;
+
+// Apple's historical PE restart hook uses this exact PMU command. The later
+// MacRISC2 caller spins after invoking cpuReset while hardware resets.
+return sendMiscCommand(kPMUresetCPU, 0, NULL, &replyLength, NULL);
+}
+
+
+IOReturn ApplePMU::prepareForSleep ( void )
+{
+if ( !pmuPreparedForSleep ) {
+    // Suppress unsolicited CB1 delivery while leaving the shift-register
+    // command path available for the setSpeedNow transaction that follows.
+    DisablePMUInterrupt();
+    pmuPreparedForSleep = true;
+}
+
+return kIOReturnSuccess;
+}
+
+
+IOReturn ApplePMU::recoverFromSleep ( void )
+{
+if ( pmuPreparedForSleep ) {
+    EnablePMUInterrupt();
+    pmuPreparedForSleep = false;
+}
+
+return kIOReturnSuccess;
+}
+
+
+IOReturn ApplePMU::callPlatformFunction ( const OSSymbol * functionName,
+                                          bool waitForFunction,
+                                          void * param1, void * param2,
+                                          void * param3, void * param4 )
+{
+if ( functionName == NULL ) {
+    return kIOReturnBadArgument;
+}
+
+if ( functionName->isEqualTo("sendMiscCommand") ) {
+    PMUSendMiscCommandParameterBlock * command =
+        (PMUSendMiscCommandParameterBlock *)param1;
+
+    if ( command == NULL ) {
+        return kIOReturnBadArgument;
+    }
+
+    return sendMiscCommand((UInt32)command->command,
+                           command->sLength,
+                           command->sBuffer,
+                           command->rLength,
+                           command->rBuffer);
+}
+
+if ( functionName->isEqualTo("registerForPMUInterrupts") ) {
+    PMUInterruptCallback callback = (PMUInterruptCallback)param2;
+    return registerForPMUInterrupts((UInt8)(uintptr_t)param1,
+                                    callback,
+                                    (IOService *)param3)
+        ? kIOReturnSuccess : kIOReturnNoMemory;
+}
+
+if ( functionName->isEqualTo("deRegisterClient") ) {
+    return deRegisterClient((IOService *)param1, (UInt8)(uintptr_t)param2)
+        ? kIOReturnSuccess : kIOReturnNotFound;
+}
+
+if ( functionName->isEqualTo("sleepNow") ) {
+    return sleepNow();
+}
+
+if ( functionName->isEqualTo("setSpeedNow") ) {
+    return setSpeedNow((UInt32)(uintptr_t)param1);
+}
+
+if ( functionName->isEqualTo("cpuReset") ) {
+    return cpuReset();
+}
+
+if ( functionName->isEqualTo("prepareForSleep") ) {
+    return prepareForSleep();
+}
+
+if ( functionName->isEqualTo("recoverFromSleep") ) {
+    return recoverFromSleep();
+}
+
+return super::callPlatformFunction(functionName, waitForFunction,
+                                   param1, param2, param3, param4);
+}
+
+
+// **********************************************************************************
 // StartPMUTransmission
 //
 // Transmission of the command byte is started.  The transaction will be
@@ -854,6 +1172,16 @@ void commandDoneInt ( OSObject * PMUdriver, IOInterruptEventSource *, int )
 void unsolicitedInt ( OSObject * PMUdriver, IOInterruptEventSource *, int )
 {
     ApplePMU * pmu = (ApplePMU *)PMUdriver;
+
+    // The historical PMU packet stores the interrupt mask in byte zero.
+    // Later clients receive that mask separately, so expose only payload bytes.
+    if ( pmu->charCountR > 0 ) {
+        pmu->dispatchPMUInterrupts(pmu->interruptState[0],
+                                   (UInt32)(pmu->charCountR - 1),
+                                   &(pmu->interruptState[1]));
+    }
+
+    // Preserve the original xnu-1.1 internal consumers unchanged.
     if ( pmu->interruptState[0] & kPMUADBint ) {	// what kind of int was it?
         pmu->ADBinput((UInt32)(pmu->charCountR), &(pmu->interruptState[0]));	// ADB
     }
