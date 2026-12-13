@@ -122,9 +122,7 @@ registers the PMU environment callback, publishes the initial external-switch st
 and defers battery refreshes off ApplePMU's transport workloop. Lid transitions,
 front-panel presses and low-power conditions are routed through Snow's clamshell,
 power-button and power-emergency notifications.
-the initial external-switch state, and refreshes power sources/lid/AC/front-
-panel/battery notifications through Snow's power APIs. The remaining
-provider-source frontier is the PMU scheduled-power-on/startup-timer mapping
+The remaining provider-source frontier is the PMU scheduled-power-on/startup-timer mapping
 and explicit non-active build/personality integration; no provider, build,
 runtime or hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
