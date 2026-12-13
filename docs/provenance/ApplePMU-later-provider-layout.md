@@ -54,11 +54,11 @@ and scheduled-wake reconstruction have a clock source.
 
 The later provider also contained a power controller and
 `IOPMUPowerSource`. Their closed Apple implementations have not been
-recovered. OpenDarwin/XPostFacto's `OpenPMUPowerSource` is pinned only as
-interface/behavior evidence; Apple's historical PMU transport already supplies
-the `kPMUGetSOB` battery protocol and response formats. A Snow-compatible
-power-source reconstruction therefore remains possible, but must be isolated
-and reviewed rather than silently substituted.
+recovered. A Snow-compatible non-active reconstruction now exists for both
+pieces: Apple historical source remains PMU protocol/provider authority; Snow
+XNU and PowerManagement define the power-source/service lifecycle; and pinned
+OpenDarwin/XPostFacto code is used only as behavioral evidence for later closed
+environment-controller details.
 
 ## Personality and runtime identity
 
@@ -84,7 +84,8 @@ controller files remain present for provenance but are not treated as provider
 build inputs.
 
 Before an explicit non-active KEXT target can be considered source-complete,
-the later power-source/power-controller behavior and distinct scheduled
-power-on/startup-timer mapping still require reconciliation.
+the distinct scheduled power-on/startup-timer mapping still requires
+reconciliation. The later power-source/power-controller source lifecycle is
+now represented in the isolated reconstruction.
 
 No active provider, compilation, link, KEXT-load or hardware result is claimed.
