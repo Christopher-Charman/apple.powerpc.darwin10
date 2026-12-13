@@ -214,7 +214,7 @@ IOPMUPwrController::externalPowerConnected(void)
 
     source = fPowerSources->firstInList();
     while (source != NULL) {
-        if (source->batteryInstalled() && source->externalConnected()) {
+        if (source->externalConnected()) {
             return true;
         }
         source = fPowerSources->nextInList(source);
