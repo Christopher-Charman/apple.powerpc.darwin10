@@ -18,6 +18,8 @@
 class ApplePMU;
 class IOPlatformExpert;
 class IOPMPowerSourceList;
+class IOWorkLoop;
+class IOTimerEventSource;
 
 class IOPMUPwrController : public IOService
 {
@@ -30,12 +32,20 @@ private:
     UInt8 fBootEnvIntData;
     UInt8 fLastEnvIntData;
     bool fInterruptRegistered;
+    IOWorkLoop *fDeferredWorkLoop;
+    IOTimerEventSource *fPowerUpdateTimer;
 
     bool createPowerSources(void);
     void destroyPowerSources(void);
+    bool createDeferredRefresh(void);
+    void destroyDeferredRefresh(void);
+    void schedulePowerSourceRefresh(void);
     void getInitialSwitchState(void);
     bool powerAvailable(void);
     void handleEnvInterrupt(UInt8 envIntData);
+
+    static void powerUpdateTimerFired(OSObject *owner,
+                                      IOTimerEventSource *sender);
 
     static void powerCallback(IOService *client,
                               UInt8 interruptMask,
