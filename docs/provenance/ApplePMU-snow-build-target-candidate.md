@@ -86,17 +86,26 @@ published sibling KEXT pattern:
 - `com.apple.kpi.iokit = 8.0.0`
 - `com.apple.kpi.libkern = 8.0.0`
 - `com.apple.kpi.mach = 8.0.0`
+- `com.apple.kpi.private = 8.0`
 
-The `com.apple.kernel.6.0` edge is now grounded by the active PowerPC XNU
+The `com.apple.kernel.6.0` edge is grounded by the active PowerPC XNU
 reconstruction: Snow retained `System6.0.ppc.exports` but gated generation off
 for PPC after dropping the architecture, and the working XNU restores that
 retained compatibility symbol set. ApplePMU consumes
-`PE_read_write_time_of_day` from that set; the same restored set is already
-required by accepted AppleCuda/AppleMacRiscPCI source.
+`PE_read_write_time_of_day` and `PE_write_IIC` from that set; the same
+restored set is already required by accepted AppleCuda/AppleMacRiscPCI source.
 
-This is still a **compile candidate**, not complete dependency closure. Direct
-Snow KPI/private-export dependencies outside `System6.0` remain subject to
-linker preflight and the PowerPC toolchain.
+The remaining direct provider symbols split cleanly across Snow's own exports.
+`IOService::getPlatform`, the power-source classes, workloops/timers and
+root-domain interfaces are in IOKit KPI. The controller's
+`IOPlatformExpert::numBatteriesSupported` virtual call is covered by
+Snow's `Private.exports` IOPlatformExpert wildcard, so the candidate adds
+`com.apple.kpi.private = 8.0`, matching Apple's Snow KEXT dependency
+convention. `com.apple.kpi.unsupported` is not needed for
+`PE_write_IIC` because the restored System6.0 PPC set already exports it.
+
+This is still a **linker-preflight candidate**, not a successful link claim.
+The PowerPC toolchain must verify the final unresolved symbol set.
 
 ## Compile-preflight correction
 
