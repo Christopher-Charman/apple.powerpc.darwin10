@@ -45,7 +45,7 @@ Grouping the three devices therefore closes their mutual source/service dependen
 
 The keyboard retains PowerBook-era device-tree lookups containing `via-pmu` and comments describing PMU transport. The compiled driver does not service-match `ApplePMU`, register for PMU interrupts or invoke PMU misc-command APIs; F-key/LED device traffic is issued through the accepted `IOADBDevice` register interface.
 
-Those device-tree paths are hardware-layout/runtime behavior, not acceptance of the unavailable ApplePMU service. The PMU-backed IOADB controller remains excluded from the active IOADBFamily build.
+Those device-tree paths are hardware-layout/runtime behavior, not acceptance of an ApplePMU service. Historical ApplePMU implementation source from Darwin 1.0/xnu-1.1 is now pinned as donor evidence, with later OpenDarwin/XPostFacto OpenPMU retained as interface-reconstruction evidence; neither is an accepted Snow Leopard provider. The PMU-backed IOADB controller therefore remains excluded from the active IOADBFamily build.
 
 The donors also contain native multi-byte ADB field reads that were authored for big-endian PowerPC. Constraining the KEXTs to `ppc` preserves that source assumption instead of pretending the same source is architecture-neutral.
 

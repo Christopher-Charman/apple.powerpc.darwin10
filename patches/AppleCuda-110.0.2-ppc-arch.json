@@ -50,7 +50,7 @@
     "XNU": "src/powerpc/xnu-1504.15.3",
     "kernel_compatibility_bundle": "com.apple.kernel.6.0"
   },
-  "rationale": "Promote Apple's last published AppleCuda source as the concrete open ADB controller for CUDA-era PowerMac hardware. Its implementation is unchanged; only the KEXT target is explicitly constrained to PPC. Snow retains the AppleVIADevice provider, IOService/workloop/interrupt/device-memory interfaces, IOUserClient lifecycle/property/notification APIs, RootDomain PM setting callback ABI, legacy PM message/setting keys, and System6.0 kernel compatibility bundle used by the source. IOCudaADBController directly subclasses the active IOADB core and does not require the unavailable ApplePMU service.",
+  "rationale": "Promote Apple's last published AppleCuda source as the concrete open ADB controller for CUDA-era PowerMac hardware. Its implementation is unchanged; only the KEXT target is explicitly constrained to PPC. Snow retains the AppleVIADevice provider, IOService/workloop/interrupt/device-memory interfaces, IOUserClient lifecycle/property/notification APIs, RootDomain PM setting callback ABI, legacy PM message/setting keys, and System6.0 kernel compatibility bundle used by the source. IOCudaADBController directly subclasses the active IOADB core and does not require an active ApplePMU provider.",
   "validation_boundary": "source/API/build-policy only; separately published historical dependency, not a 10.5.8/10.6.8 release-membership claim; no compilation, linking, KEXT loading, VIA register access, interrupts, ADB bus traffic, RTC/I2C operation, power transitions or hardware validation",
   "reviewer": "pending independent source review"
 }

@@ -30,8 +30,10 @@ adds `VALID_ARCHS = ppc` to those three target build settings.
 `com.apple.driver.IOI2CDriveBayGPIO` remains present in the materialized
 source but is **not accepted**. Its `IOI2CDriveBayMGPIO` path waits for and
 registers interrupt callbacks with `ApplePMU`; ApplePMU is not currently an
-active working-source dependency. That target is deliberately left without the
-new PPC-validity mutation until its dependency closure is reviewed.
+accepted active working-source dependency. Historical ApplePMU implementation and
+interface-reconstruction donors are now pinned separately, but that evidence does
+not establish Snow compatibility. The target is deliberately left without the
+new PPC-validity mutation until its provider dependency closure is reviewed.
 
 The exact three-line project delta is recorded in
 `patches/AppleGPIO-131.0.0-core-ppc.patch`.

@@ -12,7 +12,7 @@ Every C/C++/header blob remains donor-identical. The only changed blob is `IOADB
 
 The donor KEXT compiles four provider-neutral ADB core sources plus `platform/drvApplePMU/IOPMUADBController.cpp`. Its only hardware personality is `IOPMUADBController`, matched to `AppleMacIODevice` named `adb`.
 
-Apple's public OSS graph contains consumers of the ApplePMU service but no published `ApplePMU` service implementation. Promoting the donor KEXT unchanged would therefore publish and compile a PMU controller whose provider contract cannot be represented from open source.
+The Leopard/Snow public release-source graph contains ApplePMU consumers but no source-complete `ApplePMU` service implementation. Historical Apple xnu-1.1 implementation source and later OpenPMU interface-reconstruction evidence are now pinned separately; neither is an accepted Snow provider. Promoting the donor KEXT unchanged would therefore publish and compile a PMU controller whose Snow-compatible provider contract is still unresolved.
 
 The active core project therefore:
 
@@ -26,7 +26,7 @@ The PMU `.cpp` and `.h` files remain byte-identical in the active source tree fo
 
 ## Runtime role
 
-With the unavailable PMU subclass excluded, IOADBFamily is a provider-neutral family/core KEXT. Concrete open hardware controllers can link against `IOADBController` and provide their own matching/lifecycle implementation.
+With the PMU-dependent subclass excluded, IOADBFamily is a provider-neutral family/core KEXT. Concrete open hardware controllers can link against `IOADBController` and provide their own matching/lifecycle implementation.
 
 The separately published AppleCuda source supplies exactly such a controller (`IOCudaADBController : public IOADBController`) for CUDA-era PowerMac systems. IOADB core therefore does not need a synthetic hardware personality to be useful.
 

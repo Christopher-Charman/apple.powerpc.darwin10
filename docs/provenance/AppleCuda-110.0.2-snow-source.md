@@ -16,7 +16,7 @@ The AppleCuda source phase contains exactly:
 - `AppleCudaUserClient.cpp`;
 - `IOCudaADBController.cpp`.
 
-`IOCudaADBController` subclasses `IOADBController` from the active IOADB core. `AppleCuda::start()` allocates, initializes, attaches, and starts that controller directly, so the CUDA ADB path does not require the unavailable ApplePMU service.
+`IOCudaADBController` subclasses `IOADBController` from the active IOADB core. `AppleCuda::start()` allocates, initializes, attaches, and starts that controller directly, so the CUDA ADB path does not depend on an active ApplePMU provider.
 
 The KEXT personality matches `IOProviderClass = AppleVIADevice` and `IONameMatch = cuda`. The active `AppleVIA-151.0.1` source provides that provider class.
 
@@ -32,7 +32,7 @@ AppleCuda's `Cuda_PE_*` functions are local wrappers that install the historical
 
 ## ApplePMU boundary
 
-The compiled AppleCuda/IOCuda sources do not service-match `ApplePMU` and do not call the PMU-specific `registerForPMUInterrupts`, `sendMiscCommand`, or `deRegisterClient` interfaces. AppleCuda therefore closes the open CUDA-era ADB path independently of the remaining PMU boundary.
+The compiled AppleCuda/IOCuda sources do not service-match `ApplePMU` and do not call the PMU-specific `registerForPMUInterrupts`, `sendMiscCommand`, or `deRegisterClient` interfaces. AppleCuda therefore closes the open CUDA-era ADB path independently of the remaining PMU boundary. Historical ApplePMU donor source is now pinned separately, but no Snow-compatible ApplePMU provider is accepted by this record.
 
 ## Acceptance boundary
 

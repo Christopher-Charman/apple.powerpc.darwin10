@@ -31,13 +31,13 @@
     "compiled": false,
     "exported_header": false,
     "personality_published": false,
-    "reason": "ApplePMU service implementation is not present in Apple's published OSS source graph"
+    "reason": "No source-complete Leopard/Snow ApplePMU provider is present in the public release graph; historical ApplePMU donor evidence is pinned separately but not accepted as a Snow provider"
   },
   "runtime_role": "provider-neutral ADB family/core KEXT loaded as a dependency by concrete open controller implementations such as AppleCuda/IOCudaADBController",
   "snow_dependencies": {
     "XNU": "src/powerpc/xnu-1504.15.3"
   },
-  "rationale": "Materialize the exact IOADBFamily-6 donor as the Snow ADB core while excluding the single PMU-specific subclass from compilation, public headers, and personalities. This preserves the four core IOADB implementation files unchanged and avoids advertising an IOPMUADBController whose ApplePMU provider is unavailable in Apple OSS. The core remains loadable as a KEXT dependency for separately published open controllers such as AppleCuda's IOCudaADBController.",
+  "rationale": "Materialize the exact IOADBFamily-6 donor as the Snow ADB core while excluding the single PMU-specific subclass from compilation, public headers, and personalities. This preserves the four core IOADB implementation files unchanged and avoids advertising an IOPMUADBController whose Snow-compatible ApplePMU provider remains unresolved; historical ApplePMU donor evidence is pinned separately. The core remains loadable as a KEXT dependency for separately published open controllers such as AppleCuda's IOCudaADBController.",
   "validation_boundary": "source/API/build-policy only; PMU controller source is retained for provenance but unaccepted/uncompiled; no compilation, linking, KEXT loading, ADB bus traffic, input events, power transitions or hardware validation",
   "reviewer": "pending independent source review"
 }
