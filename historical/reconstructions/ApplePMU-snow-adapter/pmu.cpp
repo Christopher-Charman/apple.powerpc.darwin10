@@ -34,7 +34,7 @@ extern "C" {
 #include "ApplePMUUserClient.h"
 #include "pmutables.h"
 #include "IOPMURTCController.h"
-//#include "IOPMUPwrController.h"
+#include "IOPMUPwrController.h"
 
 //extern void kprintf(const char *, ...);
 
@@ -101,9 +101,7 @@ cmdDoneEventSrc = NULL;
 unsolicitedEventSrc = NULL;
 PMUintEventSrc = NULL;
 ourRTCinterface = NULL;
-/*
 ourPwrinterface = NULL;
-*/
 ADBclient = NULL;
 RTCclient = NULL;
 queueHead = NULL;
@@ -228,9 +226,10 @@ theRequest.sync->wait();			// wait till done
  * private child here.  The same later file list explicitly disables the old
  * IOPMUNVRAMController path; Snow uses the independent NVRAM stack instead.
  *
- * RTC remains provider-side in the later ApplePMU component layout.  The
- * later IOPMUPwrController/IOPMUPowerSource boundary is still being
- * reconstructed and is deliberately not guessed by this increment.
+ * RTC and the PMU power controller remain provider-side in the later
+ * ApplePMU component layout.  The reconstructed controller uses Snow's
+ * IOPMPowerSource lifecycle while preserving the separate external ADB and
+ * independent NVRAM boundaries above.
  */
 
 ourRTCinterface = new IOPMURTCController;
@@ -241,15 +240,26 @@ if ( !ourRTCinterface->init(0,this) ) {
 	return false;
 }
 
-/*
 ourPwrinterface = new IOPMUPwrController;
 if ( !ourPwrinterface ) {
-	return false;
+    return false;
 }
-if ( !ourPwrinterface->init(ourRegEntry,this) ) {
-	return false;
+if ( !ourPwrinterface->init(0, this) ) {
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
+    return false;
 }
-*/
+if ( !ourPwrinterface->attach(this) ) {
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
+    return false;
+}
+if ( !ourPwrinterface->start(this) ) {
+    ourPwrinterface->detach(this);
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
+    return false;
+}
 
     if (ourRTCinterface) ourRTCinterface->start( this );
     if (ourRTCinterface) {
@@ -516,11 +526,12 @@ if ( pmuClientLock ) {
     pmuClientLock = NULL;
 }
 
-/*
 if ( ourPwrinterface ) {
-	ourPwrinterface->release();
+    ourPwrinterface->stop(this);
+    ourPwrinterface->detach(this);
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
 }
-*/
 super::free();
 }
 
