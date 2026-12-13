@@ -37,7 +37,7 @@ class ConfigdPluginsSnowSourceTests(unittest.TestCase):
         )
         self.assertIn("name = configd_plugins_ppc;", project)
         self.assertIn('PRODUCT_NAME = "PPC only";', project)
-        self.assertIn("productName = "PPC only";", project)
+        self.assertIn('productName = "PPC only";', project)
 
     def test_interface_namer_retains_ppc_specific_behavior(self):
         text = (ACTIVE / "InterfaceNamer.bproj/ifnamer.c").read_text(
