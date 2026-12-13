@@ -39,7 +39,9 @@ a distinct controller operation, so AutoPowerSeconds is intentionally not
 registered. The non-active provider-side `IOPMUPwrController` is now
 reconstructed against Snow's platform-expert, power-source-list, IOService and
 root-domain contracts. It creates at most the two Apple-published PMU battery
-selectors, wires the reconstructed `IOPMUPowerSource` children, registers the
+selectors, wires reconstructed `ApplePMUPowerSource` children as distinct
+subclasses of Snow's public `IOPMPowerSource`, registers the environment
+interrupt path, and defers PMU battery I/O off the transport workloop.
 environment interrupt path and publishes the initial external-switch state.
 The remaining provider frontier is the PMU scheduled-power-on/startup-timer
 mapping plus active build/personality integration, followed by
