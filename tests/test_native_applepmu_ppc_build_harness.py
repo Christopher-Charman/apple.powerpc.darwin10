@@ -37,6 +37,12 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
         self.assertIn("VALID_ARCHS=ppc", script)
         self.assertIn("MACOSX_DEPLOYMENT_TARGET=10.6", script)
 
+        self.assertIn('build > "$run_dir/xcodebuild.log" 2>&1', script)
+        self.assertIn("build_status=$?", script)
+        self.assertIn('if [ "$build_status" -ne 0 ]; then', script)
+        self.assertIn('exit "$build_status"', script)
+        self.assertNotIn('build 2>&1 | tee "$run_dir/xcodebuild.log"', script)
+
     def test_harness_qualifies_macho_without_loading_kext(self):
         script = SCRIPT.read_text(encoding="utf-8")
         for tool in ("file", "lipo", "otool", "nm", "shasum"):
