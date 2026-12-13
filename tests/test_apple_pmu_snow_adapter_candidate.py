@@ -8,9 +8,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "718f06006a3fcacd2b2954fc126168ac3fd23098"
+EXPECTED_TREE = "6cc40649dfe416f764b53a82451cf7b0d2865cb7"
 
-DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
+DELIBERATE_DELTAS = {
+    "IOPMUPwrController.cpp",
+    "IOPMUPwrController.h",
+    "pmu.cpp",
+    "pmupriv.h",
+    "pmumisc.h",
+}
 DONOR_CODE_FILES = {
     "IOPMUADBController.cpp",
     "IOPMUADBController.h",
@@ -52,7 +58,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertFalse(manifest["status"]["compilation_claimed"])
         self.assertFalse(manifest["status"]["runtime_claimed"])
 
-    def test_only_three_donor_code_files_are_deliberately_changed(self):
+    def test_only_five_donor_code_files_are_deliberately_changed(self):
         for name in sorted(DONOR_CODE_FILES - DELIBERATE_DELTAS):
             self.assertEqual(
                 (CANDIDATE / name).read_bytes(),
@@ -150,7 +156,78 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         )
         self.assertEqual(
             power["status"],
-            "source candidate only; not constructed by ApplePMU yet",
+            "source candidate; constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
+        )
+
+    def test_snow_power_controller_wires_bounded_source_lifecycle(self):
+        controller = (
+            CANDIDATE / "IOPMUPwrController.cpp"
+        ).read_text(encoding="latin-1")
+        controller_h = (
+            CANDIDATE / "IOPMUPwrController.h"
+        ).read_text(encoding="latin-1")
+        provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        provider_h = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertIn(
+            "class IOPMUPwrController : public IOService",
+            controller_h,
+        )
+        self.assertIn("fPlatform->numBatteriesSupported()", controller)
+        self.assertIn("if (count > 2)", controller)
+        self.assertIn("new IOPMUPowerSource", controller)
+        self.assertIn("source->attach(this)", controller)
+        self.assertIn("source->start(this)", controller)
+        self.assertIn("source->registerService(0)", controller)
+        self.assertIn("registerForPMUInterrupts(kPMUenvironmentInt", controller)
+        self.assertIn("deRegisterClient(this, kPMUenvironmentInt)", controller)
+        self.assertIn("sendMiscCommand(kPMUreadExtSwitches", controller)
+        self.assertIn('"AppleExtSwitchBootState"', controller)
+
+        for event in (
+            "kClamshellClosedEventMask",
+            "kACPlugEventMask",
+            "kFrontPanelButtonEventMask",
+            "kBatteryStatusEventMask",
+        ):
+            self.assertIn(event, controller)
+
+        for accessor in (
+            "batteryInstalled()",
+            "externalConnected()",
+            "capacityPercentRemaining()",
+        ):
+            self.assertIn(accessor, controller)
+
+        self.assertIn('#include "IOPMUPwrController.h"', provider)
+        self.assertIn("ourPwrinterface = new IOPMUPwrController", provider)
+        self.assertIn("ourPwrinterface->attach(this)", provider)
+        self.assertIn("ourPwrinterface->start(this)", provider)
+        self.assertIn("IOPMUPwrController *\tourPwrinterface;", provider_h)
+
+        split = manifest["provider_component_split"]
+        self.assertIn(
+            "IOPMUPwrController.cpp",
+            split["current_candidate_provider_side"],
+        )
+        self.assertNotIn(
+            "later IOPMUPwrController-compatible environment/power-source lifecycle",
+            split["unresolved_provider_side"],
+        )
+        self.assertNotIn(
+            "wiring reconstructed IOPMUPowerSource instances from the provider controller",
+            split["unresolved_provider_side"],
+        )
+        self.assertIn(
+            "scheduled power-on/startup timer wire mapping",
+            split["unresolved_provider_side"],
+        )
+
+        authority = manifest["snow_power_controller_authority"]
+        self.assertIn(
+            "behavioral evidence only",
+            authority["openpmu_behavioral_evidence"]["role"],
         )
 
     def test_later_service_identity_and_platform_functions_are_present(self):
