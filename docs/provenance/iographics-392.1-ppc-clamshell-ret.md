@@ -6,4 +6,11 @@
 
 **Defect and correction:** In 10.6.8 Apple refactored the PMU read into `IOFramebuffer::readClamshellState()`. Its `#if __ppc__` branch assigns the PMU call result to `ret` and tests it, but has no declaration for `ret`. The separate Intel branch declares a local `IOReturn ret` inside its ACPI block. This is a PPC source-level name-resolution error in the graphics family. Declare and initialize `IOReturn ret` at the PPC PMU call. The exact one-line working-source diff is `patches/IOGraphics-392.1-ppc-clamshell-ret.patch`, pinned by the adjacent JSON. The upstream release snapshot and existing architecture patch remain untouched.
 
+**Provider boundary:** The corrected PPC branch still obtains the `ApplePMU`
+service and sends command `0xDC` through the later `sendMiscCommand`
+parameter-block ABI. The source correction is accepted independently, but
+runtime clamshell-state retrieval remains dependent on the separate
+Snow-compatible ApplePMU reconstruction. See
+`docs/provenance/ApplePMU-snow-client-contract.md`.
+
 **Verification:** The source-only `IOGraphicsClamshellTests` in `tests/test_ppc_source_guards.py`, run by the existing `source-graph` workflow, pins the pristine Apple blob, checks the exact one-line working-source delta and patch, and verifies that the PPC branch tests the declared PMU result before updating clamshell state. No compile, link, build, hardware, or runtime result is claimed.
