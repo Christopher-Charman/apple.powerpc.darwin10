@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "target": "10.6.8 PowerPC reconstruction",
+  "resolution": "covered_by_10.6.8_monolithic_release_successor",
+  "successor_archive": {
+    "project": "Twisted",
+    "tag": "Twisted-9",
+    "payload": "Twisted-8.2.0.tar.bz2",
+    "blob": "9cea7ea211bf7095f0dd8f67e07a2c7886b3ec10",
+    "sha256": "e0602bb05e31f6100b6f9ab35cfa93ab9f7a1c50a351a0ddfcd236a923bddfb0"
+  },
+  "mappings": {
+    "TwistedWords": {
+      "gitlink": "05003880f401dd78216d3c9a631d2a48a10c2413",
+      "old_tag": "TwistedWords-3",
+      "old_payload": "TwistedWords-0.4.0.tar.gz",
+      "release_project": "Twisted",
+      "release_tag": "Twisted-9",
+      "release_path": "src/releases/10.6.8/Twisted-9",
+      "active_path": "src/powerpc/Twisted-9",
+      "archive_member_prefix": "Twisted-8.2.0/twisted/words/"
+    },
+    "TwistedXish": {
+      "gitlink": "ad01d7a6ed407ae1a10b69bbb0dc8712b5278ac9",
+      "old_tag": "TwistedXish-3",
+      "old_payload": "TwistedXish-0.1.0.tar.gz",
+      "release_project": "Twisted",
+      "release_tag": "Twisted-9",
+      "release_path": "src/releases/10.6.8/Twisted-9",
+      "active_path": "src/powerpc/Twisted-9",
+      "archive_member_prefix": "Twisted-8.2.0/twisted/words/xish/"
+    }
+  },
+  "acceptance": {
+    "new_active_components": 0,
+    "old_generations_promoted": false,
+    "build_claimed": false,
+    "runtime_claimed": false
+  }
+}
