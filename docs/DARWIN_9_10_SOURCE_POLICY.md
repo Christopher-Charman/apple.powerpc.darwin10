@@ -281,6 +281,31 @@ The ADB device drivers consume `IOADBDevice` and declare `IOADBFamily`. The IOAD
 
 `IOI2CFamily-111.0.2` remains active from the exact Darwin 10.6.8 superproject pin, and `AppleI2C-400.0.3` remains active as the companion `PPCI2CInterface` provider required by Snow IOGraphics, AppleHWSensor and IOI2C user code. `AppleADBKeyboard-239.1`, `AppleADBMouse-212`, and `AppleADBButtons-300` are now active PPC32 device KEXTs with donor-identical implementation/header blobs and project-only `VALID_ARCHS = ppc` policy after Snow IOADB/IOHID/IOService/device-tree review. Mouse and Buttons consume the accepted Keyboard service, while all three personalities match active `IOADBDevice`. PMU-named device-tree paths are retained as hardware-layout data, but PMU-backed ADB remains outside acceptance until a Snow-compatible ApplePMU provider is reconstructed and accepted from the pinned historical evidence.
 
+### ApplePMU provider-closure boundary
+
+ApplePMU is now tracked as a cross-cutting provider dependency rather than only
+an ADB/PC Card blocker. Apple's historical xnu-1.1 source supplies the
+ApplePMU service, VIA-backed PMU transport, direct misc-command path, RTC/NVRAM/
+ADB children and platform-expert RTC/halt hooks. Published Leopard/Snow Apple
+clients establish the later provider ABI: service match `ApplePMU`, resource
+`IOPMU`, `sendMiscCommand`, PMU interrupt register/deregister,
+`sleepNow`, `setSpeedNow`, `cpuReset`, `prepareForSleep` and
+`recoverFromSleep`, plus the legacy AutoWake/AutoPower interest-message
+surface consumed by the restored PowerManagement PPC path.
+
+Active source consumers include IOI2CFamily's PMU controller, AppleI2C,
+IOGraphics, MacRISC4, Snow XNU and PowerManagement. MacRISC2CPU,
+ApplePMUPCCardEject and the excluded IOADB PMU controller add retained
+requirements. The DriveBay GPIO target is not part of this boundary because its
+ApplePMU fallback is commented out in Apple's source.
+
+No provider is accepted merely from historical or third-party reconstruction
+evidence. Promotion requires an auditable adaptation of the Apple-origin
+transport to the later Apple client ABI, with unresolved sleep/speed/interrupt
+semantics kept explicit. See
+`docs/provenance/ApplePMU-historical-donor-recovery.md` and
+`docs/provenance/ApplePMU-snow-client-contract.md`.
+
 These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/adb-input-devices-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
 ## PowerPC MacRISC4 platform-expert working source

@@ -49,6 +49,19 @@ Unlike the Leopard-only donor layers, IOI2CFamily has direct Snow Leopard proven
 
 The active working copy is consequently classified as Snow Leopard source materialization rather than a Leopard KEXT backport.
 
+## ApplePMU provider boundary
+
+`IOI2CControllerPMU.kext` is a real source-phase target in this exact Snow
+project and is already PPC-constrained. Its `start()` waits for the
+`ApplePMU` service and all PMU-bus transactions are forwarded through the
+later `sendMiscCommand` platform-function parameter block. Source identity and
+PPC build intent are therefore accepted here, while successful runtime use of
+that controller remains dependent on the separately reconstructed Snow-compatible
+ApplePMU provider.
+
+This dependency is mapped in
+`docs/provenance/ApplePMU-snow-client-contract.md`.
+
 ## Validation boundary
 
 This promotion proves source identity and build-policy intent only. It does not claim that Xcode 3.x can currently compile/link the project against the rest of the reconstructed tree, nor that the controllers have been loaded or exercised on hardware.

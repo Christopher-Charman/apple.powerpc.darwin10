@@ -70,6 +70,20 @@ The supporting PowerPC platform sources already active in `src/powerpc/`
 include IOPlatformFunction/MacRISC2, AppleMPIC, AppleKeyLargo/K2,
 AppleMacRiscPCI, AppleVIA, IOI2CFamily and AppleI2C.
 
+## ApplePMU / IOPMU provider boundary
+
+The accepted MacRISC4 source retains an external PMU provider dependency.
+`MacRISC4CPU` waits for the published `IOPMU` resource and calls
+`sleepNow` and `setSpeedNow`; `AppleU3::prepareForSleep()` also resolves
+the `IOPMU` resource. Those interfaces are visible in Apple's published
+Leopard source but the source-complete later ApplePMU provider is not present in
+the public Leopard/Snow release graph.
+
+This does not revoke MacRISC4 source/API/build-policy acceptance. It means
+sleep/speed runtime closure is explicitly contingent on the separate ApplePMU
+reconstruction recorded in
+`docs/provenance/ApplePMU-snow-client-contract.md`.
+
 ## Acceptance boundary
 
 This is source/API/build-policy promotion, not binary or hardware acceptance.

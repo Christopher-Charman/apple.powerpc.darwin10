@@ -50,4 +50,8 @@ Canonical source delta: `patches/PowerManagement-211.14-ppc-pmu-autowake.patch`.
 Machine-readable provenance: `patches/PowerManagement-211.14-ppc-pmu-autowake.json`.
 Source-only regression guard: `tests/test_powermanagement_ppc_pmu_autowake.py`.
 
+The corresponding provider-side service identity and interest-message contract is
+tracked in `docs/provenance/ApplePMU-snow-client-contract.md`; restoring the
+userland listener does not by itself establish that provider behavior.
+
 No compilation, installation, sleep/wake execution, PMU hardware access, or machine validation is performed on PowerPC-Darwin.org.

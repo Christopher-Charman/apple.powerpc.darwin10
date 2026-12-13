@@ -18,28 +18,50 @@ The earlier shorthand that ApplePMU source was simply “unavailable” is there
 
 ## Interface-reconstruction evidence
 
-OpenDarwin/XPostFacto provides a later `OpenPMU` reconstruction at commit `1803de6542e90ac878fd99aa808b15449a124fb4`, path `Extensions/OpenPMU`. Its `OpenPMU.h` / `OpenPMU.cpp` expose the later client surface: `sendMiscCommand`, `registerForPMUInterrupts`, `deRegisterClient`, and `callPlatformFunction`.
+OpenDarwin/XPostFacto provides a later `OpenPMU` reconstruction at commit `1803de6542e90ac878fd99aa808b15449a124fb4`, path `Extensions/OpenPMU`. Its `OpenPMU.h` / `OpenPMU.cpp` expose the later client surface for `sendMiscCommand`, `registerForPMUInterrupts`, `deRegisterClient`, `sleepNow`, and `callPlatformFunction`, including the multi-client callback shape used by AppleI2C and the retained ADB/PC Card consumers.
 
-That project is interface/behavioral evidence, not official Snow Leopard source authority. It is pinned by commit and blob identity in `SOURCE.json` and is not copied into the active system tree.
+That project is interface/behavioral evidence, not official Snow Leopard source authority. It is pinned by commit and blob identity in `SOURCE.json` and is not copied into the active system tree. It does not establish Snow's `setSpeedNow`, `cpuReset`, `prepareForSleep`, or `recoverFromSleep` semantics.
 
-## Consumers and remaining boundary
+## Snow client contract and remaining boundary
 
-The donor evidence remains relevant to the PMU-backed `IOPMUADBController`
-path in `IOADBFamily-6` and `ApplePMUPCCardEject` in
-`IOPCCardFamily-48`.
+The complete published-client map is recorded in
+`docs/provenance/ApplePMU-snow-client-contract.md` and machine-readable form in
+`SOURCE.json`.
 
-`IOI2CDriveBayGPIO` is no longer an ApplePMU acceptance blocker. Direct review
-of Apple's published `AppleGPIO-131.0.0` source shows that the ApplePMU
-registration path in `IOI2CDriveBayMGPIO.cpp` is disabled inside a source
-comment. The compiled path uses the device-tree
-`platform-drivebay-sense-<phandle>` IOPlatformFunction resource instead.
-That target is tracked by its AppleGPIO provenance record rather than by this
-provider-recovery boundary.
+The active source graph has direct ApplePMU/IOPMU dependencies beyond ADB and
+PC Card:
 
-Before an active ApplePMU provider can be promoted for the remaining consumers,
-the historical implementation and later interface evidence must be reconciled
-against Snow Leopard IOKit, power-management, VIA/platform-expert, interrupt,
-workloop and client-call contracts, with any adaptation isolated and reviewable.
+- `IOI2CFamily-111.0.2/IOI2CControllerPMU`: `sendMiscCommand`;
+- `AppleI2C-400.0.3/PPCI2CInterface`: `sendMiscCommand` plus PMU interrupt
+  registration;
+- `IOGraphics-392.1/IOFramebuffer`: `sendMiscCommand` for PPC clamshell
+  state;
+- `AppleMacRISC4PE-204.0.9`: `IOPMU` resource plus `sleepNow` /
+  `setSpeedNow` CPU transitions;
+- Snow `xnu-1504.15.3`: `prepareForSleep` / `recoverFromSleep` around the
+  PPC processor-speed-change sleep transition;
+- active `PowerManagement-211.14/pmconfigd`: legacy ApplePMU AutoWake /
+  AutoPower interest messages.
+
+Additional source-present boundaries remain `MacRISC2CPU` (`sleepNow`,
+`setSpeedNow`, `cpuReset`), the unaccepted
+`ApplePMUPCCardEject` target, and the deliberately excluded
+`IOPMUADBController`.
+
+`IOI2CDriveBayGPIO` is not an ApplePMU blocker: its ApplePMU fallback is
+disabled inside Apple's source comment and its compiled interrupt path uses the
+accepted `platform-drivebay-sense-<phandle>` IOPlatformFunction resource.
+
+The historical xnu-1.1 driver already provides the ApplePMU service, PMU
+transport, direct `sendMiscCommand`, RTC/NVRAM/ADB controller sources,
+platform-expert RTC/halt hooks, and the underlying PMU command set. The
+remaining reconstruction is the later provider ABI/lifecycle layer and its Snow
+IOKit compatibility, not a PMU protocol implementation from scratch.
+
+Before an active provider can be promoted, the later platform-function ABI,
+`IOPMU` resource publication, multi-client interrupt fan-out, sleep/speed/reset
+semantics, AutoWake/AutoPower behavior and Snow IOKit integration must be
+reconciled without filling undocumented behavior by assumption.
 
 ## Acceptance boundary
 
