@@ -20,7 +20,7 @@
   },
   "modified_files": {
     "pmu.cpp": {
-      "blob": "944b944cfc014f1c5b7ca89d2586e438a98525b9",
+      "blob": "9584872ee2b809e689161c321d50acbfe99267cb",
       "delta": [
         "publish later IOPMU resource identity",
         "later callPlatformFunction dispatcher",
@@ -29,21 +29,28 @@
         "sleepNow MATT/0x7F transaction",
         "setSpeedNow 0x7D WOOF selector transaction",
         "cpuReset 0xD0 bridge",
-        "prepareForSleep/recoverFromSleep unsolicited-CB1 bracket"
+        "prepareForSleep/recoverFromSleep unsolicited-CB1 bracket",
+        "root-only ApplePMU 0x0101BEEF user-client creation",
+        "root-domain demand-sleep compatibility path",
+        "restart-on-power-loss feature/PM-setting registration",
+        "0x8F power-up-event read/modify/write for FileServer mode"
       ]
     },
     "pmupriv.h": {
-      "blob": "c55528677fb6046d970c6ba04e71696afef5c445",
+      "blob": "28e9e1635192dc5fd95a66506adaea6b1ef9f583",
       "delta": [
         "later sendMisc parameter block",
         "later PMU interrupt callback/client types",
-        "adapter state and method declarations"
+        "adapter state and method declarations",
+        "Snow IOUserClient/newUserClient and Energy Saver compatibility hooks"
       ]
     },
     "pmumisc.h": {
-      "blob": "ce5e1c14408fcb0661a2f297da8262bc1bea49cd",
+      "blob": "cb23451368f856c23232f2cd573cf1b82a3f7885",
       "delta": [
-        "symbolic kPMUcpuSpeed = 0x7D reconstruction constant"
+        "symbolic kPMUcpuSpeed = 0x7D reconstruction constant",
+        "symbolic timer-disable 0x82 and power-up-events 0x8F identities",
+        "power-up/wake-event subcommands and event-bit identities from pinned later interface evidence"
       ]
     }
   },
@@ -109,6 +116,57 @@
     "Apple source remains implementation authority where available",
     "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
     "candidate is intentionally outside src/powerpc until compile/link/runtime validation and remaining service/user-client closure",
-    "legacy AutoWake/AutoPower user-client property bridge is not implemented by this core adapter candidate"
-  ]
+    "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; private/root-domain PMU timer hardware endpoints remain unimplemented"
+  ],
+  "reconstruction_files": {
+    "ApplePMUUserClient.cpp": {
+      "blob": "204a654e5d85079dd3711ebf49088c98efe504f0",
+      "role": "Snow compatibility user client reconstructed from Apple's published AppleCudaUserClient behavior"
+    },
+    "ApplePMUUserClient.h": {
+      "blob": "3dbf55452e87f0b8004c79e94247fd38dd636c1d",
+      "role": "non-active ApplePMU user-client declaration"
+    }
+  },
+  "apple_snow_userclient_authority": {
+    "project": "AppleCuda-110.0.2",
+    "apple_tag_commit": "9ffadd585758abb84d7b2a2c9d722a991d93d29c",
+    "source_tree": "33f69b500dece2e7421b669795249076f27b426a",
+    "files": {
+      "AppleCuda.cpp": "e06e6e9a860fde77a69079264313b7e6f75663e8",
+      "AppleCudaUserClient.cpp": "e344bd0a1ebac3ffc2309dd542c2dce4aef4ca98",
+      "AppleCudaUserClient.h": "3c60f39c6363861757a13af67215930fd07339a4"
+    },
+    "established_contract": [
+      "ApplePMU user-client cookie 0x0101BEEF is accepted for Energy Saver compatibility",
+      "root privilege is required",
+      "legacy AutoWake sends kIOPMUMessageLegacyAutoWake to interested clients",
+      "legacy AutoPower sends kIOPMUMessageLegacyAutoPower to interested clients",
+      "SleepNow is routed through IOPMrootDomain kIOPMSleepNow",
+      "FileServer controls restart-on-power-loss and is advertised to IOPMrootDomain",
+      "AutoWakePriv and AutoPowerPriv are hardware-specific private endpoints"
+    ]
+  },
+  "snow_scheduler_authority": {
+    "path": "src/powerpc/IOKitUser-514.16.50/pwr_mgt.subproj/IOPMAutoWake.c",
+    "behavior": "Snow schedules AutoWake/AutoPower through IOPMrootDomain using relative seconds under kIOPMSettingAutoWakeSecondsKey and kIOPMSettingAutoPowerSecondsKey; ApplePMU/AppleSMU consume seconds relative to now"
+  },
+  "userclient_compatibility": {
+    "implemented": [
+      "root-only 0x0101BEEF newUserClient",
+      "legacy AutoWake message redirect",
+      "legacy AutoPower message redirect",
+      "root-domain SleepNow",
+      "FileServer restart-on-power-loss property",
+      "root-domain RestartOnPowerLoss setting callback"
+    ],
+    "deliberately_unimplemented": [
+      "AutoWakePriv direct PMU timer programming",
+      "AutoPowerPriv direct PMU power-on programming",
+      "root-domain AutoWakeSeconds hardware callback",
+      "root-domain AutoPowerSeconds hardware callback",
+      "WakeOnRing"
+    ],
+    "boundary": "Do not equate AutoWake and AutoPower PMU hardware semantics until the later provider behavior is recovered from authoritative or independently corroborated evidence."
+  }
 }
