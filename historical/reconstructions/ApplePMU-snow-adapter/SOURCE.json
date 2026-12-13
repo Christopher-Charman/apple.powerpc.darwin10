@@ -62,7 +62,7 @@
       ]
     },
     "IOPMUPwrController.cpp": {
-      "blob": "db0d2a516d45c2dda2c2b5f1018cf224aa2af32b",
+      "blob": "b53531a965668a27f4748717424a9b0e639ded49",
       "delta": [
         "Snow IOService lifecycle reconstruction",
         "Snow platform-expert battery count with Apple-published PMU selector bound 1..2",
@@ -461,6 +461,12 @@
       "consequence": "the provider-specific init signature would be hidden at construction and the teardown cast would down-convert a base pointer",
       "correction": "construction uses ApplePMUPowerSource*; list iteration/teardown uses IOPMPowerSource*",
       "evidence": "Snow IOPMPowerSourceList stores base-class pointers while provider-specific init belongs to ApplePMUPowerSource"
+    },
+    {
+      "issue": "the controller construction path retained the pre-rename IOPMUPowerSource provider-class type name",
+      "consequence": "the renamed ApplePMUPowerSource implementation would not be named by the construction declaration even though allocation already used the new class",
+      "correction": "construction now declares ApplePMUPowerSource*; list iteration/teardown remains IOPMPowerSource* as required by Snow IOPMPowerSourceList",
+      "evidence": "provider-specific init belongs to ApplePMUPowerSource while Snow IOPMPowerSourceList stores base-class objects"
     }
   ]
 }
