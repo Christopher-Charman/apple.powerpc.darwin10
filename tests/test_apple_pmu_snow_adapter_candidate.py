@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "1811e6505ac67e20db9d2ef3d2ed8151881b8695"
+EXPECTED_TREE = "728de867298da0d57ea78d7e46daf05de30b5af3"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -181,6 +181,17 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn("fPlatform->numBatteriesSupported()", controller)
         self.assertIn("if (count > 2)", controller)
         self.assertIn("new ApplePMUPowerSource", controller)
+        create_sources = controller[
+            controller.index("IOPMUPwrController::createPowerSources"):
+            controller.index("IOPMUPwrController::destroyPowerSources"),
+        ]
+        destroy_sources = controller[
+            controller.index("IOPMUPwrController::destroyPowerSources"):
+            controller.index("IOPMUPwrController::createDeferredRefresh"),
+        ]
+        self.assertIn("ApplePMUPowerSource *source;", create_sources)
+        self.assertIn("IOPMPowerSource *source;", destroy_sources)
+        self.assertNotIn("new ApplePMUPowerSource;;", controller)
         self.assertIn("source->attach(this)", controller)
         self.assertIn("source->start(this)", controller)
         self.assertIn("source->registerService(0)", controller)
