@@ -27,9 +27,11 @@
       "sendMiscCommand",
       "registerForPMUInterrupts",
       "deRegisterClient",
+      "sleepNow",
       "callPlatformFunction"
     ],
-    "role": "interface/reconstruction evidence only; not official Snow source and not silently promoted"
+    "role": "interface/reconstruction evidence only; not official Snow source and not silently promoted",
+    "note": "OpenPMU supplies explicit later ABI/behavior evidence for sendMiscCommand, PMU interrupt registration/removal and sleepNow. It does not establish the Snow setSpeedNow, cpuReset, prepareForSleep or recoverFromSleep semantics."
   },
   "files": {
     "IOPMUADBController.cpp": "320e2ff09f6a3436069dc31486418513c724b58e",
