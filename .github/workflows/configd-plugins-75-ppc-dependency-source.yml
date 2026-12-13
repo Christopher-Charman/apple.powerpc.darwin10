@@ -1,0 +1,20 @@
+name: configd_plugins-75 PowerPC dependency source
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/configd_plugins-75/**
+      - docs/provenance/configd_plugins-75-snow-source.md
+      - patches/configd_plugins-75-snow-source.json
+      - tests/test_configd_plugins_dependency_source.py
+      - tools/verify_source_graph.py
+      - .github/workflows/configd-plugins-75-ppc-dependency-source.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_configd_plugins_dependency_source.py' -v
+      - run: python3 tools/verify_source_graph.py
