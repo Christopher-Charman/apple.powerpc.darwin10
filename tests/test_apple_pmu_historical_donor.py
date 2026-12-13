@@ -41,7 +41,7 @@ class ApplePMUHistoricalDonorTests(unittest.TestCase):
         self.assertIn("PE_halt_restart =PMU_PE_halt_restart", source)
         self.assertIn('publishResource( "IORTC", this )', source)
         self.assertIn("publishResource(kPMUname, this)", source)
-        self.assertIn("class ApplePMU : public IOService", private)
+        self.assertIn("class ApplePMU : IOService", private)
 
         for symbol in (
             "kPMUDoPCMCIAEject",
