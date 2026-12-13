@@ -165,7 +165,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "c00263f39598fdd86279db073c38777b4752b164",
+      "blob": "b6ab9add18344666497bfbef18368f19ab2ce10e",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
@@ -534,6 +534,7 @@
       "scheduled power-on/startup-timer PMU wire mapping",
       "PowerPC toolchain compile/link validation",
       "load/runtime/hardware validation"
-    ]
+    ],
+    "document": "docs/provenance/ApplePMU-snow-build-target-candidate.md"
   }
 }
