@@ -4,6 +4,8 @@ on:
   pull_request:
     branches:
       - PowerPC
+      - "chatgpt/applepmu-*"
+      - "chatgpt/applepmu-*"
     paths:
       - historical/reconstructions/ApplePMU-snow-adapter/**
       - historical/donors/ApplePMU-xnu-1.1/**
@@ -17,6 +19,7 @@ on:
       - src/powerpc/PowerManagement-211.14/BatteryFaker/**
       - docs/provenance/ApplePMU-*
       - tests/test_apple_pmu_snow_adapter_candidate.py
+      - tests/test_apple_pmu_build_target_candidate.py
       - tests/test_apple_pmu_historical_donor.py
       - .github/workflows/applepmu-snow-adapter-source.yml
   push:
@@ -54,3 +57,4 @@ jobs:
           python3 -m unittest -v
           tests.test_apple_pmu_historical_donor
           tests.test_apple_pmu_snow_adapter_candidate
+          tests.test_apple_pmu_build_target_candidate
