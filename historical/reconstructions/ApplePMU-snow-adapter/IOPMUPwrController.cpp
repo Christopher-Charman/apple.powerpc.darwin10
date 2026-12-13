@@ -119,6 +119,29 @@ IOPMUPwrController::createPowerSources(void)
     return true;
 }
 
+void
+IOPMUPwrController::destroyPowerSources(void)
+{
+    IOPMPowerSource *source;
+
+    if (fPowerSources == NULL) {
+        return;
+    }
+
+    source = fPowerSources->firstInList();
+    while (source != NULL) {
+        IOPMPowerSource *next = fPowerSources->nextInList(source);
+
+        source->stop(this);
+        source->detach(this);
+        fPowerSources->removeFromList(source);
+        source = next;
+    }
+
+    fPowerSources->release();
+    fPowerSources = NULL;
+}
+
 bool
 IOPMUPwrController::start(IOService *provider)
 {
@@ -179,10 +202,7 @@ IOPMUPwrController::stop(IOService *provider)
 void
 IOPMUPwrController::free(void)
 {
-    if (fPowerSources != NULL) {
-        fPowerSources->release();
-        fPowerSources = NULL;
-    }
+    destroyPowerSources();
 
     super::free();
 }
