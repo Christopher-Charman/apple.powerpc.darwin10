@@ -89,6 +89,9 @@ enum {
     kPMUSetModemInts	= 0x71,		// turn modem interrupts on/off
     kPMUreadINT		= 0x78,		// get PMGR interrupt data
     kPMUReadModemInts	= 0x79,		// read modem interrupt status
+    // Snow adapter reconstruction: PowerMac PMU CPU-speed command.
+    // Apple callers establish selector 0=fast/high, 1=slow/low.
+    kPMUcpuSpeed		= 0x7D,
     kPMUPmgrPWRoff	= 0x7E,		// turn system power off
     kPMUsleepReq		= 0x7F,		// put the system to sleep (sleepSig='MATT')
     kPMUsleepAck		= 0x70,		// sleep acknowledge
