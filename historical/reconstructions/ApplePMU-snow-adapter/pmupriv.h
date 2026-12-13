@@ -265,6 +265,7 @@ virtual IOReturn newUserClient(task_t owningTask,
                                UInt32 magicCookie,
                                IOUserClient ** handler);
 IOReturn setFileServerMode(bool fileServerMode);
+IOReturn setWakeTime(UInt32 secondsFromNow);
 void demandSleepNow(void);
 void handleSettingCallback(const OSSymbol * setting,
                            OSObject * value,
