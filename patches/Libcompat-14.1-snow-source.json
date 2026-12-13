@@ -1,0 +1,16 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/powerpc/Libcompat-14.1",
+  "source_tree_sha": "51219711ca96ada022b6290d49dfb9d6241dc271",
+  "snow_leopard_superproject_path": "src/apple-darwin-10.6.8/Libcompat",
+  "snow_leopard_gitlink_commit": "edf2a13c125608950e3cdf6ab2ea5d03cdb8b981",
+  "upstream_repository": "https://github.com/apple-oss-distributions/Libcompat",
+  "upstream_tag": "Libcompat-14.1",
+  "upstream_commit": "edf2a13c125608950e3cdf6ab2ea5d03cdb8b981",
+  "provenance_class": "snow-leopard-superproject-dependency",
+  "release_manifest_member": false,
+  "tracked_blobs": 28,
+  "mutation": "none",
+  "rationale": "Materialize the exact Libcompat source pinned by Apple's Darwin 10.6.8 superproject. The source is architecture-neutral and delegates target architecture handling to Apple's Project Builder make framework.",
+  "reviewer": "pending independent source review"
+}
