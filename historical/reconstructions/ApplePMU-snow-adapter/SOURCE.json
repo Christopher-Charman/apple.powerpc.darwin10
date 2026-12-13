@@ -62,24 +62,27 @@
       ]
     },
     "IOPMUPwrController.cpp": {
-      "blob": "9521c6ff9416e53440613c3aa97b6404871ea99d",
+      "blob": "cb9cd62d6532aac619e4069b1a264d72b22de6cf",
       "delta": [
         "Snow IOService lifecycle reconstruction",
         "Snow platform-expert battery count with Apple-published PMU selector bound 1..2",
         "construct/attach/start/register reconstructed IOPMUPowerSource children",
         "kPMUenvironmentInt registration and deregistration",
         "initial kPMUreadExtSwitches publication as AppleExtSwitchBootState",
-        "clamshell/AC/front-panel/battery event handling through Snow root-domain notifications",
-        "event-driven power-source refresh using Snow IOPMPowerSource accessors"
+        "dedicated IOWorkLoop/IOTimerEventSource for deferred PMU battery refresh outside ApplePMU transport callback",
+        "Snow kIOPMClamshellClosed/kIOPMClamshellOpened delivery",
+        "Snow kIOPMPowerButton delivery for front-panel presses",
+        "deferred kIOPMPowerEmergency after refreshed PMU battery state proves power unavailable"
       ]
     },
     "IOPMUPwrController.h": {
-      "blob": "2b33a7ed9a686b274174f9b16db4c6d34592f6e7",
+      "blob": "00183d27f2e765b6ff60af25eaea17506f8088cd",
       "delta": [
         "Snow IOService controller declaration",
         "power-source list and platform-expert state",
         "later ApplePMU environment callback declaration",
-        "bounded source lifecycle helpers"
+        "bounded source lifecycle helpers",
+        "independent deferred-refresh workloop and timer state"
       ]
     }
   },
@@ -162,7 +165,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "e1ea10a8bcf2819593719e52bac93cf9dc503913",
+      "blob": "a321e6594252a4ef7a499506fa968b7fb61facb4",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
@@ -363,12 +366,19 @@
         "IOPMPowerSourceList.h": "cb1c8ea37e387081e2a1b93c2707d91b3237cc0f",
         "IOPMPowerSourceList.cpp": "a933ebf767eea42c866e5c98967e8f28088dd663",
         "IOPMPowerSource.h": "ed6891819eb766ec46b9842ebc735723839a85b4",
-        "IOPMDeprecated.h": "3bee01a3b0908c2183e67bbcd1cc1620dbfe1b99"
+        "IOPMDeprecated.h": "3bee01a3b0908c2183e67bbcd1cc1620dbfe1b99",
+        "IOPMrootDomain.cpp": "3ccda1a1b5b0fd50031e57d3eb070b3398a9a58c",
+        "IOTimerEventSource.h": "7cc0d38c356d8ab1a97fa5d9e7313cd538910be7",
+        "IOWorkLoop.h": "808329adab0a383e54bf5edaee62e719bbac5f3c"
       },
       "established": [
         "platform expert supplies supported battery count",
         "Snow retains IOPMPowerSourceList and IOPMPowerSource registry APIs",
-        "PowerPC environment-event and private feature masks remain defined"
+        "PowerPC environment-event masks remain defined",
+        "root domain owns clamshell policy through kIOPMClamshellClosed/kIOPMClamshellOpened",
+        "root domain owns power-button policy through kIOPMPowerButton",
+        "root domain identifies low-battery sleep through kIOPMPowerEmergency",
+        "IOTimerEventSource callbacks execute on their attached IOWorkLoop"
       ]
     },
     "snow_powermanagement": {
@@ -403,11 +413,15 @@
       "platform-expert battery count bounded to selectors 1 and 2",
       "IOPMPowerSourceList construction and teardown",
       "IOPMPowerSource attach/start/register lifecycle",
-      "initial source update and PMU environment-driven refresh",
+      "initial power-source update before interrupt registration",
       "kPMUenvironmentInt registration/deregistration",
       "kPMUreadExtSwitches initial state published as AppleExtSwitchBootState",
-      "Snow clamshell/AC/front-panel/battery root-domain notifications",
-      "battery availability check through Snow IOPMPowerSource accessors",
+      "independent controller IOWorkLoop/IOTimerEventSource defers PMU battery reads outside ApplePMU's transport callback",
+      "Snow clamshell transitions are reported as kIOPMClamshellClosed/kIOPMClamshellOpened",
+      "front-panel presses are reported as kIOPMPowerButton",
+      "AC/battery events schedule deferred power-source refresh",
+      "depleted installed batteries are reported as kIOPMPowerEmergency after deferred refresh",
+      "battery availability check uses Snow IOPMPowerSource accessors without issuing PMU I/O in the interrupt callback",
       "later-client PMU interrupt masks are ORed into the historical hardware baseline and programmed through kPMUSetModem1SecInt"
     ],
     "deliberately_unimplemented": [
@@ -415,7 +429,12 @@
       "active KEXT target/personality",
       "compile/link/runtime/hardware validation"
     ],
-    "document": "docs/provenance/ApplePMU-snow-power-controller-candidate.md"
+    "document": "docs/provenance/ApplePMU-snow-power-controller-candidate.md",
+    "review_corrections": [
+      "PMU interrupt callback must not synchronously call IOPMPowerSource::updateStatus because sendMiscCommand queues back to ApplePMU's workloop and waits",
+      "closed/open lid state is routed through Snow clamshell notifications rather than unconditional software sleep",
+      "front-panel button state is routed through Snow power-button policy rather than unconditional software sleep"
+    ]
   },
   "interrupt_enable_reconstruction": {
     "status": "bounded source candidate; non-active",
