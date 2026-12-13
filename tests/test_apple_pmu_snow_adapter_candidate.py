@@ -10,7 +10,7 @@ DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
 EXPECTED_TREE = "718f06006a3fcacd2b2954fc126168ac3fd23098"
 
-DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
+DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h", "IOPMUPwrController.cpp", "IOPMUPwrController.h"}
 DONOR_CODE_FILES = {
     "IOPMUADBController.cpp",
     "IOPMUADBController.h",
@@ -52,7 +52,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertFalse(manifest["status"]["compilation_claimed"])
         self.assertFalse(manifest["status"]["runtime_claimed"])
 
-    def test_only_three_donor_code_files_are_deliberately_changed(self):
+    def test_only_declared_donor_code_files_are_deliberately_changed(self):
         for name in sorted(DONOR_CODE_FILES - DELIBERATE_DELTAS):
             self.assertEqual(
                 (CANDIDATE / name).read_bytes(),
@@ -151,6 +151,67 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertEqual(
             power["status"],
             "source candidate only; not constructed by ApplePMU yet",
+        )
+
+    def test_snow_pmu_power_controller_candidate_is_bounded(self):
+        source = (
+            CANDIDATE / "IOPMUPwrController.cpp"
+        ).read_text(encoding="latin-1")
+        header = (
+            CANDIDATE / "IOPMUPwrController.h"
+        ).read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertIn(
+            "class IOPMUPwrController : public IOService",
+            header,
+        )
+        self.assertNotIn("IOPwrController", header)
+        self.assertIn("numBatteriesSupported()", source)
+        self.assertIn("count > 2", source)
+        self.assertIn("source->attach(this)", source)
+        self.assertIn("source->start(this)", source)
+        self.assertIn("source->registerService(0)", source)
+        self.assertIn("registerForPMUInterrupts(kPMUenvironmentInt", source)
+        self.assertIn("kPMEnvironEventsPolledMask", source)
+        self.assertIn(
+            'setProperty("ApplePMUEnvironmentPollingRequired", kOSBooleanTrue)',
+            source,
+        )
+        self.assertNotIn("IOTimerEventSource", source)
+        self.assertIn("kPMUreadExtSwitches", source)
+        self.assertIn("AppleExtSwitchBootState", source)
+
+        for symbol in (
+            "kClamshellClosedEventMask",
+            "kACPlugEventMask",
+            "kFrontPanelButtonEventMask",
+            "kBatteryStatusEventMask",
+            "kPMOpenLidPreventsSleepMask",
+            "kPMClosedLidCausesSleepMask",
+            "kIOPMAllowSleep",
+            "kIOPMPreventSleep",
+            "kIOPMSleepNow",
+            "kIOPMSetACAdaptorConnected",
+            "kIOPMSetValue",
+        ):
+            self.assertIn(symbol, source)
+
+        self.assertIn("deRegisterClient(this, kPMUenvironmentInt)", source)
+        self.assertIn("source->detach(this)", source)
+        self.assertIn("removeFromList(source)", source)
+
+        provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        self.assertNotIn("new IOPMUPwrController", provider)
+
+        controller = manifest["pmu_power_controller_reconstruction"]
+        self.assertEqual(
+            controller["status"],
+            "source candidate only; not constructed by ApplePMU yet",
+        )
+        self.assertIn(
+            "environment polling timer/cadence for kPMEnvironEventsPolledMask machines",
+            controller["deliberately_unimplemented"],
         )
 
     def test_later_service_identity_and_platform_functions_are_present(self):
