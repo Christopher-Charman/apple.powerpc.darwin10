@@ -62,6 +62,30 @@ mask/payload dispatcher, while RTC remains provider-side. The later
 power-controller and `IOPMPowerSource` behavior remain reconstruction work.
 See `docs/provenance/ApplePMU-later-provider-layout.md`.
 
+## Snow power-source reconstruction
+
+The later closed provider also contains `IOPMUPowerSource`. A bounded
+non-active reconstruction is now present as `IOPMUPowerSource.cpp/.h`.
+
+Apple's historical PMU source remains protocol authority for
+`kPMUGetSOB` and its response families; Snow XNU's public
+`IOPMPowerSource` and Snow's AppleSmartBattery source define the publication
+API. Pinned OpenPMU power-source code is used only to interpret later closed
+response fields/flags.
+
+The candidate validates response lengths, decodes formats 3/4/5, makes PMU
+current signedness explicit, publishes installed/AC/charging/capacity/current/
+voltage/time state through Snow setters, rebuilds legacy `IOBatteryInfo`, and
+finishes through `IOPMPowerSource::updateStatus()`.
+
+It deliberately does **not** infer Snow `ExternalChargeCapable` from the
+corroborating `SMBusHighCharge` bit, and it is not yet constructed by
+ApplePMU. Battery topology, environment interrupts, lid/AC notifications and
+power-source lifecycle belong to the still-unresolved later
+`IOPMUPwrController` reconstruction.
+
+See `docs/provenance/ApplePMU-snow-power-source-candidate.md`.
+
 ## Snow user-client compatibility
 
 The candidate now accepts the ApplePMU user-client magic cookie
@@ -110,10 +134,11 @@ Promotion into `src/powerpc/` still requires source-level compatibility review
 against Snow's complete IOKit/PowerPC build environment, an explicit build
 target/personality, and then compile/link validation on the later PowerPC
 toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
-Remaining source closure is the later provider-side power-controller/
-power-source behavior, the distinct PMU scheduled-power-on/startup-timer
-mapping, explicit non-active build target/personality integration, and then
-compile/link validation on the later PowerPC toolchain.
+Remaining source closure is the later provider-side `IOPMUPwrController`
+environment/lifecycle behavior and wiring of the reconstructed power sources,
+the distinct PMU scheduled-power-on/startup-timer mapping, explicit non-active
+build target/personality integration, and then compile/link validation on the
+later PowerPC toolchain.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
 power-source publication, external PMU-backed ADB, I2C, PC Card eject, and
