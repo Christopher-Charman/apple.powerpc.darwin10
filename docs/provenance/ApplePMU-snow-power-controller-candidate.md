@@ -73,9 +73,18 @@ The candidate power controller now:
   hardware through `kPMUSetModem1SecInt`;
 - reads `kPMUreadExtSwitches` and publishes
   `AppleExtSwitchBootState` on the platform expert;
-- translates clamshell, AC, front-panel and battery events through the Snow
-  root-domain masks and refreshes PMU power-source state;
-- deregisters its PMU interrupt client and tears down its child power sources
+- reports clamshell transitions through Snow's `kIOPMClamshellClosed` /
+  `kIOPMClamshellOpened` notifications so the root domain owns desktop-mode
+  and closed-lid sleep policy;
+- forwards front-panel presses as `kIOPMPowerButton`, preserving Snow's
+  power-button policy and doze-wake behavior;
+- defers AC/battery source refreshes onto a dedicated controller workloop,
+  because the PMU interrupt callback itself runs synchronously on ApplePMU's
+  transport workloop and `updateStatus()` issues synchronous PMU commands;
+- reports `kIOPMPowerEmergency` only after that deferred refresh proves all
+  installed PMU batteries unavailable/depleted;
+- deregisters its PMU interrupt client and tears down its deferred workloop and
+  child power sources
   when stopped.
 
 ApplePMU now constructs, attaches and starts this controller after its RTC
@@ -104,6 +113,7 @@ review before any active-source promotion.
 
 Regression coverage in
 `tests/test_apple_pmu_snow_adapter_candidate.py` locks the controller's Snow
-lifecycle, two-slot battery bound, environment callback, provider wiring,
-non-active location, authority metadata and still-unresolved scheduled-power-on
-boundary.
+lifecycle, two-slot battery bound, environment callback, independent deferred
+battery-refresh workloop, Snow clamshell/power-button/low-power notification
+semantics, provider wiring, non-active location, authority metadata and the
+still-unresolved scheduled-power-on boundary.
