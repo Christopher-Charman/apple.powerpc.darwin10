@@ -122,9 +122,15 @@ registers the PMU environment callback, publishes the initial external-switch st
 and defers battery refreshes off ApplePMU's transport workloop. Lid transitions,
 front-panel presses and low-power conditions are routed through Snow's clamshell,
 power-button and power-emergency notifications.
-The remaining provider-source frontier is the PMU scheduled-power-on/startup-timer mapping
-and explicit non-active build/personality integration; no provider, build,
-runtime or hardware acceptance is claimed. See
+The non-active candidate now also carries an explicit ppc-only
+`ApplePMU.xcodeproj` and the pinned ApplePMU personality
+(`com.apple.driver.ApplePMU`, `ApplePMU` / `AppleVIADevice` / `pmu`).
+Its source phase contains only the five later provider-side components and
+excludes the historical ADB/NVRAM children. The remaining provider-source
+frontier is the PMU scheduled-power-on/startup-timer mapping; the build frontier
+is actual PowerPC compile/link compatibility validation of this isolated
+target. No provider, canonical build, runtime or hardware acceptance is
+claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
