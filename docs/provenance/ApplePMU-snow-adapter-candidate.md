@@ -39,6 +39,24 @@ published Leopard/Snow clients:
 Unknown platform functions continue through
 `IOService::callPlatformFunction`.
 
+## Later provider component layout
+
+The historical Darwin 1.0 source topology is not used unchanged. Apple's later
+XNU file list keeps `IOPMUADBController.cpp` open as a separate component,
+explicitly disables `IOPMUNVRAMController.cpp`, and places RTC, power
+controller and `IOPMPowerSource` on the closed ApplePMU provider side.
+
+The candidate consequently no longer constructs internal ADB or NVRAM
+children. The published later PMU-backed ADB controller remains the external
+consumer of `ApplePMU`, and Snow's independent NVRAM stack remains
+authoritative. RTC stays provider-side. Power-controller/power-source
+reconstruction is still unresolved.
+
+The Apple source personality is also pinned directly:
+`IOClass = ApplePMU`, `IOProviderClass = AppleVIADevice`,
+`IONameMatch = pmu`. See
+`docs/provenance/ApplePMU-later-provider-layout.md`.
+
 ## PMU interrupt adaptation
 
 The historical Apple driver receives unsolicited PMU packets with the interrupt
@@ -127,26 +145,28 @@ lifecycle.
 This candidate does not yet establish active-source promotion. Before that:
 
 1. the candidate must pass all source/provenance regressions;
-2. its Snow IOKit/PowerPC compile surface must be reconciled in a real build
-   target/personality;
-3. the generic Snow user-client compatibility surface is now reconstructed
+2. its remaining closed provider-side power-controller and
+   `IOPMPowerSource` behavior must be reconstructed or explicitly bounded;
+3. its Snow IOKit/PowerPC compile surface must be reconciled in an explicit
+   non-active build target/personality;
+4. the generic Snow user-client compatibility surface is now reconstructed
    from Apple's published AppleCuda behavior: PMU cookie, root privilege,
    legacy AutoWake/AutoPower redirects, SleepNow and FileServer restart mode;
-4. the root-domain AutoWakeSeconds path is now reconstructed as Snow-relative
+5. the root-domain AutoWakeSeconds path is now reconstructed as Snow-relative
    seconds converted through the current PMU RTC into the absolute 0x80 wake
    timer, with 0x82 disabling the timer. AppleCuda proves scheduled power-on is
    a distinct controller operation, so AutoPowerSeconds remains unresolved
    rather than being mapped onto the wake timer;
-5. build/link must be verified on the appropriate PowerPC toolchain;
-6. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake,
+6. build/link must be verified on the appropriate PowerPC toolchain;
+7. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake,
    scheduling and processor-speed behavior must be verified on PowerPC
    hardware.
 
 AppleCuda's published Snow source supplies official Apple evidence for both
 the legacy AutoWake/AutoPower compatibility behavior and the semantic split
-between wake and power-on controller operations. The next PMU-specific
-source-recovery boundary is the distinct scheduled power-on/startup-timer wire
-mapping.
+between wake and power-on controller operations. The next PMU-specific source-recovery boundaries are the later provider-side
+power-source/power-controller behavior and the distinct scheduled
+power-on/startup-timer wire mapping.
 
 See also `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 

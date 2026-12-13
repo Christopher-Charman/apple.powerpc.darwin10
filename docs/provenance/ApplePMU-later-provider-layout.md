@@ -1,0 +1,90 @@
+# ApplePMU later provider component layout
+
+## Objective
+
+Reconcile the non-active ApplePMU reconstruction with Apple's later PowerPC
+component layout before creating a Snow Leopard build target. This record does
+not promote the provider into `src/powerpc/` and does not claim compilation,
+linking, KEXT loading or hardware behavior.
+
+## Apple XNU component split
+
+Apple's later XNU file list is pinned from `neozeed/OSX_10_0` commit
+`4eddb25c0061339f5c022815a17911020d174d38`,
+`xnu-123.5/iokit/conf/files.ppc`, blob
+`4a56a7717f6007eef25f381d0426573e5071aacb`.
+
+It establishes three distinct states:
+
+- `IOPMUADBController.cpp` remains open and active as a separate component;
+- the closed provider-side files are represented by `ApplePMU.cpp`,
+  `ApplePMUUserClient.cpp`, `IOPMURTCController.cpp`,
+  `IOPMUPwrController.cpp` and `IOPMUPowerSource.cpp`;
+- `IOPMUNVRAMController.cpp` is explicitly disabled while the independent
+  NVRAM family/driver remains active.
+
+This supersedes the Darwin 1.0 implementation topology in which ApplePMU
+privately constructed ADB and NVRAM controller children.
+
+## ADB boundary
+
+The separately published later `IOPMUADBController` retained under
+`src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/` waits for
+`serviceMatching("ApplePMU")` and consumes the later platform functions
+`registerForPMUInterrupts`, `deRegisterClient` and `sendMiscCommand`.
+
+The reconstruction therefore no longer creates an internal
+`IOPMUADBController`. The existing mask/payload dispatcher in the candidate
+is the provider-side interface used by the external controller. The historical
+ADB callback machinery remains inert compatibility code until a later cleanup
+is justified; it is not a provider child.
+
+## NVRAM boundary
+
+The historical `IOPMUNVRAMController` is not promoted or ported. Apart from
+being disabled by the later Apple file list, its Darwin-era interface predates
+Snow's active `IONVRAMController` contract. Snow's independent NVRAM stack
+remains the authoritative provider.
+
+## Provider-side classes still to close
+
+RTC remains provider-side and the reconstructed ApplePMU continues to create
+its historical `IOPMURTCController` so the retained platform-expert RTC path
+and scheduled-wake reconstruction have a clock source.
+
+The later provider also contained a power controller and
+`IOPMUPowerSource`. Their closed Apple implementations have not been
+recovered. OpenDarwin/XPostFacto's `OpenPMUPowerSource` is pinned only as
+interface/behavior evidence; Apple's historical PMU transport already supplies
+the `kPMUGetSOB` battery protocol and response formats. A Snow-compatible
+power-source reconstruction therefore remains possible, but must be isolated
+and reviewed rather than silently substituted.
+
+## Personality and runtime identity
+
+Apple's APSL Darwin 1.0 `KernelConfigTables.cpp`, commit
+`1fa6ce3b7e7926a8dbb73ea754e891b346407f04`, blob
+`b27871aeea8b56304c681f72229513b175a370f9`, gives the source-authoritative
+service personality:
+
+- `IOClass = ApplePMU`
+- `IOProviderClass = AppleVIADevice`
+- `IONameMatch = pmu`
+
+A Leopard runtime capture, retained only as binary/runtime metadata evidence,
+reports bundle `com.apple.driver.ApplePMU` version `2.5.6d2`. It is not
+used as source authority.
+
+## Current build-candidate boundary
+
+The provider-side source set is now bounded to the reconstructed
+`pmu.cpp`, `ApplePMUUserClient.cpp`, and `IOPMURTCController.cpp` plus
+their required headers/protocol tables. The historical ADB, NVRAM and power
+controller files remain present for provenance but are not treated as provider
+build inputs.
+
+Before an explicit non-active KEXT target can be considered source-complete,
+the later power-source/power-controller behavior and distinct scheduled
+power-on/startup-timer mapping still require reconciliation.
+
+No active provider, compilation, link, KEXT-load or hardware result is claimed.

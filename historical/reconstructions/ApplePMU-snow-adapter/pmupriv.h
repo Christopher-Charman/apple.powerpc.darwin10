@@ -33,8 +33,6 @@ extern "C" {
 }
 
 class IOSyncer;
-class IOPMUADBController;
-class IOPMUNVRAMController;
 class IOPMURTCController;
 /*
 class IOPMUPwrController;
@@ -213,8 +211,6 @@ private:
 
 IOWorkLoop *		workLoop;
 IOCommandQueue *	commandQueue;
-IOPMUADBController *	ourADBinterface;
-IOPMUNVRAMController *	ourNVRAMinterface;
 /*
 IOPMUPwrController *	ourPwrinterface;
 */

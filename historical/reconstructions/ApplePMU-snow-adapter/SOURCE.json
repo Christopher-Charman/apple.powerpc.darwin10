@@ -20,7 +20,7 @@
   },
   "modified_files": {
     "pmu.cpp": {
-      "blob": "d37a06d71dcad04479f2c286e50f85cd4fc92ffb",
+      "blob": "dea8dda0cf7a68998fd65048e21738ed4e5456e3",
       "delta": [
         "publish later IOPMU resource identity",
         "later callPlatformFunction dispatcher",
@@ -34,17 +34,19 @@
         "root-domain demand-sleep compatibility path",
         "restart-on-power-loss feature/PM-setting registration",
         "0x8F power-up-event read/modify/write for FileServer mode",
-        "root-domain AutoWakeSeconds callback with 0x80 absolute PMU wake timer / 0x82 disable"
+        "root-domain AutoWakeSeconds callback with 0x80 absolute PMU wake timer / 0x82 disable",
+        "later provider component split: do not instantiate private IOPMUADBController or obsolete IOPMUNVRAMController"
       ]
     },
     "pmupriv.h": {
-      "blob": "9f52d0d1e9b87c7d0ba2b3c5d7777b5fe4fad3b4",
+      "blob": "ffb0b8eebdc41a292dba0fc1f376a486e1063bb0",
       "delta": [
         "later sendMisc parameter block",
         "later PMU interrupt callback/client types",
         "adapter state and method declarations",
         "Snow IOUserClient/newUserClient and Energy Saver compatibility hooks",
-        "scheduled-wake adapter declaration"
+        "scheduled-wake adapter declaration",
+        "remove obsolete internal ADB/NVRAM child pointer state"
       ]
     },
     "pmumisc.h": {
@@ -91,7 +93,9 @@
     "key_blobs": {
       "OpenPMU.cpp": "bc05cb98fae873e70907303b30b974e468f03ca6",
       "OpenPMU.h": "dc45c801dfd3a9085875e1fe4f8eb09e8d67c500",
-      "OpenPMUUserClient.cpp": "5dab6a023e19a1264671c81e344630042c731127"
+      "OpenPMUUserClient.cpp": "5dab6a023e19a1264671c81e344630042c731127",
+      "OpenPMUPowerSource.cpp": "e884673af6cb2f77763d9c2791374cddcc39ab94",
+      "OpenPMUPowerSource.h": "43edc37a7757d31040f68e200a34e706f0cf8508"
     },
     "role": "later ABI and behavioral reconstruction evidence only; not Snow source authority",
     "observed_wake_timer": "OpenPMU programs kPMUtimerSet 0x80 with a four-byte absolute 1904-epoch wake time and uses kPMUtimerDisable 0x82 to clear it"
@@ -119,8 +123,9 @@
   "implementation_boundaries": [
     "Apple source remains implementation authority where available",
     "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
-    "candidate is intentionally outside src/powerpc until compile/link/runtime validation and remaining service/user-client closure",
-    "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; the root-domain AutoWakeSeconds PMU wake-timer path is reconstructed, while AutoPowerSeconds/private power-on hardware mapping remains unresolved"
+    "candidate is intentionally outside src/powerpc until provider-side power-source/controller, scheduled-power-on and build closure are complete",
+    "later Apple XNU component layout is authoritative: external IOPMUADBController, disabled PMU NVRAM child, provider-side RTC/power source/power controller",
+    "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; AutoWakeSeconds is reconstructed, while AutoPowerSeconds/private power-on hardware mapping remains unresolved"
   ],
   "reconstruction_files": {
     "ApplePMUUserClient.cpp": {
@@ -132,7 +137,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "0fd40abf82eb663393efbe21162cabbe88247286",
+      "blob": "f61fd264a77b897d003bbcdc9b8c8fde2b46bd16",
       "role": "candidate status/frontier documentation; non-build input"
     }
   },
@@ -188,5 +193,60 @@
     "wire_set": "kPMUtimerSet 0x80 with four explicit big-endian bytes",
     "wire_disable": "kPMUtimerDisable 0x82 with zero payload",
     "power_on_boundary": "kIOPMSettingAutoPowerSecondsKey is intentionally not registered; AppleCuda proves power-on uses a distinct setPowerOnTime operation"
+  },
+  "later_provider_layout": {
+    "apple_xnu_file_list": {
+      "repo": "neozeed/OSX_10_0",
+      "commit": "4eddb25c0061339f5c022815a17911020d174d38",
+      "path": "xnu-123.5/iokit/conf/files.ppc",
+      "blob": "4a56a7717f6007eef25f381d0426573e5071aacb",
+      "observed": [
+        "closed provider-side ApplePMU.cpp, ApplePMUUserClient.cpp, IOPMURTCController.cpp, IOPMUPwrController.cpp and IOPMUPowerSource.cpp are listed but source-disabled",
+        "IOPMUADBController.cpp remains open and active as a separate component",
+        "IOPMUNVRAMController.cpp is explicitly disabled while the independent NVRAM family/driver remains active"
+      ]
+    },
+    "apple_personality": {
+      "repo": "neozeed/Darwin_1.0",
+      "commit": "1fa6ce3b7e7926a8dbb73ea754e891b346407f04",
+      "path": "xnu-1-1/iokit/KernelConfigTables.cpp",
+      "blob": "b27871aeea8b56304c681f72229513b175a370f9",
+      "IOClass": "ApplePMU",
+      "IOProviderClass": "AppleVIADevice",
+      "IONameMatch": "pmu"
+    },
+    "leopard_runtime_metadata": {
+      "role": "binary/runtime metadata evidence only; not source authority",
+      "repo": "nyg/PowerDarwin",
+      "commit": "5a687ef555f7293ea35ef094c34800bd7e71dd63",
+      "path": "reference/qemu-userland-test/kextstat.txt",
+      "blob": "1c2087f106c7c65b8b98a75900f7a7180a776f55",
+      "bundle_id": "com.apple.driver.ApplePMU",
+      "version": "2.5.6d2"
+    },
+    "document": "docs/provenance/ApplePMU-later-provider-layout.md"
+  },
+  "provider_component_split": {
+    "current_candidate_provider_side": [
+      "pmu.cpp",
+      "ApplePMUUserClient.cpp",
+      "IOPMURTCController.cpp"
+    ],
+    "retained_but_not_provider_build_inputs": [
+      "IOPMUADBController.cpp",
+      "IOPMUADBController.h",
+      "IOPMUNVRAMController.cpp",
+      "IOPMUNVRAMController.h",
+      "IOPMUPwrController.cpp",
+      "IOPMUPwrController.h"
+    ],
+    "external_adb_provider": "src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/IOPMUADBController.cpp waits for ApplePMU and consumes registerForPMUInterrupts/deRegisterClient/sendMiscCommand",
+    "nvram_boundary": "later Apple XNU disables IOPMUNVRAMController; do not port the obsolete PMU NVRAM child into the Snow provider",
+    "unresolved_provider_side": [
+      "later IOPMUPwrController-compatible behavior",
+      "later IOPMUPowerSource-compatible battery publication",
+      "scheduled power-on/startup timer wire mapping",
+      "explicit non-active KEXT build target/personality"
+    ]
   }
 }

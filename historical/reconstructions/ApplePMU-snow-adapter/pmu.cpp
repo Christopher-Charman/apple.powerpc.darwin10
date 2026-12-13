@@ -33,8 +33,6 @@ extern "C" {
 #include "pmupriv.h"
 #include "ApplePMUUserClient.h"
 #include "pmutables.h"
-#include "IOPMUADBController.h"
-#include "IOPMUNVRAMController.h"
 #include "IOPMURTCController.h"
 //#include "IOPMUPwrController.h"
 
@@ -102,10 +100,8 @@ commandQueue = NULL;
 cmdDoneEventSrc = NULL;
 unsolicitedEventSrc = NULL;
 PMUintEventSrc = NULL;
-ourADBinterface = NULL;
 ourRTCinterface = NULL;
 /*
-ourNVRAMinterface = NULL;
 ourPwrinterface = NULL;
 */
 ADBclient = NULL;
@@ -223,36 +219,19 @@ theRequest.pmRBuffer = &interruptState[0];
 commandQueue->enqueueCommand(true, &theRequest);
 theRequest.sync->wait();			// wait till done
 
-							// initialize our interfaces
+                            // initialize provider-side interfaces
 
- // Do not create the IOPMUADBController if the no-adb property is set.
- if (!nub->getProperty("no-adb")) {
-   ourADBinterface = new IOPMUADBController;
-   if ( !ourADBinterface ) {
-     return false;
-   }
-   if ( !ourADBinterface->init(0,this) ) {
-     return false;
-   }
-   if ( !ourADBinterface->attach( this) ) {
-     return false;
-   }
- }
- 
- // Do not create the IOPMUNVRAMController if the no-nvram property is set.
- if (!nub->getProperty("no-nvram")) { 
-   ourNVRAMinterface = new IOPMUNVRAMController;
-   if ( !ourNVRAMinterface ) {
-     return false;
-   }
-   if ( !ourNVRAMinterface->init(0,this) ) {
-     return false;
-   }
-   if ( !ourNVRAMinterface->attach( this) ) {
-     return false;
-   }
- }
- 
+/*
+ * Later Apple XNU separates IOPMUADBController from the closed ApplePMU
+ * provider: the open ADB controller service-matches ApplePMU and consumes the
+ * later platform-function ABI.  It must therefore not be instantiated as a
+ * private child here.  The same later file list explicitly disables the old
+ * IOPMUNVRAMController path; Snow uses the independent NVRAM stack instead.
+ *
+ * RTC remains provider-side in the later ApplePMU component layout.  The
+ * later IOPMUPwrController/IOPMUPowerSource boundary is still being
+ * reconstructed and is deliberately not guessed by this increment.
+ */
 
 ourRTCinterface = new IOPMURTCController;
 if ( !ourRTCinterface ) {
@@ -272,8 +251,6 @@ if ( !ourPwrinterface->init(ourRegEntry,this) ) {
 }
 */
 
-    if (ourADBinterface) ourADBinterface->start( this );
-    if (ourNVRAMinterface) ourNVRAMinterface->start( this );
     if (ourRTCinterface) ourRTCinterface->start( this );
     if (ourRTCinterface) {
             PE_read_write_time_of_day = PMU_PE_read_write_time_of_day;
@@ -529,13 +506,6 @@ if ( unsolicitedEventSrc ) {
 if ( PMUintEventSrc ) {
 	PMUintEventSrc->release();
 }
-if ( ourADBinterface ) {
-	ourADBinterface->release();
-}
-if ( ourNVRAMinterface ) {
-    ourNVRAMinterface->release();
-}
-
 if ( ourRTCinterface ) {
 	ourRTCinterface->release();
 }
