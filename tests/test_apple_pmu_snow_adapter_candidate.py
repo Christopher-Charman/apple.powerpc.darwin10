@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "28778ab4ad6fc1ea64a6883a5886263a3d7552b3"
+EXPECTED_TREE = "e0697cb472326f543a551e3c34293d5f917f3a51"
 
 DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
 DONOR_CODE_FILES = {
@@ -188,6 +188,22 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         self.assertIn("ApplePMUUserClient::withTask", source)
         self.assertIn("ApplePMUUserClient::setProperties", userclient)
+
+    def test_boolean_userclient_properties_reject_empty_osdata(self):
+        userclient = (
+            CANDIDATE / "ApplePMUUserClient.cpp"
+        ).read_text(encoding="latin-1")
+
+        for key in ("FileServer", "SleepNow"):
+            start = userclient.index(f'getObject("{key}")')
+            end = userclient.index("    }", start) + 5
+            branch = userclient[start:end]
+            self.assertIn("getLength() < sizeof(UInt8)", branch)
+            self.assertIn("return kIOReturnBadArgument;", branch)
+            self.assertLess(
+                branch.index("getLength() < sizeof(UInt8)"),
+                branch.index("getBytesNoCopy()"),
+            )
 
     def test_legacy_autowake_autopower_redirects_match_snow_applecuda(self):
         userclient = (
