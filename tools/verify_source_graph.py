@@ -33,6 +33,7 @@ EXPECTED = {
     'src/powerpc/AppleVIA-151.0.1': ('606d2da2eb6b9d61e64a7b474c374ca3effba682', 5),
     'src/releases/10.5.8/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
     'src/powerpc/IOI2CFamily-111.0.2': ('fd6506dace2f0886ec3e83d994fc3e44bba7e3c8', 18),
+    'src/powerpc/project_makefiles-126': ('f0471e012c1d479b5f648a1bee4a503678503889', 33),
     'src/releases/10.5.8/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
     'src/powerpc/AppleI2C-400.0.3': ('1ec00cff53444fce1999e382be93bfa66eddf607', 18),
     'src/releases/10.5.8/IOADBFamily-6': ('2a1a5e26636168143bdff3a3def412f004ffea1c', 15),
