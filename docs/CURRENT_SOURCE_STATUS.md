@@ -144,14 +144,18 @@ excludes the historical ADB/NVRAM children. Linker preflight now retains
 remaining power-source/workloop/root-domain interface surface. The remaining
 provider-source frontier is the PMU scheduled-power-on/startup-timer mapping;
 the build frontier is actual PowerPC compile/link compatibility validation of
-this isolated target. No provider, canonical build, runtime or hardware acceptance is
-claimed. See
+this isolated target. A guarded native Darwin 10/PowerPC build harness is now
+prepared at `tools/native-applepmu-ppc-build.sh`; it builds and inspects the
+isolated KEXT but explicitly performs no KEXT load or hardware test. No native
+PowerPC build result exists yet. No provider, canonical build, runtime or
+hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
-`docs/provenance/ApplePMU-snow-build-target-candidate.md`, and
+`docs/provenance/ApplePMU-snow-build-target-candidate.md`,
+`docs/provenance/ApplePMU-native-ppc-build-gate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Validation boundary
