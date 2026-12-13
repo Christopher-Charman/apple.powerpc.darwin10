@@ -1,0 +1,201 @@
+"""Regression guards for the non-active ApplePMU Snow adapter candidate."""
+
+import json
+import subprocess
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
+CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
+EXPECTED_TREE = "5cdd8b6b2d096a0bbe9025908d57a6eed018c6b8"
+
+DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
+DONOR_CODE_FILES = {
+    "IOPMUADBController.cpp",
+    "IOPMUADBController.h",
+    "IOPMUNVRAMController.cpp",
+    "IOPMUNVRAMController.h",
+    "IOPMUPwrController.cpp",
+    "IOPMUPwrController.h",
+    "IOPMURTCController.cpp",
+    "IOPMURTCController.h",
+    "pmu.cpp",
+    "pmu.h",
+    "pmumisc.h",
+    "pmupriv.h",
+    "pmutables.h",
+}
+
+
+class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
+    def test_candidate_tree_identity(self):
+        tree = subprocess.check_output(
+            [
+                "git",
+                "rev-parse",
+                "HEAD:historical/reconstructions/ApplePMU-snow-adapter",
+            ],
+            cwd=str(ROOT),
+            universal_newlines=True,
+        ).strip()
+        self.assertEqual(tree, EXPECTED_TREE)
+
+    def test_candidate_is_not_an_active_powerpc_provider(self):
+        self.assertFalse((ROOT / "src/powerpc/ApplePMU").exists())
+        self.assertFalse((ROOT / "src/powerpc/ApplePMU-snow-adapter").exists())
+        self.assertTrue(CANDIDATE.is_dir())
+
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        self.assertFalse(manifest["status"]["active_provider"])
+        self.assertFalse(manifest["status"]["build_input"])
+        self.assertFalse(manifest["status"]["compilation_claimed"])
+        self.assertFalse(manifest["status"]["runtime_claimed"])
+
+    def test_only_three_donor_code_files_are_deliberately_changed(self):
+        for name in sorted(DONOR_CODE_FILES - DELIBERATE_DELTAS):
+            self.assertEqual(
+                (CANDIDATE / name).read_bytes(),
+                (DONOR / name).read_bytes(),
+                name,
+            )
+
+        for name in DELIBERATE_DELTAS:
+            self.assertNotEqual(
+                (CANDIDATE / name).read_bytes(),
+                (DONOR / name).read_bytes(),
+                name,
+            )
+
+    def test_later_service_identity_and_platform_functions_are_present(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        self.assertIn('publishResource( "IOPMU", this )', source)
+
+        for function in (
+            "sendMiscCommand",
+            "registerForPMUInterrupts",
+            "deRegisterClient",
+            "sleepNow",
+            "setSpeedNow",
+            "cpuReset",
+            "prepareForSleep",
+            "recoverFromSleep",
+        ):
+            self.assertIn(f'functionName->isEqualTo("{function}")', source)
+
+    def test_interrupt_mask_is_separate_from_client_payload(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        self.assertIn(
+            "pmu->dispatchPMUInterrupts(pmu->interruptState[0]",
+            source,
+        )
+        self.assertIn("(UInt32)(pmu->charCountR - 1)", source)
+        self.assertIn("&(pmu->interruptState[1])", source)
+
+        apple_i2c = (
+            ROOT / "src/powerpc/AppleI2C-400.0.3/PPCI2CInterface.cpp"
+        ).read_text(encoding="latin-1")
+        self.assertIn(
+            "handlePMUi2cInterrupt(IOService *client, UInt8 interruptMask, "
+            "UInt32 length, UInt8 *buffer)",
+            apple_i2c,
+        )
+        self.assertIn("UInt8 myTypeInfo = buffer[0];", apple_i2c)
+
+    def test_client_callbacks_are_made_outside_the_registration_lock(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        start = source.index("void ApplePMU::dispatchPMUInterrupts")
+        end = source.index("// buttonInput", start)
+        dispatch = source[start:end]
+
+        unlock = dispatch.rindex("IOLockUnlock(pmuClientLock)")
+        callback = dispatch.index("(*dispatchList[index].callback)")
+        self.assertLess(unlock, callback)
+        self.assertIn("dispatchList[dispatchCount].client->retain()", dispatch)
+        self.assertIn("dispatchList[index].client->release()", dispatch)
+
+    def test_sleep_reset_and_speed_packets_match_recovered_contract(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        misc = (CANDIDATE / "pmumisc.h").read_text(encoding="latin-1")
+
+        self.assertIn("UInt8 sleepSignature[4] = { 'M', 'A', 'T', 'T' };", source)
+        self.assertIn("sendMiscCommand(kPMUsleepReq", source)
+        self.assertIn("reply != kPMUsleepAck", source)
+
+        self.assertIn("kPMUcpuSpeed", misc)
+        self.assertIn("= 0x7D", misc)
+        self.assertIn("UInt8 speedCommand[5] = { 'W', 'O', 'O', 'F', 0 };", source)
+        self.assertIn("speedCommand[4] = (UInt8)lowSpeed;", source)
+        self.assertIn("sendMiscCommand(kPMUcpuSpeed", source)
+
+        self.assertIn(
+            "sendMiscCommand(kPMUresetCPU, 0, NULL, &replyLength, NULL)",
+            source,
+        )
+
+    def test_apple_cpu_caller_defines_speed_selector_and_transition_split(self):
+        risc2 = (
+            ROOT / "src/powerpc/AppleMacRISC2PE-187.0.5/MacRISC2CPU.cpp"
+        ).read_text(encoding="latin-1")
+        root_domain = (
+            ROOT / "src/powerpc/xnu-1504.15.3/iokit/Kernel/IOPMrootDomain.cpp"
+        ).read_text(encoding="latin-1")
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+
+        self.assertIn("newLevel == 0 => run fast", risc2)
+        self.assertIn("newLevel == 1 => run slow", risc2)
+        self.assertIn(
+            'pmu->callPlatformFunction("setSpeedNow", false, '
+            "(void *)currentProcessorSpeed",
+            risc2,
+        )
+        self.assertIn("ml_ppc_sleep();", risc2)
+
+        self.assertIn('"prepareForSleep"', root_domain)
+        self.assertIn("getPlatform()->sleepKernel();", root_domain)
+        self.assertIn('"recoverFromSleep"', root_domain)
+
+        prepare = source[source.index("IOReturn ApplePMU::prepareForSleep"):
+                         source.index("IOReturn ApplePMU::recoverFromSleep")]
+        recover = source[source.index("IOReturn ApplePMU::recoverFromSleep"):
+                         source.index("IOReturn ApplePMU::callPlatformFunction")]
+        self.assertIn("DisablePMUInterrupt()", prepare)
+        self.assertIn("EnablePMUInterrupt()", recover)
+        self.assertNotIn("ml_ppc_sleep", source)
+
+    def test_historical_command_table_accepts_variable_0x7d_payload(self):
+        table = (CANDIDATE / "pmutables.h").read_text(encoding="latin-1")
+        segment = table[table.index("// 0x70 - 0x7F"):
+                        table.index("// 0x80 - 0x8F")]
+        # 0x7A..0x7D are four variable-length entries; 0x7D is the last.
+        self.assertIn("-1,-1,-1,-1", segment)
+        self.assertIn("4,", segment)
+        self.assertIn("// 0x7E Enter Shutdown Mode", segment)
+        self.assertIn("// 0x7F Enter Sleep Mode", segment)
+
+    def test_manifest_pins_non_apple_evidence_as_corroboration_only(self):
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        self.assertEqual(
+            manifest["later_interface_evidence"]["commit"],
+            "1803de6542e90ac878fd99aa808b15449a124fb4",
+        )
+        self.assertIn(
+            "not Snow source authority",
+            manifest["later_interface_evidence"]["role"],
+        )
+        commits = {
+            item["repo"]: item["commit"]
+            for item in manifest["speed_lifecycle_corroboration"]
+        }
+        self.assertEqual(
+            commits["torvalds/linux"],
+            "09a36f3815fa2b8b490d085bd52abe1817fe9b25",
+        )
+        self.assertEqual(
+            commits["2waymirror/freebsd"],
+            "29ea1ed6eb4abf9a89c0cff40da649fe4cefb240",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -300,11 +300,17 @@ requirements. The DriveBay GPIO target is not part of this boundary because its
 ApplePMU fallback is commented out in Apple's source.
 
 No provider is accepted merely from historical or third-party reconstruction
-evidence. Promotion requires an auditable adaptation of the Apple-origin
-transport to the later Apple client ABI, with unresolved sleep/speed/interrupt
-semantics kept explicit. See
-`docs/provenance/ApplePMU-historical-donor-recovery.md` and
-`docs/provenance/ApplePMU-snow-client-contract.md`.
+evidence. A bounded adaptation now lives at
+`historical/reconstructions/ApplePMU-snow-adapter/`, deliberately outside
+`src/powerpc/`. It may be reviewed and regression-tested as reconstruction
+source but cannot become an accepted build input until the remaining
+user-client/build closure is completed and the provider is explicitly promoted
+with separate provenance. Non-Apple PowerMac sources are permitted only as
+pinned corroboration for protocol/lifecycle details absent from published Apple
+provider source; they do not replace Apple source authority. See
+`docs/provenance/ApplePMU-historical-donor-recovery.md`,
+`docs/provenance/ApplePMU-snow-client-contract.md`, and
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`.
 
 These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/adb-input-devices-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "purpose": "Non-active Snow Leopard ApplePMU reconstruction candidate; source/API work only",
+  "status": {
+    "active_provider": false,
+    "under_src_powerpc": false,
+    "build_input": false,
+    "compilation_claimed": false,
+    "runtime_claimed": false,
+    "hardware_claimed": false,
+    "target_unblock_claimed": false
+  },
+  "apple_base": {
+    "donor_path": "historical/donors/ApplePMU-xnu-1.1",
+    "source_repo": "neozeed/Darwin_1.0",
+    "source_commit": "1fa6ce3b7e7926a8dbb73ea754e891b346407f04",
+    "source_path": "xnu-1-1/iokit/Drivers/platform/drvApplePMU",
+    "license": "Apple Public Source License 1.1 as carried by the source headers",
+    "donor_tree_after_contract_metadata": "19da2fa23ccb48aa0e00ecbf561e42eeda7fe1ef"
+  },
+  "modified_files": {
+    "pmu.cpp": {
+      "blob": "944b944cfc014f1c5b7ca89d2586e438a98525b9",
+      "delta": [
+        "publish later IOPMU resource identity",
+        "later callPlatformFunction dispatcher",
+        "sendMiscCommand parameter-block bridge",
+        "multi-client PMU interrupt registration/removal and payload-only dispatch",
+        "sleepNow MATT/0x7F transaction",
+        "setSpeedNow 0x7D WOOF selector transaction",
+        "cpuReset 0xD0 bridge",
+        "prepareForSleep/recoverFromSleep unsolicited-CB1 bracket"
+      ]
+    },
+    "pmupriv.h": {
+      "blob": "c55528677fb6046d970c6ba04e71696afef5c445",
+      "delta": [
+        "later sendMisc parameter block",
+        "later PMU interrupt callback/client types",
+        "adapter state and method declarations"
+      ]
+    },
+    "pmumisc.h": {
+      "blob": "ce5e1c14408fcb0661a2f297da8262bc1bea49cd",
+      "delta": [
+        "symbolic kPMUcpuSpeed = 0x7D reconstruction constant"
+      ]
+    }
+  },
+  "unchanged_donor_files": [
+    "IOPMUADBController.cpp",
+    "IOPMUADBController.h",
+    "IOPMUNVRAMController.cpp",
+    "IOPMUNVRAMController.h",
+    "IOPMUPwrController.cpp",
+    "IOPMUPwrController.h",
+    "IOPMURTCController.cpp",
+    "IOPMURTCController.h",
+    "pmu.h",
+    "pmutables.h"
+  ],
+  "apple_contract_authority": {
+    "document": "docs/provenance/ApplePMU-snow-client-contract.md",
+    "resource": "IOPMU",
+    "service": "ApplePMU",
+    "platform_functions": [
+      "sendMiscCommand",
+      "registerForPMUInterrupts",
+      "deRegisterClient",
+      "sleepNow",
+      "setSpeedNow",
+      "cpuReset",
+      "prepareForSleep",
+      "recoverFromSleep"
+    ],
+    "callback_payload_rule": "interruptState[0] is passed separately as the interrupt mask; client buffer begins at interruptState[1]"
+  },
+  "later_interface_evidence": {
+    "repo": "OpenDarwin-CVS/XPostFacto",
+    "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
+    "path": "Extensions/OpenPMU",
+    "key_blobs": {
+      "OpenPMU.cpp": "bc05cb98fae873e70907303b30b974e468f03ca6",
+      "OpenPMU.h": "dc45c801dfd3a9085875e1fe4f8eb09e8d67c500"
+    },
+    "role": "later ABI and behavioral reconstruction evidence only; not Snow source authority"
+  },
+  "speed_lifecycle_corroboration": [
+    {
+      "repo": "torvalds/linux",
+      "commit": "09a36f3815fa2b8b490d085bd52abe1817fe9b25",
+      "files": {
+        "drivers/cpufreq/pmac32-cpufreq.c": "a22c22bd693a76cd73b53f19025214f8446c702a",
+        "drivers/macintosh/via-pmu.c": "8c652c15018c017ae8bc72b864630528afaa4b51",
+        "include/uapi/linux/pmu.h": "f2fc1bd800179284e2289e071729907a4bdb95d7"
+      },
+      "observed": "PMU_CPU_SPEED=0x7D, WOOF+low_speed packet, PMU suspend/resume bracket around the low-level platform transition"
+    },
+    {
+      "repo": "2waymirror/freebsd",
+      "commit": "29ea1ed6eb4abf9a89c0cff40da649fe4cefb240",
+      "files": {
+        "sys/powerpc/powermac/pmu.c": "7a88b6f3054078906ddd9a3ddfe3612189e27437"
+      },
+      "observed": "same 0x7D WOOF+selector packet and explicit PMU CB1 disable/restore around the platform sleep transition"
+    }
+  ],
+  "implementation_boundaries": [
+    "Apple source remains implementation authority where available",
+    "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
+    "candidate is intentionally outside src/powerpc until compile/link/runtime validation and remaining service/user-client closure",
+    "legacy AutoWake/AutoPower user-client property bridge is not implemented by this core adapter candidate"
+  ]
+}

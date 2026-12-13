@@ -94,10 +94,17 @@ The latest source-reconciliation wave is:
 implementation source is pinned, and the later Snow/Leopard client ABI has now
 been mapped across IOI2CFamily, AppleI2C, IOGraphics, MacRISC4, Snow XNU,
 PowerManagement, retained MacRISC2, PC Card eject and excluded PMU-backed ADB.
-The remaining source task is a bounded Snow-compatible provider adaptation over
-the Apple-origin PMU transport; no provider, build or runtime acceptance is
-claimed by the contract map. See
-`docs/provenance/ApplePMU-snow-client-contract.md`.
+A bounded Snow-compatible provider adaptation is now materialized outside the
+active tree at
+`historical/reconstructions/ApplePMU-snow-adapter/`. It bridges the pinned
+Apple-origin transport to the mapped later client ABI, including `IOPMU`,
+payload-stripped interrupt dispatch, sleep/reset commands, the reconstructed
+PowerMac `0x7D + WOOF + selector` speed transaction, and the PMU unsolicited
+interrupt bracket around Snow's processor-speed-change sleep. It remains a
+non-active reconstruction candidate: no provider, build, runtime or hardware
+acceptance is claimed. See
+`docs/provenance/ApplePMU-snow-client-contract.md` and
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`.
 
 ## Validation boundary
 

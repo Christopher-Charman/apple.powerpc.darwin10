@@ -21,11 +21,19 @@ add `cpuReset` and interrupt deregistration requirements.
 
 The historical driver already provides the ApplePMU service, PMU transport,
 direct misc-command path, RTC/NVRAM/ADB children and PMU protocol constants.
-The unresolved source frontier is the later `IOPMU` resource and
-`callPlatformFunction`/lifecycle ABI: interrupt fan-out, sleep, processor
-speed, reset, prepare/recover, and legacy interest-message behavior. No active
+A non-active reconstruction at
+`historical/reconstructions/ApplePMU-snow-adapter/` now supplies the mapped
+later `IOPMU` and `callPlatformFunction` ABI, multi-client payload-stripped
+interrupt fan-out, sleep/reset commands, the evidence-backed PowerMac
+`0x7D + WOOF + selector` processor-speed transaction, and the unsolicited-PMU
+interrupt bracket used around Snow's speed-change sleep.
+
+The remaining provider frontier is active build/personality integration plus
+the legacy ApplePMU user-client compatibility surface (notably AutoWake/
+AutoPower), followed by compile/link and PowerPC runtime validation. No active
 ApplePMU provider is accepted yet. See
-`docs/provenance/ApplePMU-snow-client-contract.md`.
+`docs/provenance/ApplePMU-snow-client-contract.md` and
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`.
 
 ## Continuing source-level restoration
 

@@ -1,0 +1,143 @@
+# ApplePMU Snow adapter: non-active reconstruction candidate
+
+## Status
+
+A source-level ApplePMU reconstruction candidate is materialized at:
+
+`historical/reconstructions/ApplePMU-snow-adapter/`
+
+It is deliberately **not** under `src/powerpc/`, is not an accepted build
+input, and does not change the acceptance state of any ApplePMU-dependent
+target.
+
+The candidate is derived from the pinned Apple Darwin 1.0/xnu-1.1 PMU donor.
+All copied driver/controller files remain donor-identical except:
+
+- `pmu.cpp`;
+- `pmupriv.h`;
+- `pmumisc.h`.
+
+Exact evidence identities and candidate blobs are recorded in the candidate
+`SOURCE.json`.
+
+## Recovered later provider ABI
+
+The candidate implements the provider surface already established from Apple's
+published Leopard/Snow clients:
+
+- service identity `ApplePMU` from the historical class;
+- later published resource `IOPMU`;
+- `sendMiscCommand`;
+- `registerForPMUInterrupts`;
+- `deRegisterClient`;
+- `sleepNow`;
+- `setSpeedNow`;
+- `cpuReset`;
+- `prepareForSleep`;
+- `recoverFromSleep`.
+
+Unknown platform functions continue through
+`IOService::callPlatformFunction`.
+
+## PMU interrupt adaptation
+
+The historical Apple driver receives unsolicited PMU packets with the interrupt
+mask in byte zero. Published later clients prove that the later provider removes
+that byte from the payload and supplies it separately as the callback mask:
+
+- AppleI2C's callback treats `buffer[0]` as PMU-I2C type information while the
+  interrupt mask is a separate argument;
+- ApplePMUPCCardEject treats `buffer[0]` as eject operation and
+  `buffer[1]` as socket;
+- IOPMUADBController treats the callback buffer as ADB/environment payload.
+
+The candidate therefore dispatches:
+
+`interrupt mask = interruptState[0]`
+
+`payload length = charCountR - 1`
+
+`payload = &interruptState[1]`
+
+The original xnu-1.1 ADB/RTC/power internal consumers continue to see the
+historical full packet. Later clients use a separate lock-protected client list;
+callbacks are made outside the registration lock and snapshotted client objects
+are retained for the duration of callback dispatch.
+
+## Sleep and reset commands
+
+`sleepNow` reuses Apple's historical `kPMUsleepReq == 0x7F` transport with
+the four-byte `MATT` signature and waits for `kPMUsleepAck == 0x70`. That
+matches both Apple's historical command definitions/table and the pinned later
+OpenPMU interface evidence.
+
+`cpuReset` reuses Apple's historical `kPMUresetCPU == 0xD0` command. This is
+the same command used by the Apple xnu-1.1 platform-expert restart hook. The
+later MacRISC2 recovery caller invokes `cpuReset` and then deliberately spins
+waiting for hardware reset.
+
+## Processor-speed transition
+
+Apple's MacRISC2 caller explicitly defines:
+
+- level `0` = fast/high;
+- level `1` = slow/low.
+
+It stores that level, notifies the root domain, and during CPU quiesce invokes
+`setSpeedNow(level)` before the existing low-level `ml_ppc_sleep()`
+transition.
+
+The public Apple provider source gap does not expose the later speed command.
+Two independent PowerMac PMU implementations were therefore pinned as
+**corroborating evidence only**:
+
+- Linux commit `09a36f3815fa2b8b490d085bd52abe1817fe9b25`;
+- FreeBSD mirror commit
+  `29ea1ed6eb4abf9a89c0cff40da649fe4cefb240`.
+
+Both implement the PMU speed transaction as command `0x7D` with payload
+`WOOF` plus the low-speed selector. Both separate the PMU command from the
+platform sleep/reset transition. FreeBSD additionally brackets the transition
+by disabling/restoring the PMU CB1 unsolicited interrupt.
+
+The candidate consequently implements only the PMU transaction:
+
+`0x7D + 'W' 'O' 'O' 'F' + {0|1}`
+
+and leaves the low-level CPU/platform transition in Apple's MacRISC/XNU path.
+
+## prepareForSleep / recoverFromSleep
+
+Snow XNU brackets the PPC processor-speed-change kernel sleep with
+`ApplePMU.prepareForSleep` and `ApplePMU.recoverFromSleep`.
+
+The historical Apple transport has separate VIA interrupt paths for unsolicited
+PMU CB1 service and shift-register command completion. The candidate maps the
+later bracket to:
+
+- `prepareForSleep`: disable unsolicited PMU CB1 delivery;
+- `recoverFromSleep`: restore unsolicited PMU CB1 delivery.
+
+This leaves the shift-register command path available for the intervening
+`setSpeedNow` transaction and matches the independently observed PowerMac PMU
+lifecycle.
+
+## Remaining source closure
+
+This candidate does not yet establish active-source promotion. Before that:
+
+1. the candidate must pass all source/provenance regressions;
+2. its Snow IOKit/PowerPC compile surface must be reconciled in a real build
+   target/personality;
+3. the legacy ApplePMU user-client compatibility surface must be recovered,
+   especially the old `AutoWake` / `AutoPower` property redirection used by
+   the restored PowerManagement path;
+4. build/link must be verified on the appropriate PowerPC toolchain;
+5. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake and
+   processor-speed behavior must be verified on PowerPC hardware.
+
+AppleCuda's published Snow source already supplies official Apple evidence for
+the legacy AutoWake/AutoPower userland compatibility behavior and is the next
+source-recovery boundary.
+
+No compilation or PowerPC hardware result is claimed by this increment.
