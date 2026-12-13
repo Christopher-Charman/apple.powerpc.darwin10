@@ -15,7 +15,7 @@ replacing it with a new driver.
 
 The base files come from
 `historical/donors/ApplePMU-xnu-1.1/`. All copied donor files remain
-donor-identical except `pmu.cpp`, `pmupriv.h`, and `pmumisc.h`.
+donor-identical except `pmu.cpp`, `pmupriv.h`, `pmumisc.h`, and the reconstructed `IOPMUPwrController.cpp/.h` pair.
 `ApplePMUUserClient.cpp/.h` are reconstruction files derived from the
 compatibility behavior Apple publishes in Snow's `AppleCuda-110.0.2`.
 
@@ -59,8 +59,9 @@ Darwin 1.0 donor:
 The candidate therefore no longer instantiates private ADB or NVRAM controller
 children. The external later ADB controller can consume the candidate's
 mask/payload dispatcher, while RTC remains provider-side. The later
-power-controller and `IOPMPowerSource` behavior remain reconstruction work.
-See `docs/provenance/ApplePMU-later-provider-layout.md`.
+`IOPMUPwrController` lifecycle is now reconstructed as a non-active
+provider-side child and wires the bounded `IOPMPowerSource` objects described
+below. See `docs/provenance/ApplePMU-later-provider-layout.md`.
 
 ## Snow power-source reconstruction
 
@@ -79,12 +80,17 @@ voltage/time state through Snow setters, rebuilds legacy `IOBatteryInfo`, and
 finishes through `IOPMPowerSource::updateStatus()`.
 
 It deliberately does **not** infer Snow `ExternalChargeCapable` from the
-corroborating `SMBusHighCharge` bit, and it is not yet constructed by
-ApplePMU. Battery topology, environment interrupts, lid/AC notifications and
-power-source lifecycle belong to the still-unresolved later
-`IOPMUPwrController` reconstruction.
+corroborating `SMBusHighCharge` bit. The reconstructed
+`IOPMUPwrController` now creates at most the two Apple-published PMU battery
+selectors, attaches/starts/registers them using Snow's own IOService battery
+lifecycle, updates them on PMU environment changes, publishes the initial
+external-switch state, and translates lid/AC/front-panel/battery events through
+Snow's root-domain power notifications. OpenPMU is used only for the closed
+controller behavior; Snow XNU and Snow PowerManagement remain API/lifecycle
+authority.
 
-See `docs/provenance/ApplePMU-snow-power-source-candidate.md`.
+See `docs/provenance/ApplePMU-snow-power-source-candidate.md` and
+`docs/provenance/ApplePMU-snow-power-controller-candidate.md`.
 
 ## Snow user-client compatibility
 
@@ -134,11 +140,11 @@ Promotion into `src/powerpc/` still requires source-level compatibility review
 against Snow's complete IOKit/PowerPC build environment, an explicit build
 target/personality, and then compile/link validation on the later PowerPC
 toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
-Remaining source closure is the later provider-side `IOPMUPwrController`
-environment/lifecycle behavior and wiring of the reconstructed power sources,
-the distinct PMU scheduled-power-on/startup-timer mapping, explicit non-active
-build target/personality integration, and then compile/link validation on the
-later PowerPC toolchain.
+The later provider-side `IOPMUPwrController` environment lifecycle and
+power-source wiring are now represented in the non-active candidate. Remaining
+source closure is the distinct PMU scheduled-power-on/startup-timer mapping and
+explicit non-active build target/personality integration, followed by
+compile/link validation on the later PowerPC toolchain.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
 power-source publication, external PMU-backed ADB, I2C, PC Card eject, and
