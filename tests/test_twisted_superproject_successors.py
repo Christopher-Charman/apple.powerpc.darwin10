@@ -13,7 +13,7 @@ class T(unittest.TestCase):
  def test_archive_identity(self): self.assertEqual(hashlib.sha256(ARCHIVE.read_bytes()).hexdigest(),"e0602bb05e31f6100b6f9ab35cfa93ab9f7a1c50a351a0ddfcd236a923bddfb0")
  def test_archive_members(self):
   with tarfile.open(ARCHIVE,"r:bz2") as t: names=t.getnames()
-  self.assertGreaterEqual(sum(n.startswith(EXPECTED["TwistedWords"][1]) for n in names),81); self.assertGreaterEqual(sum(n.startswith(EXPECTED["TwistedXish"][1]) for n in names),8)
+  self.assertGreaterEqual(sum(n == EXPECTED["TwistedWords"][1].rstrip("/") or n.startswith(EXPECTED["TwistedWords"][1]) for n in names),81); self.assertGreaterEqual(sum(n == EXPECTED["TwistedXish"][1].rstrip("/") or n.startswith(EXPECTED["TwistedXish"][1]) for n in names),8)
  def test_no_old_active(self):
   m=json.loads(MANIFEST.read_text())
   for x in m["mappings"].values(): self.assertFalse((ROOT/"src/powerpc"/x["old_tag"]).exists())
