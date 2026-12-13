@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "32ec16db44de44c39b62b6b66032f83a38f7aadf"
+EXPECTED_TREE = "1811e6505ac67e20db9d2ef3d2ed8151881b8695"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -115,6 +115,10 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
 
         self.assertIn(
+            "class ApplePMUPowerSource : public IOPMPowerSource",
+            header,
+        )
+        self.assertNotIn(
             "class IOPMUPowerSource : public IOPMPowerSource",
             header,
         )
@@ -156,7 +160,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         )
         self.assertEqual(
             power["status"],
-            "source candidate; constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
+            "source candidate; ApplePMUPowerSource is constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
         )
 
     def test_snow_power_controller_wires_bounded_source_lifecycle(self):
@@ -176,7 +180,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         )
         self.assertIn("fPlatform->numBatteriesSupported()", controller)
         self.assertIn("if (count > 2)", controller)
-        self.assertIn("new IOPMUPowerSource", controller)
+        self.assertIn("new ApplePMUPowerSource", controller)
         self.assertIn("source->attach(this)", controller)
         self.assertIn("source->start(this)", controller)
         self.assertIn("source->registerService(0)", controller)
