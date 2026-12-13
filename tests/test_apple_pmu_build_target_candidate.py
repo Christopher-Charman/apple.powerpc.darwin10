@@ -1,0 +1,147 @@
+"""Regression guards for the non-active Snow ApplePMU KEXT target candidate."""
+
+import json
+import plistlib
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
+PLIST = CANDIDATE / "Info-ApplePMU.plist"
+PROJECT = CANDIDATE / "ApplePMU.xcodeproj/project.pbxproj"
+
+EXPECTED_SOURCES = {
+    "pmu.cpp",
+    "ApplePMUUserClient.cpp",
+    "IOPMURTCController.cpp",
+    "IOPMUPwrController.cpp",
+    "IOPMUPowerSource.cpp",
+}
+
+EXPECTED_LIBRARIES = {
+    "com.apple.kernel.6.0": "7.9.9",
+    "com.apple.kpi.iokit": "8.0.0",
+    "com.apple.kpi.libkern": "8.0.0",
+    "com.apple.kpi.mach": "8.0.0",
+}
+
+
+class ApplePMUBuildTargetCandidateTests(unittest.TestCase):
+    def test_bundle_identity_matches_pinned_applepmu_runtime(self):
+        with PLIST.open("rb") as handle:
+            plist = plistlib.load(handle)
+
+        self.assertEqual(plist["CFBundleIdentifier"], "com.apple.driver.ApplePMU")
+        self.assertEqual(plist["CFBundleExecutable"], "ApplePMU")
+        self.assertEqual(plist["CFBundleVersion"], "2.5.6d2")
+        self.assertEqual(plist["CFBundleShortVersionString"], "2.5.6")
+        self.assertEqual(plist["CFBundlePackageType"], "KEXT")
+        self.assertEqual(plist["OSBundleRequired"], "Root")
+
+        personality = plist["IOKitPersonalities"]["ApplePMU"]
+        self.assertEqual(personality["CFBundleIdentifier"], "com.apple.driver.ApplePMU")
+        self.assertEqual(personality["IOClass"], "ApplePMU")
+        self.assertEqual(personality["IOProviderClass"], "AppleVIADevice")
+        self.assertEqual(personality["IONameMatch"], "pmu")
+
+    def test_bundle_dependencies_are_bounded_to_provider_side_kpis(self):
+        with PLIST.open("rb") as handle:
+            plist = plistlib.load(handle)
+
+        self.assertEqual(plist["OSBundleLibraries"], EXPECTED_LIBRARIES)
+        self.assertNotIn("com.apple.iokit.IOADBFamily", plist["OSBundleLibraries"])
+
+    def test_target_is_powerpc_only_and_uses_apple_kext_build_pattern(self):
+        project = PROJECT.read_text(encoding="utf-8")
+
+        self.assertIn('productType = "com.apple.product-type.kernel-extension";', project)
+        self.assertGreaterEqual(project.count("ARCHS = ppc;"), 3)
+        self.assertGreaterEqual(project.count("VALID_ARCHS = ppc;"), 3)
+        self.assertGreaterEqual(project.count("GCC_PREPROCESSOR_DEFINITIONS = _BIG_ENDIAN;"), 3)
+        self.assertGreaterEqual(project.count("KERNEL_MODULE = YES;"), 3)
+        self.assertGreaterEqual(project.count("MODULE_IOKIT = YES;"), 3)
+        self.assertGreaterEqual(
+            project.count("MODULE_NAME = com.apple.driver.ApplePMU;"),
+            3,
+        )
+        self.assertGreaterEqual(project.count("MODULE_VERSION = 2.5.6d2;"), 3)
+        self.assertIn('INFOPLIST_FILE = "Info-ApplePMU.plist";', project)
+        self.assertIn("KEXTPreprocess", project)
+        self.assertIn("KEXTPostprocess", project)
+
+        for forbidden_arch in ("i386", "x86_64", "arm64"):
+            self.assertNotIn(forbidden_arch, project)
+
+    def test_source_phase_contains_only_later_provider_components(self):
+        project = PROJECT.read_text(encoding="utf-8")
+        start = project.index("/* Begin PBXSourcesBuildPhase section */")
+        end = project.index("/* End PBXSourcesBuildPhase section */", start)
+        source_phase = project[start:end]
+
+        names = set(re.findall(r"/\* ([^*]+\.cpp) in Sources \*/", source_phase))
+        self.assertEqual(names, EXPECTED_SOURCES)
+
+        for excluded in ("IOPMUADBController.cpp", "IOPMUNVRAMController.cpp"):
+            self.assertNotIn(excluded, project)
+
+    def test_manifest_preserves_non_active_boundary_and_authority(self):
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        status = manifest["status"]
+        self.assertFalse(status["active_provider"])
+        self.assertFalse(status["under_src_powerpc"])
+        self.assertFalse(status["build_input"])
+        self.assertFalse(status["compilation_claimed"])
+        self.assertFalse(status["runtime_claimed"])
+        self.assertFalse(status["hardware_claimed"])
+
+        build = manifest["build_target_candidate"]
+        self.assertIn("non-active", build["status"])
+        self.assertEqual(build["product"], "ApplePMU.kext")
+        self.assertEqual(build["bundle_id"], "com.apple.driver.ApplePMU")
+        self.assertEqual(build["version"], "2.5.6d2")
+        self.assertEqual(set(build["source_phase"]), EXPECTED_SOURCES)
+        self.assertEqual(
+            set(build["deliberately_excluded"]),
+            {"IOPMUADBController.cpp", "IOPMUNVRAMController.cpp"},
+        )
+
+        keylargo = build["build_pattern_authority"]["AppleKeyLargo"]
+        self.assertEqual(
+            keylargo["project_blob"],
+            "418232657055b06e33ba5fc207b75e9d374fc1d5",
+        )
+        applecuda = build["build_pattern_authority"]["AppleCuda"]
+        self.assertEqual(
+            applecuda["project_blob"],
+            "ee4f90fe118f90cfdcd74bb9d8140e998e081706",
+        )
+
+    def test_scheduled_power_on_remains_independent_and_unresolved(self):
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        unresolved = manifest["build_target_candidate"]["unresolved"]
+
+        self.assertIn(
+            "scheduled power-on/startup-timer PMU wire mapping",
+            unresolved,
+        )
+        self.assertIn("PowerPC toolchain compile/link validation", unresolved)
+
+        provider_unresolved = manifest["provider_component_split"][
+            "unresolved_provider_side"
+        ]
+        self.assertIn(
+            "scheduled power-on/startup timer wire mapping",
+            provider_unresolved,
+        )
+        self.assertNotIn(
+            "explicit non-active KEXT build target/personality",
+            provider_unresolved,
+        )
+
+        provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        self.assertNotIn("kIOPMSettingAutoPowerSecondsKey", provider)
+
+
+if __name__ == "__main__":
+    unittest.main()
