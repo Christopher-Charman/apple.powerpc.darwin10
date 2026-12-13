@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "ae940634b0fd1d928f61d8855b17905a3f563c7d"
+EXPECTED_TREE = "2bfb69c5bbe1d3595efd2470d077e891b261cef9"
 
 DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
 DONOR_CODE_FILES = {
@@ -66,6 +66,38 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
                 (DONOR / name).read_bytes(),
                 name,
             )
+
+    def test_later_provider_component_split_is_preserved(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        header = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertNotIn('#include "IOPMUADBController.h"', source)
+        self.assertNotIn('#include "IOPMUNVRAMController.h"', source)
+        self.assertNotIn("new IOPMUADBController", source)
+        self.assertNotIn("new IOPMUNVRAMController", source)
+        self.assertNotIn("ourADBinterface", header)
+        self.assertNotIn("ourNVRAMinterface", header)
+        self.assertIn("ourRTCinterface = new IOPMURTCController", source)
+
+        layout = manifest["later_provider_layout"]
+        personality = layout["apple_personality"]
+        self.assertEqual(personality["IOClass"], "ApplePMU")
+        self.assertEqual(personality["IOProviderClass"], "AppleVIADevice")
+        self.assertEqual(personality["IONameMatch"], "pmu")
+
+        split = manifest["provider_component_split"]
+        self.assertIn("IOPMUADBController.cpp", split["external_adb_provider"])
+        self.assertIn("disables IOPMUNVRAMController", split["nvram_boundary"])
+
+        external_adb = (
+            ROOT
+            / "src/releases/10.5.8/IOADBFamily-6"
+            / "platform/drvApplePMU/IOPMUADBController.cpp"
+        ).read_text(encoding="latin-1")
+        self.assertIn('serviceMatching("ApplePMU")', external_adb)
+        self.assertIn('"registerForPMUInterrupts"', external_adb)
+        self.assertIn('"sendMiscCommand"', external_adb)
 
     def test_later_service_identity_and_platform_functions_are_present(self):
         source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
