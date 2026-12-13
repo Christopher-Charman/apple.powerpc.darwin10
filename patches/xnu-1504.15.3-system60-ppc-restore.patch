@@ -1,0 +1,11 @@
+--- a/src/powerpc/xnu-1504.15.3/config/Makefile
++++ b/src/powerpc/xnu-1504.15.3/config/Makefile
+@@ -72,6 +72,8 @@
+ 
+ ifeq ($(ARCH_CONFIG),I386)
+ SUPPORT_SYSTEM60_KEXT	= 1
++else ifeq ($(ARCH_CONFIG),PPC)
++SUPPORT_SYSTEM60_KEXT	= 1
+ else ifeq ($(ARCH_CONFIG),ARM)
+ SUPPORT_SYSTEM60_KEXT	= 1
+ else
