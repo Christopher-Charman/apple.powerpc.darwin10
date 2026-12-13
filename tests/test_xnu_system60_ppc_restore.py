@@ -32,16 +32,19 @@ class XnuSystem60PpcRestoreTests(unittest.TestCase):
         self.assertIn("SUPPORT_SYSTEM60_KEXT\t= 0", snow)
 
     def test_retained_snow_ppc_exports_cover_canonical_legacy_consumers(self):
-        exports = (ACTIVE / "config/System6.0.ppc.exports").read_text(
+        common = (ACTIVE / "config/System6.0.exports").read_text(
+            encoding="latin-1"
+        )
+        ppc = (ACTIVE / "config/System6.0.ppc.exports").read_text(
             encoding="latin-1"
         )
 
         for symbol in (
             "_PE_read_write_time_of_day",
             "_PE_write_IIC",
-            "_pmap_find_phys",
         ):
-            self.assertIn(symbol, exports)
+            self.assertIn(symbol, ppc)
+        self.assertIn("_pmap_find_phys", common)
 
         info = (
             ACTIVE
