@@ -11,6 +11,7 @@
 #include "pmupriv.h"
 
 #include <IOKit/pwr_mgt/IOPM.h>
+#include <IOKit/IOLib.h>
 #include <libkern/c++/OSDictionary.h>
 #include <libkern/c++/OSNumber.h>
 
