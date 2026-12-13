@@ -1,0 +1,16 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/powerpc/configd_plugins-75",
+  "source_tree_sha": "1fe3c89ae20b91a4267965d330ffd3ef88a6be14",
+  "snow_leopard_superproject_path": "src/apple-darwin-10.6.8/configd_plugins",
+  "snow_leopard_gitlink_commit": "d33301af1af04f57c3a4c2ce0d29c95cca256333",
+  "upstream_repository": "https://github.com/apple-oss-distributions/configd_plugins",
+  "upstream_tag": "configd_plugins-75",
+  "upstream_commit": "d33301af1af04f57c3a4c2ce0d29c95cca256333",
+  "provenance_class": "snow-leopard-superproject-dependency",
+  "release_manifest_member": false,
+  "tracked_blobs": 26,
+  "mutation": "none",
+  "rationale": "Materialize the exact configd_plugins source pinned by Apple's Darwin 10.6.8 superproject. The upstream project retains a PPC-only aggregate target and explicit __ppc__ interface-naming behavior.",
+  "reviewer": "pending independent source review"
+}
