@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "c97106e2c223a6d62f8e49a3b7e3e4e00e4fab17"
+EXPECTED_TREE = "32ec16db44de44c39b62b6b66032f83a38f7aadf"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -199,6 +199,39 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             "capacityPercentRemaining()",
         ):
             self.assertIn(accessor, controller)
+
+        self.assertIn("IOWorkLoop *fDeferredWorkLoop", controller_h)
+        self.assertIn("IOTimerEventSource *fPowerUpdateTimer", controller_h)
+        self.assertIn("IOWorkLoop::workLoop()", controller)
+        self.assertIn(
+            "IOTimerEventSource::timerEventSource(this, powerUpdateTimerFired)",
+            controller,
+        )
+        self.assertIn("fPowerUpdateTimer->setTimeoutMS(1)", controller)
+
+        handler = controller[
+            controller.index("IOPMUPwrController::handleEnvInterrupt"):
+            controller.index("IOPMUPwrController::getInitialSwitchState"),
+        ]
+        self.assertIn("kIOPMClamshellClosed", handler)
+        self.assertIn("kIOPMClamshellOpened", handler)
+        self.assertIn("kIOPMPowerButton", handler)
+        self.assertIn("schedulePowerSourceRefresh()", handler)
+        self.assertNotIn("updatePowerSources()", handler)
+        self.assertNotIn("kIOPMSleepNow", handler)
+
+        deferred = controller[
+            controller.index("IOPMUPwrController::powerUpdateTimerFired"):
+            controller.index("IOPMUPwrController::updatePowerSources"),
+        ]
+        self.assertIn("controller->updatePowerSources()", deferred)
+        self.assertIn("kIOPMPowerEmergency", deferred)
+
+        availability = controller[
+            controller.index("IOPMUPwrController::powerAvailable"):
+            controller.index("IOPMUPwrController::powerCallback"),
+        ]
+        self.assertNotIn("updatePowerSources()", availability)
 
         self.assertIn('#include "IOPMUPwrController.h"', provider)
         self.assertIn("ourPwrinterface = new IOPMUPwrController", provider)
