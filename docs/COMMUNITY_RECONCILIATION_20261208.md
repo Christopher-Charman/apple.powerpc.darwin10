@@ -16,6 +16,14 @@ When the B2 source/diffs are published, reconcile them component-by-component ag
 
 Thread: <https://forums.macrumors.com/threads/10-6-snow-leopard-powerpc-development.2439769/page-34>
 
+## Owner scope update — 13 December 2026
+
+The repository owner reports that @barracuda156 is using the A5 image as the base for Claude-assisted Beta image work, with a current emphasis on compatibility with modern MacPorts. That work is useful community integration evidence, but it is intentionally a different engineering objective from this repository's canonical source path.
+
+The canonical `PowerPC` objective is to reconstruct the **official Snow Leopard base system** from pinned Apple Darwin 10 / Snow Leopard sources, exact Apple-superproject dependencies and bounded historical donors. A5/Beta image changes, modern MacPorts adaptations and other community integration choices may be compared component-by-component where source and provenance are available; they are not automatically authoritative over the Apple source baseline.
+
+When canonical source/dependency closure reaches the compile-and-test stage, build, link and runtime validation is intended to move onto owner-controlled PowerPC systems attached to the homelab network. This preserves the repository's source-only boundary on PowerPC-Darwin.org while providing real G4/G5 compilation and hardware evidence later.
+
 ## TLS/CFNetwork package from post #842
 
 Post #842 reports TLS 1.3 working on 10.6.8 through an optional compatibility change that installs OpenSSL 4 under a custom prefix and redirects CFNetwork's PowerPC slice through a shim. The author explicitly states that this is **not an OS fix** and will **not** be part of the B2 image or normal update series. Its intended consumers are legacy Apple applications such as Safari, WebKit and Mail; applications using independent modern TLS stacks do not require it.
