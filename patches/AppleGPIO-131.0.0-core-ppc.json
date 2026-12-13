@@ -1,7 +1,7 @@
 {
   "target": "10.6.8 PowerPC reconstruction",
   "source_tree": "src/powerpc/AppleGPIO-131.0.0",
-  "source_tree_sha": "d0521926a837174b367ce32684124a1420174de0",
+  "source_tree_sha": "b2eb2427d3ba01dcef0c34565b1b689eaa143c68",
   "recovered_source": "src/releases/10.5.8/AppleGPIO-131.0.0",
   "recovered_source_tree_sha": "4dbf8e63de70cde797f8af861491dfc80077ff47",
   "upstream_tag": "AppleGPIO-131.0.0",
@@ -14,12 +14,11 @@
   "accepted_targets": [
     "com.apple.driver.AppleGPIO",
     "com.apple.driver.MacIOGPIO",
-    "com.apple.driver.I2CGPIO"
+    "com.apple.driver.I2CGPIO",
+    "com.apple.driver.IOI2CDriveBayGPIO"
   ],
   "accepted_target_change": "VALID_ARCHS = ppc",
-  "unaccepted_targets": {
-    "com.apple.driver.IOI2CDriveBayGPIO": "materialized but not accepted; IOI2CDriveBayMGPIO requires ApplePMU runtime interrupt service that is not active"
-  },
+  "unaccepted_targets": {},
   "snow_dependencies": {
     "XNU": "src/powerpc/xnu-1504.15.3",
     "IOPlatformFunction": "src/powerpc/AppleMacRISC2PE-187.0.5/IOPlatformFunction",
@@ -27,7 +26,7 @@
     "AppleI2C": "src/powerpc/AppleI2C-400.0.3",
     "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1"
   },
-  "rationale": "Materialize the exact AppleGPIO project source and accept the three targets whose platform/I2C/KeyLargo dependencies are already active. Make only those targets explicitly PPC-valid; retain the DriveBay target without acceptance until ApplePMU is available.",
-  "validation_boundary": "source/API/build-policy for AppleGPIO/MacIOGPIO/I2CGPIO only; DriveBay target excluded; no compile, KEXT load, GPIO/I2C access, interrupt or hardware validation",
+  "rationale": "Materialize the exact AppleGPIO project source and accept all four KEXT targets whose platform/I2C/KeyLargo dependencies are represented in the active tree. IOI2CDriveBayMGPIO uses the published platform-drivebay-sense IOPlatformFunction interrupt resource; its ApplePMU fallback is disabled in the donor source. Make each target explicitly PPC-valid without changing implementation source.",
+  "validation_boundary": "source/API/build-policy for AppleGPIO/MacIOGPIO/I2CGPIO/IOI2CDriveBayGPIO; device-tree platform-drivebay-sense data, interrupt routing, KEXT load, GPIO/I2C electrical behavior and PowerPC hardware remain unvalidated",
   "reviewer": "pending independent source review"
 }

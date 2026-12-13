@@ -8,7 +8,15 @@
  				SECTORDER_FLAGS = "";
  				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
  				WRAPPER_EXTENSION = kext;
-@@ -763,6 +764,7 @@
+@@ -411,6 +412,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = IOI2CDriveBayGPIO;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = kext;
+@@ -763,6 +765,7 @@
  				OTHER_LDFLAGS = "";
  				OTHER_REZFLAGS = "";
  				PRODUCT_NAME = MacIOGPIO;
@@ -16,7 +24,7 @@
  				SECTORDER_FLAGS = "";
  				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
  				WRAPPER_EXTENSION = kext;
-@@ -905,6 +907,7 @@
+@@ -905,6 +908,7 @@
  				OTHER_LDFLAGS = "";
  				OTHER_REZFLAGS = "";
  				PRODUCT_NAME = I2CGPIO;
