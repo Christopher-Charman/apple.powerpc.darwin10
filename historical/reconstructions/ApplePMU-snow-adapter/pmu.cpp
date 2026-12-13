@@ -314,6 +314,8 @@ if ( !ourPwrinterface->init(ourRegEntry,this) ) {
         };
 
         if ( getPMRootDomain() != NULL ) {
+            // Match Snow AppleCuda's Energy Saver capability advertisement.
+            getPMRootDomain()->publishFeature("FileServer");
             getPMRootDomain()->registerPMSettingController(
                 settings,
                 OSMemberFunctionCast(IOPMSettingControllerCallback,
