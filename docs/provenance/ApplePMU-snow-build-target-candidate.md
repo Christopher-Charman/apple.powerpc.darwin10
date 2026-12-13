@@ -87,9 +87,16 @@ published sibling KEXT pattern:
 - `com.apple.kpi.libkern = 8.0.0`
 - `com.apple.kpi.mach = 8.0.0`
 
-This is a **compile candidate**, not a dependency-closure claim. The PowerPC
-toolchain must confirm whether additional exported-symbol dependencies are
-required.
+The `com.apple.kernel.6.0` edge is now grounded by the active PowerPC XNU
+reconstruction: Snow retained `System6.0.ppc.exports` but gated generation off
+for PPC after dropping the architecture, and the working XNU restores that
+retained compatibility symbol set. ApplePMU consumes
+`PE_read_write_time_of_day` from that set; the same restored set is already
+required by accepted AppleCuda/AppleMacRiscPCI source.
+
+This is still a **compile candidate**, not complete dependency closure. Direct
+Snow KPI/private-export dependencies outside `System6.0` remain subject to
+linker preflight and the PowerPC toolchain.
 
 ## Compile-preflight correction
 
