@@ -79,17 +79,29 @@ provenance only and are absent from the target.
 
 ## Candidate bundle dependencies
 
-The plist currently declares only the legacy kernel/KPI family needed by the
-published sibling KEXT pattern:
+The initial target copied AppleCuda's older `com.apple.kernel.6.0`
+dependency. Snow XNU's own symbol-set Makefile establishes that System6.0 is
+**not built for PPC**, so that dependency is not valid authority for the Snow
+PowerPC target.
 
-- `com.apple.kernel.6.0 = 7.9.9`
-- `com.apple.kpi.iokit = 8.0.0`
-- `com.apple.kpi.libkern = 8.0.0`
-- `com.apple.kpi.mach = 8.0.0`
+Snow's export lists instead establish the candidate's current dependency
+surface:
 
-This is a **compile candidate**, not a dependency-closure claim. The PowerPC
-toolchain must confirm whether additional exported-symbol dependencies are
-required.
+- `com.apple.kpi.iokit = 8.0.0` — exports `IOPMPowerSource`,
+  `IOPMPowerSourceList`, `IOWorkLoop`, `IOTimerEventSource`, root-domain
+  symbols, and the PowerPC `receivePowerNotification` entry point;
+- `com.apple.kpi.libkern = 8.0.0`;
+- `com.apple.kpi.mach = 8.0.0`;
+- `com.apple.kpi.private = 8.0` — required because `IOPlatformExpert` is
+  exported from Snow's Private symbol set, not the public IOKit set.
+
+Apple's Snow `IOPCIFamily-144` plist independently demonstrates the
+`com.apple.kpi.private = 8.0` dependency pattern. `com.apple.kernel.6.0`
+and `com.apple.iokit.IOADBFamily` are deliberately absent.
+
+This remains a **linker-preflight dependency candidate**, not a successful
+link claim. The PowerPC toolchain must still verify the complete unresolved
+symbol set.
 
 ## Compile-preflight correction
 
