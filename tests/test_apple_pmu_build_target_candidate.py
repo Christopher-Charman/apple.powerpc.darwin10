@@ -85,6 +85,15 @@ class ApplePMUBuildTargetCandidateTests(unittest.TestCase):
         for excluded in ("IOPMUADBController.cpp", "IOPMUNVRAMController.cpp"):
             self.assertNotIn(excluded, project)
 
+    def test_command_enum_keeps_compilable_0x8f_separator(self):
+        misc = (CANDIDATE / "pmumisc.h").read_text(encoding="latin-1")
+
+        self.assertIn("kPMUpowerUpEvents\t= 0x8F,", misc)
+        self.assertNotIn(
+            "kPMUpowerUpEvents\t= 0x8F\n\n    kPMUsoundSet",
+            misc,
+        )
+
     def test_manifest_preserves_non_active_boundary_and_authority(self):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
         status = manifest["status"]
@@ -94,6 +103,13 @@ class ApplePMUBuildTargetCandidateTests(unittest.TestCase):
         self.assertFalse(status["compilation_claimed"])
         self.assertFalse(status["runtime_claimed"])
         self.assertFalse(status["hardware_claimed"])
+
+        preflight = manifest["compile_preflight"]
+        self.assertIn("source-level preflight only", preflight["status"])
+        self.assertIn(
+            "actual PowerPC compiler/linker validation remains unclaimed",
+            preflight["boundary"],
+        )
 
         build = manifest["build_target_candidate"]
         self.assertIn("non-active", build["status"])
