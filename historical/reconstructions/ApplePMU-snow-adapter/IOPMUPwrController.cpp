@@ -99,7 +99,7 @@ bool
 IOPMUPwrController::createPowerSources(void)
 {
     int count;
-    IOPMUPowerSource *source;
+    ApplePMUPowerSource *source;
 
     if (fPowerSources != NULL) {
         return true;
