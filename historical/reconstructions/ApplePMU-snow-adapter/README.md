@@ -156,8 +156,15 @@ The candidate now also carries a **non-active** `ApplePMU.xcodeproj` and
 provider-side sources: `pmu.cpp`, `ApplePMUUserClient.cpp`,
 `IOPMURTCController.cpp`, `IOPMUPwrController.cpp`, and
 `IOPMUPowerSource.cpp`. The retained historical ADB and NVRAM controller
-files are deliberately absent from the build phase. This is build metadata,
-not a build-success claim.
+files are deliberately absent from the build phase.
+
+Linker preflight is now Snow-PPC-specific rather than copied from the older
+AppleCuda target: Snow's XNU config disables the legacy System6.0 symbolset for
+PPC, while `IOPlatformExpert` is exported through
+`com.apple.kpi.private`. The candidate therefore depends on
+IOKit/Libkern/Mach plus Private KPI and deliberately omits
+`com.apple.kernel.6.0`. This remains build metadata, not a build-success
+claim.
 
 Remaining source closure is the distinct PMU scheduled-power-on/startup-timer
 mapping. The build frontier is now actual PowerPC compile/link compatibility
