@@ -74,6 +74,15 @@ marks `0x8F` as a variable-length command/response, and real ApplePMU
 registry state exposes a `FileServer` property; the non-Apple source is used
 only to recover the unpublished later wire-level mutation.
 
+## User-client input safety
+
+The compatibility user client validates the byte length of boolean `OSData`
+properties before dereferencing them. Empty `FileServer` or `SleepNow`
+payloads return `kIOReturnBadArgument` rather than reaching
+`OSData::getBytesNoCopy()` with a zero-length object. Regression coverage
+locks this boundary because Snow XNU returns no byte pointer for empty
+`OSData`.
+
 ## Deliberately unresolved timer endpoints
 
 The candidate does **not** currently implement:
