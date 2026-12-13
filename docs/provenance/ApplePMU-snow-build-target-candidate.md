@@ -91,6 +91,17 @@ This is a **compile candidate**, not a dependency-closure claim. The PowerPC
 toolchain must confirm whether additional exported-symbol dependencies are
 required.
 
+## Compile-preflight correction
+
+Source-level review of the now-explicit target exposed one parser-blocking
+reconstruction defect before any PowerPC compiler was invoked:
+`pmumisc.h` had added `kPMUpowerUpEvents = 0x8F` without the comma required
+before the following `kPMUsoundSet` enumerator. The candidate now restores that
+separator and regression coverage locks the `0x8F -> 0x90` enum boundary.
+
+This is deliberately recorded as **compile preflight**, not compilation. The
+PowerPC compiler/linker has not yet accepted the target.
+
 ## Remaining boundary
 
 Creating the project does not resolve the distinct scheduled-power-on/startup
