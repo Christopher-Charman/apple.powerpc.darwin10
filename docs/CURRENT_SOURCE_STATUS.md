@@ -135,7 +135,8 @@ claimed. See
 `docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
-`docs/provenance/ApplePMU-snow-power-controller-candidate.md`, and
+`docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
+`docs/provenance/ApplePMU-snow-build-target-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Validation boundary
