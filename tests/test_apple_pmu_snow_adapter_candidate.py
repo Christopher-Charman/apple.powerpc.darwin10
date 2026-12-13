@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "5cdd8b6b2d096a0bbe9025908d57a6eed018c6b8"
+EXPECTED_TREE = "e0697cb472326f543a551e3c34293d5f917f3a51"
 
 DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
 DONOR_CODE_FILES = {
@@ -172,6 +172,111 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn("4,", segment)
         self.assertIn("// 0x7E Enter Shutdown Mode", segment)
         self.assertIn("// 0x7F Enter Sleep Mode", segment)
+
+    def test_snow_userclient_cookie_and_privilege_match_apple_authority(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        userclient = (
+            CANDIDATE / "ApplePMUUserClient.cpp"
+        ).read_text(encoding="latin-1")
+        apple_cuda = (
+            ROOT / "src/powerpc/AppleCuda-110.0.2/AppleCuda.cpp"
+        ).read_text(encoding="latin-1")
+
+        for text in (source, apple_cuda):
+            self.assertIn("0x0101BEEF", text)
+            self.assertIn('clientHasPrivilege(securityToken, "root")', text)
+
+        self.assertIn("ApplePMUUserClient::withTask", source)
+        self.assertIn("ApplePMUUserClient::setProperties", userclient)
+
+    def test_boolean_userclient_properties_reject_empty_osdata(self):
+        userclient = (
+            CANDIDATE / "ApplePMUUserClient.cpp"
+        ).read_text(encoding="latin-1")
+
+        for key in ("FileServer", "SleepNow"):
+            start = userclient.index(f'getObject("{key}")')
+            end = userclient.index("    }", start) + 5
+            branch = userclient[start:end]
+            self.assertIn("getLength() < sizeof(UInt8)", branch)
+            self.assertIn("return kIOReturnBadArgument;", branch)
+            self.assertLess(
+                branch.index("getLength() < sizeof(UInt8)"),
+                branch.index("getBytesNoCopy()"),
+            )
+
+    def test_legacy_autowake_autopower_redirects_match_snow_applecuda(self):
+        userclient = (
+            CANDIDATE / "ApplePMUUserClient.cpp"
+        ).read_text(encoding="latin-1")
+        cuda_userclient = (
+            ROOT / "src/powerpc/AppleCuda-110.0.2/AppleCudaUserClient.cpp"
+        ).read_text(encoding="latin-1")
+
+        for key, message in (
+            ("AutoWake", "kIOPMUMessageLegacyAutoWake"),
+            ("AutoPower", "kIOPMUMessageLegacyAutoPower"),
+        ):
+            self.assertIn(f'getObject("{key}")', userclient)
+            self.assertIn(message, userclient)
+            self.assertIn(f'getObject("{key}")', cuda_userclient)
+            self.assertIn(message, cuda_userclient)
+
+        self.assertIn('getObject("AutoWakePriv")', userclient)
+        self.assertIn('getObject("AutoPowerPriv")', userclient)
+        self.assertIn("return kIOReturnUnsupported;", userclient)
+
+    def test_snow_scheduler_uses_root_domain_relative_seconds(self):
+        scheduler = (
+            ROOT
+            / "src/powerpc/IOKitUser-514.16.50"
+            / "pwr_mgt.subproj/IOPMAutoWake.c"
+        ).read_text(encoding="latin-1")
+
+        self.assertIn("kIOPMSettingAutoWakeSecondsKey", scheduler)
+        self.assertIn("kIOPMSettingAutoPowerSecondsKey", scheduler)
+        self.assertIn("IORegistryEntrySetCFProperty", scheduler)
+        self.assertIn("diff_secs", scheduler)
+
+    def test_fileserver_uses_powerup_event_read_modify_write(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        misc = (CANDIDATE / "pmumisc.h").read_text(encoding="latin-1")
+
+        self.assertIn("kPMUpowerUpEvents", misc)
+        self.assertIn("= 0x8F", misc)
+        self.assertIn("kPMUgetPowerUpEvents", source)
+        self.assertIn("kPMUsetPowerUpEvents", source)
+        self.assertIn("kPMUwakeUpOnACInsert", source)
+        self.assertIn('publishFeature("FileServer")', source)
+        self.assertIn("gPMRestartPowerLossSymbol", source)
+        self.assertNotIn("gPMAutoWakeSymbol", source)
+        self.assertNotIn("gPMAutoPowerSymbol", source)
+
+    def test_userclient_manifest_preserves_timer_hardware_boundary(self):
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        authority = manifest["apple_snow_userclient_authority"]
+        self.assertEqual(
+            authority["apple_tag_commit"],
+            "9ffadd585758abb84d7b2a2c9d722a991d93d29c",
+        )
+        self.assertEqual(
+            authority["files"]["AppleCudaUserClient.cpp"],
+            "e344bd0a1ebac3ffc2309dd542c2dce4aef4ca98",
+        )
+
+        compatibility = manifest["userclient_compatibility"]
+        self.assertIn(
+            "legacy AutoWake message redirect",
+            compatibility["implemented"],
+        )
+        self.assertIn(
+            "root-domain AutoWakeSeconds hardware callback",
+            compatibility["deliberately_unimplemented"],
+        )
+        self.assertIn(
+            "root-domain AutoPowerSeconds hardware callback",
+            compatibility["deliberately_unimplemented"],
+        )
 
     def test_manifest_pins_non_apple_evidence_as_corroboration_only(self):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())

@@ -27,8 +27,11 @@ extern "C" {
 }
 #include <IOKit/assert.h>
 #include <IOKit/IOSyncer.h>
+#include <IOKit/pwr_mgt/IOPM.h>
+#include <IOKit/pwr_mgt/RootDomain.h>
 
 #include "pmupriv.h"
+#include "ApplePMUUserClient.h"
 #include "pmutables.h"
 #include "IOPMUADBController.h"
 #include "IOPMUNVRAMController.h"
@@ -59,6 +62,13 @@ static int PMU_PE_read_write_time_of_day ( unsigned int, long * );
 OSDefineMetaClassAndStructors(ApplePMU,IOService)
 
 static ApplePMU * gOurself;
+
+// Snow's official AppleCuda compatibility path explicitly accepts this PMU
+// cookie so Energy Saver can continue to operate legacy PowerPC hardware.
+#define kApplePMUUserClientMagicCookie 0x0101BEEF
+
+static const OSSymbol * gPMRestartPowerLossSymbol =
+    OSSymbol::withCString(kIOPMSettingRestartOnPowerLossKey);
 
 // **********************************************************************************
 // init
@@ -292,7 +302,145 @@ if ( !ourPwrinterface->init(ourRegEntry,this) ) {
 
     publishResource(kPMUname, this);
 
+    // The generic Snow PM scheduler owns AutoWake/AutoPower queueing.  At this
+    // stage only the official RestartOnPowerLoss setting is registered because
+    // its PMU hardware mapping is independently recovered; wake-vs-power-on
+    // timer programming remains a separate source boundary.
+    {
+        OSObject * settingHandle = NULL;
+        const OSSymbol * settings[] = {
+            gPMRestartPowerLossSymbol,
+            (const OSSymbol *)NULL
+        };
+
+        if ( getPMRootDomain() != NULL ) {
+            // Match Snow AppleCuda's Energy Saver capability advertisement.
+            getPMRootDomain()->publishFeature("FileServer");
+            getPMRootDomain()->registerPMSettingController(
+                settings,
+                OSMemberFunctionCast(IOPMSettingControllerCallback,
+                                     (OSObject *)this,
+                                     &ApplePMU::handleSettingCallback),
+                (OSObject *)this,
+                (uintptr_t)NULL,
+                (OSObject **)&settingHandle);
+        }
+    }
+
     return true;
+}
+
+
+// --------------------------------------------------------------------------
+// Snow user-client compatibility
+// --------------------------------------------------------------------------
+
+IOReturn
+ApplePMU::newUserClient(task_t owningTask,
+                        void * securityToken,
+                        UInt32 magicCookie,
+                        IOUserClient ** handler)
+{
+    IOReturn result = kIOReturnSuccess;
+    ApplePMUUserClient * client = NULL;
+
+    if (handler == NULL) {
+        return kIOReturnBadArgument;
+    }
+    *handler = NULL;
+
+    if (IOUserClient::clientHasPrivilege(securityToken, "root") !=
+        kIOReturnSuccess) {
+        return kIOReturnNotPrivileged;
+    }
+
+    if (magicCookie != kApplePMUUserClientMagicCookie) {
+        return kIOReturnInvalid;
+    }
+
+    client = ApplePMUUserClient::withTask(owningTask);
+    if (client == NULL) {
+        return kIOReturnNoResources;
+    }
+
+    if (!client->attach(this)) {
+        result = kIOReturnError;
+    }
+    else if (!client->start(this)) {
+        result = kIOReturnError;
+    }
+
+    if (result != kIOReturnSuccess) {
+        client->detach(this);
+        client->release();
+        return result;
+    }
+
+    *handler = client;
+    return kIOReturnSuccess;
+}
+
+
+void
+ApplePMU::demandSleepNow(void)
+{
+    IOPMrootDomain * root = getPMRootDomain();
+    if (root != NULL) {
+        root->receivePowerNotification(kIOPMSleepNow);
+    }
+}
+
+
+IOReturn
+ApplePMU::setFileServerMode(bool fileServerMode)
+{
+    UInt8 command[3];
+    UInt8 reply[2] = { 0, 0 };
+    IOByteCount replyLength = sizeof(reply);
+    IOReturn result;
+
+    // Preserve all current PMU power-up-event bits and change only
+    // wake/restart-on-AC-insert. This is the same later PMU protocol sequence
+    // recovered in the pinned OpenPMU implementation.
+    command[0] = kPMUgetPowerUpEvents;
+    result = sendMiscCommand(kPMUpowerUpEvents, 1,
+                             command, &replyLength, reply);
+    if (result != kIOReturnSuccess || replyLength < 2) {
+        return (result == kIOReturnSuccess) ? kIOReturnIOError : result;
+    }
+
+    command[0] = kPMUsetPowerUpEvents;
+    command[1] = reply[0];
+    command[2] = fileServerMode
+        ? (reply[1] | kPMUwakeUpOnACInsert)
+        : (reply[1] & ~kPMUwakeUpOnACInsert);
+
+    replyLength = sizeof(reply);
+    result = sendMiscCommand(kPMUpowerUpEvents, 3,
+                             command, &replyLength, reply);
+    if (result == kIOReturnSuccess) {
+        setProperty("FileServer", fileServerMode);
+    }
+
+    return result;
+}
+
+
+void
+ApplePMU::handleSettingCallback(const OSSymbol * setting,
+                                OSObject * value,
+                                uintptr_t refcon)
+{
+    OSNumber * argument = OSDynamicCast(OSNumber, value);
+    (void)refcon;
+
+    if (argument == NULL) {
+        return;
+    }
+
+    if (setting == gPMRestartPowerLossSymbol) {
+        setFileServerMode(argument->unsigned32BitValue() != 0);
+    }
 }
 
 

@@ -22,6 +22,7 @@
 #ifdef __cplusplus
 
 #include <IOKit/IOService.h>
+#include <IOKit/IOUserClient.h>
 #include <IOKit/IOLocks.h>
 #include <IOKit/IOTypes.h>
 #include <IOKit/adb/adb.h>
@@ -259,6 +260,15 @@ public:
 bool init ( OSDictionary * properties = 0 );
 bool start ( IOService * );
 virtual IOWorkLoop *getWorkLoop() const;
+virtual IOReturn newUserClient(task_t owningTask,
+                               void * securityToken,
+                               UInt32 magicCookie,
+                               IOUserClient ** handler);
+IOReturn setFileServerMode(bool fileServerMode);
+void demandSleepNow(void);
+void handleSettingCallback(const OSSymbol * setting,
+                           OSObject * value,
+                           uintptr_t refcon);
 
 //void poll_device ( void );
 void enqueueCommand ( PMUrequest * theRequest );

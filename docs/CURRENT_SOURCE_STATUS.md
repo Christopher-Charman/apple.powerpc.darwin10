@@ -101,10 +101,16 @@ Apple-origin transport to the mapped later client ABI, including `IOPMU`,
 payload-stripped interrupt dispatch, sleep/reset commands, the reconstructed
 PowerMac `0x7D + WOOF + selector` speed transaction, and the PMU unsolicited
 interrupt bracket around Snow's processor-speed-change sleep. It remains a
-non-active reconstruction candidate: no provider, build, runtime or hardware
-acceptance is claimed. See
-`docs/provenance/ApplePMU-snow-client-contract.md` and
-`docs/provenance/ApplePMU-snow-adapter-candidate.md`.
+non-active reconstruction candidate. The generic Snow user-client compatibility
+layer is now also represented from Apple's published AppleCuda behavior:
+root-only PMU cookie `0x0101BEEF`, legacy AutoWake/AutoPower redirects,
+root-domain SleepNow, and FileServer restart-on-power-loss. The remaining
+provider-source frontier is the PMU-side root-domain AutoWake/AutoPower timer
+programming plus active build/personality integration; no provider, build,
+runtime or hardware acceptance is claimed. See
+`docs/provenance/ApplePMU-snow-client-contract.md`,
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
+`docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Validation boundary
 

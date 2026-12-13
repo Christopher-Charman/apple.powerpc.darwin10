@@ -307,10 +307,15 @@ source but cannot become an accepted build input until the remaining
 user-client/build closure is completed and the provider is explicitly promoted
 with separate provenance. Non-Apple PowerMac sources are permitted only as
 pinned corroboration for protocol/lifecycle details absent from published Apple
-provider source; they do not replace Apple source authority. See
+provider source; they do not replace Apple source authority. Snow's published
+AppleCuda user-client compatibility behavior may be used as Apple authority for
+the same PMU cookie/legacy power-management compatibility contract, but
+hardware-specific PMU timer semantics remain unaccepted until separately
+recovered. See
 `docs/provenance/ApplePMU-historical-donor-recovery.md`,
-`docs/provenance/ApplePMU-snow-client-contract.md`, and
-`docs/provenance/ApplePMU-snow-adapter-candidate.md`.
+`docs/provenance/ApplePMU-snow-client-contract.md`,
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
+`docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/adb-input-devices-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
 
