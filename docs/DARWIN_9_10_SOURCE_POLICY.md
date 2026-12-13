@@ -313,9 +313,14 @@ management compatibility contract, distinct AutoWake/AutoPower controller
 semantics, and root-domain setting split. The PMU AutoWakeSeconds path is now
 bounded to the recovered `0x80` absolute wake timer using the historical PMU
 RTC, with `0x82` disabling it. AutoPowerSeconds remains unregistered until
-the distinct PMU scheduled-startup wire mapping is recovered. See
+the distinct PMU scheduled-startup wire mapping is recovered. The later Apple
+XNU component split is also authoritative for reconstruction: PMU-backed ADB
+remains a separate open consumer, the historical PMU NVRAM child is excluded,
+and provider-side RTC/power-controller/power-source behavior must be closed
+before build promotion. See
 `docs/provenance/ApplePMU-historical-donor-recovery.md`,
 `docs/provenance/ApplePMU-snow-client-contract.md`,
+`docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
