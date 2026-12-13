@@ -166,7 +166,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "b6ab9add18344666497bfbef18368f19ab2ce10e",
+      "blob": "73783b2e1c4d2ae31028860950322c9487ccac18",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
