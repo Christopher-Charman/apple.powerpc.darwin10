@@ -28,12 +28,16 @@ interrupt fan-out, sleep/reset commands, the evidence-backed PowerMac
 `0x7D + WOOF + selector` processor-speed transaction, and the unsolicited-PMU
 interrupt bracket used around Snow's speed-change sleep.
 
-The remaining provider frontier is active build/personality integration plus
-the legacy ApplePMU user-client compatibility surface (notably AutoWake/
-AutoPower), followed by compile/link and PowerPC runtime validation. No active
-ApplePMU provider is accepted yet. See
-`docs/provenance/ApplePMU-snow-client-contract.md` and
-`docs/provenance/ApplePMU-snow-adapter-candidate.md`.
+The generic Snow ApplePMU user-client compatibility surface is now reconstructed
+from Apple's published AppleCuda behavior, including the PMU cookie, root-only
+client creation, legacy AutoWake/AutoPower message redirects, root-domain
+SleepNow and FileServer restart-on-power-loss. The remaining provider frontier
+is the PMU-side root-domain AutoWake/AutoPower timer callback semantics plus
+active build/personality integration, followed by compile/link and PowerPC
+runtime validation. No active ApplePMU provider is accepted yet. See
+`docs/provenance/ApplePMU-snow-client-contract.md`,
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
+`docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Continuing source-level restoration
 
