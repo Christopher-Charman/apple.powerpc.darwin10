@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "92672520d683cb4d1d7d5b4b62f76a482299c78c"
+EXPECTED_TREE = "2ffb93231f936f2ecc7e2fc8a19cdf239a24fca6"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
