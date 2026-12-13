@@ -44,6 +44,24 @@ The CPU/platform low-level sleep/reset transition is intentionally **not**
 moved into ApplePMU. Apple's MacRISC2 caller and Snow XNU already perform that
 transition around the provider calls.
 
+## Later provider component split
+
+Apple's later PowerPC XNU file list changes the provider topology from the
+Darwin 1.0 donor:
+
+- `IOPMUADBController` remains open and separate; it waits for
+  `ApplePMU` and consumes the provider platform-function ABI;
+- the historical `IOPMUNVRAMController` is explicitly disabled while the
+  independent NVRAM stack remains active;
+- RTC, power-controller and power-source functionality remain on the closed
+  ApplePMU provider side.
+
+The candidate therefore no longer instantiates private ADB or NVRAM controller
+children. The external later ADB controller can consume the candidate's
+mask/payload dispatcher, while RTC remains provider-side. The later
+power-controller and `IOPMPowerSource` behavior remain reconstruction work.
+See `docs/provenance/ApplePMU-later-provider-layout.md`.
+
 ## Snow user-client compatibility
 
 The candidate now accepts the ApplePMU user-client magic cookie
@@ -92,10 +110,13 @@ Promotion into `src/powerpc/` still requires source-level compatibility review
 against Snow's complete IOKit/PowerPC build environment, an explicit build
 target/personality, and then compile/link validation on the later PowerPC
 toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
-Remaining source closure is the distinct PMU scheduled-power-on/startup-timer
-mapping, explicit build target/personality integration, and compile/link
-validation on the later PowerPC toolchain.
+Remaining source closure is the later provider-side power-controller/
+power-source behavior, the distinct PMU scheduled-power-on/startup-timer
+mapping, explicit non-active build target/personality integration, and then
+compile/link validation on the later PowerPC toolchain.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
-NVRAM, ADB, I2C, PC Card eject, and machine-specific device-tree behavior remain
-PowerPC hardware validation work once systems are attached to the homelab.
+power-source publication, external PMU-backed ADB, I2C, PC Card eject, and
+machine-specific device-tree behavior remain PowerPC hardware validation work
+once systems are attached to the homelab. NVRAM is no longer treated as an
+ApplePMU provider child in this reconstruction.
