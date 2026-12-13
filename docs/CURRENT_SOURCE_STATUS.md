@@ -90,6 +90,17 @@ The latest source-reconciliation wave is:
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
+**Snow PPC compatibility-symbol correction:** the active
+`src/powerpc/xnu-1504.15.3/config/Makefile` now restores
+`SUPPORT_SYSTEM60_KEXT = 1` for `ARCH_CONFIG=PPC`. Snow retained
+`System6.0.ppc.exports` but stopped building that symbol set after dropping
+PPC; Leopard built the same compatibility family without that architecture
+exclusion. The restored set supplies canonical PowerPC dependencies already
+present in AppleCuda/AppleMacRiscPCI and legacy platform-expert symbols required
+by ApplePMU. Official release snapshots remain unchanged. No kernel/KEXT link
+or runtime result is claimed. See
+`docs/provenance/xnu-1504.15.3-system60-ppc-restore.md`.
+
 **Current provider-closure frontier:** ApplePMU. Historical Apple xnu-1.1
 implementation source is pinned, and the later Snow/Leopard client ABI has now
 been mapped across IOI2CFamily, AppleI2C, IOGraphics, MacRISC4, Snow XNU,
