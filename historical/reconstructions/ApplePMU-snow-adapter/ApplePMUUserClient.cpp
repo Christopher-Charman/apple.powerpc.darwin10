@@ -117,6 +117,9 @@ ApplePMUUserClient::setProperties(OSObject * properties)
     // Snow AppleCuda accepted the ApplePMU cookie specifically so the Energy
     // Saver Auto-Restart control could continue to set this legacy property.
     if ((data = OSDynamicCast(OSData, dict->getObject("FileServer"))) != NULL) {
+        if (data->getLength() < sizeof(UInt8)) {
+            return kIOReturnBadArgument;
+        }
         UInt8 enabled = *((UInt8 *)data->getBytesNoCopy());
         return theInterface->setFileServerMode(enabled != 0);
     }
@@ -124,6 +127,9 @@ ApplePMUUserClient::setProperties(OSObject * properties)
     // Preserve the old SleepNow property as a root-domain demand-sleep request,
     // not a direct low-level PMU sleep transaction.
     if ((data = OSDynamicCast(OSData, dict->getObject("SleepNow"))) != NULL) {
+        if (data->getLength() < sizeof(UInt8)) {
+            return kIOReturnBadArgument;
+        }
         UInt8 requested = *((UInt8 *)data->getBytesNoCopy());
         if (requested != 0) {
             theInterface->demandSleepNow();
