@@ -21,7 +21,7 @@ IOI2C = ROOT / "src/powerpc/IOI2CFamily-111.0.2"
 KEYLARGO = ROOT / "src/powerpc/AppleKeyLargo-172.3.1"
 MANIFEST = ROOT / "patches/AppleGPIO-131.0.0-core-ppc.json"
 
-ACTIVE_TREE = "d0521926a837174b367ce32684124a1420174de0"
+ACTIVE_TREE = "b2eb2427d3ba01dcef0c34565b1b689eaa143c68"
 DONOR_TREE = "4dbf8e63de70cde797f8af861491dfc80077ff47"
 PROJECT = "AppleGPIO.pbproj/project.pbxproj"
 
@@ -29,8 +29,8 @@ ACCEPTED = (
     "com.apple.driver.AppleGPIO",
     "com.apple.driver.MacIOGPIO",
     "com.apple.driver.I2CGPIO",
+    "com.apple.driver.IOI2CDriveBayGPIO",
 )
-UNACCEPTED = "com.apple.driver.IOI2CDriveBayGPIO"
 
 
 def git_object(path):
@@ -91,9 +91,6 @@ class AppleGPIOPromotionTests(unittest.TestCase):
             self.assertIn("VALID_ARCHS = ppc;", block)
             self.assertIn('OTHER_CFLAGS = "-D_BIG_ENDIAN";', block)
 
-        drivebay = target_block(project, UNACCEPTED)
-        self.assertNotIn("VALID_ARCHS = ppc;", drivebay)
-        self.assertIn('OTHER_CFLAGS = "-D_BIG_ENDIAN";', drivebay)
 
     def test_active_ioplatformfunction_covers_applegpio_usage(self):
         header = (IOPF / "IOPlatformFunction.h").read_text(
@@ -163,6 +160,52 @@ class AppleGPIOPromotionTests(unittest.TestCase):
             (IOI2C / "I2CFamily/IOI2CDevice.h").is_file()
         )
 
+    def test_drivebay_uses_platform_function_interrupt_path(self):
+        mgpio = (ACTIVE / "IOI2CDriveBayMGPIO.cpp").read_text(
+            encoding="latin-1"
+        )
+        self.assertIn('"platform-drivebay-sense"', mgpio)
+        self.assertIn("resourceMatching(fDrivebaySenseSym)", mgpio)
+        self.assertIn("kIOPFInterruptRegister", mgpio)
+
+        pmu = mgpio.index('serviceMatching("ApplePMU")')
+        comment_start = mgpio.rfind("/*", 0, pmu)
+        comment_end = mgpio.find("*/", pmu)
+        self.assertGreaterEqual(comment_start, 0)
+        self.assertGreater(comment_end, pmu)
+        active = mgpio[:comment_start] + mgpio[comment_end + 2:]
+        self.assertNotIn('serviceMatching("ApplePMU")', active)
+        self.assertNotIn('"registerForPMUInterrupts"', active)
+
+    def test_drivebay_platform_function_provider_is_active(self):
+        gpio = (ACTIVE / "AppleGPIO.cpp").read_text(encoding="latin-1")
+        platform = (IOPF / "IOPlatformFunction.cpp").read_text(
+            encoding="latin-1"
+        )
+        self.assertIn("func->publishPlatformFunction(this)", gpio)
+        self.assertIn("publishPlatformFunction", platform)
+        self.assertIn(
+            "handler->publishResource(platformFunctionSymbol, handler)",
+            platform,
+        )
+
+    def test_drivebay_ioi2c_api_is_present(self):
+        header = (IOI2C / "I2CFamily/IOI2CDevice.h").read_text(
+            encoding="latin-1"
+        )
+        source = (IOI2C / "I2CFamily/IOI2CDevice.cpp").read_text(
+            encoding="latin-1"
+        )
+        for symbol in (
+            "readI2C",
+            "writeI2C",
+            "lockI2CBus",
+            "unlockI2CBus",
+            "freeI2CResources",
+        ):
+            self.assertIn(symbol, header)
+            self.assertIn(symbol, source)
+
     def test_snow_generic_service_and_pm_surfaces_exist(self):
         service = (XNU / "iokit/IOKit/IOService.h").read_text(
             encoding="latin-1"
@@ -180,13 +223,13 @@ class AppleGPIOPromotionTests(unittest.TestCase):
         ):
             self.assertIn(symbol, service)
 
-    def test_manifest_keeps_drivebay_unaccepted(self):
+    def test_manifest_accepts_dependency_closed_targets(self):
         manifest = json.loads(MANIFEST.read_text())
         self.assertEqual(manifest["source_tree_sha"], ACTIVE_TREE)
         self.assertEqual(manifest["recovered_source_tree_sha"], DONOR_TREE)
         self.assertEqual(manifest["mutation"], "target-build-settings-only")
         self.assertEqual(set(manifest["accepted_targets"]), set(ACCEPTED))
-        self.assertIn(UNACCEPTED, manifest["unaccepted_targets"])
+        self.assertEqual(manifest["unaccepted_targets"], {})
 
 
 if __name__ == "__main__":
