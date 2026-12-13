@@ -90,6 +90,15 @@ The latest source-reconciliation wave is:
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
+**Current provider-closure frontier:** ApplePMU. Historical Apple xnu-1.1
+implementation source is pinned, and the later Snow/Leopard client ABI has now
+been mapped across IOI2CFamily, AppleI2C, IOGraphics, MacRISC4, Snow XNU,
+PowerManagement, retained MacRISC2, PC Card eject and excluded PMU-backed ADB.
+The remaining source task is a bounded Snow-compatible provider adaptation over
+the Apple-origin PMU transport; no provider, build or runtime acceptance is
+claimed by the contract map. See
+`docs/provenance/ApplePMU-snow-client-contract.md`.
+
 ## Validation boundary
 
 The PowerPC source-reconciliation workflow on PowerPC-Darwin.org is **source-only**. Do not infer successful compilation, linking, daemon startup, kernel/KEXT loading, image integration or G4/G5 hardware operation from source audits or repository CI.
