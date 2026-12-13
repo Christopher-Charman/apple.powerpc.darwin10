@@ -17,7 +17,7 @@
 
 #define super IOPMPowerSource
 
-OSDefineMetaClassAndStructors(IOPMUPowerSource, IOPMPowerSource)
+OSDefineMetaClassAndStructors(ApplePMUPowerSource, IOPMPowerSource)
 
 enum {
     kPMUSOBChargerInPlaceBit = 0,
@@ -30,7 +30,7 @@ enum {
 };
 
 bool
-IOPMUPowerSource::init(ApplePMU *driver, UInt8 batteryIndex)
+ApplePMUPowerSource::init(ApplePMU *driver, UInt8 batteryIndex)
 {
     if (driver == NULL || batteryIndex == 0) {
         return false;
@@ -47,7 +47,7 @@ IOPMUPowerSource::init(ApplePMU *driver, UInt8 batteryIndex)
 }
 
 void
-IOPMUPowerSource::rebuildLegacyBatteryInfo(void)
+ApplePMUPowerSource::rebuildLegacyBatteryInfo(void)
 {
     OSDictionary *legacy;
     OSNumber *flagsNumber;
@@ -100,7 +100,7 @@ IOPMUPowerSource::rebuildLegacyBatteryInfo(void)
 }
 
 void
-IOPMUPowerSource::updateStatus(void)
+ApplePMUPowerSource::updateStatus(void)
 {
     UInt8 batteryInfo[16];
     UInt8 which;
