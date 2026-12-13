@@ -20,7 +20,7 @@
   },
   "modified_files": {
     "pmu.cpp": {
-      "blob": "35ff6e091463a7b48329fa8f8dcf145bd9eefc60",
+      "blob": "e04d95e7f07248c71209c015c18c655e3d78faf1",
       "delta": [
         "publish later IOPMU resource identity",
         "later callPlatformFunction dispatcher",
@@ -36,11 +36,12 @@
         "0x8F power-up-event read/modify/write for FileServer mode",
         "root-domain AutoWakeSeconds callback with 0x80 absolute PMU wake timer / 0x82 disable",
         "later provider component split: do not instantiate private IOPMUADBController or obsolete IOPMUNVRAMController",
-        "construct/attach/start reconstructed provider-side IOPMUPwrController"
+        "construct/attach/start reconstructed provider-side IOPMUPwrController",
+        "program kPMUSetModem1SecInt from the historical baseline OR the union of later-client interrupt masks"
       ]
     },
     "pmupriv.h": {
-      "blob": "2588b91bfde714ee81b9feac793afee44be9b1a7",
+      "blob": "ce897e2e7014eae0a671b76d4eefe064502e9be6",
       "delta": [
         "later sendMisc parameter block",
         "later PMU interrupt callback/client types",
@@ -48,7 +49,8 @@
         "Snow IOUserClient/newUserClient and Energy Saver compatibility hooks",
         "scheduled-wake adapter declaration",
         "remove obsolete internal ADB/NVRAM child pointer state",
-        "provider-side IOPMUPwrController state"
+        "provider-side IOPMUPwrController state",
+        "later-client PMU hardware interrupt-mask update helper"
       ]
     },
     "pmumisc.h": {
@@ -389,7 +391,8 @@
         "platform-expert battery count",
         "initial external-switch publication",
         "lid/AC/front-panel/battery event handling",
-        "power-source refresh on environment changes"
+        "power-source refresh on environment changes",
+        "kPMUSetModem1SecInt programs the PMU hardware interrupt-enable mask"
       ]
     }
   },
@@ -404,7 +407,8 @@
       "kPMUenvironmentInt registration/deregistration",
       "kPMUreadExtSwitches initial state published as AppleExtSwitchBootState",
       "Snow clamshell/AC/front-panel/battery root-domain notifications",
-      "battery availability check through Snow IOPMPowerSource accessors"
+      "battery availability check through Snow IOPMPowerSource accessors",
+      "later-client PMU interrupt masks are ORed into the historical hardware baseline and programmed through kPMUSetModem1SecInt"
     ],
     "deliberately_unimplemented": [
       "scheduled power-on/startup-timer wire mapping",
@@ -412,5 +416,17 @@
       "compile/link/runtime/hardware validation"
     ],
     "document": "docs/provenance/ApplePMU-snow-power-controller-candidate.md"
+  },
+  "interrupt_enable_reconstruction": {
+    "status": "bounded source candidate; non-active",
+    "historical_apple_authority": "xnu-1.1 ApplePMU programs kPMUSetModem1SecInt before servicing unsolicited PMU interrupts",
+    "later_client_authority": [
+      "AppleI2C registers mask 0x01",
+      "ApplePMUPCCardEject registers mask 0x04",
+      "IOPMUADBController registers kPMUADBint | kPMUenvironmentInt"
+    ],
+    "corroboration": "OpenPMU uses kPMUSetModem1SecInt as the PMU hardware interrupt-enable byte",
+    "implementation": "preserve historical baseline kPMUMD2Int|kPMUbrightnessInt|kPMUADBint|kPMUoneSecInt and OR all registered later-client masks; recompute after registration/deregistration",
+    "deliberate_boundary": "G3-era one-second environment polling/synthesis described by OpenPMU is not inferred as a Snow G4/G5 requirement"
   }
 }
