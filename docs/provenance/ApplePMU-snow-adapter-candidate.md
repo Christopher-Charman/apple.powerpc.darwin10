@@ -132,18 +132,21 @@ This candidate does not yet establish active-source promotion. Before that:
 3. the generic Snow user-client compatibility surface is now reconstructed
    from Apple's published AppleCuda behavior: PMU cookie, root privilege,
    legacy AutoWake/AutoPower redirects, SleepNow and FileServer restart mode;
-4. the remaining user-client/provider source boundary is the PMU-side
-   root-domain AutoWake/AutoPower timer programming. The private direct timer
-   properties remain unsupported until that wake-vs-power-on hardware semantic
-   is recovered;
+4. the root-domain AutoWakeSeconds path is now reconstructed as Snow-relative
+   seconds converted through the current PMU RTC into the absolute 0x80 wake
+   timer, with 0x82 disabling the timer. AppleCuda proves scheduled power-on is
+   a distinct controller operation, so AutoPowerSeconds remains unresolved
+   rather than being mapped onto the wake timer;
 5. build/link must be verified on the appropriate PowerPC toolchain;
 6. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake,
    scheduling and processor-speed behavior must be verified on PowerPC
    hardware.
 
-AppleCuda's published Snow source already supplies official Apple evidence for
-the legacy AutoWake/AutoPower userland compatibility behavior and is the next
-source-recovery boundary.
+AppleCuda's published Snow source supplies official Apple evidence for both
+the legacy AutoWake/AutoPower compatibility behavior and the semantic split
+between wake and power-on controller operations. The next PMU-specific
+source-recovery boundary is the distinct scheduled power-on/startup-timer wire
+mapping.
 
 See also `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
