@@ -1,0 +1,20 @@
+name: project_makefiles-126 PowerPC dependency source
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/project_makefiles-126/**
+      - docs/provenance/project_makefiles-126-snow-source.md
+      - patches/project_makefiles-126-snow-source.json
+      - tests/test_project_makefiles_dependency_source.py
+      - tools/verify_source_graph.py
+      - .github/workflows/project-makefiles-126-ppc-dependency-source.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_project_makefiles_dependency_source.py' -v
+      - run: python3 tools/verify_source_graph.py

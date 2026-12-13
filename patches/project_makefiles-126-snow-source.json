@@ -1,0 +1,16 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/powerpc/project_makefiles-126",
+  "source_tree_sha": "f0471e012c1d479b5f648a1bee4a503678503889",
+  "snow_leopard_superproject_path": "src/apple-darwin-10.6.8/project_makefiles",
+  "snow_leopard_gitlink_commit": "bf8c5b10bcc935d0afc39cf20f5624ae5779c580",
+  "upstream_repository": "https://github.com/apple-oss-distributions/project_makefiles",
+  "upstream_tag": "project_makefiles-126",
+  "upstream_commit": "bf8c5b10bcc935d0afc39cf20f5624ae5779c580",
+  "provenance_class": "snow-leopard-superproject-build-dependency",
+  "release_manifest_member": false,
+  "tracked_blobs": 33,
+  "mutation": "none",
+  "rationale": "Materialize the exact project_makefiles source pinned by Apple's Darwin 10.6.8 superproject. Its architecture-generic rules propagate RC_ARCHS/TARGET_ARCHS and do not exclude PowerPC.",
+  "reviewer": "pending independent source review"
+}
