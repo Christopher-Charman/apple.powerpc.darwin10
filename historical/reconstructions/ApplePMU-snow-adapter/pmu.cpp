@@ -66,6 +66,9 @@ static ApplePMU * gOurself;
 // **********************************************************************************
 bool ApplePMU::init ( OSDictionary * properties = 0 )
 {
+pmuClientList = NULL;
+pmuClientLock = NULL;
+pmuPreparedForSleep = false;
 return super::init(properties);
 }
 
@@ -100,7 +103,9 @@ PGE_ISR_state = kPMUidle;
 adb_reading = false;
 PMU_int_pending = false;
 pmuClientList = NULL;
-pmuClientLock = IOLockAlloc();
+if ( pmuClientLock == NULL ) {
+    pmuClientLock = IOLockAlloc();
+}
 pmuPreparedForSleep = false;
 if ( pmuClientLock == NULL ) {
     return false;
@@ -1024,15 +1029,26 @@ if ( functionName->isEqualTo("sendMiscCommand") ) {
 }
 
 if ( functionName->isEqualTo("registerForPMUInterrupts") ) {
+    UInt8 interruptMask = (UInt8)(unsigned long)param1;
     PMUInterruptCallback callback = (PMUInterruptCallback)param2;
-    return registerForPMUInterrupts((UInt8)(uintptr_t)param1,
-                                    callback,
-                                    (IOService *)param3)
+    IOService * caller = (IOService *)param3;
+
+    if ( (interruptMask == 0) || (callback == NULL) || (caller == NULL) ) {
+        return kIOReturnBadArgument;
+    }
+
+    return registerForPMUInterrupts(interruptMask, callback, caller)
         ? kIOReturnSuccess : kIOReturnNoMemory;
 }
 
 if ( functionName->isEqualTo("deRegisterClient") ) {
-    return deRegisterClient((IOService *)param1, (UInt8)(uintptr_t)param2)
+    UInt8 interruptMask = (UInt8)(unsigned long)param2;
+
+    if ( (param1 == NULL) || (interruptMask == 0) ) {
+        return kIOReturnBadArgument;
+    }
+
+    return deRegisterClient((IOService *)param1, interruptMask)
         ? kIOReturnSuccess : kIOReturnNotFound;
 }
 
@@ -1041,7 +1057,7 @@ if ( functionName->isEqualTo("sleepNow") ) {
 }
 
 if ( functionName->isEqualTo("setSpeedNow") ) {
-    return setSpeedNow((UInt32)(uintptr_t)param1);
+    return setSpeedNow((UInt32)(unsigned long)param1);
 }
 
 if ( functionName->isEqualTo("cpuReset") ) {
