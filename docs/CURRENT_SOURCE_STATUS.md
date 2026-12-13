@@ -113,13 +113,21 @@ not mapped onto the wake timer. Apple's later XNU layout is now also pinned:
 the open IOPMUADBController is an external ApplePMU consumer, the historical
 PMU NVRAM child is explicitly disabled, and RTC/power-controller/power-source
 functionality remains provider-side. The reconstruction no longer creates
-internal ADB or NVRAM children. The remaining provider-source frontier is the
-later power-controller/power-source behavior plus the PMU scheduled-power-on/
-startup-timer mapping and explicit non-active build/personality integration;
-no provider, build, runtime or hardware acceptance is claimed. See
+internal ADB or NVRAM children. The later provider-side
+`IOPMUPwrController` lifecycle is now also reconstructed: it uses Snow's
+platform-expert battery count, bounds selectors to Apple's published PMU slots
+1 and 2, constructs/attaches/starts/registers the bounded
+`IOPMUPowerSource` children, registers the PMU environment callback, publishes
+the initial external-switch state, and refreshes power sources/lid/AC/front-
+panel/battery notifications through Snow's power APIs. The remaining
+provider-source frontier is the PMU scheduled-power-on/startup-timer mapping
+and explicit non-active build/personality integration; no provider, build,
+runtime or hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
-`docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`,
+`docs/provenance/ApplePMU-snow-power-source-candidate.md`,
+`docs/provenance/ApplePMU-snow-power-controller-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Validation boundary
