@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "target": "10.6.8 PowerPC reconstruction",
+  "superproject_name": "bsdmanpages",
+  "superproject_tree": "c62819a460dcc7906465c4c213a7fc0211148960",
+  "historical_blob_count": 77,
+  "release_manifest_member": false,
+  "resolution": "consolidated_into_current_snow_source_owners",
+  "owners": [
+    "xnu-1504.15.3",
+    "Libc-594.9.5",
+    "Libinfo-330.10",
+    "remote_cmds-22.1",
+    "system_cmds-498.2",
+    "bootp-198.2"
+  ],
+  "acceptance": {
+    "new_active_components": 0,
+    "old_generation_promoted": false,
+    "build_claimed": false,
+    "runtime_claimed": false
+  }
+}
