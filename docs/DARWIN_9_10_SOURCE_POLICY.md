@@ -304,14 +304,16 @@ evidence. A bounded adaptation now lives at
 `historical/reconstructions/ApplePMU-snow-adapter/`, deliberately outside
 `src/powerpc/`. It may be reviewed and regression-tested as reconstruction
 source but cannot become an accepted build input until the remaining
-user-client/build closure is completed and the provider is explicitly promoted
-with separate provenance. Non-Apple PowerMac sources are permitted only as
-pinned corroboration for protocol/lifecycle details absent from published Apple
+source/build closure is completed and the provider is explicitly promoted with
+separate provenance. Non-Apple PowerMac sources are permitted only as pinned
+corroboration for protocol/lifecycle details absent from published Apple
 provider source; they do not replace Apple source authority. Snow's published
-AppleCuda user-client compatibility behavior may be used as Apple authority for
-the same PMU cookie/legacy power-management compatibility contract, but
-hardware-specific PMU timer semantics remain unaccepted until separately
-recovered. See
+AppleCuda behavior is Apple authority for the PMU cookie, legacy power-
+management compatibility contract, distinct AutoWake/AutoPower controller
+semantics, and root-domain setting split. The PMU AutoWakeSeconds path is now
+bounded to the recovered `0x80` absolute wake timer using the historical PMU
+RTC, with `0x82` disabling it. AutoPowerSeconds remains unregistered until
+the distinct PMU scheduled-startup wire mapping is recovered. See
 `docs/provenance/ApplePMU-historical-donor-recovery.md`,
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
