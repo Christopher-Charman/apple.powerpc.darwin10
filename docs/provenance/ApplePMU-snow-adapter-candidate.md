@@ -129,15 +129,22 @@ This candidate does not yet establish active-source promotion. Before that:
 1. the candidate must pass all source/provenance regressions;
 2. its Snow IOKit/PowerPC compile surface must be reconciled in a real build
    target/personality;
-3. the legacy ApplePMU user-client compatibility surface must be recovered,
-   especially the old `AutoWake` / `AutoPower` property redirection used by
-   the restored PowerManagement path;
-4. build/link must be verified on the appropriate PowerPC toolchain;
-5. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake and
-   processor-speed behavior must be verified on PowerPC hardware.
+3. the generic Snow user-client compatibility surface is now reconstructed
+   from Apple's published AppleCuda behavior: PMU cookie, root privilege,
+   legacy AutoWake/AutoPower redirects, SleepNow and FileServer restart mode;
+4. the remaining user-client/provider source boundary is the PMU-side
+   root-domain AutoWake/AutoPower timer programming. The private direct timer
+   properties remain unsupported until that wake-vs-power-on hardware semantic
+   is recovered;
+5. build/link must be verified on the appropriate PowerPC toolchain;
+6. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake,
+   scheduling and processor-speed behavior must be verified on PowerPC
+   hardware.
 
 AppleCuda's published Snow source already supplies official Apple evidence for
 the legacy AutoWake/AutoPower userland compatibility behavior and is the next
 source-recovery boundary.
+
+See also `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 No compilation or PowerPC hardware result is claimed by this increment.
