@@ -4,18 +4,19 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after PowerPC source acceptance of `zsh-53`, completing the ordered Apple 10.6.8 manifest reconciliation sequence.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **13 December 2026** at canonical commit `2f47085a6a444dad8bf39f7c2eb0843a31734d45`. The ordered Apple 10.6.8 manifest reconciliation is complete through `zsh-53`; work is now closing the additional sources pinned by Apple's 10.6.8 superproject and the remaining donor/provider boundaries.
 
 | Source measure | Current state |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | **326** |
-| Active component directories under `src/powerpc/` | **367** |
-| Additional dependency/donor components beyond the 10.6.8 baseline | **41** |
+| Active component directories under `src/powerpc/` | **372** |
+| Additional dependency/donor components beyond the 10.6.8 baseline | **46** |
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
-| Remaining source objective | **Dependency/donor closure and unresolved target reconciliation** |
+| Apple 10.6.8 superproject-only dependencies materialized | **6 / 27** |
+| Remaining source objective | **Dependency/provider closure and unresolved target reconciliation** |
 
 These are **source-state facts, not build or runtime claims**. Completion of the ordered Apple 10.6.8 manifest sequence does **not** mean the full PowerPC source tree is complete: separately published dependencies, historical donor components, unavailable/private interfaces, and target-specific unresolved boundaries still require closure. An unchanged source tree is not considered PowerPC-reviewed merely because it is present. Source acceptance does not imply successful compilation, linking, image integration, boot, or G4/G5 hardware validation. **No compilation is performed on PowerPC-Darwin.org.**
 
@@ -28,6 +29,7 @@ For the authoritative point-in-time detail, see [current source status](docs/CUR
 - [`docs/provenance/`](docs/provenance/) — component provenance, source-audit and correction records.
 - [`docs/CURRENT_SOURCE_STATUS.md`](docs/CURRENT_SOURCE_STATUS.md) — concise current reconciliation state and ordered frontier.
 - [`docs/PPC_WORKING_SOURCE_TREE.md`](docs/PPC_WORKING_SOURCE_TREE.md) — working-tree coverage and provenance model.
+- [`docs/SNOW_10_6_8_SUPERPROJECT_DEPENDENCIES.md`](docs/SNOW_10_6_8_SUPERPROJECT_DEPENDENCIES.md) — exact 27-project Apple superproject-only dependency frontier.
 - [`CONTRIBUTING.md`](../../blob/PowerPC/CONTRIBUTING.md) — contribution and evidence requirements.
 
 The [development-tree contract](../../blob/PowerPC/docs/POWERPC_DEVELOPMENT_TREE.md) defines what belongs in the working tree, and the [Darwin 9–10 source selection policy](../../blob/PowerPC/docs/DARWIN_9_10_SOURCE_POLICY.md) defines how Snow Leopard, Leopard and separately published donor sources are reconciled. The `main` branch is a repository reference/landing branch, not a completed PowerPC-patched distribution.
@@ -46,7 +48,7 @@ Contributions from the MacRumors community are welcome. Start with the [contribu
 
 The [MacRumors Snow Leopard PowerPC WikiPost and testing hub](https://forums.macrumors.com/threads/10-6-snow-leopard-powerpc-development.2439769/) is the community-facing source for public images, installation guidance, hardware reports, historical engineering, developer tools and known issues. Its posts #1–3 distinguish the testing hub, engineering lineage and Xcode/developer-tools work. The [earlier Developer Preview discussion](https://forums.macrumors.com/threads/snow-leopard-on-unsupported-powerpc-macs.2232031/) covers separate preview investigations.
 
-Current community-to-source reconciliation evidence, including the 8 December 2026 B2 source-handoff commitment and the optional TLS/CFNetwork package boundary, is recorded in [Community reconciliation — 8 December 2026](docs/COMMUNITY_RECONCILIATION_20261208.md).
+Current community-to-source reconciliation evidence, including the 8 December 2026 B2 source-handoff commitment, the optional TLS/CFNetwork package boundary, and the 13 December scope distinction between A5/Beta image integration and canonical base-system reconstruction, is recorded in [Community reconciliation — 8 December 2026](docs/COMMUNITY_RECONCILIATION_20261208.md).
 
 The historical sequence includes the 10A096 and 10A190 Developer Previews, community-modified `10A190_PPC` and 10A222 configurations, reconstructed 10A432/GM systems, intermediate updates and 10.6.8 Alpha releases. **Alpha 5 (A5), published 30 January 2025, remains the common public testing image**, not a certification that this Git branch builds or reproduces that image. Local A5 modifications, graphics variants and historical source-built components must retain separate identities and provenance.
 
@@ -54,7 +56,7 @@ The WikiPost documents selected boot-to-Aqua and hardware-specific graphics resu
 
 ## Source-tree engineering
 
-The `PowerPC` branch preserves pinned official Apple Darwin 9/10 release inputs and historical donor sources. Its archival 10.6.8 Apple OSS graph contains 353 component gitlinks; that repository-structure count is distinct from the **326 official baseline projects** used for source reconciliation above. **Gitlinks are not patched, checked-out working trees.** Full official release snapshots and manifests support source-level comparison. These inputs are distinct from the future integrated PowerPC-patched output.
+The `PowerPC` branch preserves pinned official Apple Darwin 9/10 release inputs and historical donor sources. Its archival 10.6.8 Apple OSS graph contains 353 component gitlinks: the 326 official shipping-manifest projects plus **27 additional projects pinned by Apple's own 10.6.8 superproject**. Six of those 27 are now materialized and source-reviewed in the active tree: `IOI2CFamily`, `project_makefiles`, `pbx_jamfiles`, `Libcompat`, `configd_plugins`, and `Libcurses`. **Gitlinks are not patched, checked-out working trees.** The remaining 21 superproject-only sources continue as explicit dependency-closure work; see [the superproject dependency frontier](docs/SNOW_10_6_8_SUPERPROJECT_DEPENDENCIES.md).
 
 For each component:
 1. Establish the exact official release member and upstream revision; compare successive Apple releases with the Leopard PowerPC baseline and community modifications.
