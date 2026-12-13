@@ -8,9 +8,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "718f06006a3fcacd2b2954fc126168ac3fd23098"
+EXPECTED_TREE = "d40b71c436519f1bb6e0acad22e5d412f41d3ee6"
 
-DELIBERATE_DELTAS = {"pmu.cpp", "pmupriv.h", "pmumisc.h"}
+DELIBERATE_DELTAS = {
+    "IOPMUPwrController.cpp",
+    "IOPMUPwrController.h",
+    "pmu.cpp",
+    "pmupriv.h",
+    "pmumisc.h",
+}
 DONOR_CODE_FILES = {
     "IOPMUADBController.cpp",
     "IOPMUADBController.h",
@@ -52,7 +58,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertFalse(manifest["status"]["compilation_claimed"])
         self.assertFalse(manifest["status"]["runtime_claimed"])
 
-    def test_only_three_donor_code_files_are_deliberately_changed(self):
+    def test_only_five_donor_code_files_are_deliberately_changed(self):
         for name in sorted(DONOR_CODE_FILES - DELIBERATE_DELTAS):
             self.assertEqual(
                 (CANDIDATE / name).read_bytes(),
@@ -109,6 +115,10 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
 
         self.assertIn(
+            "class ApplePMUPowerSource : public IOPMPowerSource",
+            header,
+        )
+        self.assertNotIn(
             "class IOPMUPowerSource : public IOPMPowerSource",
             header,
         )
@@ -150,7 +160,122 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         )
         self.assertEqual(
             power["status"],
-            "source candidate only; not constructed by ApplePMU yet",
+            "source candidate; ApplePMUPowerSource is constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
+        )
+
+    def test_snow_power_controller_wires_bounded_source_lifecycle(self):
+        controller = (
+            CANDIDATE / "IOPMUPwrController.cpp"
+        ).read_text(encoding="latin-1")
+        controller_h = (
+            CANDIDATE / "IOPMUPwrController.h"
+        ).read_text(encoding="latin-1")
+        provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        provider_h = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertIn(
+            "class IOPMUPwrController : public IOService",
+            controller_h,
+        )
+        self.assertIn("fPlatform->numBatteriesSupported()", controller)
+        self.assertIn("if (count > 2)", controller)
+        self.assertIn("new ApplePMUPowerSource", controller)
+        create_sources = controller[
+            controller.index("IOPMUPwrController::createPowerSources"):
+            controller.index("IOPMUPwrController::destroyPowerSources")
+        ]
+        destroy_sources = controller[
+            controller.index("IOPMUPwrController::destroyPowerSources"):
+            controller.index("IOPMUPwrController::createDeferredRefresh")
+        ]
+        self.assertIn("ApplePMUPowerSource *source;", create_sources)
+        self.assertIn("IOPMPowerSource *source;", destroy_sources)
+        self.assertNotIn("new ApplePMUPowerSource;;", controller)
+        self.assertIn("source->attach(this)", controller)
+        self.assertIn("source->start(this)", controller)
+        self.assertIn("source->registerService(0)", controller)
+        self.assertIn("registerForPMUInterrupts(kPMUenvironmentInt", controller)
+        self.assertIn("deRegisterClient(this, kPMUenvironmentInt)", controller)
+        self.assertIn("sendMiscCommand(kPMUreadExtSwitches", controller)
+        self.assertIn('"AppleExtSwitchBootState"', controller)
+
+        for event in (
+            "kClamshellClosedEventMask",
+            "kACPlugEventMask",
+            "kFrontPanelButtonEventMask",
+            "kBatteryStatusEventMask",
+        ):
+            self.assertIn(event, controller)
+
+        for accessor in (
+            "batteryInstalled()",
+            "externalConnected()",
+            "capacityPercentRemaining()",
+        ):
+            self.assertIn(accessor, controller)
+
+        self.assertIn("IOWorkLoop *fDeferredWorkLoop", controller_h)
+        self.assertIn("IOTimerEventSource *fPowerUpdateTimer", controller_h)
+        self.assertIn("IOWorkLoop::workLoop()", controller)
+        self.assertIn(
+            "IOTimerEventSource::timerEventSource(this, powerUpdateTimerFired)",
+            controller,
+        )
+        self.assertIn("fPowerUpdateTimer->setTimeoutMS(1)", controller)
+
+        handler = controller[
+            controller.index("IOPMUPwrController::handleEnvInterrupt"):
+            controller.index("IOPMUPwrController::getInitialSwitchState")
+        ]
+        self.assertIn("kIOPMClamshellClosed", handler)
+        self.assertIn("kIOPMClamshellOpened", handler)
+        self.assertIn("kIOPMPowerButton", handler)
+        self.assertIn("schedulePowerSourceRefresh()", handler)
+        self.assertNotIn("updatePowerSources()", handler)
+        self.assertNotIn("kIOPMSleepNow", handler)
+
+        deferred = controller[
+            controller.index("IOPMUPwrController::powerUpdateTimerFired"):
+            controller.index("IOPMUPwrController::updatePowerSources")
+        ]
+        self.assertIn("controller->updatePowerSources()", deferred)
+        self.assertIn("kIOPMPowerEmergency", deferred)
+
+        availability = controller[
+            controller.index("IOPMUPwrController::powerAvailable"):
+            controller.index("IOPMUPwrController::powerCallback")
+        ]
+        self.assertNotIn("updatePowerSources()", availability)
+
+        self.assertIn('#include "IOPMUPwrController.h"', provider)
+        self.assertIn("ourPwrinterface = new IOPMUPwrController", provider)
+        self.assertIn("ourPwrinterface->attach(this)", provider)
+        self.assertIn("ourPwrinterface->start(this)", provider)
+        self.assertIn("IOPMUPwrController *\tourPwrinterface;", provider_h)
+
+        split = manifest["provider_component_split"]
+        self.assertIn(
+            "IOPMUPwrController.cpp",
+            split["current_candidate_provider_side"],
+        )
+        self.assertNotIn(
+            "later IOPMUPwrController-compatible environment/power-source lifecycle",
+            split["unresolved_provider_side"],
+        )
+        self.assertNotIn(
+            "wiring reconstructed IOPMUPowerSource instances from the provider controller",
+            split["unresolved_provider_side"],
+        )
+        self.assertIn(
+            "scheduled power-on/startup timer wire mapping",
+            split["unresolved_provider_side"],
+        )
+
+        authority = manifest["snow_power_controller_authority"]
+        self.assertIn(
+            "behavioral evidence only",
+            authority["openpmu_behavioral_evidence"]["role"],
         )
 
     def test_later_service_identity_and_platform_functions_are_present(self):
@@ -187,6 +312,62 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             apple_i2c,
         )
         self.assertIn("UInt8 myTypeInfo = buffer[0];", apple_i2c)
+
+    def test_registered_later_interrupt_masks_reach_pmu_hardware(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        header = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertIn("updatePMUInterruptMask ( void )", header)
+        start = source.index("IOReturn ApplePMU::updatePMUInterruptMask")
+        end = source.index("void ApplePMU::removeAllPMUClients", start)
+        update = source[start:end]
+        for baseline in (
+            "kPMUMD2Int",
+            "kPMUbrightnessInt",
+            "kPMUADBint",
+            "kPMUoneSecInt",
+        ):
+            self.assertIn(baseline, update)
+        self.assertIn("interruptMask |= client->interruptMask", update)
+        self.assertIn("sendMiscCommand(kPMUSetModem1SecInt", update)
+
+        registration = source[
+            source.index("bool ApplePMU::registerForPMUInterrupts"):
+            source.index("bool ApplePMU::deRegisterClient")
+        ]
+        deregistration = source[
+            source.index("bool ApplePMU::deRegisterClient"):
+            source.index("IOReturn ApplePMU::updatePMUInterruptMask")
+        ]
+        self.assertIn("updatePMUInterruptMask()", registration)
+        self.assertIn("updatePMUInterruptMask()", deregistration)
+
+        apple_i2c = (
+            ROOT / "src/powerpc/AppleI2C-400.0.3/PPCI2CInterface.cpp"
+        ).read_text(encoding="latin-1")
+        pccard = (
+            ROOT
+            / "src/powerpc/IOPCCardFamily-48/pmueject/ApplePMUPCCardEject.cpp"
+        ).read_text(encoding="latin-1")
+        adb = (
+            ROOT
+            / "src/powerpc/IOADBFamily-6/platform/drvApplePMU"
+            / "IOPMUADBController.cpp"
+        ).read_text(encoding="latin-1")
+        self.assertIn("(void*)0x01", apple_i2c)
+        self.assertIn("#define kPMUpcmcia\t0x04", pccard)
+        self.assertIn("kPMUADBint | kPMUenvironmentInt", adb)
+
+        boundary = manifest["interrupt_enable_reconstruction"]
+        self.assertIn(
+            "historical baseline",
+            boundary["implementation"],
+        )
+        self.assertIn(
+            "G3-era one-second environment polling",
+            boundary["deliberate_boundary"],
+        )
 
     def test_client_callbacks_are_made_outside_the_registration_lock(self):
         source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
@@ -306,10 +487,12 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         for key in ("FileServer", "SleepNow"):
             start = userclient.index(f'getObject("{key}")')
-            end = userclient.index("    }", start) + 5
+            next_property = userclient.find("dict->getObject(", start + 1)
+            end = next_property if next_property != -1 else len(userclient)
             branch = userclient[start:end]
             self.assertIn("getLength() < sizeof(UInt8)", branch)
             self.assertIn("return kIOReturnBadArgument;", branch)
+            self.assertIn("getBytesNoCopy()", branch)
             self.assertLess(
                 branch.index("getLength() < sizeof(UInt8)"),
                 branch.index("getBytesNoCopy()"),

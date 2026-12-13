@@ -36,12 +36,20 @@ path is now also reconstructed: Snow-relative seconds are added to the current
 PMU RTC and programmed through the absolute four-byte `0x80` wake timer, while
 zero disables the timer through `0x82`. AppleCuda proves scheduled power-on is
 a distinct controller operation, so AutoPowerSeconds is intentionally not
-registered. The remaining provider frontier is the PMU scheduled-power-on/
-startup-timer mapping plus active build/personality integration, followed by
+registered. The non-active provider-side `IOPMUPwrController` is now
+reconstructed against Snow's platform-expert, power-source-list, IOService and
+root-domain contracts. It creates at most the two Apple-published PMU battery
+selectors, wires reconstructed `ApplePMUPowerSource` children as distinct
+subclasses of Snow's public `IOPMPowerSource`, registers the environment
+interrupt path, and defers PMU battery I/O off the transport workloop.
+The remaining provider frontier is the PMU scheduled-power-on/startup-timer
+mapping plus active build/personality integration, followed by
 compile/link and PowerPC runtime validation. No active ApplePMU provider is
 accepted yet. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
-`docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
+`docs/provenance/ApplePMU-snow-adapter-candidate.md`,
+`docs/provenance/ApplePMU-snow-power-source-candidate.md`,
+`docs/provenance/ApplePMU-snow-power-controller-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Continuing source-level restoration

@@ -1,43 +1,62 @@
 /*
  * Copyright (c) 1998-2000 Apple Computer, Inc. All rights reserved.
  *
- * @APPLE_LICENSE_HEADER_START@
- * 
- * The contents of this file constitute Original Code as defined in and
- * are subject to the Apple Public Source License Version 1.1 (the
- * "License").  You may not use this file except in compliance with the
- * License.  Please obtain a copy of the License at
- * http://www.apple.com/publicsource and read it before using this file.
- * 
- * This Original Code and all software distributed under the License are
- * distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY KIND, EITHER
- * EXPRESS OR IMPLIED, AND APPLE HEREBY DISCLAIMS ALL SUCH WARRANTIES,
- * INCLUDING WITHOUT LIMITATION, ANY WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT.  Please see the
- * License for the specific language governing rights and limitations
- * under the License.
- * 
- * @APPLE_LICENSE_HEADER_END@
- */
-/*
- * 24 Nov 1998 suurballe  Created.
+ * Reconstructed Snow Leopard ApplePMU power-controller interface.
+ *
+ * The original IOPMUPwrController class/provider relationship comes from
+ * Apple's published APSL ApplePMU source.  Snow XNU supplies the active
+ * IOPMPowerSource and IOService lifecycle.  The later closed PMU controller
+ * behavior is reconstructed with pinned OpenPMU evidence only where Apple did
+ * not publish the corresponding implementation.
  */
 
-#include <IOKit/power/IOPwrController.h>
+#ifndef _IOPMUPWRCONTROLLER_H
+#define _IOPMUPWRCONTROLLER_H
+
+#include <IOKit/IOService.h>
 
 class ApplePMU;
+class IOPlatformExpert;
+class IOPMPowerSourceList;
+class IOWorkLoop;
+class IOTimerEventSource;
 
-
-class IOPMUPwrController : public IOPwrController
+class IOPMUPwrController : public IOService
 {
-OSDeclareDefaultStructors(IOPMUPwrController)
+    OSDeclareDefaultStructors(IOPMUPwrController)
 
 private:
+    ApplePMU *fPMU;
+    IOPlatformExpert *fPlatform;
+    IOPMPowerSourceList *fPowerSources;
+    UInt8 fBootEnvIntData;
+    UInt8 fLastEnvIntData;
+    bool fInterruptRegistered;
+    IOWorkLoop *fDeferredWorkLoop;
+    IOTimerEventSource *fPowerUpdateTimer;
 
-ApplePMU * PMUdriver;
+    bool createPowerSources(void);
+    void destroyPowerSources(void);
+    bool createDeferredRefresh(void);
+    void destroyDeferredRefresh(void);
+    void schedulePowerSourceRefresh(void);
+    void getInitialSwitchState(void);
+    bool powerAvailable(void);
+    void handleEnvInterrupt(UInt8 envIntData);
 
+    static void powerUpdateTimerFired(OSObject *owner,
+                                      IOTimerEventSource *sender);
+
+    static void powerCallback(IOService *client,
+                              UInt8 interruptMask,
+                              UInt32 length,
+                              UInt8 *buffer);
 
 public:
-
-bool init ( IORegistryEntry * regEntry, ApplePMU * driver );
+    bool init(OSDictionary *properties, ApplePMU *driver);
+    virtual bool start(IOService *provider);
+    virtual void stop(IOService *provider);
+    void updatePowerSources(void);
 };
+
+#endif

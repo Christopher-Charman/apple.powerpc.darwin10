@@ -6,16 +6,16 @@
  * pinned behavioral evidence for the later closed provider boundary.
  */
 
-#ifndef _IOPMUPOWERSOURCE_H
-#define _IOPMUPOWERSOURCE_H
+#ifndef _APPLEPMUPOWERSOURCE_H
+#define _APPLEPMUPOWERSOURCE_H
 
 #include <IOKit/pwr_mgt/IOPMPowerSource.h>
 
 class ApplePMU;
 
-class IOPMUPowerSource : public IOPMPowerSource
+class ApplePMUPowerSource : public IOPMPowerSource
 {
-    OSDeclareDefaultStructors(IOPMUPowerSource)
+    OSDeclareDefaultStructors(ApplePMUPowerSource)
 
 private:
     ApplePMU *fPMU;

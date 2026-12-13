@@ -1,0 +1,56 @@
+name: ApplePMU Snow adapter source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - historical/reconstructions/ApplePMU-snow-adapter/**
+      - historical/donors/ApplePMU-xnu-1.1/**
+      - src/powerpc/AppleI2C-400.0.3/**
+      - src/powerpc/IOPCCardFamily-48/pmueject/**
+      - src/powerpc/IOADBFamily-6/platform/drvApplePMU/**
+      - src/powerpc/xnu-1504.15.3/iokit/IOKit/IOPlatformExpert.h
+      - src/powerpc/xnu-1504.15.3/iokit/IOKit/pwr_mgt/**
+      - src/powerpc/xnu-1504.15.3/iokit/Kernel/IOPMPowerSourceList.cpp
+      - src/powerpc/PowerManagement-211.14/AppleSmartBatteryManager/**
+      - src/powerpc/PowerManagement-211.14/BatteryFaker/**
+      - docs/provenance/ApplePMU-*
+      - tests/test_apple_pmu_snow_adapter_candidate.py
+      - tests/test_apple_pmu_historical_donor.py
+      - .github/workflows/applepmu-snow-adapter-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - historical/reconstructions/ApplePMU-snow-adapter/**
+      - historical/donors/ApplePMU-xnu-1.1/**
+      - src/powerpc/AppleI2C-400.0.3/**
+      - src/powerpc/IOPCCardFamily-48/pmueject/**
+      - src/powerpc/IOADBFamily-6/platform/drvApplePMU/**
+      - src/powerpc/xnu-1504.15.3/iokit/IOKit/IOPlatformExpert.h
+      - src/powerpc/xnu-1504.15.3/iokit/IOKit/pwr_mgt/**
+      - src/powerpc/xnu-1504.15.3/iokit/Kernel/IOPMPowerSourceList.cpp
+      - src/powerpc/PowerManagement-211.14/AppleSmartBatteryManager/**
+      - src/powerpc/PowerManagement-211.14/BatteryFaker/**
+      - docs/provenance/ApplePMU-*
+      - tests/test_apple_pmu_snow_adapter_candidate.py
+      - tests/test_apple_pmu_historical_donor.py
+      - .github/workflows/applepmu-snow-adapter-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify ApplePMU historical donor and Snow reconstruction
+        run: >-
+          python3 -m unittest -v
+          tests.test_apple_pmu_historical_donor
+          tests.test_apple_pmu_snow_adapter_candidate

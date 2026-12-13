@@ -34,7 +34,7 @@ extern "C" {
 #include "ApplePMUUserClient.h"
 #include "pmutables.h"
 #include "IOPMURTCController.h"
-//#include "IOPMUPwrController.h"
+#include "IOPMUPwrController.h"
 
 //extern void kprintf(const char *, ...);
 
@@ -101,9 +101,7 @@ cmdDoneEventSrc = NULL;
 unsolicitedEventSrc = NULL;
 PMUintEventSrc = NULL;
 ourRTCinterface = NULL;
-/*
 ourPwrinterface = NULL;
-*/
 ADBclient = NULL;
 RTCclient = NULL;
 queueHead = NULL;
@@ -228,9 +226,10 @@ theRequest.sync->wait();			// wait till done
  * private child here.  The same later file list explicitly disables the old
  * IOPMUNVRAMController path; Snow uses the independent NVRAM stack instead.
  *
- * RTC remains provider-side in the later ApplePMU component layout.  The
- * later IOPMUPwrController/IOPMUPowerSource boundary is still being
- * reconstructed and is deliberately not guessed by this increment.
+ * RTC and the PMU power controller remain provider-side in the later
+ * ApplePMU component layout.  The reconstructed controller uses Snow's
+ * IOPMPowerSource lifecycle while preserving the separate external ADB and
+ * independent NVRAM boundaries above.
  */
 
 ourRTCinterface = new IOPMURTCController;
@@ -241,15 +240,26 @@ if ( !ourRTCinterface->init(0,this) ) {
 	return false;
 }
 
-/*
 ourPwrinterface = new IOPMUPwrController;
 if ( !ourPwrinterface ) {
-	return false;
+    return false;
 }
-if ( !ourPwrinterface->init(ourRegEntry,this) ) {
-	return false;
+if ( !ourPwrinterface->init(0, this) ) {
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
+    return false;
 }
-*/
+if ( !ourPwrinterface->attach(this) ) {
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
+    return false;
+}
+if ( !ourPwrinterface->start(this) ) {
+    ourPwrinterface->detach(this);
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
+    return false;
+}
 
     if (ourRTCinterface) ourRTCinterface->start( this );
     if (ourRTCinterface) {
@@ -516,11 +526,12 @@ if ( pmuClientLock ) {
     pmuClientLock = NULL;
 }
 
-/*
 if ( ourPwrinterface ) {
-	ourPwrinterface->release();
+    ourPwrinterface->stop(this);
+    ourPwrinterface->detach(this);
+    ourPwrinterface->release();
+    ourPwrinterface = NULL;
 }
-*/
 super::free();
 }
 
@@ -830,6 +841,15 @@ newClient->next = pmuClientList;
 pmuClientList = newClient;
 IOLockUnlock(pmuClientLock);
 
+// Apple's historical provider programs the PMU interrupt-enable byte with
+// kPMUSetModem1SecInt. Later clients add machine-specific, ADB and environment
+// masks dynamically, so keep the historical baseline and OR in all registered
+// later-client masks. OpenPMU independently corroborates this hardware command.
+if ( updatePMUInterruptMask() != kIOReturnSuccess ) {
+    (void)deRegisterClient(caller, interruptMask);
+    return false;
+}
+
 return true;
 }
 
@@ -862,10 +882,36 @@ IOLockUnlock(pmuClientLock);
 
 if ( removed != NULL ) {
     IOFree(removed, sizeof(PMUInterruptClient));
-    return true;
+    return (updatePMUInterruptMask() == kIOReturnSuccess);
 }
 
 return false;
+}
+
+
+IOReturn ApplePMU::updatePMUInterruptMask ( void )
+{
+PMUInterruptClient * client;
+UInt8 interruptMask =
+    kPMUMD2Int | kPMUbrightnessInt | kPMUADBint | kPMUoneSecInt;
+IOByteCount replyLength = 0;
+
+if ( pmuClientLock != NULL ) {
+    IOLockLock(pmuClientLock);
+    for ( client = pmuClientList; client != NULL; client = client->next ) {
+        interruptMask |= client->interruptMask;
+    }
+    IOLockUnlock(pmuClientLock);
+}
+
+// Preserve the xnu-1.1 baseline and add the exact masks requested by later
+// Apple clients. This closes the hardware-enable half of the reconstructed
+// registerForPMUInterrupts contract without guessing any unregistered source.
+return sendMiscCommand(kPMUSetModem1SecInt,
+                       sizeof(interruptMask),
+                       &interruptMask,
+                       &replyLength,
+                       NULL);
 }
 
 

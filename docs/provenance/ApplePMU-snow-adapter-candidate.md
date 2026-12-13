@@ -49,8 +49,10 @@ controller and `IOPMPowerSource` on the closed ApplePMU provider side.
 The candidate consequently no longer constructs internal ADB or NVRAM
 children. The published later PMU-backed ADB controller remains the external
 consumer of `ApplePMU`, and Snow's independent NVRAM stack remains
-authoritative. RTC stays provider-side. Power-controller/power-source
-reconstruction is still unresolved.
+authoritative. RTC stays provider-side. The provider-side
+`IOPMUPwrController` and `IOPMUPowerSource` lifecycle is now represented
+inside this non-active reconstruction using Snow's own power-source/service
+APIs; see `ApplePMU-snow-power-controller-candidate.md`.
 
 The Apple source personality is also pinned directly:
 `IOClass = ApplePMU`, `IOProviderClass = AppleVIADevice`,
@@ -81,6 +83,15 @@ The original xnu-1.1 ADB/RTC/power internal consumers continue to see the
 historical full packet. Later clients use a separate lock-protected client list;
 callbacks are made outside the registration lock and snapshotted client objects
 are retained for the duration of callback dispatch.
+
+The provider also closes the hardware-enable side of the later registration
+ABI. Apple's historical baseline
+`kPMUMD2Int | kPMUbrightnessInt | kPMUADBint | kPMUoneSecInt` is preserved,
+all currently registered later-client masks are ORed into it, and the resulting
+byte is programmed through the historical `kPMUSetModem1SecInt` command after
+registration or deregistration. This covers AppleI2C's published `0x01`,
+PC Card's `0x04`, and ADB/environment masks without speculatively enabling
+unregistered PMU interrupt classes.
 
 ## Sleep and reset commands
 
@@ -145,9 +156,7 @@ lifecycle.
 This candidate does not yet establish active-source promotion. Before that:
 
 1. the candidate must pass all source/provenance regressions;
-2. its remaining closed provider-side power-controller and
-   `IOPMPowerSource` behavior must be reconstructed or explicitly bounded;
-3. its Snow IOKit/PowerPC compile surface must be reconciled in an explicit
+2. its Snow IOKit/PowerPC compile surface must be reconciled in an explicit
    non-active build target/personality;
 4. the generic Snow user-client compatibility surface is now reconstructed
    from Apple's published AppleCuda behavior: PMU cookie, root privilege,
@@ -164,9 +173,10 @@ This candidate does not yet establish active-source promotion. Before that:
 
 AppleCuda's published Snow source supplies official Apple evidence for both
 the legacy AutoWake/AutoPower compatibility behavior and the semantic split
-between wake and power-on controller operations. The next PMU-specific source-recovery boundaries are the later provider-side
-power-source/power-controller behavior and the distinct scheduled
-power-on/startup-timer wire mapping.
+between wake and power-on controller operations. The provider-side power-source/controller lifecycle is now bounded in source.
+The next PMU-specific source-recovery boundary is the distinct scheduled
+power-on/startup-timer wire mapping, followed by explicit non-active build
+integration.
 
 See also `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
