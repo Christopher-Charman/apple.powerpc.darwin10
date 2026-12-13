@@ -175,6 +175,14 @@
     "IOPMUPowerSource.h": {
       "blob": "188e2ebf69690c375e5bf6f9ce414ca8ad447bcb",
       "role": "non-active ApplePMUPowerSource declaration; distinct Snow IOPMPowerSource subclass constructed by reconstructed IOPMUPwrController"
+    },
+    "Info-ApplePMU.plist": {
+      "blob": "7484cec6cec293de6979f9e9e2056b3675b7a7ed",
+      "role": "non-active Snow ApplePMU KEXT personality candidate"
+    },
+    "ApplePMU.xcodeproj/project.pbxproj": {
+      "blob": "9772bc1d7c946702b9f85d0892253471c85e0a34",
+      "role": "non-active ppc-only Snow ApplePMU KEXT build target candidate"
     }
   },
   "apple_snow_userclient_authority": {
@@ -279,8 +287,7 @@
     "external_adb_provider": "src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/IOPMUADBController.cpp waits for ApplePMU and consumes registerForPMUInterrupts/deRegisterClient/sendMiscCommand",
     "nvram_boundary": "later Apple XNU disables IOPMUNVRAMController; do not port the obsolete PMU NVRAM child into the Snow provider",
     "unresolved_provider_side": [
-      "scheduled power-on/startup timer wire mapping",
-      "explicit non-active KEXT build target/personality"
+      "scheduled power-on/startup timer wire mapping"
     ]
   },
   "snow_power_source_authority": {
@@ -462,5 +469,71 @@
       "correction": "construction uses ApplePMUPowerSource*; list iteration/teardown uses IOPMPowerSource*",
       "evidence": "Snow IOPMPowerSourceList stores base-class pointers while provider-specific init belongs to ApplePMUPowerSource"
     }
-  ]
+  ],
+  "build_target_candidate": {
+    "status": "non-active project metadata only; not a canonical build input and not yet compiled or linked",
+    "product": "ApplePMU.kext",
+    "bundle_id": "com.apple.driver.ApplePMU",
+    "version": "2.5.6d2",
+    "short_version": "2.5.6",
+    "personality": {
+      "IOClass": "ApplePMU",
+      "IOProviderClass": "AppleVIADevice",
+      "IONameMatch": "pmu"
+    },
+    "architecture": {
+      "ARCHS": "ppc",
+      "VALID_ARCHS": "ppc",
+      "endian_define": "_BIG_ENDIAN"
+    },
+    "source_phase": [
+      "pmu.cpp",
+      "ApplePMUUserClient.cpp",
+      "IOPMURTCController.cpp",
+      "IOPMUPwrController.cpp",
+      "IOPMUPowerSource.cpp"
+    ],
+    "deliberately_excluded": [
+      "IOPMUADBController.cpp",
+      "IOPMUNVRAMController.cpp"
+    ],
+    "bundle_libraries": {
+      "com.apple.kernel.6.0": "7.9.9",
+      "com.apple.kpi.iokit": "8.0.0",
+      "com.apple.kpi.libkern": "8.0.0",
+      "com.apple.kpi.mach": "8.0.0"
+    },
+    "dependency_boundary": "KPI/kernel dependencies follow Apple's PowerPC AppleCuda KEXT build pattern; IOADBFamily is deliberately omitted because later Apple XNU makes IOPMUADBController an external ApplePMU consumer. Actual dependency closure remains subject to compile/link validation.",
+    "build_pattern_authority": {
+      "AppleKeyLargo": {
+        "project": "src/powerpc/AppleKeyLargo-172.3.1/AppleKeyLargo.xcodeproj/project.pbxproj",
+        "project_blob": "418232657055b06e33ba5fc207b75e9d374fc1d5",
+        "plist": "src/powerpc/AppleKeyLargo-172.3.1/Info-AppleKeyLargo.plist",
+        "plist_blob": "cddfad4cbcbe38174327d9159450f40df6830bcd",
+        "observed": [
+          "objectVersion 42 Xcode KEXT project",
+          "ppc-only ARCHS and VALID_ARCHS",
+          "_BIG_ENDIAN",
+          "KERNEL_MODULE and MODULE_IOKIT",
+          "KEXT preprocess/postprocess",
+          "System/Library/Extensions install path"
+        ]
+      },
+      "AppleCuda": {
+        "project": "src/powerpc/AppleCuda-110.0.2/AppleCuda.pbproj/project.pbxproj",
+        "project_blob": "ee4f90fe118f90cfdcd74bb9d8140e998e081706",
+        "observed": [
+          "AppleVIADevice platform-device KEXT sibling",
+          "ppc-only build settings",
+          "kernel/KPI dependency pattern",
+          "Root-required KEXT personality"
+        ]
+      }
+    },
+    "unresolved": [
+      "scheduled power-on/startup-timer PMU wire mapping",
+      "PowerPC toolchain compile/link validation",
+      "load/runtime/hardware validation"
+    ]
+  }
 }
