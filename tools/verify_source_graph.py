@@ -428,6 +428,13 @@ SUPERPROJECT_SUCCESSORS = {
     'SecurityNssSmime': ('6db8f04ac249d6fd042a5d6c59c98f98bc1f667d', 'src/releases/10.6.8/libsecurity_smime-36873', 'src/powerpc/libsecurity_smime-36873'),
     'TwistedWords': ('05003880f401dd78216d3c9a631d2a48a10c2413', 'src/releases/10.6.8/Twisted-9', 'src/powerpc/Twisted-9'),
     'TwistedXish': ('ad01d7a6ed407ae1a10b69bbb0dc8712b5278ac9', 'src/releases/10.6.8/Twisted-9', 'src/powerpc/Twisted-9'),
+    'apache1': ('c0127fe603c445877827001d6921cc192f87653f', 'src/releases/10.6.8/apache-747.3', 'src/powerpc/apache-747.3'),
+    'apache2': ('0d30040a128f8d482cbd3495756841dc071a681d', 'src/releases/10.6.8/apache-747.3', 'src/powerpc/apache-747.3'),
+    'apache_mod_dav': ('87b07ed12fabcd6f2c452452218fcf12a5cc66f3', 'src/releases/10.6.8/apache-747.3', 'src/powerpc/apache-747.3'),
+    'apache_mod_perl1': ('4c68063daf1b43b8a57a814d7f18e2624c337ec8', 'src/releases/10.6.8/apache_mod_perl-104', 'src/powerpc/apache_mod_perl-104'),
+    'apache_mod_php4': ('efe796f800e8e0733a570a11d1e43c8b4cca16c3', 'src/releases/10.6.8/apache_mod_php-53.4', 'src/powerpc/apache_mod_php-53.4'),
+    'apache_mod_rendezvous_apple': ('1911eecf71190162a400c79d1af1ef469cf55223', 'src/releases/10.6.8/apache_mod_bonjour-12', 'src/powerpc/apache_mod_bonjour-12'),
+    'apache_mod_ssl': ('7803620345742d9b890f63cf3bb603fcc657c50d', 'src/releases/10.6.8/apache-747.3', 'src/powerpc/apache-747.3'),
 }
 EXCLUDED = ('src/xnu/', 'src/apple-distributions-macos11/')
 
