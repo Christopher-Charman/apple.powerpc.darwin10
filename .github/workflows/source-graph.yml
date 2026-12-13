@@ -48,6 +48,7 @@ jobs:
           python3 -m unittest discover -s tests -p "test_xnu_ppc_kpi_preflight.py" -v
           python3 -m unittest discover -s tests -p "test_xnu_ppc_linker_exports.py" -v
           python3 -m unittest discover -s tests -p "test_xnu_ppc_kpi_list.py" -v
+          python3 -m unittest discover -s tests -p "test_xnu_system60_ppc_restore.py" -v
           python3 -m unittest discover -s tests -p "test_iohidfamily_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_autofs_ppc_arch.py" -v
           python3 -m unittest discover -s tests -p "test_smb_ppc_valid_arch.py" -v
