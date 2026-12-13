@@ -84,6 +84,15 @@ historical full packet. Later clients use a separate lock-protected client list;
 callbacks are made outside the registration lock and snapshotted client objects
 are retained for the duration of callback dispatch.
 
+The provider also closes the hardware-enable side of the later registration
+ABI. Apple's historical baseline
+`kPMUMD2Int | kPMUbrightnessInt | kPMUADBint | kPMUoneSecInt` is preserved,
+all currently registered later-client masks are ORed into it, and the resulting
+byte is programmed through the historical `kPMUSetModem1SecInt` command after
+registration or deregistration. This covers AppleI2C's published `0x01`,
+PC Card's `0x04`, and ADB/environment masks without speculatively enabling
+unregistered PMU interrupt classes.
+
 ## Sleep and reset commands
 
 `sleepNow` reuses Apple's historical `kPMUsleepReq == 0x7F` transport with
