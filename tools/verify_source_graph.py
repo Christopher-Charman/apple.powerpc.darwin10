@@ -422,7 +422,7 @@ EXPECTED = {
     'historical-vendored/xnu-1456.1.26': ('46708ce5a6d4a42164ddb67a90fa6fbc7f986430', 3379),
     'historical-vendored/xnu-1504.15.3': ('0ffff24afe52ed47d20c5a06f07a10200f89f32b', 3386),
 }
-SUPERPROJECT_SUCCESSORS = {
+SUPERPROJECT_RESOLUTIONS = {
     'SecurityNssAsn1': ('a76a5c9b12ceb7f89b14e0c402619f3f6a337a67', 'src/releases/10.6.8/libsecurity_asn1-36064', 'src/powerpc/libsecurity_asn1-36064'),
     'SecurityNssPkcs12': ('3725d4db874f94eaf38d49013e3791f3c6fe265f', 'src/releases/10.6.8/libsecurity_pkcs12-40627', 'src/powerpc/libsecurity_pkcs12-40627'),
     'SecurityNssSmime': ('6db8f04ac249d6fd042a5d6c59c98f98bc1f667d', 'src/releases/10.6.8/libsecurity_smime-36873', 'src/powerpc/libsecurity_smime-36873'),
@@ -435,6 +435,14 @@ SUPERPROJECT_SUCCESSORS = {
     'apache_mod_php4': ('efe796f800e8e0733a570a11d1e43c8b4cca16c3', 'src/releases/10.6.8/apache_mod_php-53.4', 'src/powerpc/apache_mod_php-53.4'),
     'apache_mod_rendezvous_apple': ('1911eecf71190162a400c79d1af1ef469cf55223', 'src/releases/10.6.8/apache_mod_bonjour-12', 'src/powerpc/apache_mod_bonjour-12'),
     'apache_mod_ssl': ('7803620345742d9b890f63cf3bb603fcc657c50d', 'src/releases/10.6.8/apache-747.3', 'src/powerpc/apache-747.3'),
+    'gcc_42': ('66185afbee375a97f36b0ece7ec8abaeab32be3e', 'src/releases/10.6.8/gcc-5646', 'src/powerpc/gcc-5646'),
+    'gcc_legacy': ('04d81aa90e858915000ee07ed0c72fc356651191', 'src/releases/10.6.8/gcc-5646', 'src/powerpc/gcc-5646'),
+    'gcc_os': ('236bdb04fb6b01878e8be35cf6cf548d1bbb5a5d', 'src/releases/10.6.8/gcc-5646', 'src/powerpc/gcc-5646'),
+    'gcc_os_35': ('122c5c1eb4e41fcb7032ce80947f7495ca286604', 'src/releases/10.6.8/gcc-5646', 'src/powerpc/gcc-5646'),
+    'gccfast': ('7630a257173cb1e7917db231137a88757e3bbb0f', 'src/releases/10.6.8/gcc-5646', 'src/powerpc/gcc-5646'),
+    'gdbforcw': ('c5624a546da0af71c4a7cc5bb0511dac40a26e5d', 'src/releases/10.6.8/gdb-1344', 'src/powerpc/gdb-1344'),
+    'libstdcxx_SUPanWheat': ('3f7ed12de4348a6c00c25c9d88276af031857e7c', 'src/releases/10.6.8/libstdcxx-39', 'src/powerpc/libstdcxx-39'),
+    'old_ncurses': ('3a90ccf1022af4dafe622856e582612a0a356138', 'src/releases/10.6.8/ncurses-27', 'src/powerpc/ncurses-27'),
 }
 EXCLUDED = ('src/xnu/', 'src/apple-distributions-macos11/')
 
@@ -458,7 +466,7 @@ def verify():
         raise ValueError('10.6.8 component graph mismatch')
     if sum(path.startswith('historical/') for path in paths) != 15:
         raise ValueError('10.5/10.6 historical graph mismatch')
-    for name, (commit, release_path, active_path) in SUPERPROJECT_SUCCESSORS.items():
+    for name, (commit, release_path, active_path) in SUPERPROJECT_RESOLUTIONS.items():
         pin = run('rev-parse', 'HEAD:' + SNOW + name).strip()
         if pin != commit:
             raise ValueError('superproject successor pin mismatch: ' + name)

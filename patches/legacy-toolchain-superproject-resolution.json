@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "target": "10.6.8 PowerPC reconstruction",
+  "resolution_family": "official_snow_toolchain_history",
+  "mappings": {
+    "gcc_42": {
+      "gitlink": "66185afbee375a97f36b0ece7ec8abaeab32be3e",
+      "old_tag": "gcc_42-5577",
+      "resolution": "superseded_by_snow_gcc42_stack",
+      "release_path": "src/releases/10.6.8/gcc-5646",
+      "active_path": "src/powerpc/gcc-5646"
+    },
+    "gcc_legacy": {
+      "gitlink": "04d81aa90e858915000ee07ed0c72fc356651191",
+      "old_tag": "gcc_legacy-938",
+      "resolution": "retired_pre_snow_compiler",
+      "release_path": "src/releases/10.6.8/gcc-5646",
+      "active_path": "src/powerpc/gcc-5646"
+    },
+    "gcc_os": {
+      "gitlink": "236bdb04fb6b01878e8be35cf6cf548d1bbb5a5d",
+      "old_tag": "gcc_os-1823",
+      "resolution": "retired_by_snow_gcc42_stack",
+      "release_path": "src/releases/10.6.8/gcc-5646",
+      "active_path": "src/powerpc/gcc-5646"
+    },
+    "gcc_os_35": {
+      "gitlink": "122c5c1eb4e41fcb7032ce80947f7495ca286604",
+      "old_tag": "gcc_os_35-3506",
+      "resolution": "retired_pre_snow_compiler",
+      "release_path": "src/releases/10.6.8/gcc-5646",
+      "active_path": "src/powerpc/gcc-5646"
+    },
+    "gccfast": {
+      "gitlink": "7630a257173cb1e7917db231137a88757e3bbb0f",
+      "old_tag": "gccfast-1626",
+      "resolution": "retired_by_snow_gcc42_stack",
+      "release_path": "src/releases/10.6.8/gcc-5646",
+      "active_path": "src/powerpc/gcc-5646"
+    },
+    "gdbforcw": {
+      "gitlink": "c5624a546da0af71c4a7cc5bb0511dac40a26e5d",
+      "old_tag": "gdbforcw-5",
+      "resolution": "retired_from_snow_debugger_stack",
+      "release_path": "src/releases/10.6.8/gdb-1344",
+      "active_path": "src/powerpc/gdb-1344"
+    },
+    "libstdcxx_SUPanWheat": {
+      "gitlink": "3f7ed12de4348a6c00c25c9d88276af031857e7c",
+      "old_tag": "libstdcxx_SUPanWheat-16",
+      "resolution": "folded_into_libstdcxx_compatibility_build",
+      "release_path": "src/releases/10.6.8/libstdcxx-39",
+      "active_path": "src/powerpc/libstdcxx-39"
+    },
+    "old_ncurses": {
+      "gitlink": "3a90ccf1022af4dafe622856e582612a0a356138",
+      "old_tag": "old_ncurses-1",
+      "resolution": "superseded_by_ncurses_27",
+      "release_path": "src/releases/10.6.8/ncurses-27",
+      "active_path": "src/powerpc/ncurses-27"
+    }
+  },
+  "snow_release_projects": {
+    "gcc": "gcc-5646",
+    "llvmgcc42": "llvmgcc42-2118",
+    "gdb": "gdb-1344",
+    "libstdcxx": "libstdcxx-39",
+    "libstdcxx_40": "libstdcxx_40-5",
+    "ncurses": "ncurses-27"
+  },
+  "historical_versions": {
+    "gcc_legacy": "2.95.2",
+    "gcc_os": "3.3 build 1823",
+    "gcc_os_35": "3.5.0 build 3506",
+    "gccfast": "3.3-fast build 1626",
+    "gcc_42": "4.2.1",
+    "old_ncurses": "5.2"
+  },
+  "acceptance": {
+    "new_active_components": 0,
+    "old_generations_promoted": false,
+    "build_claimed": false,
+    "runtime_claimed": false
+  }
+}
