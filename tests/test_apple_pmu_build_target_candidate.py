@@ -20,10 +20,10 @@ EXPECTED_SOURCES = {
 }
 
 EXPECTED_LIBRARIES = {
-    "com.apple.kernel.6.0": "7.9.9",
     "com.apple.kpi.iokit": "8.0.0",
     "com.apple.kpi.libkern": "8.0.0",
     "com.apple.kpi.mach": "8.0.0",
+    "com.apple.kpi.private": "8.0",
 }
 
 
@@ -51,6 +51,40 @@ class ApplePMUBuildTargetCandidateTests(unittest.TestCase):
 
         self.assertEqual(plist["OSBundleLibraries"], EXPECTED_LIBRARIES)
         self.assertNotIn("com.apple.iokit.IOADBFamily", plist["OSBundleLibraries"])
+
+    def test_dependencies_follow_snow_ppc_export_sets(self):
+        config_makefile = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/Makefile"
+        ).read_text(encoding="latin-1")
+        iokit_exports = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/IOKit.exports"
+        ).read_text(encoding="latin-1")
+        private_exports = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/Private.exports"
+        ).read_text(encoding="latin-1")
+
+        ppc_support = config_makefile[
+            config_makefile.index("ifeq ($(ARCH_CONFIG),I386)"):
+            config_makefile.index("SYMBOL_COMPONENT_LIST"),
+        ]
+        self.assertIn("SUPPORT_SYSTEM60_KEXT\t= 0", ppc_support)
+
+        for symbol in (
+            "IOPMPowerSource",
+            "IOPMPowerSourceList",
+            "IOWorkLoop",
+            "IOTimerEventSource",
+            "IOPMrootDomain",
+        ):
+            self.assertIn(symbol, iokit_exports)
+
+        self.assertIn("IOPlatformExpert", private_exports)
+
+        with PLIST.open("rb") as handle:
+            plist = plistlib.load(handle)
+        libraries = plist["OSBundleLibraries"]
+        self.assertNotIn("com.apple.kernel.6.0", libraries)
+        self.assertEqual(libraries["com.apple.kpi.private"], "8.0")
 
     def test_target_is_powerpc_only_and_uses_apple_kext_build_pattern(self):
         project = PROJECT.read_text(encoding="utf-8")
