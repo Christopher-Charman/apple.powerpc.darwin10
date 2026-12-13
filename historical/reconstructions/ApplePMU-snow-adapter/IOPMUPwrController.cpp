@@ -110,14 +110,23 @@ IOPMUPwrController::createPowerSources(void)
 
     for (int index = 0; index < count; index++) {
         source = new IOPMUPowerSource;
-        if (source == NULL ||
-            !source->init(fPMU, (UInt8)(index + 1)) ||
-            !source->attach(this) ||
-            !source->start(this)) {
-            if (source != NULL) {
-                source->detach(this);
-                source->release();
-            }
+        if (source == NULL) {
+            destroyPowerSources();
+            return false;
+        }
+        if (!source->init(fPMU, (UInt8)(index + 1))) {
+            source->release();
+            destroyPowerSources();
+            return false;
+        }
+        if (!source->attach(this)) {
+            source->release();
+            destroyPowerSources();
+            return false;
+        }
+        if (!source->start(this)) {
+            source->detach(this);
+            source->release();
             destroyPowerSources();
             return false;
         }
