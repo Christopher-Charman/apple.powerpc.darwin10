@@ -123,7 +123,7 @@ IOPMUPwrController::createPowerSources(void)
     }
 
     for (int index = 0; index < count; index++) {
-        source = new IOPMUPowerSource;
+        source = new ApplePMUPowerSource;;
         if (source == NULL) {
             destroyPowerSources();
             return false;
