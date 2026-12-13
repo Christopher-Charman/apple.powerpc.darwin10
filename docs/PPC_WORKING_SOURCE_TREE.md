@@ -42,7 +42,6 @@ root-domain contracts. It creates at most the two Apple-published PMU battery
 selectors, wires reconstructed `ApplePMUPowerSource` children as distinct
 subclasses of Snow's public `IOPMPowerSource`, registers the environment
 interrupt path, and defers PMU battery I/O off the transport workloop.
-environment interrupt path and publishes the initial external-switch state.
 The remaining provider frontier is the PMU scheduled-power-on/startup-timer
 mapping plus active build/personality integration, followed by
 compile/link and PowerPC runtime validation. No active ApplePMU provider is
