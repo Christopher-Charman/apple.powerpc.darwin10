@@ -178,7 +178,7 @@
       "role": "non-active ApplePMUPowerSource declaration; distinct Snow IOPMPowerSource subclass constructed by reconstructed IOPMUPwrController"
     },
     "Info-ApplePMU.plist": {
-      "blob": "7484cec6cec293de6979f9e9e2056b3675b7a7ed",
+      "blob": "9cacfefd064face96b91980e935e3de946420656",
       "role": "non-active Snow ApplePMU KEXT personality candidate"
     },
     "ApplePMU.xcodeproj/project.pbxproj": {
@@ -505,12 +505,12 @@
       "IOPMUNVRAMController.cpp"
     ],
     "bundle_libraries": {
-      "com.apple.kernel.6.0": "7.9.9",
       "com.apple.kpi.iokit": "8.0.0",
       "com.apple.kpi.libkern": "8.0.0",
-      "com.apple.kpi.mach": "8.0.0"
+      "com.apple.kpi.mach": "8.0.0",
+      "com.apple.kpi.private": "8.0"
     },
-    "dependency_boundary": "KPI/kernel dependencies follow Apple's PowerPC AppleCuda KEXT build pattern; IOADBFamily is deliberately omitted because later Apple XNU makes IOPMUADBController an external ApplePMU consumer. Actual dependency closure remains subject to compile/link validation.",
+    "dependency_boundary": "Snow PPC XNU disables the legacy System6.0 symbolset. ApplePMU's power-source/workloop/root-domain dependencies are exported by IOKit KPI, while IOPlatformExpert is exported by the Private KPI. The non-active target therefore uses IOKit/Libkern/Mach/Private KPI dependencies and deliberately omits both com.apple.kernel.6.0 and IOADBFamily. Actual compiler/linker validation remains pending.",
     "build_pattern_authority": {
       "AppleKeyLargo": {
         "project": "src/powerpc/AppleKeyLargo-172.3.1/AppleKeyLargo.xcodeproj/project.pbxproj",
@@ -559,8 +559,50 @@
         "issue": "ApplePMU development-branch pull filter was duplicated and push coverage omitted the build-target regression path",
         "consequence": "focused source regression coverage could drift across branch and push events",
         "correction": "deduplicate the branch selector, run on ApplePMU development pushes, and include the build-target regression path"
+      },
+      {
+        "file": "Info-ApplePMU.plist",
+        "issue": "initial target copied AppleCuda's com.apple.kernel.6.0 dependency and omitted com.apple.kpi.private",
+        "consequence": "Snow XNU does not build the System6.0 symbolset for PPC, while ApplePMU's IOPlatformExpert references are exported by the Private KPI",
+        "correction": "remove com.apple.kernel.6.0 and add com.apple.kpi.private = 8.0; retain IOKit/Libkern/Mach KPI dependencies",
+        "regression": "tests/test_apple_pmu_build_target_candidate.py"
       }
     ],
     "boundary": "actual PowerPC compiler/linker validation remains unclaimed and requires the later PowerPC toolchain"
+  },
+  "snow_ppc_kpi_dependency_authority": {
+    "xnu_config_makefile": {
+      "path": "src/powerpc/xnu-1504.15.3/config/Makefile",
+      "blob": "9a00f1027c64ca00e18deda96c020b9af7fd0cb0",
+      "established": [
+        "System6.0 symbolset support is enabled for i386/ARM but disabled for PPC",
+        "IOKit, Libkern, Mach, Unsupported and Private symbolsets are built independently"
+      ]
+    },
+    "iokit_exports": {
+      "path": "src/powerpc/xnu-1504.15.3/config/IOKit.exports",
+      "blob": "8f1cb8e73a68430deff4af47c196022a70927e6a",
+      "ppc_path": "src/powerpc/xnu-1504.15.3/config/IOKit.ppc.exports",
+      "ppc_blob": "26b5a9209677b5d773be7f2b3da93526e3522963",
+      "established": [
+        "IOPMPowerSource and IOPMPowerSourceList are exported to KEXTs",
+        "IOWorkLoop and IOTimerEventSource are exported to KEXTs",
+        "IOPMrootDomain and PowerPC receivePowerNotification are exported to KEXTs"
+      ]
+    },
+    "private_exports": {
+      "path": "src/powerpc/xnu-1504.15.3/config/Private.exports",
+      "blob": "fb730cba2ac4e4f49cbe5418140cb1e951e90357",
+      "bundle_plist": "src/powerpc/xnu-1504.15.3/config/System.kext/PlugIns/Private.kext/Info.plist",
+      "bundle_plist_blob": "05b09ae09ce927fb0362208ecfe047c169d20968",
+      "bundle_id": "com.apple.kpi.private",
+      "compatible_version": "8.0.0b1",
+      "established": "IOPlatformExpert symbols are exported through the Private KPI, not IOKit KPI"
+    },
+    "snow_ppc_kext_example": {
+      "path": "src/powerpc/IOPCIFamily-144/Info-IOPCIFamily.plist",
+      "blob": "cefd58aeaac63a339ee87d6053dc745e2209407a",
+      "established": "Apple Snow KEXT metadata declares com.apple.kpi.private at minimum version 8.0 alongside IOKit/Libkern/Mach KPIs"
+    }
   }
 }
