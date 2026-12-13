@@ -22,8 +22,8 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
         self.assertIn('[ "$(uname -s)" = Darwin ]', script)
         self.assertIn('10.*)', script)
         self.assertIn('case "$(uname -p)" in', script)
-        self.assertIn("powerpc)", script)
-        self.assertIn("32-bit PowerPC host required", script)
+        self.assertIn("powerpc|powerpc64)", script)
+        self.assertIn("PowerPC host required", script)
 
     def test_harness_builds_only_the_isolated_candidate(self):
         script = SCRIPT.read_text(encoding="utf-8")
@@ -39,7 +39,7 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
 
     def test_harness_qualifies_macho_without_loading_kext(self):
         script = SCRIPT.read_text(encoding="utf-8")
-        for tool in ("file", "lipo", "otool", "nm"):
+        for tool in ("file", "lipo", "otool", "nm", "shasum"):
             self.assertIn(tool, script)
         self.assertIn("expected a thin ppc ApplePMU KEXT executable", script)
         self.assertIn("load_test=not_performed", script)
