@@ -6,7 +6,10 @@ Recover the later closed ApplePMU battery-publication boundary as reviewable
 Snow Leopard source without promoting ApplePMU into `src/powerpc/` or
 claiming a build/runtime result.
 
-This record began with the bounded `IOPMUPowerSource` reconstruction. The
+This record began with the bounded PMU power-source reconstruction. The
+reconstructed provider class is deliberately named `ApplePMUPowerSource` and
+subclasses Snow's public `IOPMPowerSource`; using the closed component's
+filename as the C++ class name would self-inherit from Snow's base class. The
 separate later `IOPMUPwrController` boundary is now also reconstructed inside
 the same non-active ApplePMU candidate and constructs these sources through
 Snow's IOService battery-provider lifecycle.
@@ -60,7 +63,7 @@ layout. It is not treated as Snow source authority.
 ## Candidate behavior
 
 `historical/reconstructions/ApplePMU-snow-adapter/IOPMUPowerSource.cpp`
-now:
+now implements `ApplePMUPowerSource : public IOPMPowerSource` and:
 
 - validates a non-zero battery index;
 - sends `kPMUGetSOB` through the reconstructed Apple PMU transport;
@@ -91,7 +94,7 @@ behavioral evidence rather than Snow source authority.
 
 ## Acceptance boundary
 
-The power-source class is now instantiated by the reconstructed
+The `ApplePMUPowerSource` class is now instantiated by the reconstructed
 `IOPMUPwrController` inside `historical/reconstructions/`, and that
 controller is itself wired as a provider-side ApplePMU child. The entire graph
 remains non-active: it is not a build input and does not yet unblock the active
