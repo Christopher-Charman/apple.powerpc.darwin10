@@ -24,12 +24,25 @@ That project is interface/behavioral evidence, not official Snow Leopard source 
 
 ## Consumers and remaining boundary
 
-The donor evidence is relevant to the PMU-backed `IOPMUADBController` path in `IOADBFamily-6`, `IOI2CDriveBayGPIO` in `AppleGPIO-131.0.0`, and `ApplePMUPCCardEject` in `IOPCCardFamily-48`. None changes acceptance state here.
+The donor evidence remains relevant to the PMU-backed `IOPMUADBController`
+path in `IOADBFamily-6` and `ApplePMUPCCardEject` in
+`IOPCCardFamily-48`.
 
-Before an active provider can be promoted, the historical implementation and later interface evidence must be reconciled against Snow Leopard IOKit, power-management, VIA/platform-expert, interrupt, workloop and client-call contracts, with any adaptation isolated and reviewable.
+`IOI2CDriveBayGPIO` is no longer an ApplePMU acceptance blocker. Direct review
+of Apple's published `AppleGPIO-131.0.0` source shows that the ApplePMU
+registration path in `IOI2CDriveBayMGPIO.cpp` is disabled inside a source
+comment. The compiled path uses the device-tree
+`platform-drivebay-sense-<phandle>` IOPlatformFunction resource instead.
+That target is tracked by its AppleGPIO provenance record rather than by this
+provider-recovery boundary.
+
+Before an active ApplePMU provider can be promoted for the remaining consumers,
+the historical implementation and later interface evidence must be reconciled
+against Snow Leopard IOKit, power-management, VIA/platform-expert, interrupt,
+workloop and client-call contracts, with any adaptation isolated and reviewable.
 
 ## Acceptance boundary
 
-This increment is **historical donor recovery only**: no `src/powerpc/ApplePMU*` provider is created; no PMU-dependent target is newly accepted; no compilation/linking/KEXT-loading or hardware behavior is claimed. A5/Beta images and modern-MacPorts compatibility remain separate downstream evidence rather than source authority for this reconstruction.
+This increment remains **historical donor recovery only**: no `src/powerpc/ApplePMU*` provider is created; no target that actively depends on ApplePMU is accepted by this record; no compilation/linking/KEXT-loading or hardware behavior is claimed. A5/Beta images and modern-MacPorts compatibility remain separate downstream evidence rather than source authority for this reconstruction.
 
 The next canonical step is Snow API/ABI reconciliation of the provider surface, followed later by compilation and PowerPC hardware testing on the homelab.
