@@ -23,10 +23,10 @@
 	</dict>
 	<key>OSBundleLibraries</key>
 	<dict>
-		<key>com.apple.kernel.6.0</key><string>7.9.9</string>
 		<key>com.apple.kpi.iokit</key><string>8.0.0</string>
 		<key>com.apple.kpi.libkern</key><string>8.0.0</string>
 		<key>com.apple.kpi.mach</key><string>8.0.0</string>
+		<key>com.apple.kpi.private</key><string>8.0</string>
 	</dict>
 	<key>OSBundleRequired</key><string>Root</string>
 </dict>
