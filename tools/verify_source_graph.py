@@ -444,6 +444,19 @@ SUPERPROJECT_RESOLUTIONS = {
     'libstdcxx_SUPanWheat': ('3f7ed12de4348a6c00c25c9d88276af031857e7c', 'src/releases/10.6.8/libstdcxx-39', 'src/powerpc/libstdcxx-39'),
     'old_ncurses': ('3a90ccf1022af4dafe622856e582612a0a356138', 'src/releases/10.6.8/ncurses-27', 'src/powerpc/ncurses-27'),
 }
+SUPERPROJECT_MULTI_RESOLUTIONS = {
+    'bsdmanpages': (
+        'c62819a460dcc7906465c4c213a7fc0211148960',
+        (
+            ('src/releases/10.6.8/xnu-1504.15.3', 'src/powerpc/xnu-1504.15.3'),
+            ('src/releases/10.6.8/Libc-594.9.5', 'src/powerpc/Libc-594.9.5'),
+            ('src/releases/10.6.8/Libinfo-330.10', 'src/powerpc/Libinfo-330.10'),
+            ('src/releases/10.6.8/remote_cmds-22.1', 'src/powerpc/remote_cmds-22.1'),
+            ('src/releases/10.6.8/system_cmds-498.2', 'src/powerpc/system_cmds-498.2'),
+            ('src/releases/10.6.8/bootp-198.2', 'src/powerpc/bootp-198.2'),
+        ),
+    ),
+}
 EXCLUDED = ('src/xnu/', 'src/apple-distributions-macos11/')
 
 
@@ -472,6 +485,13 @@ def verify():
             raise ValueError('superproject successor pin mismatch: ' + name)
         run('rev-parse', 'HEAD:' + release_path)
         run('rev-parse', 'HEAD:' + active_path)
+    for name, (commit, owners) in SUPERPROJECT_MULTI_RESOLUTIONS.items():
+        pin = run('rev-parse', 'HEAD:' + SNOW + name).strip()
+        if pin != commit:
+            raise ValueError('superproject multi-owner pin mismatch: ' + name)
+        for release_path, active_path in owners:
+            run('rev-parse', 'HEAD:' + release_path)
+            run('rev-parse', 'HEAD:' + active_path)
     for path in EXCLUDED:
         if any(line.split('\t', 1)[1].startswith(path) for line in entries):
             raise ValueError('unqualified modern source tree: ' + path)
