@@ -52,5 +52,73 @@
     "compilation_claimed": false,
     "runtime_claimed": false,
     "unblocks_targets": false
+  },
+  "historical_apple_capabilities": {
+    "service_class": "ApplePMU",
+    "direct_transport": "sendMiscCommand",
+    "platform_expert_hooks": [
+      "PE_read_write_time_of_day",
+      "PE_poll_input",
+      "PE_halt_restart",
+      "PE_write_IIC"
+    ],
+    "published_resources": [
+      "IOiic0",
+      "IORTC",
+      "PMU Driver"
+    ],
+    "child_controllers": [
+      "IOPMUADBController",
+      "IOPMUNVRAMController",
+      "IOPMURTCController"
+    ],
+    "protocol_commands": {
+      "sleep_request": "0x7F (four-byte MATT signature)",
+      "power_off": "0x7E",
+      "cpu_reset": "0xD0",
+      "pcmcia_eject": "0x4C",
+      "external_switches": "0xDC"
+    },
+    "note": "The historical Apple implementation supplies the PMU transport/protocol, RTC and halt/restart foundations but predates the later Leopard/Snow callPlatformFunction ABI and publishes 'PMU Driver' rather than the later IOPMU resource."
+  },
+  "snow_client_contract": {
+    "service_match": "ApplePMU",
+    "resource_match": "IOPMU",
+    "send_misc_parameter_block": [
+      "int command",
+      "IOByteCount sLength",
+      "UInt8 *sBuffer",
+      "IOByteCount *rLength",
+      "UInt8 *rBuffer"
+    ],
+    "interrupt_callback": "void (*)(IOService *client, UInt8 matchingMask, UInt32 length, UInt8 *buffer)",
+    "platform_functions": [
+      "sendMiscCommand",
+      "registerForPMUInterrupts",
+      "deRegisterClient",
+      "sleepNow",
+      "setSpeedNow",
+      "cpuReset",
+      "prepareForSleep",
+      "recoverFromSleep"
+    ],
+    "interest_messages": [
+      "kIOPMUMessageLegacyAutoWake",
+      "kIOPMUMessageLegacyAutoPower"
+    ],
+    "consumers": {
+      "IOI2CFamily-111.0.2/IOI2CControllerPMU": "active PPC target; sendMiscCommand",
+      "AppleI2C-400.0.3/PPCI2CInterface": "active companion provider; sendMiscCommand + registerForPMUInterrupts",
+      "IOGraphics-392.1/IOFramebuffer": "active PPC clamshell read; sendMiscCommand 0xDC",
+      "AppleMacRISC4PE-204.0.9/MacRISC4CPU": "active platform source; IOPMU resource + sleepNow + setSpeedNow",
+      "AppleMacRISC4PE-204.0.9/U3": "active platform source; waits for IOPMU resource",
+      "xnu-1504.15.3/IOPMrootDomain": "active PPC path; prepareForSleep + recoverFromSleep",
+      "PowerManagement-211.14/pmconfigd": "active PPC compatibility path; ApplePMU general-interest AutoWake/AutoPower messages",
+      "AppleMacRISC2PE-187.0.5/MacRISC2CPU": "source present but platform target not yet accepted; sleepNow + setSpeedNow + cpuReset",
+      "IOPCCardFamily-48/ApplePMUPCCardEject": "preserved but unaccepted target; sendMiscCommand + interrupt register/deregister",
+      "IOADBFamily-6/IOPMUADBController": "preserved but excluded from active build/personality; sendMiscCommand + interrupt register/deregister",
+      "AppleGPIO-131.0.0/IOI2CDriveBayMGPIO": "ApplePMU fallback is source-commented and is not an active provider dependency"
+    },
+    "acceptance": "contract map only; no Snow-compatible ApplePMU provider is promoted by this record"
   }
 }
