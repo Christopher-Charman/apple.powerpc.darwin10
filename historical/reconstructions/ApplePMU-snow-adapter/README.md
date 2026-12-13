@@ -156,8 +156,13 @@ The candidate now also carries a **non-active** `ApplePMU.xcodeproj` and
 provider-side sources: `pmu.cpp`, `ApplePMUUserClient.cpp`,
 `IOPMURTCController.cpp`, `IOPMUPwrController.cpp`, and
 `IOPMUPowerSource.cpp`. The retained historical ADB and NVRAM controller
-files are deliberately absent from the build phase. This is build metadata,
-not a build-success claim.
+files are deliberately absent from the build phase. Linker preflight retains
+`com.apple.kernel.6.0` for the restored Snow PPC System6.0 compatibility
+symbols and adds `com.apple.kpi.private = 8.0` for the controller's direct
+`IOPlatformExpert` virtual-method use. IOADBFamily remains external and no
+Unsupported KPI is added because the restored System6.0 PPC set already covers
+the legacy `PE_write_IIC` hook. This is build metadata, not a build-success
+claim.
 
 Remaining source closure is the distinct PMU scheduled-power-on/startup-timer
 mapping. The build frontier is now actual PowerPC compile/link compatibility
