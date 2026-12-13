@@ -24,6 +24,7 @@ EXPECTED_LIBRARIES = {
     "com.apple.kpi.iokit": "8.0.0",
     "com.apple.kpi.libkern": "8.0.0",
     "com.apple.kpi.mach": "8.0.0",
+    "com.apple.kpi.private": "8.0",
 }
 
 
@@ -51,6 +52,45 @@ class ApplePMUBuildTargetCandidateTests(unittest.TestCase):
 
         self.assertEqual(plist["OSBundleLibraries"], EXPECTED_LIBRARIES)
         self.assertNotIn("com.apple.iokit.IOADBFamily", plist["OSBundleLibraries"])
+
+    def test_kernel6_and_private_kpi_cover_direct_provider_symbols(self):
+        system60 = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/System6.0.ppc.exports"
+        ).read_text(encoding="latin-1")
+        iokit = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/IOKit.exports"
+        ).read_text(encoding="latin-1")
+        private = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/Private.exports"
+        ).read_text(encoding="latin-1")
+        makefile = (
+            ROOT / "src/powerpc/xnu-1504.15.3/config/Makefile"
+        ).read_text(encoding="latin-1")
+
+        self.assertIn(
+            "else ifeq ($(ARCH_CONFIG),PPC)\nSUPPORT_SYSTEM60_KEXT\t= 1",
+            makefile,
+        )
+        self.assertIn("_PE_read_write_time_of_day", system60)
+        self.assertIn("_PE_write_IIC", system60)
+        self.assertIn("__ZN9IOService11getPlatformEv", iokit)
+        self.assertIn("__ZN16IOPlatformExpert*", private)
+
+        controller = (
+            CANDIDATE / "IOPMUPwrController.cpp"
+        ).read_text(encoding="latin-1")
+        provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        self.assertIn("IOPlatformExpert::getPlatform()", controller)
+        self.assertIn("numBatteriesSupported()", controller)
+        self.assertIn("PE_read_write_time_of_day =", provider)
+        self.assertIn("PE_write_IIC =", provider)
+
+        with PLIST.open("rb") as handle:
+            plist = plistlib.load(handle)
+        libraries = plist["OSBundleLibraries"]
+        self.assertEqual(libraries["com.apple.kernel.6.0"], "7.9.9")
+        self.assertEqual(libraries["com.apple.kpi.private"], "8.0")
+        self.assertNotIn("com.apple.kpi.unsupported", libraries)
 
     def test_target_is_powerpc_only_and_uses_apple_kext_build_pattern(self):
         project = PROJECT.read_text(encoding="utf-8")
