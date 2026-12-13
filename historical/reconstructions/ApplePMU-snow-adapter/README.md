@@ -84,9 +84,14 @@ It deliberately does **not** infer Snow `ExternalChargeCapable` from the
 corroborating `SMBusHighCharge` bit. The reconstructed
 `IOPMUPwrController` now creates at most the two Apple-published PMU battery
 selectors, attaches/starts/registers them using Snow's own IOService battery
-lifecycle, updates them on PMU environment changes, publishes the initial
-external-switch state, and translates lid/AC/front-panel/battery events through
-Snow's root-domain power notifications. OpenPMU is used only for the closed
+lifecycle, publishes the initial external-switch state, and translates
+lid/AC/front-panel/battery events through Snow's root-domain power
+notifications. Battery reads are deliberately deferred to a separate
+controller workloop: the PMU interrupt callback runs on ApplePMU's transport
+workloop, while `IOPMPowerSource::updateStatus()` synchronously sends PMU
+commands. Lid transitions use Snow's clamshell notifications, front-panel
+presses use `kIOPMPowerButton`, and exhausted installed sources are reported
+as `kIOPMPowerEmergency` only after the deferred refresh. OpenPMU is used only for the closed
 controller behavior; Snow XNU and Snow PowerManagement remain API/lifecycle
 authority.
 
