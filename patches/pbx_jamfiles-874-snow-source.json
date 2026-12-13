@@ -1,0 +1,16 @@
+{
+  "target": "10.6.8",
+  "source_tree": "src/powerpc/pbx_jamfiles-874",
+  "source_tree_sha": "f56fc0342e6814410ad596343c958905aa9db30a",
+  "snow_leopard_superproject_path": "src/apple-darwin-10.6.8/pbx_jamfiles",
+  "snow_leopard_gitlink_commit": "a516ea779bb9aa780158afa03d5b1624a6f6a5ce",
+  "upstream_repository": "https://github.com/apple-oss-distributions/pbx_jamfiles",
+  "upstream_tag": "pbx_jamfiles-874",
+  "upstream_commit": "a516ea779bb9aa780158afa03d5b1624a6f6a5ce",
+  "provenance_class": "snow-leopard-superproject-build-dependency",
+  "release_manifest_member": false,
+  "tracked_blobs": 14,
+  "mutation": "none",
+  "rationale": "Materialize the exact pbx_jamfiles source pinned by Apple's Darwin 10.6.8 superproject. The upstream Jam rules explicitly retain ppc and ppc64 in their supported and valid architecture sets.",
+  "reviewer": "pending independent source review"
+}

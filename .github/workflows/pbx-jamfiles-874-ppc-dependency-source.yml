@@ -1,0 +1,20 @@
+name: pbx_jamfiles-874 PowerPC dependency source
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - src/powerpc/pbx_jamfiles-874/**
+      - docs/provenance/pbx_jamfiles-874-snow-source.md
+      - patches/pbx_jamfiles-874-snow-source.json
+      - tests/test_pbx_jamfiles_dependency_source.py
+      - tools/verify_source_graph.py
+      - .github/workflows/pbx-jamfiles-874-ppc-dependency-source.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_pbx_jamfiles_dependency_source.py' -v
+      - run: python3 tools/verify_source_graph.py
