@@ -52,6 +52,7 @@ private:
     bool fPollingRequired;
 
     bool createPowerSources(void);
+    void destroyPowerSources(void);
     void updatePowerSources(void);
     bool powerAvailable(void);
     bool externalPowerConnected(void);
