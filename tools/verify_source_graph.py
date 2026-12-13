@@ -422,6 +422,11 @@ EXPECTED = {
     'historical-vendored/xnu-1456.1.26': ('46708ce5a6d4a42164ddb67a90fa6fbc7f986430', 3379),
     'historical-vendored/xnu-1504.15.3': ('0ffff24afe52ed47d20c5a06f07a10200f89f32b', 3386),
 }
+SUPERPROJECT_SUCCESSORS = {
+    'SecurityNssAsn1': ('a76a5c9b12ceb7f89b14e0c402619f3f6a337a67', 'src/releases/10.6.8/libsecurity_asn1-36064', 'src/powerpc/libsecurity_asn1-36064'),
+    'SecurityNssPkcs12': ('3725d4db874f94eaf38d49013e3791f3c6fe265f', 'src/releases/10.6.8/libsecurity_pkcs12-40627', 'src/powerpc/libsecurity_pkcs12-40627'),
+    'SecurityNssSmime': ('6db8f04ac249d6fd042a5d6c59c98f98bc1f667d', 'src/releases/10.6.8/libsecurity_smime-36873', 'src/powerpc/libsecurity_smime-36873'),
+}
 EXCLUDED = ('src/xnu/', 'src/apple-distributions-macos11/')
 
 
@@ -444,6 +449,12 @@ def verify():
         raise ValueError('10.6.8 component graph mismatch')
     if sum(path.startswith('historical/') for path in paths) != 15:
         raise ValueError('10.5/10.6 historical graph mismatch')
+    for name, (commit, release_path, active_path) in SUPERPROJECT_SUCCESSORS.items():
+        pin = run('rev-parse', 'HEAD:' + SNOW + name).strip()
+        if pin != commit:
+            raise ValueError('superproject successor pin mismatch: ' + name)
+        run('rev-parse', 'HEAD:' + release_path)
+        run('rev-parse', 'HEAD:' + active_path)
     for path in EXCLUDED:
         if any(line.split('\t', 1)[1].startswith(path) for line in entries):
             raise ValueError('unqualified modern source tree: ' + path)
