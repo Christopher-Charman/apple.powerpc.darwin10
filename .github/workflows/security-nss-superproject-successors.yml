@@ -1,0 +1,19 @@
+name: SecurityNss superproject successor closure
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths:
+      - docs/provenance/security-nss-superproject-successors.md
+      - patches/security-nss-superproject-successors.json
+      - tests/test_security_nss_superproject_successors.py
+      - tools/verify_source_graph.py
+      - .github/workflows/security-nss-superproject-successors.yml
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_security_nss_superproject_successors.py' -v
+      - run: python3 tools/verify_source_graph.py

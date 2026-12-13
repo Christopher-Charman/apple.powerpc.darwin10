@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "target": "10.6.8 PowerPC reconstruction",
+  "resolution": "covered_by_10.6.8_release_successor",
+  "policy": "Do not materialize an older superproject generation as a second active component when the official 10.6.8 release manifest selects a later project identity that preserves the lineage, unless a distinct Snow consumer proves the old generation is separately required.",
+  "mappings": {
+    "SecurityNssAsn1": {
+      "gitlink": "a76a5c9b12ceb7f89b14e0c402619f3f6a337a67",
+      "old_tag": "SecurityNssAsn1-11",
+      "release_project": "libsecurity_asn1",
+      "release_tag": "libsecurity_asn1-36064",
+      "release_path": "src/releases/10.6.8/libsecurity_asn1-36064",
+      "active_path": "src/powerpc/libsecurity_asn1-36064",
+      "provenance": "docs/provenance/libsecurity_asn1-36064-ppc32-targets.md"
+    },
+    "SecurityNssPkcs12": {
+      "gitlink": "3725d4db874f94eaf38d49013e3791f3c6fe265f",
+      "old_tag": "SecurityNssPkcs12-6",
+      "release_project": "libsecurity_pkcs12",
+      "release_tag": "libsecurity_pkcs12-40627",
+      "release_path": "src/releases/10.6.8/libsecurity_pkcs12-40627",
+      "active_path": "src/powerpc/libsecurity_pkcs12-40627",
+      "provenance": "docs/provenance/libsecurity_pkcs12-40627-ppc32-targets.md"
+    },
+    "SecurityNssSmime": {
+      "gitlink": "6db8f04ac249d6fd042a5d6c59c98f98bc1f667d",
+      "old_tag": "SecurityNssSmime-10",
+      "release_project": "libsecurity_smime",
+      "release_tag": "libsecurity_smime-36873",
+      "release_path": "src/releases/10.6.8/libsecurity_smime-36873",
+      "active_path": "src/powerpc/libsecurity_smime-36873",
+      "provenance": "docs/provenance/libsecurity_smime-36873-ppc32-targets.md"
+    }
+  },
+  "acceptance": {
+    "new_active_components": 0,
+    "old_generations_promoted": false,
+    "build_claimed": false,
+    "runtime_claimed": false
+  }
+}
