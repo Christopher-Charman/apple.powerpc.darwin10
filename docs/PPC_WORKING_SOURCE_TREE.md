@@ -31,10 +31,15 @@ interrupt bracket used around Snow's speed-change sleep.
 The generic Snow ApplePMU user-client compatibility surface is now reconstructed
 from Apple's published AppleCuda behavior, including the PMU cookie, root-only
 client creation, legacy AutoWake/AutoPower message redirects, root-domain
-SleepNow and FileServer restart-on-power-loss. The remaining provider frontier
-is the PMU-side root-domain AutoWake/AutoPower timer callback semantics plus
-active build/personality integration, followed by compile/link and PowerPC
-runtime validation. No active ApplePMU provider is accepted yet. See
+SleepNow and FileServer restart-on-power-loss. The root-domain AutoWakeSeconds
+path is now also reconstructed: Snow-relative seconds are added to the current
+PMU RTC and programmed through the absolute four-byte `0x80` wake timer, while
+zero disables the timer through `0x82`. AppleCuda proves scheduled power-on is
+a distinct controller operation, so AutoPowerSeconds is intentionally not
+registered. The remaining provider frontier is the PMU scheduled-power-on/
+startup-timer mapping plus active build/personality integration, followed by
+compile/link and PowerPC runtime validation. No active ApplePMU provider is
+accepted yet. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
