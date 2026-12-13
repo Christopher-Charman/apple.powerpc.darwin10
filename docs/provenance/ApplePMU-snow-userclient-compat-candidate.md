@@ -83,26 +83,38 @@ payloads return `kIOReturnBadArgument` rather than reaching
 locks this boundary because Snow XNU returns no byte pointer for empty
 `OSData`.
 
+## Scheduled wake reconstruction
+
+Snow's normal scheduler writes `kIOPMSettingAutoWakeSecondsKey` as seconds
+relative to current time. Apple's historical PMU source exposes the PMU RTC as
+a four-byte big-endian clock value, while the pinned later OpenPMU interface
+programs `kPMUtimerSet == 0x80` with a four-byte absolute 1904-epoch wake
+time and uses `kPMUtimerDisable == 0x82` to clear it.
+
+The candidate therefore registers **AutoWakeSeconds only**. For a non-zero
+relative interval it reads the current PMU RTC, checks 32-bit addition for
+overflow, forms the absolute wake time, encodes it explicitly as four
+big-endian bytes, and sends command `0x80`. A zero interval sends `0x82`.
+
+Apple's Snow `AppleCuda-110.0.2` source independently establishes that
+scheduled wake and scheduled power-on are different controller operations:
+`AutoWakePriv` reaches `setWakeTime`, while `AutoPowerPriv` reaches the
+distinct `setPowerOnTime`. The candidate therefore does **not** register
+`kIOPMSettingAutoPowerSecondsKey` and does not reuse the PMU wake timer for
+scheduled power-on.
+
 ## Deliberately unresolved timer endpoints
 
-The candidate does **not** currently implement:
+The candidate still does **not** implement:
 
-- private `AutoWakePriv`;
-- private `AutoPowerPriv`;
-- root-domain `AutoWakeSeconds` hardware callback;
+- private `AutoWakePriv` direct legacy-user-client programming;
+- private `AutoPowerPriv` direct PMU power-on programming;
 - root-domain `AutoPowerSeconds` hardware callback;
 - WakeOnRing.
 
-The historical Apple transport and later interface evidence expose a PMU wake
-timer command (`0x80`) and disable command (`0x82`), but the public Apple
-provider source does not establish whether Snow's relative `wake` and
-`poweron` settings should share that timer identically on every supported
-PMU platform. The candidate therefore refuses the private direct endpoints and
-does not register the two root-domain timer settings yet.
-
-This is an intentional source-accuracy boundary: scheduled wake and scheduled
-power-on hardware behavior will be added only when their distinction is
-recovered rather than inferred.
+This is an intentional source-accuracy boundary. Scheduled wake is now
+reconstructed; scheduled power-on remains unresolved until the distinct PMU
+startup-timer wire mapping is recovered rather than inferred.
 
 ## Acceptance boundary
 
