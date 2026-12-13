@@ -2,18 +2,19 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `353d0b296f24f5259e5d70295334c93cd4ac0c3a` after merged PR #419 (`zsh-53`) on 10 December 2026. The ordered Apple 10.6.8 manifest source-reconciliation sequence is complete; dependency/donor closure remains active.**
+**Source state measured from canonical `PowerPC` at `2f47085a6a444dad8bf39f7c2eb0843a31734d45` after merged PR #426 (`Libcurses-24`) on 13 December 2026. The ordered Apple 10.6.8 shipping-manifest reconciliation is complete; Apple-superproject dependency closure and unresolved donor/provider reconciliation remain active.**
 
 | Measure | Current value |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | 326 |
-| Active `src/powerpc/` component directories | 367 |
-| Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 41 |
+| Active `src/powerpc/` component directories | 372 |
+| Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 46 |
 | Baseline component trees currently different from pristine 10.6.8 | 176 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 368 |
+| Total provenance documents under `docs/provenance/` | 374 |
+| Apple 10.6.8 superproject-only dependencies materialized | 6 / 27 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -89,6 +90,19 @@ The latest source-reconciliation wave is:
 - PR #419 — `zsh-53`: restores an ABI-consistent PPC32 GNU/XBS build policy with `override RC_ARCHS := ppc i386`. Snow's wrapper performs one configure pass for all requested slices while zsh generates width-sensitive `config.h` results; Leopard's shipped `ppc i386` pair provides the same-width PowerPC precedent. PPC64 zsh is not claimed.
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
+
+### 10.6.8 superproject dependency-closure wave
+
+Apple's archived Darwin 10.6.8 superproject pins 353 component gitlinks: the 326 shipping-manifest projects plus 27 additional projects. A gitlink alone is not active source. As of canonical `2f47085a6a444dad8bf39f7c2eb0843a31734d45`, **6 of those 27 additional projects are materialized under `src/powerpc/`** and **21 remain pending**. The authoritative list and exact source boundary are maintained in [`SNOW_10_6_8_SUPERPROJECT_DEPENDENCIES.md`](SNOW_10_6_8_SUPERPROJECT_DEPENDENCIES.md).
+
+- PR #421 — `project_makefiles-126`: exact Apple-pinned build-system dependency, unchanged; its make framework propagates `RC_ARCHS` / `TARGET_ARCHS` and does not exclude PowerPC.
+- PR #422 — historical ApplePMU evidence: exact Apple-origin `xnu-1.1/drvApplePMU` donor source plus later interface lineage, retained as immutable historical evidence. This **does not** promote an active Snow-compatible `ApplePMU` provider, so PMU-dependent targets remain unresolved.
+- PR #423 — `pbx_jamfiles-874`: exact Apple-pinned Jam build dependency, unchanged; upstream explicitly retains `ppc` and `ppc64`.
+- PR #424 — `Libcompat-14.1`: exact Apple-pinned dependency, unchanged; architecture-neutral source using Apple's Project Builder make layer.
+- PR #425 — `configd_plugins-75`: exact Apple-pinned configd plugin dependency, unchanged; upstream includes a `configd_plugins_ppc` aggregate and explicit `__ppc__` behavior.
+- PR #426 — `Libcurses-24`: exact Apple-pinned legacy curses dependency, unchanged; architecture-neutral source built through the accepted Project Builder make layer.
+
+These increments are source/dependency acceptance only. They do not claim compilation, linking, system-image integration, boot or hardware operation. The intended build-validation stage is owner-controlled PowerPC hardware on the homelab network once source/dependency closure is sufficiently complete.
 
 ## Validation boundary
 
