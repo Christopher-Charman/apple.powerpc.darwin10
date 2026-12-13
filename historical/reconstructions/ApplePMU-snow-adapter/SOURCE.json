@@ -62,7 +62,7 @@
       ]
     },
     "IOPMUPwrController.cpp": {
-      "blob": "cb9cd62d6532aac619e4069b1a264d72b22de6cf",
+      "blob": "9fbe0b81833fa933a6c23bb4f2a9f6f37f677c19",
       "delta": [
         "Snow IOService lifecycle reconstruction",
         "Snow platform-expert battery count with Apple-published PMU selector bound 1..2",
@@ -165,16 +165,16 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "a321e6594252a4ef7a499506fa968b7fb61facb4",
+      "blob": "c00263f39598fdd86279db073c38777b4752b164",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
-      "blob": "8fb2738bea46aa32b033472028d90a088bbbb3ba",
-      "role": "non-active Snow-compatible PMU battery publication candidate using Apple kPMUGetSOB transport and Snow IOPMPowerSource API"
+      "blob": "58e15f3cbd099904e9623d12acc9833c940f024f",
+      "role": "non-active ApplePMUPowerSource implementation in the closed-component filename; distinct subclass of Snow IOPMPowerSource"
     },
     "IOPMUPowerSource.h": {
-      "blob": "5727d4c40388ef53c44f21e0b8f81891b61d89ba",
-      "role": "non-active IOPMUPowerSource declaration; constructed only by the non-active reconstructed IOPMUPwrController"
+      "blob": "188e2ebf69690c375e5bf6f9ce414ca8ad447bcb",
+      "role": "non-active ApplePMUPowerSource declaration; distinct Snow IOPMPowerSource subclass constructed by reconstructed IOPMUPwrController"
     }
   },
   "apple_snow_userclient_authority": {
@@ -315,7 +315,7 @@
     }
   },
   "pmu_power_source_reconstruction": {
-    "status": "source candidate; constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
+    "status": "source candidate; ApplePMUPowerSource is constructed by the non-active reconstructed IOPMUPwrController, while ApplePMU remains outside active source",
     "response_interpretation_evidence": {
       "repo": "OpenDarwin-CVS/XPostFacto",
       "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
@@ -326,6 +326,7 @@
       "role": "behavioral evidence only for closed later Apple provider fields/flags"
     },
     "implemented": [
+      "distinct ApplePMUPowerSource subclass avoids collision with Snow's public IOPMPowerSource base class",
       "battery index validation",
       "kPMUGetSOB query",
       "response length validation",
@@ -412,7 +413,7 @@
       "IOService init/start/stop lifecycle",
       "platform-expert battery count bounded to selectors 1 and 2",
       "IOPMPowerSourceList construction and teardown",
-      "IOPMPowerSource attach/start/register lifecycle",
+      "ApplePMUPowerSource attach/start/register lifecycle through Snow IOPMPowerSource base",
       "initial power-source update before interrupt registration",
       "kPMUenvironmentInt registration/deregistration",
       "kPMUreadExtSwitches initial state published as AppleExtSwitchBootState",
@@ -447,5 +448,13 @@
     "corroboration": "OpenPMU uses kPMUSetModem1SecInt as the PMU hardware interrupt-enable byte",
     "implementation": "preserve historical baseline kPMUMD2Int|kPMUbrightnessInt|kPMUADBint|kPMUoneSecInt and OR all registered later-client masks; recompute after registration/deregistration",
     "deliberate_boundary": "G3-era one-second environment polling/synthesis described by OpenPMU is not inferred as a Snow G4/G5 requirement"
-  }
+  },
+  "compile_surface_corrections": [
+    {
+      "issue": "the first bounded reconstruction declared IOPMUPowerSource : public IOPMPowerSource",
+      "consequence": "invalid C++ self-inheritance against Snow XNU's public IOPMPowerSource class",
+      "correction": "retain the later closed component filenames IOPMUPowerSource.cpp/.h but define ApplePMUPowerSource : public IOPMPowerSource and construct ApplePMUPowerSource from IOPMUPwrController",
+      "evidence": "OpenPMU independently uses a provider-specific OpenPMUPowerSource subclass of IOPMPowerSource; Snow AppleSmartBattery likewise uses a provider-specific subclass"
+    }
+  ]
 }
