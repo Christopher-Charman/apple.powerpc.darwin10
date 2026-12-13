@@ -68,6 +68,9 @@ The candidate power controller now:
 - performs an initial state publication and subsequent
   `IOPMPowerSource::updateStatus()` calls;
 - registers for the later ApplePMU `kPMUenvironmentInt` callback contract;
+- relies on the reconstructed provider registry to OR registered later-client
+  masks into Apple's historical PMU interrupt baseline and reprogram the
+  hardware through `kPMUSetModem1SecInt`;
 - reads `kPMUreadExtSwitches` and publishes
   `AppleExtSwitchBootState` on the platform expert;
 - translates clamshell, AC, front-panel and battery events through the Snow
@@ -84,6 +87,7 @@ it is not an accepted build input.
 This increment does **not**:
 
 - infer an `AutoPowerSeconds`/startup-timer PMU wire command;
+- infer G3-era one-second environment polling as a Snow G4/G5 requirement;
 - implement private `AutoPowerPriv` hardware programming;
 - invent battery selectors beyond the two Apple-published PMU slots;
 - infer `ExternalChargeCapable` from non-Apple flag interpretations;
