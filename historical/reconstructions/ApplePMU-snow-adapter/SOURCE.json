@@ -137,7 +137,7 @@
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "0fd40abf82eb663393efbe21162cabbe88247286",
+      "blob": "f61fd264a77b897d003bbcdc9b8c8fde2b46bd16",
       "role": "candidate status/frontier documentation; non-build input"
     }
   },
@@ -223,7 +223,8 @@
       "blob": "1c2087f106c7c65b8b98a75900f7a7180a776f55",
       "bundle_id": "com.apple.driver.ApplePMU",
       "version": "2.5.6d2"
-    }
+    },
+    "document": "docs/provenance/ApplePMU-later-provider-layout.md"
   },
   "provider_component_split": {
     "current_candidate_provider_side": [
