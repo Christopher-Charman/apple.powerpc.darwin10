@@ -20,7 +20,7 @@
   },
   "modified_files": {
     "pmu.cpp": {
-      "blob": "9584872ee2b809e689161c321d50acbfe99267cb",
+      "blob": "d37a06d71dcad04479f2c286e50f85cd4fc92ffb",
       "delta": [
         "publish later IOPMU resource identity",
         "later callPlatformFunction dispatcher",
@@ -33,16 +33,18 @@
         "root-only ApplePMU 0x0101BEEF user-client creation",
         "root-domain demand-sleep compatibility path",
         "restart-on-power-loss feature/PM-setting registration",
-        "0x8F power-up-event read/modify/write for FileServer mode"
+        "0x8F power-up-event read/modify/write for FileServer mode",
+        "root-domain AutoWakeSeconds callback with 0x80 absolute PMU wake timer / 0x82 disable"
       ]
     },
     "pmupriv.h": {
-      "blob": "28e9e1635192dc5fd95a66506adaea6b1ef9f583",
+      "blob": "9f52d0d1e9b87c7d0ba2b3c5d7777b5fe4fad3b4",
       "delta": [
         "later sendMisc parameter block",
         "later PMU interrupt callback/client types",
         "adapter state and method declarations",
-        "Snow IOUserClient/newUserClient and Energy Saver compatibility hooks"
+        "Snow IOUserClient/newUserClient and Energy Saver compatibility hooks",
+        "scheduled-wake adapter declaration"
       ]
     },
     "pmumisc.h": {
@@ -88,9 +90,11 @@
     "path": "Extensions/OpenPMU",
     "key_blobs": {
       "OpenPMU.cpp": "bc05cb98fae873e70907303b30b974e468f03ca6",
-      "OpenPMU.h": "dc45c801dfd3a9085875e1fe4f8eb09e8d67c500"
+      "OpenPMU.h": "dc45c801dfd3a9085875e1fe4f8eb09e8d67c500",
+      "OpenPMUUserClient.cpp": "5dab6a023e19a1264671c81e344630042c731127"
     },
-    "role": "later ABI and behavioral reconstruction evidence only; not Snow source authority"
+    "role": "later ABI and behavioral reconstruction evidence only; not Snow source authority",
+    "observed_wake_timer": "OpenPMU programs kPMUtimerSet 0x80 with a four-byte absolute 1904-epoch wake time and uses kPMUtimerDisable 0x82 to clear it"
   },
   "speed_lifecycle_corroboration": [
     {
@@ -116,11 +120,11 @@
     "Apple source remains implementation authority where available",
     "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
     "candidate is intentionally outside src/powerpc until compile/link/runtime validation and remaining service/user-client closure",
-    "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; private/root-domain PMU timer hardware endpoints remain unimplemented"
+    "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; the root-domain AutoWakeSeconds PMU wake-timer path is reconstructed, while AutoPowerSeconds/private power-on hardware mapping remains unresolved"
   ],
   "reconstruction_files": {
     "ApplePMUUserClient.cpp": {
-      "blob": "204a654e5d85079dd3711ebf49088c98efe504f0",
+      "blob": "e3d71cf508007f79684189e96a052960233c5bd6",
       "role": "Snow compatibility user client reconstructed from Apple's published AppleCudaUserClient behavior"
     },
     "ApplePMUUserClient.h": {
@@ -144,12 +148,14 @@
       "legacy AutoPower sends kIOPMUMessageLegacyAutoPower to interested clients",
       "SleepNow is routed through IOPMrootDomain kIOPMSleepNow",
       "FileServer controls restart-on-power-loss and is advertised to IOPMrootDomain",
-      "AutoWakePriv and AutoPowerPriv are hardware-specific private endpoints"
+      "AutoWakePriv calls setWakeTime after converting seconds to milliseconds on AppleCuda",
+      "AutoPowerPriv calls the distinct setPowerOnTime path",
+      "root-domain AutoWakeSeconds and AutoPowerSeconds are registered as distinct settings"
     ]
   },
   "snow_scheduler_authority": {
     "path": "src/powerpc/IOKitUser-514.16.50/pwr_mgt.subproj/IOPMAutoWake.c",
-    "behavior": "Snow schedules AutoWake/AutoPower through IOPMrootDomain using relative seconds under kIOPMSettingAutoWakeSecondsKey and kIOPMSettingAutoPowerSecondsKey; ApplePMU/AppleSMU consume seconds relative to now"
+    "behavior": "Snow schedules AutoWake/AutoPower through IOPMrootDomain using distinct relative-second settings; ApplePMU/AppleSMU consume seconds relative to now. AppleCuda independently confirms wake and power-on are separate controller operations."
   },
   "userclient_compatibility": {
     "implemented": [
@@ -158,15 +164,25 @@
       "legacy AutoPower message redirect",
       "root-domain SleepNow",
       "FileServer restart-on-power-loss property",
-      "root-domain RestartOnPowerLoss setting callback"
+      "root-domain RestartOnPowerLoss setting callback",
+      "root-domain AutoWakeSeconds callback",
+      "PMU 0x80 scheduled-wake programming from current PMU RTC plus Snow relative seconds",
+      "PMU 0x82 scheduled-wake disable when seconds are zero"
     ],
     "deliberately_unimplemented": [
-      "AutoWakePriv direct PMU timer programming",
+      "AutoWakePriv direct legacy user-client timer programming",
       "AutoPowerPriv direct PMU power-on programming",
-      "root-domain AutoWakeSeconds hardware callback",
       "root-domain AutoPowerSeconds hardware callback",
       "WakeOnRing"
     ],
-    "boundary": "Do not equate AutoWake and AutoPower PMU hardware semantics until the later provider behavior is recovered from authoritative or independently corroborated evidence."
+    "boundary": "Scheduled wake is reconstructed from Snow's relative-seconds contract plus the PMU absolute wake-timer protocol. Scheduled power-on remains separate and unimplemented because no authoritative PMU startup-timer wire mapping has been recovered."
+  },
+  "scheduled_wake_reconstruction": {
+    "snow_input": "kIOPMSettingAutoWakeSecondsKey supplies UInt32 seconds relative to current time",
+    "pmu_clock": "historical ApplePMU RTC returns the PMU four-byte big-endian time value through kPMUtimeRead",
+    "conversion": "absolute wake time = current PMU RTC value + relative Snow seconds, guarded against UInt32 overflow",
+    "wire_set": "kPMUtimerSet 0x80 with four explicit big-endian bytes",
+    "wire_disable": "kPMUtimerDisable 0x82 with zero payload",
+    "power_on_boundary": "kIOPMSettingAutoPowerSecondsKey is intentionally not registered; AppleCuda proves power-on uses a distinct setPowerOnTime operation"
   }
 }
