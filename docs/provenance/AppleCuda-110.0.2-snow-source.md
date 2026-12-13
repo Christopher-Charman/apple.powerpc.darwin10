@@ -28,17 +28,17 @@ The source's RootDomain `registerPMSettingController` call matches Snow's callba
 
 The embedded dependency on `com.apple.kernel.6.0` is also represented in Snow XNU through `System.kext/PlugIns/System6.0.kext`.
 
-AppleCuda's `Cuda_PE_*` functions are local wrappers that install the historical platform-expert hooks for time-of-day, poll input, restart/halt and I²C operations; they are not missing external symbols.
+AppleCuda's `Cuda_PE_*` functions are local wrappers that install the historical platform-expert hooks for time-of-day, poll input, restart/halt and IÂ²C operations; they are not missing external symbols.
 
 ## ApplePMU boundary
 
-The compiled AppleCuda/IOCuda sources do not service-match `ApplePMU` and do not call the PMU-specific `registerForPMUInterrupts`, `sendMiscCommand`, or `deRegisterClient` interfaces. AppleCuda therefore closes the open CUDA-era ADB path independently of the remaining PMU boundary.
+The compiled AppleCuda/IOCuda sources do not service-match `ApplePMU` and do not call the PMU-specific `registerForPMUInterrupts`, `sendMiscCommand`, or `deRegisterClient` interfaces. AppleCuda therefore closes the open CUDA-era ADB path independently of the remaining PMU boundary. Historical ApplePMU donor source is now pinned separately, but no Snow-compatible ApplePMU provider is accepted by this record.
 
 ## Acceptance boundary
 
-This is source/API/build-policy acceptance for a separately published historical PPC controller dependency. It does not claim release membership, compilation, linkage, KEXT loading, VIA register safety, interrupt delivery, ADB transactions, RTC/I²C operation, sleep/wake correctness or hardware validation.
+This is source/API/build-policy acceptance for a separately published historical PPC controller dependency. It does not claim release membership, compilation, linkage, KEXT loading, VIA register safety, interrupt delivery, ADB transactions, RTC/IÂ²C operation, sleep/wake correctness or hardware validation.
 
-No compilation, KEXT loading, VIA MMIO, ADB traffic, RTC/I²C transactions, or hardware validation is performed on PowerPC-Darwin.org.
+No compilation, KEXT loading, VIA MMIO, ADB traffic, RTC/IÂ²C transactions, or hardware validation is performed on PowerPC-Darwin.org.
 
 Exact metadata delta: `patches/AppleCuda-110.0.2-ppc-arch.patch`.
 Manifest: `patches/AppleCuda-110.0.2-ppc-arch.json`.

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "purpose": "Historical ApplePMU donor evidence only; not an accepted Snow Leopard provider",
+  "source_identity": {
+    "source_repo": "neozeed/Darwin_1.0",
+    "source_commit": "1fa6ce3b7e7926a8dbb73ea754e891b346407f04",
+    "source_path": "xnu-1-1/iokit/Drivers/platform/drvApplePMU",
+    "origin": "Apple Darwin 1.0 / xnu-1.1 source mirror",
+    "license": "Apple Public Source License 1.1 as carried by the source headers"
+  },
+  "later_lineage": {
+    "evidence_repo": "glem0/apple-xnu",
+    "xnu_123_5_commit": "bacc852d2bb012d1cc6caae6c645b7a105273237",
+    "xnu_201_commit": "3687894cd35c25d4398aaf1e04bf5ccdf7857c4f",
+    "xnu_344_49_commit": "8fdb746a298ff2950be8a532b97152230559fb56",
+    "note": "Later public XNU history retains IOPMUADBController source but no source-complete ApplePMU service in the inspected drvApplePMU path."
+  },
+  "interface_reconstruction_evidence": {
+    "repo": "OpenDarwin-CVS/XPostFacto",
+    "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
+    "path": "Extensions/OpenPMU",
+    "key_blobs": {
+      "OpenPMU.cpp": "bc05cb98fae873e70907303b30b974e468f03ca6",
+      "OpenPMU.h": "dc45c801dfd3a9085875e1fe4f8eb09e8d67c500"
+    },
+    "observed_contract": [
+      "sendMiscCommand",
+      "registerForPMUInterrupts",
+      "deRegisterClient",
+      "callPlatformFunction"
+    ],
+    "role": "interface/reconstruction evidence only; not official Snow source and not silently promoted"
+  },
+  "files": {
+    "IOPMUADBController.cpp": "320e2ff09f6a3436069dc31486418513c724b58e",
+    "IOPMUADBController.h": "6cc25e64657033a1fabf6453e162d0dd084ddda4",
+    "IOPMUNVRAMController.cpp": "34b6f931eab856294f75612a440e3d4b770afe71",
+    "IOPMUNVRAMController.h": "7456dc2b8af77a9ce06b7776a279237857c3bf91",
+    "IOPMUPwrController.cpp": "571f45578b4813e655b50b712e2c96aa90ec46ef",
+    "IOPMUPwrController.h": "f81e4e6ad556d53a388d10321bdde6dde823f807",
+    "IOPMURTCController.cpp": "b7a6167813805395f0a757adeef50940e292f635",
+    "IOPMURTCController.h": "f40f2ff506e5f90859db21649aec336ac98d3a01",
+    "pmu.cpp": "4330380c813f396e14fec32ea1a76df276c628ba",
+    "pmu.h": "ba938320d25dfa97aeaf2c756bbd392989bbd57d",
+    "pmumisc.h": "3d13b496fcc7b7a060425d641496e3a848f01773",
+    "pmupriv.h": "bda76d9a64275067bcec5545c8d14decf0bdee13",
+    "pmutables.h": "84e6ec09ae54c76b2d57db391b7171d028befaa2"
+  },
+  "acceptance": {
+    "active_provider": false,
+    "snow_compatible": false,
+    "compilation_claimed": false,
+    "runtime_claimed": false,
+    "unblocks_targets": false
+  }
+}

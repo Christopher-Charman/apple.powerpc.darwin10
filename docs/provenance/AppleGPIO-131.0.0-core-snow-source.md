@@ -30,8 +30,10 @@ adds `VALID_ARCHS = ppc` to those three target build settings.
 `com.apple.driver.IOI2CDriveBayGPIO` remains present in the materialized
 source but is **not accepted**. Its `IOI2CDriveBayMGPIO` path waits for and
 registers interrupt callbacks with `ApplePMU`; ApplePMU is not currently an
-active working-source dependency. That target is deliberately left without the
-new PPC-validity mutation until its dependency closure is reviewed.
+accepted active working-source dependency. Historical ApplePMU implementation and
+interface-reconstruction donors are now pinned separately, but that evidence does
+not establish Snow compatibility. The target is deliberately left without the
+new PPC-validity mutation until its provider dependency closure is reviewed.
 
 The exact three-line project delta is recorded in
 `patches/AppleGPIO-131.0.0-core-ppc.patch`.
@@ -57,11 +59,11 @@ function names.
 
 ## I2CGPIO closure
 
-I2CGPIO waits for `PPCI2CInterface.<node-name>` and drives I²C through
+I2CGPIO waits for `PPCI2CInterface.<node-name>` and drives IÂ²C through
 `callPlatformFunction`. The active AppleI2C PPCI2CInterface implements the
 open/close/read/write/combined/standard-submode callPlatformFunction operations
 used by I2CGPIO. The active IOI2CFamily source contains the IOI2C service/device
-classes used by the project's I²C personalities.
+classes used by the project's IÂ²C personalities.
 
 Snow IOService retains the generic platform-function, service matching,
 resource publication and power-management surfaces used by these targets.
@@ -71,8 +73,8 @@ resource publication and power-management surfaces used by these targets.
 Acceptance is target-specific. The active source tree is editable as a unit,
 but this record does not accept the DriveBay KEXT, ApplePMU interactions,
 device-tree platform-function data, interrupt routing, GPIO register semantics,
-I²C GPIO electrical behavior, sleep/wake restoration or client callback
+IÂ²C GPIO electrical behavior, sleep/wake restoration or client callback
 correctness.
 
-No compilation, KEXT loading, GPIO/I²C access, interrupt registration or
+No compilation, KEXT loading, GPIO/IÂ²C access, interrupt registration or
 hardware validation is performed on PowerPC-Darwin.org.
