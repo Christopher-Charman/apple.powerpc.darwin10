@@ -56,6 +56,29 @@
         "symbolic timer-disable 0x82 and power-up-events 0x8F identities",
         "power-up/wake-event subcommands and event-bit identities from pinned later interface evidence"
       ]
+    },
+    "IOPMUPwrController.cpp": {
+      "donor_blob": "571f45578b4813e655b50b712e2c96aa90ec46ef",
+      "blob": "c7d78222d076119ebe8db290feb901f749fcf362",
+      "delta": [
+        "replace removed pre-Snow IOPwrController superclass with IOService",
+        "construct and register Snow IOPMPowerSource children using platform battery count",
+        "register later PMU environment interrupt client where interrupts are supported",
+        "preserve kPMEnvironEventsPolledMask as an explicit unresolved polling-cadence boundary",
+        "publish initial AppleExtSwitchBootState from kPMUreadExtSwitches",
+        "map Apple PowerPC clamshell/front-panel/battery environment masks to Snow root-domain notifications",
+        "map AC transitions through Snow kIOPMSetACAdaptorConnected semantics after refreshing power sources",
+        "bound child power-source teardown and PMU client deregistration"
+      ]
+    },
+    "IOPMUPwrController.h": {
+      "donor_blob": "f81e4e6ad556d53a388d10321bdde6dde823f807",
+      "blob": "82584682b78472e5f0f3b7532317b4d4e3d1d694",
+      "delta": [
+        "replace obsolete IOPwrController API with Snow IOService lifecycle",
+        "declare Snow platform/root-domain/power-source list state",
+        "declare bounded PMU environment callback and power-source lifecycle"
+      ]
     }
   },
   "unchanged_donor_files": [
@@ -239,6 +262,7 @@
       "pmu.cpp",
       "ApplePMUUserClient.cpp",
       "IOPMURTCController.cpp",
+      "IOPMUPwrController.cpp",
       "IOPMUPowerSource.cpp"
     ],
     "retained_but_not_provider_build_inputs": [
@@ -252,8 +276,8 @@
     "external_adb_provider": "src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/IOPMUADBController.cpp waits for ApplePMU and consumes registerForPMUInterrupts/deRegisterClient/sendMiscCommand",
     "nvram_boundary": "later Apple XNU disables IOPMUNVRAMController; do not port the obsolete PMU NVRAM child into the Snow provider",
     "unresolved_provider_side": [
-      "later IOPMUPwrController-compatible environment/power-source lifecycle",
-      "wiring reconstructed IOPMUPowerSource instances from the provider controller",
+      "wiring reconstructed IOPMUPwrController from ApplePMU::start()",
+      "environment polling cadence on kPMEnvironEventsPolledMask machines",
       "scheduled power-on/startup timer wire mapping",
       "explicit non-active KEXT build target/personality"
     ]
@@ -320,5 +344,71 @@
       "power-source construction count/topology until the power controller is reconstructed"
     ],
     "document": "docs/provenance/ApplePMU-snow-power-source-candidate.md"
+  },
+  "snow_power_controller_authority": {
+    "powerpc_environment_masks": {
+      "path": "src/powerpc/xnu-1504.15.3/iokit/IOKit/pwr_mgt/IOPMDeprecated.h",
+      "blob": "3bee01a3b0908c2183e67bbcd1cc1620dbfe1b99",
+      "established": [
+        "kClamshellClosedEventMask",
+        "kACPlugEventMask",
+        "kFrontPanelButtonEventMask",
+        "kBatteryStatusEventMask",
+        "kPMOpenLidPreventsSleepMask",
+        "kPMClosedLidCausesSleepMask",
+        "kPMEnvironEventsPolledMask"
+      ]
+    },
+    "root_domain": {
+      "path": "src/powerpc/xnu-1504.15.3/iokit/IOKit/pwr_mgt/RootDomain.h",
+      "blob": "2de4d289c9158aee7413c797506661f25be5b2d0",
+      "established": [
+        "IOPMrootDomain::receivePowerNotification"
+      ]
+    },
+    "power_source_list": {
+      "header_path": "src/powerpc/xnu-1504.15.3/iokit/IOKit/pwr_mgt/IOPMPowerSourceList.h",
+      "header_blob": "cb1c8ea37e387081e2a1b93c2707d91b3237cc0f",
+      "implementation_path": "src/powerpc/xnu-1504.15.3/iokit/Kernel/IOPMPowerSourceList.cpp",
+      "implementation_blob": "a933ebf767eea42c866e5c98967e8f28088dd663"
+    },
+    "apple_smart_battery": {
+      "path": "src/powerpc/PowerManagement-211.14/AppleSmartBatteryManager/AppleSmartBattery.cpp",
+      "blob": "2391947148b576904cf5bd076f92498184720788",
+      "established": [
+        "Snow sends kIOPMSetACAdaptorConnected | kIOPMSetValue when AC is connected",
+        "Snow sends bare kIOPMSetACAdaptorConnected when AC is disconnected"
+      ]
+    }
+  },
+  "pmu_power_controller_reconstruction": {
+    "status": "source candidate only; not constructed by ApplePMU yet",
+    "later_closed_behavior_evidence": {
+      "repo": "OpenDarwin-CVS/XPostFacto",
+      "commit": "1803de6542e90ac878fd99aa808b15449a124fb4",
+      "files": {
+        "OpenPMUPwrController.cpp": "ad3eba3197d8e6b6e1421b947dbd65c23f1b7115",
+        "OpenPMUPwrController.h": "e7e9a8eecaf63c667cf2714d024c89e8a343f0b4"
+      },
+      "role": "behavioral evidence only; Apple Snow/XNU interfaces and masks remain authority"
+    },
+    "implemented": [
+      "Snow IOService lifecycle instead of removed IOPwrController",
+      "platform-expert numBatteriesSupported topology bounded to the two Apple PMU selectors recovered from historical source",
+      "attach/start/registerService lifecycle for reconstructed IOPMPowerSource children following Snow AppleSmartBatteryManager",
+      "PMU kPMUenvironmentInt client registration on interrupt-driven machines",
+      "initial kPMUreadExtSwitches read and AppleExtSwitchBootState publication",
+      "clamshell allow/prevent/sleep notifications using Apple PowerPC feature masks",
+      "front-panel sleep notification",
+      "battery-status refresh and emergency sleep only when installed sources are depleted",
+      "AC adapter notification using Snow root-domain kIOPMSetACAdaptorConnected semantics",
+      "power-source and interrupt-client teardown"
+    ],
+    "deliberately_unimplemented": [
+      "environment polling timer/cadence for kPMEnvironEventsPolledMask machines",
+      "construction/wiring from ApplePMU::start()",
+      "scheduled power-on/startup timer wire mapping",
+      "runtime/hardware validation"
+    ]
   }
 }
