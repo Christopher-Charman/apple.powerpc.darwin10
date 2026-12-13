@@ -64,11 +64,14 @@ The FileServer hardware update uses the PMU `0x8F` power-up-event
 read/modify/write protocol pinned in the later OpenPMU interface evidence,
 changing only the AC-insert bit while preserving other event bits.
 
-The private `AutoWakePriv` / `AutoPowerPriv` properties are intentionally
-unsupported in the candidate. Snow's normal scheduler writes relative
-`wake`/`poweron` seconds to IOPMrootDomain; the PMU-side distinction between
-scheduled wake and scheduled power-on remains the next hardware-semantic
-source boundary and is not guessed here.
+The private `AutoWakePriv` / `AutoPowerPriv` properties remain intentionally
+unsupported in the candidate. Snow's normal scheduler writes distinct relative
+`wake`/`poweron` seconds to IOPMrootDomain. The root-domain `wake` path is
+now reconstructed by reading the current PMU RTC, adding Snow's relative
+seconds with overflow protection, and programming the absolute four-byte
+`0x80` wake timer; zero disables it with `0x82`. AppleCuda establishes that
+scheduled power-on is a distinct controller operation, so `poweron` remains
+unregistered until the PMU startup-timer wire mapping is recovered.
 
 
 ## Source authority
@@ -89,8 +92,8 @@ Promotion into `src/powerpc/` still requires source-level compatibility review
 against Snow's complete IOKit/PowerPC build environment, an explicit build
 target/personality, and then compile/link validation on the later PowerPC
 toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
-Remaining source closure is the PMU-side root-domain AutoWake/AutoPower hardware
-setting path, explicit build target/personality integration, and compile/link
+Remaining source closure is the distinct PMU scheduled-power-on/startup-timer
+mapping, explicit build target/personality integration, and compile/link
 validation on the later PowerPC toolchain.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
