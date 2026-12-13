@@ -10,6 +10,20 @@ The pristine upstream comparison tree is `src/releases/10.6.8/`. Its Git tree ob
 
 **Restriction:** No compilation is permitted on PowerPC-Darwin.org. All changes here are source-only; do not claim build, link or hardware validation from source checks. Subsequent development must edit `src/powerpc/` and retain provenance, updating patch metadata when appropriate.
 
+## Snow XNU System6.0 PowerPC compatibility exports
+
+The working XNU now restores Snow's retained `System6.0` compatibility symbol
+set for `ARCH_CONFIG=PPC`. The pristine 10.6.8 XNU tree keeps
+`System6.0.ppc.exports` but gates symbol-set generation to i386/ARM; the active
+PowerPC tree adds PPC back to that gate. This mirrors the Leopard-era
+compatibility build policy while preserving Snow's own PPC export list rather
+than importing a foreign symbol map.
+
+The correction closes a source/build-policy edge shared by AppleCuda,
+AppleMacRiscPCI and ApplePMU. It does not claim that the XNU symbol set or any
+dependent KEXT has been compiled or linked. See
+`docs/provenance/xnu-1504.15.3-system60-ppc-restore.md`.
+
 ## ApplePMU Snow provider-contract frontier
 
 The historical Apple xnu-1.1 PMU implementation is pinned as donor evidence and
