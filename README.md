@@ -4,16 +4,17 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **10 December 2026** after PowerPC source acceptance of `zsh-53`, completing the ordered Apple 10.6.8 manifest reconciliation sequence.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **13 December 2026** at canonical `PowerPC` `8ebc15da7d68c9d3caed73ed37d725bdba72aaee`, after PR #437 aligned the non-active ApplePMU reconstruction with Apple's later provider layout. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; dependency/provider closure continues.
 
 | Source measure | Current state |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | **326** |
-| Active component directories under `src/powerpc/` | **367** |
-| Additional dependency/donor components beyond the 10.6.8 baseline | **41** |
+| Active component directories under `src/powerpc/` | **372** |
+| Additional dependency/donor components beyond the 10.6.8 baseline | **46** |
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
+| Provenance documents under `docs/provenance/` | **381** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
 | Remaining source objective | **Dependency/donor closure and unresolved target reconciliation** |
 
