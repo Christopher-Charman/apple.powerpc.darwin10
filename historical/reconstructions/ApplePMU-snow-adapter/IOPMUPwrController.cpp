@@ -163,7 +163,7 @@ IOPMUPwrController::createPowerSources(void)
 void
 IOPMUPwrController::destroyPowerSources(void)
 {
-    IOPMPowerSource *source;
+    ApplePMUPowerSource *source;
 
     if (fPowerSources == NULL) {
         return;
