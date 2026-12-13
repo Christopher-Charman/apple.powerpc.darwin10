@@ -236,6 +236,7 @@ void AcknowledgePMUInterrupt ( void );
 void DisableSRInterrupt ( void );
 void EnableSRInterrupt ( void );
 void removeAllPMUClients ( void );
+IOReturn updatePMUInterruptMask ( void );
 IOReturn sleepNow ( void );
 IOReturn setSpeedNow ( UInt32 lowSpeed );
 IOReturn cpuReset ( void );
