@@ -169,17 +169,19 @@ See `docs/provenance/AppleThermal-101.3.2-snow-source.md` and
 
 ## PowerPC AppleGPIO core working targets
 
-`AppleGPIO-131.0.0` is materialized under `src/powerpc/` with target-specific
-acceptance. `AppleGPIO`, `MacIOGPIO` and `I2CGPIO` are accepted after
-review against the active IOPlatformFunction, AppleKeyLargo, AppleI2C,
-IOI2CFamily and Snow IOService/PM surfaces. Their legacy target build settings
-now explicitly add `VALID_ARCHS = ppc`; implementation source remains
-donor-identical.
+`AppleGPIO-131.0.0` is materialized under `src/powerpc/` with all four KEXT
+targets accepted after review against the active IOPlatformFunction,
+AppleKeyLargo, AppleI2C, IOI2CFamily and Snow IOService/PM surfaces:
+`AppleGPIO`, `MacIOGPIO`, `I2CGPIO`, and `IOI2CDriveBayGPIO`.
+Their legacy target build settings explicitly add `VALID_ARCHS = ppc`;
+implementation source remains donor-identical.
 
-`IOI2CDriveBayGPIO` remains materialized but unaccepted because its MGPIO
-path requires the ApplePMU runtime interrupt service, which is not yet an
-active working-source dependency. No acceptance is inferred from sharing the
-same project tree.
+The DriveBay MGPIO source does contain an ApplePMU fallback, but that block is
+disabled in Apple's published source. Its compiled interrupt path uses the
+device-tree `platform-drivebay-sense-<phandle>` IOPlatformFunction resource,
+which closes against the accepted platform-function/GPIO machinery. Runtime
+device-tree data and interrupt behavior remain hardware-validation boundaries,
+not missing source dependencies.
 
 See `docs/provenance/AppleGPIO-131.0.0-core-snow-source.md` and
 `patches/AppleGPIO-131.0.0-core-ppc.patch`.
