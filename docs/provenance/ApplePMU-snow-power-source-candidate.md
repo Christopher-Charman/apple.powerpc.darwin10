@@ -6,9 +6,10 @@ Recover the later closed ApplePMU battery-publication boundary as reviewable
 Snow Leopard source without promoting ApplePMU into `src/powerpc/` or
 claiming a build/runtime result.
 
-This increment reconstructs only `IOPMUPowerSource`. It does **not** yet
-construct power-source objects from ApplePMU; that lifecycle belongs to the
-separate later `IOPMUPwrController` boundary.
+This record began with the bounded `IOPMUPowerSource` reconstruction. The
+separate later `IOPMUPwrController` boundary is now also reconstructed inside
+the same non-active ApplePMU candidate and constructs these sources through
+Snow's IOService battery-provider lifecycle.
 
 ## Apple implementation and protocol authority
 
@@ -82,18 +83,19 @@ no Apple source establishes that bit as Snow's
 `ExternalChargeCapable` property. The candidate therefore does not publish
 that mapping.
 
-It also does not invent manufacturer/model/serial/cycle metadata, and it does
-not decide battery-count/topology itself.
-
-Those lifecycle decisions remain the responsibility of the later
-`IOPMUPwrController` reconstruction, for which Apple later XNU confirms the
-closed source existed and OpenPMU provides bounded behavioral evidence.
+It also does not invent manufacturer/model/serial/cycle metadata. Battery
+count/topology is now supplied by the reconstructed controller from Snow's
+`IOPlatformExpert::numBatteriesSupported()`, bounded to the two selectors
+present in Apple's published PMU battery path. OpenPMU remains bounded
+behavioral evidence rather than Snow source authority.
 
 ## Acceptance boundary
 
-The new power-source class is **not instantiated by ApplePMU yet** and remains
-under `historical/reconstructions/`. It is not a build input and does not
-unblock the active PMU ADB, PC Card, power-management or battery runtime paths.
+The power-source class is now instantiated by the reconstructed
+`IOPMUPwrController` inside `historical/reconstructions/`, and that
+controller is itself wired as a provider-side ApplePMU child. The entire graph
+remains non-active: it is not a build input and does not yet unblock the active
+PMU ADB, PC Card, power-management or battery runtime paths.
 
 No compilation, linking, KEXT loading, battery polling, charging-state
 validation, power notification or PowerPC hardware result is claimed.
