@@ -67,6 +67,9 @@ static ApplePMU * gOurself;
 // cookie so Energy Saver can continue to operate legacy PowerPC hardware.
 #define kApplePMUUserClientMagicCookie 0x0101BEEF
 
+static const OSSymbol * gPMAutoWakeSymbol =
+    OSSymbol::withCString(kIOPMSettingAutoWakeSecondsKey);
+
 static const OSSymbol * gPMRestartPowerLossSymbol =
     OSSymbol::withCString(kIOPMSettingRestartOnPowerLossKey);
 
@@ -302,13 +305,14 @@ if ( !ourPwrinterface->init(ourRegEntry,this) ) {
 
     publishResource(kPMUname, this);
 
-    // The generic Snow PM scheduler owns AutoWake/AutoPower queueing.  At this
-    // stage only the official RestartOnPowerLoss setting is registered because
-    // its PMU hardware mapping is independently recovered; wake-vs-power-on
-    // timer programming remains a separate source boundary.
+    // Snow schedules wake and power-on separately.  The PMU wake-timer wire
+    // contract is recovered, so register AutoWakeSeconds alongside the already
+    // recovered RestartOnPowerLoss setting.  AutoPowerSeconds remains outside
+    // the candidate until its distinct PMU startup-timer mapping is recovered.
     {
         OSObject * settingHandle = NULL;
         const OSSymbol * settings[] = {
+            gPMAutoWakeSymbol,
             gPMRestartPowerLossSymbol,
             (const OSSymbol *)NULL
         };
@@ -426,6 +430,45 @@ ApplePMU::setFileServerMode(bool fileServerMode)
 }
 
 
+IOReturn
+ApplePMU::setWakeTime(UInt32 secondsFromNow)
+{
+    long currentTime = 0;
+    UInt32 current;
+    UInt32 wakeTime;
+    UInt8 wakeBytes[4];
+    IOByteCount replyLength = 0;
+
+    // Snow's root-domain setting supplies seconds relative to now.  Apple's
+    // historical PMU RTC exposes a 32-bit big-endian 1904-epoch value, while
+    // the recovered later PMU interface programs command 0x80 with the same
+    // four-byte absolute representation.
+    if (secondsFromNow == 0) {
+        return sendMiscCommand(kPMUtimerDisable, 0, NULL,
+                               &replyLength, NULL);
+    }
+
+    if (ourRTCinterface == NULL ||
+        PMU_PE_read_write_time_of_day(kPEReadTOD, &currentTime) != 0) {
+        return kIOReturnNotReady;
+    }
+
+    current = (UInt32)currentTime;
+    if (secondsFromNow > (0xFFFFFFFFU - current)) {
+        return kIOReturnBadArgument;
+    }
+
+    wakeTime = current + secondsFromNow;
+    wakeBytes[0] = (UInt8)(wakeTime >> 24);
+    wakeBytes[1] = (UInt8)(wakeTime >> 16);
+    wakeBytes[2] = (UInt8)(wakeTime >> 8);
+    wakeBytes[3] = (UInt8)wakeTime;
+
+    return sendMiscCommand(kPMUtimerSet, sizeof(wakeBytes), wakeBytes,
+                           &replyLength, NULL);
+}
+
+
 void
 ApplePMU::handleSettingCallback(const OSSymbol * setting,
                                 OSObject * value,
@@ -438,7 +481,10 @@ ApplePMU::handleSettingCallback(const OSSymbol * setting,
         return;
     }
 
-    if (setting == gPMRestartPowerLossSymbol) {
+    if (setting == gPMAutoWakeSymbol) {
+        setWakeTime(argument->unsigned32BitValue());
+    }
+    else if (setting == gPMRestartPowerLossSymbol) {
         setFileServerMode(argument->unsigned32BitValue() != 0);
     }
 }
