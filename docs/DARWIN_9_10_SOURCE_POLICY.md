@@ -320,15 +320,19 @@ and provider-side RTC/power-controller/power-source behavior must be closed
 before build promotion. The non-active candidate now closes that controller
 lifecycle at source level using Snow's own platform-expert, IOService,
 IOPMPowerSourceList, IOPMPowerSource and root-domain APIs; OpenPMU remains
-corroborating behavior only. The remaining source boundaries are the distinct
-scheduled-power-on/startup timer wire mapping and explicit non-active KEXT
-build/personality integration. See
+corroborating behavior only. It now also carries an explicit ppc-only
+ApplePMU KEXT target and the pinned ApplePMU/AppleVIADevice/pmu personality,
+while remaining outside `src/powerpc/` and outside canonical build inputs.
+The remaining source boundary is the distinct scheduled-power-on/startup timer
+wire mapping; the separate build boundary is PowerPC compile/link validation of
+the isolated target. See
 `docs/provenance/ApplePMU-historical-donor-recovery.md`,
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
-`docs/provenance/ApplePMU-snow-power-controller-candidate.md`, and
+`docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
+`docs/provenance/ApplePMU-snow-build-target-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/adb-input-devices-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
