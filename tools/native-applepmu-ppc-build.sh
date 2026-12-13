@@ -49,6 +49,7 @@ mkdir -p "$objroot" "$symroot"
   echo "run_dir=$run_dir"
 } > "$run_dir/environment.txt"
 
+set +e
 xcodebuild \
   -project "$project" \
   -target ApplePMU \
@@ -58,7 +59,15 @@ xcodebuild \
   MACOSX_DEPLOYMENT_TARGET=10.6 \
   OBJROOT="$objroot" \
   SYMROOT="$symroot" \
-  build 2>&1 | tee "$run_dir/xcodebuild.log"
+  build > "$run_dir/xcodebuild.log" 2>&1
+build_status=$?
+set -e
+
+cat "$run_dir/xcodebuild.log"
+if [ "$build_status" -ne 0 ]; then
+  echo "xcodebuild failed with status $build_status" >&2
+  exit "$build_status"
+fi
 
 binary=$(find "$symroot" -type f -path '*/ApplePMU.kext/Contents/MacOS/ApplePMU' -print | head -1)
 [ -n "$binary" ] && [ -f "$binary" ] || {
