@@ -14,8 +14,10 @@ sources, while preserving the historical PMU wire implementation rather than
 replacing it with a new driver.
 
 The base files come from
-`historical/donors/ApplePMU-xnu-1.1/`. All files remain donor-identical except
-`pmu.cpp`, `pmupriv.h`, and `pmumisc.h`.
+`historical/donors/ApplePMU-xnu-1.1/`. All copied donor files remain
+donor-identical except `pmu.cpp`, `pmupriv.h`, and `pmumisc.h`.
+`ApplePMUUserClient.cpp/.h` are reconstruction files derived from the
+compatibility behavior Apple publishes in Snow's `AppleCuda-110.0.2`.
 
 ## Implemented candidate delta
 
@@ -42,6 +44,33 @@ The CPU/platform low-level sleep/reset transition is intentionally **not**
 moved into ApplePMU. Apple's MacRISC2 caller and Snow XNU already perform that
 transition around the provider calls.
 
+## Snow user-client compatibility
+
+The candidate now accepts the ApplePMU user-client magic cookie
+`0x0101BEEF` for root clients. This is not inferred from third-party code:
+Apple's published Snow-compatible AppleCuda source explicitly accepts that PMU
+cookie because Energy Saver passes it when controlling Auto-Restart.
+
+The candidate mirrors the generic Snow compatibility behavior:
+
+- legacy `AutoWake` -> `kIOPMUMessageLegacyAutoWake`;
+- legacy `AutoPower` -> `kIOPMUMessageLegacyAutoPower`;
+- `SleepNow` -> root-domain `kIOPMSleepNow`;
+- `FileServer` -> PMU restart-on-power-loss state;
+- publish the `FileServer` feature and register the root-domain
+  `Automatic Restart On Power Loss` setting.
+
+The FileServer hardware update uses the PMU `0x8F` power-up-event
+read/modify/write protocol pinned in the later OpenPMU interface evidence,
+changing only the AC-insert bit while preserving other event bits.
+
+The private `AutoWakePriv` / `AutoPowerPriv` properties are intentionally
+unsupported in the candidate. Snow's normal scheduler writes relative
+`wake`/`poweron` seconds to IOPMrootDomain; the PMU-side distinction between
+scheduled wake and scheduled power-on remains the next hardware-semantic
+source boundary and is not guessed here.
+
+
 ## Source authority
 
 Apple source defines the base implementation and required client ABI. The
@@ -59,9 +88,10 @@ speed packet and PMU interrupt bracket. Exact commits and blobs are recorded in
 Promotion into `src/powerpc/` still requires source-level compatibility review
 against Snow's complete IOKit/PowerPC build environment, an explicit build
 target/personality, and then compile/link validation on the later PowerPC
-toolchain. The old ApplePMU user-client compatibility surface—especially
-legacy `AutoWake` / `AutoPower` property redirection—is tracked separately;
-AppleCuda supplies official Apple evidence for that compatibility behavior.
+toolchain. The generic Snow ApplePMU user-client compatibility surface is now represented.
+Remaining source closure is the PMU-side root-domain AutoWake/AutoPower hardware
+setting path, explicit build target/personality integration, and compile/link
+validation on the later PowerPC toolchain.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
 NVRAM, ADB, I2C, PC Card eject, and machine-specific device-tree behavior remain
