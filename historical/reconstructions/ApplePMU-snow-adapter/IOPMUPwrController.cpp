@@ -9,6 +9,8 @@
  */
 
 #include <IOKit/IOPlatformExpert.h>
+#include <IOKit/IOWorkLoop.h>
+#include <IOKit/IOTimerEventSource.h>
 #include <IOKit/pwr_mgt/IOPM.h>
 #include <IOKit/pwr_mgt/IOPMDeprecated.h>
 #include <IOKit/pwr_mgt/IOPMPowerSource.h>
@@ -36,6 +38,8 @@ IOPMUPwrController::init(OSDictionary *properties, ApplePMU *driver)
     fBootEnvIntData = 0;
     fLastEnvIntData = 0;
     fInterruptRegistered = false;
+    fDeferredWorkLoop = NULL;
+    fPowerUpdateTimer = NULL;
     return true;
 }
 
@@ -51,9 +55,18 @@ IOPMUPwrController::start(IOService *provider)
         return false;
     }
 
+    // PMU client callbacks run synchronously on ApplePMU's transport workloop.
+    // Battery reads issue synchronous sendMiscCommand() requests back to that
+    // workloop, so refresh them on a separate workloop after callback return.
+    if (!createDeferredRefresh()) {
+        destroyPowerSources();
+        return false;
+    }
+
     if (!fPMU->registerForPMUInterrupts(kPMUenvironmentInt,
                                          powerCallback,
                                          this)) {
+        destroyDeferredRefresh();
         destroyPowerSources();
         return false;
     }
@@ -76,6 +89,7 @@ IOPMUPwrController::stop(IOService *provider)
         fInterruptRegistered = false;
     }
 
+    destroyDeferredRefresh();
     destroyPowerSources();
     fPlatform = NULL;
     super::stop(provider);
@@ -167,6 +181,81 @@ IOPMUPwrController::destroyPowerSources(void)
     fPowerSources = NULL;
 }
 
+bool
+IOPMUPwrController::createDeferredRefresh(void)
+{
+    if (fDeferredWorkLoop != NULL || fPowerUpdateTimer != NULL) {
+        return false;
+    }
+
+    fDeferredWorkLoop = IOWorkLoop::workLoop();
+    if (fDeferredWorkLoop == NULL) {
+        return false;
+    }
+
+    fPowerUpdateTimer =
+        IOTimerEventSource::timerEventSource(this, powerUpdateTimerFired);
+    if (fPowerUpdateTimer == NULL ||
+        fDeferredWorkLoop->addEventSource(fPowerUpdateTimer) !=
+            kIOReturnSuccess) {
+        destroyDeferredRefresh();
+        return false;
+    }
+
+    return true;
+}
+
+void
+IOPMUPwrController::destroyDeferredRefresh(void)
+{
+    if (fPowerUpdateTimer != NULL) {
+        fPowerUpdateTimer->cancelTimeout();
+        if (fDeferredWorkLoop != NULL) {
+            fDeferredWorkLoop->removeEventSource(fPowerUpdateTimer);
+        }
+        fPowerUpdateTimer->release();
+        fPowerUpdateTimer = NULL;
+    }
+
+    if (fDeferredWorkLoop != NULL) {
+        fDeferredWorkLoop->release();
+        fDeferredWorkLoop = NULL;
+    }
+}
+
+void
+IOPMUPwrController::schedulePowerSourceRefresh(void)
+{
+    if (fPowerUpdateTimer != NULL) {
+        // A separate workloop is essential here: updateStatus() synchronously
+        // sends PMU commands, so executing it on ApplePMU's callback workloop
+        // would deadlock the command queue.
+        fPowerUpdateTimer->setTimeoutMS(1);
+    }
+}
+
+void
+IOPMUPwrController::powerUpdateTimerFired(OSObject *owner,
+                                           IOTimerEventSource *sender)
+{
+    IOPMUPwrController *controller =
+        OSDynamicCast(IOPMUPwrController, owner);
+    IOPMrootDomain *root;
+
+    (void)sender;
+
+    if (controller == NULL) {
+        return;
+    }
+
+    controller->updatePowerSources();
+
+    root = getPMRootDomain();
+    if (root != NULL && !controller->powerAvailable()) {
+        root->receivePowerNotification(kIOPMPowerEmergency);
+    }
+}
+
 void
 IOPMUPwrController::updatePowerSources(void)
 {
@@ -190,8 +279,6 @@ IOPMUPwrController::powerAvailable(void)
 {
     IOPMPowerSource *source;
     bool installedSource = false;
-
-    updatePowerSources();
 
     if (fPowerSources == NULL) {
         return true;
@@ -243,37 +330,22 @@ IOPMUPwrController::handleEnvInterrupt(UInt8 envIntData)
     UInt8 changedIntBits = envIntData ^ fLastEnvIntData;
     IOPMrootDomain *root = getPMRootDomain();
 
-    if ((envIntData & kClamshellClosedEventMask) != 0) {
-        if (root != NULL) {
-            root->receivePowerNotification(kIOPMAllowSleep);
-        }
-
-        if (root != NULL &&
-            fPlatform != NULL &&
-            fPlatform->hasPrivPMFeature(kPMClosedLidCausesSleepMask)) {
-            root->receivePowerNotification(kIOPMSleepNow);
-        }
-    }
-    else if (root != NULL &&
-             fPlatform != NULL &&
-             fPlatform->hasPrivPMFeature(kPMOpenLidPreventsSleepMask)) {
-        root->receivePowerNotification(kIOPMPreventSleep);
+    if (root != NULL &&
+        (changedIntBits & kClamshellClosedEventMask) != 0) {
+        root->receivePowerNotification(
+            (envIntData & kClamshellClosedEventMask) != 0
+                ? kIOPMClamshellClosed
+                : kIOPMClamshellOpened);
     }
 
     if ((changedIntBits & kACPlugEventMask) != 0 ||
         (envIntData & kBatteryStatusEventMask) != 0) {
-        updatePowerSources();
+        schedulePowerSourceRefresh();
     }
 
     if (root != NULL &&
         (envIntData & kFrontPanelButtonEventMask) != 0) {
-        root->receivePowerNotification(kIOPMSleepNow);
-    }
-
-    if (root != NULL &&
-        (envIntData & kBatteryStatusEventMask) != 0 &&
-        !powerAvailable()) {
-        root->receivePowerNotification(kIOPMSleepNow);
+        root->receivePowerNotification(kIOPMPowerButton);
     }
 
     fLastEnvIntData = envIntData;
