@@ -15,8 +15,8 @@ The harness refuses to run unless all of the following are true:
 
 - kernel is Darwin;
 - Darwin major version is 10;
-- `uname -p` is `powerpc`;
-- `git`, `xcodebuild`, `file`, `lipo`, `otool` and `nm` are
+- `uname -p` is `powerpc` or `powerpc64`;
+- `git`, `xcodebuild`, `file`, `lipo`, `otool`, `nm` and `shasum` are
   available.
 
 This mirrors the repository's existing
