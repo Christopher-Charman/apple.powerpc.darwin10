@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "6cc40649dfe416f764b53a82451cf7b0d2865cb7"
+EXPECTED_TREE = "c97106e2c223a6d62f8e49a3b7e3e4e00e4fab17"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -264,6 +264,62 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             apple_i2c,
         )
         self.assertIn("UInt8 myTypeInfo = buffer[0];", apple_i2c)
+
+    def test_registered_later_interrupt_masks_reach_pmu_hardware(self):
+        source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
+        header = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+
+        self.assertIn("updatePMUInterruptMask ( void )", header)
+        start = source.index("IOReturn ApplePMU::updatePMUInterruptMask")
+        end = source.index("void ApplePMU::removeAllPMUClients", start)
+        update = source[start:end]
+        for baseline in (
+            "kPMUMD2Int",
+            "kPMUbrightnessInt",
+            "kPMUADBint",
+            "kPMUoneSecInt",
+        ):
+            self.assertIn(baseline, update)
+        self.assertIn("interruptMask |= client->interruptMask", update)
+        self.assertIn("sendMiscCommand(kPMUSetModem1SecInt", update)
+
+        registration = source[
+            source.index("bool ApplePMU::registerForPMUInterrupts"):
+            source.index("bool ApplePMU::deRegisterClient")
+        ]
+        deregistration = source[
+            source.index("bool ApplePMU::deRegisterClient"):
+            source.index("IOReturn ApplePMU::updatePMUInterruptMask")
+        ]
+        self.assertIn("updatePMUInterruptMask()", registration)
+        self.assertIn("updatePMUInterruptMask()", deregistration)
+
+        apple_i2c = (
+            ROOT / "src/powerpc/AppleI2C-400.0.3/PPCI2CInterface.cpp"
+        ).read_text(encoding="latin-1")
+        pccard = (
+            ROOT
+            / "src/powerpc/IOPCCardFamily-48/pmueject/ApplePMUPCCardEject.cpp"
+        ).read_text(encoding="latin-1")
+        adb = (
+            ROOT
+            / "src/powerpc/IOADBFamily-6/platform/drvApplePMU"
+            / "IOPMUADBController.cpp"
+        ).read_text(encoding="latin-1")
+        self.assertIn("(void*)0x01", apple_i2c)
+        self.assertIn("#define kPMUpcmcia\t0x04", pccard)
+        self.assertIn("kPMUADBint | kPMUenvironmentInt", adb)
+
+        boundary = manifest["interrupt_enable_reconstruction"]
+        self.assertIn(
+            "historical baseline",
+            boundary["implementation"],
+        )
+        self.assertIn(
+            "G3-era one-second environment polling",
+            boundary["deliberate_boundary"],
+        )
 
     def test_client_callbacks_are_made_outside_the_registration_lock(self):
         source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
