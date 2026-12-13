@@ -34,9 +34,7 @@ extern "C" {
 
 class IOSyncer;
 class IOPMURTCController;
-/*
 class IOPMUPwrController;
-*/
 
 #else
 
@@ -205,15 +203,13 @@ bool		adb_reading;		// TRUE: we have a register read outstanding
 bool		PMU_int_pending;	// TRUE: PMU has requested service
 pmCallback_func	RTCclient;		// Tick handler in RTC client
 IOPMURTCController *	ourRTCinterface;
+IOPMUPwrController *	ourPwrinterface;
 
 
 private:
 
 IOWorkLoop *		workLoop;
 IOCommandQueue *	commandQueue;
-/*
-IOPMUPwrController *	ourPwrinterface;
-*/
 		// pointers to VIA registers
 VIAAddress	VIA1_interruptFlag;
 VIAAddress	VIA1_interruptEnable;
