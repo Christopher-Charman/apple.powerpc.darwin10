@@ -16,7 +16,7 @@ The AppleCuda source phase contains exactly:
 - `AppleCudaUserClient.cpp`;
 - `IOCudaADBController.cpp`.
 
-`IOCudaADBController` subclasses `IOADBController` from the active IOADB core. `AppleCuda::start()` allocates, initializes, attaches, and starts that controller directly, so the CUDA ADB path does not require the unavailable ApplePMU service.
+`IOCudaADBController` subclasses `IOADBController` from the active IOADB core. `AppleCuda::start()` allocates, initializes, attaches, and starts that controller directly, so the CUDA ADB path does not depend on an active ApplePMU provider.
 
 The KEXT personality matches `IOProviderClass = AppleVIADevice` and `IONameMatch = cuda`. The active `AppleVIA-151.0.1` source provides that provider class.
 
