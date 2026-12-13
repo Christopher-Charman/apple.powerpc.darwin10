@@ -9,11 +9,11 @@ case "$(uname -r)" in
   *) echo "Darwin 10 required" >&2; exit 1 ;;
 esac
 case "$(uname -p)" in
-  powerpc) ;;
-  *) echo "32-bit PowerPC host required" >&2; exit 1 ;;
+  powerpc|powerpc64) ;;
+  *) echo "PowerPC host required" >&2; exit 1 ;;
 esac
 
-for tool in git xcodebuild file lipo otool nm; do
+for tool in git xcodebuild file lipo otool nm shasum; do
   command -v "$tool" >/dev/null 2>&1 || {
     echo "required tool missing: $tool" >&2
     exit 1
