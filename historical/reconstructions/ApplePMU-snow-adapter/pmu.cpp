@@ -841,6 +841,15 @@ newClient->next = pmuClientList;
 pmuClientList = newClient;
 IOLockUnlock(pmuClientLock);
 
+// Apple's historical provider programs the PMU interrupt-enable byte with
+// kPMUSetModem1SecInt. Later clients add machine-specific, ADB and environment
+// masks dynamically, so keep the historical baseline and OR in all registered
+// later-client masks. OpenPMU independently corroborates this hardware command.
+if ( updatePMUInterruptMask() != kIOReturnSuccess ) {
+    (void)deRegisterClient(caller, interruptMask);
+    return false;
+}
+
 return true;
 }
 
@@ -873,10 +882,36 @@ IOLockUnlock(pmuClientLock);
 
 if ( removed != NULL ) {
     IOFree(removed, sizeof(PMUInterruptClient));
-    return true;
+    return (updatePMUInterruptMask() == kIOReturnSuccess);
 }
 
 return false;
+}
+
+
+IOReturn ApplePMU::updatePMUInterruptMask ( void )
+{
+PMUInterruptClient * client;
+UInt8 interruptMask =
+    kPMUMD2Int | kPMUbrightnessInt | kPMUADBint | kPMUoneSecInt;
+IOByteCount replyLength = 0;
+
+if ( pmuClientLock != NULL ) {
+    IOLockLock(pmuClientLock);
+    for ( client = pmuClientList; client != NULL; client = client->next ) {
+        interruptMask |= client->interruptMask;
+    }
+    IOLockUnlock(pmuClientLock);
+}
+
+// Preserve the xnu-1.1 baseline and add the exact masks requested by later
+// Apple clients. This closes the hardware-enable half of the reconstructed
+// registerForPMUInterrupts contract without guessing any unregistered source.
+return sendMiscCommand(kPMUSetModem1SecInt,
+                       sizeof(interruptMask),
+                       &interruptMask,
+                       &replyLength,
+                       NULL);
 }
 
 
