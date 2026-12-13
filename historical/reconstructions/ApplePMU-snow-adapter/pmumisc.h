@@ -97,7 +97,11 @@ enum {
     kPMUsleepAck		= 0x70,		// sleep acknowledge
 
     kPMUtimerSet		= 0x80,		// set the wakeup timer
+    // Later PMU firmware command identities recovered from the published
+    // command table and pinned OpenPMU interface evidence.
+    kPMUtimerDisable	= 0x82,
     kPMUtimerRead	= 0x88,		// read the wakeup timer setting
+    kPMUpowerUpEvents	= 0x8F
 
     kPMUsoundSet		= 0x90,		// sound power control
     kPMUSetDFAC		= 0x91,		// set DFAC register (DBLite)
@@ -129,4 +133,24 @@ enum {
     kPMUDBPMgrTest	= 0xED,		// DON'T USE THIS!!
     kPMUFactoryTest	= 0xEE,		// hook for factory requests
     kPMUPmgrSoftReset	= 0xEF 		// soft reset of the PMGR
+};
+
+// kPMUpowerUpEvents subcommands and event bits recovered from the pinned
+// later OpenPMU interface. The historical PMU command table already exposes
+// 0x8F as a variable-length command/response.
+enum {
+    kPMUgetPowerUpEvents   = 0x00,
+    kPMUsetPowerUpEvents   = 0x01,
+    kPMUclearPowerUpEvents = 0x02,
+    kPMUgetWakeUpEvents    = 0x03,
+    kPMUsetWakeUpEvents    = 0x04,
+    kPMUclearWakeUpEvents  = 0x05
+};
+
+enum {
+    kPMUwakeUpOnKey       = 0x01,
+    kPMUwakeUpOnACInsert  = 0x02,
+    kPMUwakeUpOnACChanged = 0x04,
+    kPMUwakeUpOnLidOpen   = 0x08,
+    kPMUwakeUpOnRing      = 0x10
 };
