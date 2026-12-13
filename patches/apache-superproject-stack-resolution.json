@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "target": "10.6.8 PowerPC reconstruction",
+  "resolution_family": "official_10.6.8_apache_stack",
+  "mappings": {
+    "apache1": {
+      "gitlink": "c0127fe603c445877827001d6921cc192f87653f",
+      "old_tag": "apache1-696",
+      "resolution": "retired_by_snow_apache2_stack",
+      "release_path": "src/releases/10.6.8/apache-747.3",
+      "active_path": "src/powerpc/apache-747.3"
+    },
+    "apache2": {
+      "gitlink": "0d30040a128f8d482cbd3495756841dc071a681d",
+      "old_tag": "apache2-19",
+      "resolution": "covered_by_apache_release_successor",
+      "release_path": "src/releases/10.6.8/apache-747.3",
+      "active_path": "src/powerpc/apache-747.3"
+    },
+    "apache_mod_dav": {
+      "gitlink": "87b07ed12fabcd6f2c452452218fcf12a5cc66f3",
+      "old_tag": "apache_mod_dav-10",
+      "resolution": "integrated_into_apache",
+      "release_path": "src/releases/10.6.8/apache-747.3",
+      "active_path": "src/powerpc/apache-747.3"
+    },
+    "apache_mod_perl1": {
+      "gitlink": "4c68063daf1b43b8a57a814d7f18e2624c337ec8",
+      "old_tag": "apache_mod_perl1-16",
+      "resolution": "retired_by_apache2_mod_perl",
+      "release_path": "src/releases/10.6.8/apache_mod_perl-104",
+      "active_path": "src/powerpc/apache_mod_perl-104"
+    },
+    "apache_mod_php4": {
+      "gitlink": "efe796f800e8e0733a570a11d1e43c8b4cca16c3",
+      "old_tag": "apache_mod_php4-30",
+      "resolution": "retired_by_php5_apache_module",
+      "release_path": "src/releases/10.6.8/apache_mod_php-53.4",
+      "active_path": "src/powerpc/apache_mod_php-53.4"
+    },
+    "apache_mod_rendezvous_apple": {
+      "gitlink": "1911eecf71190162a400c79d1af1ef469cf55223",
+      "old_tag": "apache_mod_rendezvous_apple-8",
+      "resolution": "renamed_and_updated_to_bonjour",
+      "release_path": "src/releases/10.6.8/apache_mod_bonjour-12",
+      "active_path": "src/powerpc/apache_mod_bonjour-12"
+    },
+    "apache_mod_ssl": {
+      "gitlink": "7803620345742d9b890f63cf3bb603fcc657c50d",
+      "old_tag": "apache_mod_ssl-689",
+      "resolution": "integrated_into_apache",
+      "release_path": "src/releases/10.6.8/apache-747.3",
+      "active_path": "src/powerpc/apache-747.3"
+    }
+  },
+  "snow_release_projects": {
+    "apache": "apache-747.3",
+    "apache_mod_bonjour": "apache_mod_bonjour-12",
+    "apache_mod_perl": "apache_mod_perl-104",
+    "apache_mod_php": "apache_mod_php-53.4"
+  },
+  "acceptance": {
+    "new_active_components": 0,
+    "old_generations_promoted": false,
+    "build_claimed": false,
+    "runtime_claimed": false
+  }
+}

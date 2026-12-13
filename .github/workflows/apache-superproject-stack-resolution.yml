@@ -1,0 +1,14 @@
+name: Apache superproject stack closure
+on:
+  pull_request:
+    branches: [PowerPC]
+    paths: [docs/provenance/apache-superproject-stack-resolution.md, patches/apache-superproject-stack-resolution.json, tests/test_apache_superproject_stack_resolution.py, tools/verify_source_graph.py, .github/workflows/apache-superproject-stack-resolution.yml]
+permissions: {contents: read}
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {submodules: false}
+      - run: python3 -m unittest discover -s tests -p 'test_apache_superproject_stack_resolution.py' -v
+      - run: python3 tools/verify_source_graph.py
