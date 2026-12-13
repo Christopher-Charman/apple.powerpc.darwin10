@@ -109,10 +109,16 @@ AutoWakeSeconds hardware path is now also bounded: relative scheduler seconds
 are added to the current PMU RTC and programmed through the absolute `0x80`
 wake timer, while zero disables it through `0x82`. AppleCuda establishes that
 scheduled power-on is a distinct controller operation, so AutoPowerSeconds is
-not mapped onto the wake timer. The remaining provider-source frontier is the
-PMU scheduled-power-on/startup-timer mapping plus active build/personality
-integration; no provider, build, runtime or hardware acceptance is claimed. See
+not mapped onto the wake timer. Apple's later XNU layout is now also pinned:
+the open IOPMUADBController is an external ApplePMU consumer, the historical
+PMU NVRAM child is explicitly disabled, and RTC/power-controller/power-source
+functionality remains provider-side. The reconstruction no longer creates
+internal ADB or NVRAM children. The remaining provider-source frontier is the
+later power-controller/power-source behavior plus the PMU scheduled-power-on/
+startup-timer mapping and explicit non-active build/personality integration;
+no provider, build, runtime or hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
+`docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
