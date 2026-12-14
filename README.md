@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **13 December 2026** at canonical `PowerPC` `1d165aee131a67ff9cab95db3d5e0d75cec91435`, after PR #442 added the non-active ppc-only Snow ApplePMU KEXT target on top of the reconstructed provider/controller lifecycle. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; dependency/provider closure continues.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **14 December 2026** at canonical `PowerPC` `32e3afa7bfbd1ca3ee8a470dab00dfcdaeaae252`, after PR #449 closed the ApplePMU scheduled-startup protocol from pinned NewWorld PMU plugin evidence. The isolated ApplePMU provider now has source-level wake/startup, user-client, controller/power-source, build-target and linker-preflight closure; native PowerPC compile/link validation remains required before promotion. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
 
 | Source measure | Current state |
 | --- | ---: |
