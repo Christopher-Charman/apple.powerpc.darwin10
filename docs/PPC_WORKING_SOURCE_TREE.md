@@ -46,11 +46,13 @@ The generic Snow ApplePMU user-client compatibility surface is now reconstructed
 from Apple's published AppleCuda behavior, including the PMU cookie, root-only
 client creation, legacy AutoWake/AutoPower message redirects, root-domain
 SleepNow and FileServer restart-on-power-loss. The root-domain AutoWakeSeconds
-path is now also reconstructed: Snow-relative seconds are added to the current
-PMU RTC and programmed through the absolute four-byte `0x80` wake timer, while
-zero disables the timer through `0x82`. AppleCuda proves scheduled power-on is
-a distinct controller operation, so AutoPowerSeconds is intentionally not
-registered. The non-active provider-side `IOPMUPwrController` is now
+path is reconstructed as Snow-relative seconds plus the current PMU RTC,
+programmed through the absolute four-byte `0x80` wake timer; zero disables it
+through `0x82`. Scheduled power-on is independently reconstructed from
+Apple's NewWorld `via-pmu-99` and `via-pmu-2000` plugins: AutoPowerSeconds
+uses PMU `0x8E` selector `0x00` plus the absolute startup time, while
+selector `0x02` disables it. Private AutoWakePriv/AutoPowerPriv now use the
+same distinct hardware paths. The non-active provider-side `IOPMUPwrController` is now
 reconstructed against Snow's platform-expert, power-source-list, IOService and
 root-domain contracts. It creates at most the two Apple-published PMU battery
 selectors, wires reconstructed `ApplePMUPowerSource` children as distinct
