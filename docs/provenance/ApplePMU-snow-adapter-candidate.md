@@ -151,32 +151,32 @@ This leaves the shift-register command path available for the intervening
 `setSpeedNow` transaction and matches the independently observed PowerMac PMU
 lifecycle.
 
-## Remaining source closure
+## Remaining acceptance boundary
 
-This candidate does not yet establish active-source promotion. Before that:
+The provider-side reconstruction is now source-closed at the currently mapped
+Snow/Leopard client surface:
 
-1. the candidate must pass all source/provenance regressions;
-2. its Snow IOKit/PowerPC compile surface must be reconciled in an explicit
-   non-active build target/personality;
-4. the generic Snow user-client compatibility surface is now reconstructed
-   from Apple's published AppleCuda behavior: PMU cookie, root privilege,
-   legacy AutoWake/AutoPower redirects, SleepNow and FileServer restart mode;
-5. the root-domain AutoWakeSeconds path is now reconstructed as Snow-relative
-   seconds converted through the current PMU RTC into the absolute 0x80 wake
-   timer, with 0x82 disabling the timer. AppleCuda proves scheduled power-on is
-   a distinct controller operation, so AutoPowerSeconds remains unresolved
-   rather than being mapped onto the wake timer;
-6. build/link must be verified on the appropriate PowerPC toolchain;
-7. PMU transport, interrupt delivery, RTC/NVRAM/ADB/I2C, sleep/wake,
-   scheduling and processor-speed behavior must be verified on PowerPC
-   hardware.
+1. later provider ABI and component split are represented;
+2. the non-active ppc-only KEXT target/personality is represented;
+3. Snow user-client compatibility includes the PMU cookie, root privilege,
+   public legacy AutoWake/AutoPower redirects, SleepNow and FileServer mode;
+4. root-domain AutoWakeSeconds uses the recovered PMU `0x80/0x82` wake path;
+5. root-domain AutoPowerSeconds uses the distinct Apple NewWorld PMU `0x8E`
+   startup protocol, with selector `0x00` for absolute startup time and
+   selector `0x02` for disable;
+6. private AutoWakePriv/AutoPowerPriv endpoints use those same distinct
+   hardware paths.
 
-AppleCuda's published Snow source supplies official Apple evidence for both
-the legacy AutoWake/AutoPower compatibility behavior and the semantic split
-between wake and power-on controller operations. The provider-side power-source/controller lifecycle is now bounded in source.
-The next PMU-specific source-recovery boundary is the distinct scheduled
-power-on/startup-timer wire mapping, followed by explicit non-active build
-integration.
+AppleCuda's published Snow source is authority for the user-client and
+relative-seconds contracts. Apple's pinned NewWorld via-pmu-99 and
+via-pmu-2000 Power Manager plugin binaries are implementation evidence for the
+startup wire protocol. See
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`.
+
+The next acceptance boundary is native PowerPC compile/link validation of the
+isolated target, followed by explicit active-source promotion and PowerPC
+hardware/runtime validation of transport, interrupts, RTC, ADB/I2C/PC Card
+consumers, sleep/wake, scheduled startup and processor-speed behavior.
 
 See also `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
