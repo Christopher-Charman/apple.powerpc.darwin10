@@ -113,5 +113,6 @@ Regression coverage in
 `tests/test_apple_pmu_snow_adapter_candidate.py` locks the controller's Snow
 lifecycle, two-slot battery bound, environment callback, independent deferred
 battery-refresh workloop, Snow clamshell/power-button/low-power notification
-semantics, provider wiring, non-active location, authority metadata and the
-still-unresolved scheduled-power-on boundary.
+semantics, provider wiring, non-active location and authority metadata.
+Scheduled power-on is guarded separately by the NewWorld startup-timer
+provenance and ApplePMU adapter regressions.
