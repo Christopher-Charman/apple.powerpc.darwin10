@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "9b79d655f209e4b2dad47c408dbebae1a4d7eaa6"
+EXPECTED_TREE = "529af9833dd8704d750decd6d66a4310c3c873d7"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -456,28 +456,52 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn("ApplePMUUserClient::withTask", source)
         self.assertIn("ApplePMUUserClient::setProperties", userclient)
 
-    def test_snow_autowake_setting_programs_only_the_pmu_wake_timer(self):
+    def test_snow_scheduler_programs_distinct_wake_and_startup_timers(self):
         source = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
         header = (CANDIDATE / "pmupriv.h").read_text(encoding="latin-1")
+        misc = (CANDIDATE / "pmumisc.h").read_text(encoding="latin-1")
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text(encoding="utf-8"))
 
         self.assertIn("kIOPMSettingAutoWakeSecondsKey", source)
+        self.assertIn("kIOPMSettingAutoPowerSecondsKey", source)
         self.assertIn("gPMAutoWakeSymbol", source)
+        self.assertIn("gPMAutoPowerSymbol", source)
         self.assertIn("setWakeTime(UInt32 secondsFromNow)", source)
+        self.assertIn("setPowerOnTime(UInt32 secondsFromNow)", source)
         self.assertIn("setWakeTime(UInt32 secondsFromNow)", header)
+        self.assertIn("setPowerOnTime(UInt32 secondsFromNow)", header)
+
         self.assertIn("PMU_PE_read_write_time_of_day(kPEReadTOD, &currentTime)", source)
-        self.assertIn("0xFFFFFFFFU - current", source)
+        self.assertGreaterEqual(source.count("0xFFFFFFFFU - current"), 2)
+
         for shift in ("wakeTime >> 24", "wakeTime >> 16", "wakeTime >> 8"):
             self.assertIn(shift, source)
         self.assertIn("sendMiscCommand(kPMUtimerSet", source)
         self.assertIn("sendMiscCommand(kPMUtimerDisable", source)
 
-        # AppleCuda proves wake and power-on are distinct; do not register
-        # AutoPowerSeconds until the PMU startup-timer wire path is recovered.
-        self.assertNotIn("kIOPMSettingAutoPowerSecondsKey", source)
+        self.assertIn("kPMUstartupTimer", misc)
+        self.assertIn("= 0x8E", misc)
+        self.assertIn("kPMUsetStartupTime", misc)
+        self.assertIn("kPMUgetStartupTime", misc)
+        self.assertIn("kPMUdisableStartupTime", misc)
+        for shift in ("powerTime >> 24", "powerTime >> 16", "powerTime >> 8"):
+            self.assertIn(shift, source)
+        self.assertIn("sendMiscCommand(kPMUstartupTimer, sizeof(command)", source)
+        self.assertIn("command[0] = kPMUdisableStartupTime", source)
+        self.assertIn("sendMiscCommand(kPMUstartupTimer, 1, command", source)
+
+        compatibility = manifest["userclient_compatibility"]
         self.assertIn(
+            "root-domain AutoPowerSeconds callback",
+            compatibility["implemented"],
+        )
+        self.assertNotIn(
             "root-domain AutoPowerSeconds hardware callback",
-            manifest["userclient_compatibility"]["deliberately_unimplemented"],
+            compatibility["deliberately_unimplemented"],
+        )
+        self.assertEqual(
+            manifest["provider_component_split"]["unresolved_provider_side"],
+            [],
         )
 
     def test_boolean_userclient_properties_reject_empty_osdata(self):
@@ -517,7 +541,16 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
 
         self.assertIn('getObject("AutoWakePriv")', userclient)
         self.assertIn('getObject("AutoPowerPriv")', userclient)
-        self.assertIn("return kIOReturnUnsupported;", userclient)
+        self.assertIn("theInterface->setWakeTime(newTime)", userclient)
+        self.assertIn("theInterface->setPowerOnTime(newTime)", userclient)
+
+        for private_key in ("AutoWakePriv", "AutoPowerPriv"):
+            start = userclient.index(f'getObject("{private_key}")')
+            next_property = userclient.find("dict->getObject(", start + 1)
+            end = next_property if next_property != -1 else len(userclient)
+            branch = userclient[start:end]
+            self.assertIn("data->getLength() == sizeof(UInt32)", branch)
+            self.assertIn("return kIOReturnSuccess;", branch)
 
     def test_snow_scheduler_uses_root_domain_relative_seconds(self):
         scheduler = (
@@ -543,7 +576,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         self.assertIn('publishFeature("FileServer")', source)
         self.assertIn("gPMRestartPowerLossSymbol", source)
         self.assertIn("gPMAutoWakeSymbol", source)
-        self.assertNotIn("gPMAutoPowerSymbol", source)
+        self.assertIn("gPMAutoPowerSymbol", source)
 
     def test_userclient_manifest_preserves_timer_hardware_boundary(self):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
@@ -567,9 +600,63 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             compatibility["implemented"],
         )
         self.assertIn(
-            "root-domain AutoPowerSeconds hardware callback",
-            compatibility["deliberately_unimplemented"],
+            "root-domain AutoPowerSeconds callback",
+            compatibility["implemented"],
         )
+        self.assertIn(
+            "private AutoPowerPriv direct PMU startup programming from Snow relative seconds",
+            compatibility["implemented"],
+        )
+        self.assertEqual(
+            compatibility["deliberately_unimplemented"],
+            ["WakeOnRing"],
+        )
+
+        startup = manifest["scheduled_power_on_reconstruction"]
+        self.assertEqual(startup["wire_command"], "kPMUstartupTimer 0x8E")
+        self.assertIn("selector 0x00", startup["wire_set"])
+        self.assertIn("selector 0x02", startup["wire_disable"])
+
+    def test_manifest_pins_newworld_apple_startup_timer_evidence(self):
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        evidence = manifest["newworld_startup_timer_evidence"]
+
+        rom = evidence["newworld_rom"]
+        self.assertEqual(
+            rom["commit"],
+            "65240a0d607c1904c2d319974e2ef05274c00f6b",
+        )
+        self.assertEqual(
+            rom["tree"],
+            "c3566589a6ddac17f2ef36e3c1bbe806eeb1ed60",
+        )
+        self.assertEqual(
+            rom["plugins"]["pmu-99"]["blob"],
+            "0456d357fd4330523037237ff4085bb2dec1854b",
+        )
+        self.assertEqual(
+            rom["plugins"]["pmu-2000"]["blob"],
+            "2628d463b386908e6748938f1eaf5230c4c2324c",
+        )
+        self.assertEqual(rom["plugins"]["pmu"]["startup_dispatch"], "absent")
+
+        protocol = evidence["recovered_protocol"]
+        self.assertEqual(protocol["command"], "0x8E")
+        self.assertIn("selector 0x00", protocol["set"])
+        self.assertIn("selector 0x01", protocol["get"])
+        self.assertIn("selector 0x02", protocol["disable"])
+        self.assertIn("0x80 set", protocol["wake_separation"])
+
+        annotation = evidence["dispatch_annotation"]
+        self.assertEqual(
+            annotation["commit"],
+            "96730fe65d79c631a1aaaa38e5b9d1817d28ad1d",
+        )
+        self.assertEqual(
+            annotation["blob"],
+            "3aff5afd3e3856551cd0524c5a2c90211390b603",
+        )
+        self.assertIn("not wire-protocol authority", annotation["role"])
 
     def test_manifest_pins_non_apple_evidence_as_corroboration_only(self):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
