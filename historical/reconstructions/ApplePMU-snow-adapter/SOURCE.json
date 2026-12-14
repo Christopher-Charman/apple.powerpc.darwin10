@@ -662,7 +662,16 @@
       "disable": "selector 0x02",
       "wake_separation": "same Apple plugin binaries independently use 0x80 set / 0x88 get / 0x82 disable for wake"
     },
-    "authority": "pinned Apple NewWorld Power Manager plugin binaries; independent PPC instruction decode establishes command, selectors and payload shape"
+    "authority": "pinned Apple NewWorld Power Manager plugin binaries; independent PPC instruction decode establishes command, selectors and payload shape",
+    "older_apple_wake_authority": {
+      "repo": "elliotnunn/supermario",
+      "commit": "9dd3c4bef84df2ea30f5ec2c5e97b043e8267b3f",
+      "files": {
+        "base/SuperMarioProj.1994-02-09/Internal/Asm/PowerPrivEqu.a": "e6045e5fdb2d69b939a5115ba9d5b1f92ff106bf",
+        "base/SuperMarioProj.1994-02-09/OS/PowerMgr/PowerMgr.a": "22097317c9eaa8df0f8e54d8516221a9de73b0f0"
+      },
+      "role": "older Apple source corroborates 0x80/0x88/0x82 as wake-only commands; startup authority remains the later NewWorld PMU plugin binaries"
+    }
   },
   "scheduled_power_on_reconstruction": {
     "snow_input": "kIOPMSettingAutoPowerSecondsKey supplies UInt32 seconds relative to current time",
