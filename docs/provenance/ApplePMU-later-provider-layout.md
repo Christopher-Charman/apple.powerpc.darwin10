@@ -83,9 +83,12 @@ their required headers/protocol tables. The historical ADB, NVRAM and power
 controller files remain present for provenance but are not treated as provider
 build inputs.
 
-Before an explicit non-active KEXT target can be considered source-complete,
-the distinct scheduled power-on/startup-timer mapping still requires
-reconciliation. The later power-source/power-controller source lifecycle is
-now represented in the isolated reconstruction.
+The later power-source/power-controller lifecycle, non-active KEXT target and
+the distinct scheduled power-on/startup-timer mapping are now represented in
+the isolated reconstruction. The startup protocol is pinned from Apple's
+NewWorld via-pmu-99 and via-pmu-2000 Power Manager plugins; it remains
+separate from the PMU wake timer.
 
+The remaining acceptance boundary is native PowerPC compile/link validation,
+followed by explicit active-source promotion and hardware/runtime validation.
 No active provider, compilation, link, KEXT-load or hardware result is claimed.
