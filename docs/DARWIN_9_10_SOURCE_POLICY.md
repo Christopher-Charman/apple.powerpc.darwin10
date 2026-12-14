@@ -346,9 +346,9 @@ IOPMPowerSourceList, IOPMPowerSource and root-domain APIs; OpenPMU remains
 corroborating behavior only. It now also carries an explicit ppc-only
 ApplePMU KEXT target and the pinned ApplePMU/AppleVIADevice/pmu personality,
 while remaining outside `src/powerpc/` and outside canonical build inputs.
-The remaining source boundary is the distinct scheduled-power-on/startup timer
-wire mapping; the separate build boundary is PowerPC compile/link validation of
-the isolated target. See
+The provider-side protocol surface is now source-closed at reconstruction
+level, including distinct wake and scheduled-startup timers. The remaining
+build boundary is PowerPC compile/link validation of the isolated target. See
 `docs/provenance/ApplePMU-historical-donor-recovery.md`,
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
