@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "529af9833dd8704d750decd6d66a4310c3c873d7"
+EXPECTED_TREE = "585656dd379188d7217183a450b610ddca84c716"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -657,6 +657,25 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             "3aff5afd3e3856551cd0524c5a2c90211390b603",
         )
         self.assertIn("not wire-protocol authority", annotation["role"])
+
+        older = evidence["older_apple_wake_authority"]
+        self.assertEqual(
+            older["commit"],
+            "9dd3c4bef84df2ea30f5ec2c5e97b043e8267b3f",
+        )
+        self.assertEqual(
+            older["files"][
+                "base/SuperMarioProj.1994-02-09/Internal/Asm/PowerPrivEqu.a"
+            ],
+            "e6045e5fdb2d69b939a5115ba9d5b1f92ff106bf",
+        )
+        self.assertEqual(
+            older["files"][
+                "base/SuperMarioProj.1994-02-09/OS/PowerMgr/PowerMgr.a"
+            ],
+            "22097317c9eaa8df0f8e54d8516221a9de73b0f0",
+        )
+        self.assertIn("wake-only", older["role"])
 
     def test_manifest_pins_non_apple_evidence_as_corroboration_only(self):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
