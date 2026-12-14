@@ -267,10 +267,7 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             "wiring reconstructed IOPMUPowerSource instances from the provider controller",
             split["unresolved_provider_side"],
         )
-        self.assertIn(
-            "scheduled power-on/startup timer wire mapping",
-            split["unresolved_provider_side"],
-        )
+        self.assertEqual(split["unresolved_provider_side"], [])
 
         authority = manifest["snow_power_controller_authority"]
         self.assertIn(
