@@ -157,6 +157,7 @@ hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
 `docs/provenance/ApplePMU-snow-build-target-candidate.md`,
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`,
 `docs/provenance/ApplePMU-native-ppc-build-gate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
