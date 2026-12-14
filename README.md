@@ -16,7 +16,7 @@ The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public sour
 | Explicit component-level PowerPC source-audit records | **79** |
 | Provenance documents under `docs/provenance/` | **387** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
-| Remaining source objective | **Dependency/donor closure and unresolved target reconciliation** |
+| Remaining source objective | **Dependency/donor closure and build-gated provider promotion** |
 
 These are **source-state facts, not build or runtime claims**. Completion of the ordered Apple 10.6.8 manifest sequence does **not** mean the full PowerPC source tree is complete: separately published dependencies, historical donor components, unavailable/private interfaces, and target-specific unresolved boundaries still require closure. An unchanged source tree is not considered PowerPC-reviewed merely because it is present. Source acceptance does not imply successful compilation, linking, image integration, boot, or G4/G5 hardware validation. **No compilation is performed on PowerPC-Darwin.org.**
 
