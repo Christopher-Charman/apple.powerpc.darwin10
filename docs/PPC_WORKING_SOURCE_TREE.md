@@ -69,7 +69,8 @@ yet. See
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
-`docs/provenance/ApplePMU-snow-build-target-candidate.md`, and
+`docs/provenance/ApplePMU-snow-build-target-candidate.md`,
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 ## Continuing source-level restoration
