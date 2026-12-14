@@ -143,10 +143,10 @@ excludes the historical ADB/NVRAM children. Linker preflight now retains
 `com.apple.kernel.6.0` for the restored Snow PPC compatibility symbols and adds
 `com.apple.kpi.private = 8.0` for the controller's direct
 `IOPlatformExpert::numBatteriesSupported` dependency; IOKit supplies the
-remaining power-source/workloop/root-domain interface surface. The remaining
-provider-source frontier is the PMU scheduled-power-on/startup-timer mapping;
-the build frontier is actual PowerPC compile/link compatibility validation of
-this isolated target. A guarded native Darwin 10/PowerPC build harness is now
+remaining power-source/workloop/root-domain interface surface. The
+provider-side source protocol surface, including distinct wake and scheduled
+startup timers, is now closed at reconstruction level. The build frontier is
+actual PowerPC compile/link compatibility validation of this isolated target. A guarded native Darwin 10/PowerPC build harness is now
 prepared at `tools/native-applepmu-ppc-build.sh`; it builds and inspects the
 isolated KEXT but explicitly performs no KEXT load or hardware test. No native
 PowerPC build result exists yet. No provider, canonical build, runtime or
