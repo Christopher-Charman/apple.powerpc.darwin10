@@ -101,6 +101,9 @@ enum {
     // command table and pinned OpenPMU interface evidence.
     kPMUtimerDisable	= 0x82,
     kPMUtimerRead	= 0x88,		// read the wakeup timer setting
+    // NewWorld via-pmu-99/via-pmu-2000 Power Manager plugins use 0x8E
+    // as a subcommand-based startup timer, distinct from the 0x80 wake timer.
+    kPMUstartupTimer	= 0x8E,
     kPMUpowerUpEvents	= 0x8F,
 
     kPMUsoundSet		= 0x90,		// sound power control
@@ -133,6 +136,15 @@ enum {
     kPMUDBPMgrTest	= 0xED,		// DON'T USE THIS!!
     kPMUFactoryTest	= 0xEE,		// hook for factory requests
     kPMUPmgrSoftReset	= 0xEF 		// soft reset of the PMGR
+};
+
+// kPMUstartupTimer subcommands recovered from Apple's NewWorld PMU
+// Power Manager plugins. Set carries the four-byte absolute PMU/1904 time
+// after the selector; get and disable carry only their selector.
+enum {
+    kPMUsetStartupTime     = 0x00,
+    kPMUgetStartupTime     = 0x01,
+    kPMUdisableStartupTime = 0x02
 };
 
 // kPMUpowerUpEvents subcommands and event bits recovered from the pinned
