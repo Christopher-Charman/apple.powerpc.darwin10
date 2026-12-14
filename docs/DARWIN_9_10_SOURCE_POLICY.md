@@ -334,8 +334,9 @@ AppleCuda behavior is Apple authority for the PMU cookie, legacy power-
 management compatibility contract, distinct AutoWake/AutoPower controller
 semantics, and root-domain setting split. The PMU AutoWakeSeconds path is now
 bounded to the recovered `0x80` absolute wake timer using the historical PMU
-RTC, with `0x82` disabling it. AutoPowerSeconds remains unregistered until
-the distinct PMU scheduled-startup wire mapping is recovered. The later Apple
+RTC, with `0x82` disabling it. AutoPowerSeconds is now independently bounded
+to Apple's NewWorld PMU `0x8E` startup protocol: selector `0x00` programs
+the four-byte absolute startup time and selector `0x02` disables it. The later Apple
 XNU component split is also authoritative for reconstruction: PMU-backed ADB
 remains a separate open consumer, the historical PMU NVRAM child is excluded,
 and provider-side RTC/power-controller/power-source behavior must be closed
