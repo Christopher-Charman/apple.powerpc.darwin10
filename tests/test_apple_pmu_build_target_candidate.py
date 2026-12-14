@@ -173,30 +173,33 @@ class ApplePMUBuildTargetCandidateTests(unittest.TestCase):
             "ee4f90fe118f90cfdcd74bb9d8140e998e081706",
         )
 
-    def test_scheduled_power_on_remains_independent_and_unresolved(self):
+    def test_scheduled_power_on_is_source_closed_but_build_unverified(self):
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
         unresolved = manifest["build_target_candidate"]["unresolved"]
 
-        self.assertIn(
+        self.assertNotIn(
             "scheduled power-on/startup-timer PMU wire mapping",
             unresolved,
         )
         self.assertIn("PowerPC toolchain compile/link validation", unresolved)
+        self.assertIn("load/runtime/hardware validation", unresolved)
 
         provider_unresolved = manifest["provider_component_split"][
             "unresolved_provider_side"
         ]
-        self.assertIn(
-            "scheduled power-on/startup timer wire mapping",
-            provider_unresolved,
-        )
-        self.assertNotIn(
-            "explicit non-active KEXT build target/personality",
-            provider_unresolved,
-        )
+        self.assertEqual(provider_unresolved, [])
 
         provider = (CANDIDATE / "pmu.cpp").read_text(encoding="latin-1")
-        self.assertNotIn("kIOPMSettingAutoPowerSecondsKey", provider)
+        misc = (CANDIDATE / "pmumisc.h").read_text(encoding="latin-1")
+        self.assertIn("kIOPMSettingAutoPowerSecondsKey", provider)
+        self.assertIn("setPowerOnTime(UInt32 secondsFromNow)", provider)
+        self.assertIn("kPMUstartupTimer", misc)
+        self.assertIn("= 0x8E", misc)
+
+        startup = manifest["scheduled_power_on_reconstruction"]
+        self.assertIn("selector 0x00", startup["wire_set"])
+        self.assertIn("selector 0x02", startup["wire_disable"])
+
 
 
 if __name__ == "__main__":
