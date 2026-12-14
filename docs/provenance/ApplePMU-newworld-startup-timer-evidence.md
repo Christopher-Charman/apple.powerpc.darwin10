@@ -123,7 +123,14 @@ payload behavior.
 
 Older Apple SuperMario Power Manager source independently establishes
 `0x80/0x88/0x82` as wake-only commands, strengthening the separation between
-wake and startup.
+wake and startup. That corroboration is pinned at:
+
+- repository: `elliotnunn/supermario`
+- commit: `9dd3c4bef84df2ea30f5ec2c5e97b043e8267b3f`
+- `Internal/Asm/PowerPrivEqu.a` blob:
+  `e6045e5fdb2d69b939a5115ba9d5b1f92ff106bf`
+- `OS/PowerMgr/PowerMgr.a` blob:
+  `22097317c9eaa8df0f8e54d8516221a9de73b0f0`
 
 No non-Apple implementation is used as authority for the `0x8E` startup
 mapping.
