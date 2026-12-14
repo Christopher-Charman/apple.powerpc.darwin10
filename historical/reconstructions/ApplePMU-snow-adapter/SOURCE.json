@@ -20,7 +20,7 @@
   },
   "modified_files": {
     "pmu.cpp": {
-      "blob": "e04d95e7f07248c71209c015c18c655e3d78faf1",
+      "blob": "94f7eddbbd4ed8894c9e82c725da4258a9446af9",
       "delta": [
         "publish later IOPMU resource identity",
         "later callPlatformFunction dispatcher",
@@ -37,11 +37,14 @@
         "root-domain AutoWakeSeconds callback with 0x80 absolute PMU wake timer / 0x82 disable",
         "later provider component split: do not instantiate private IOPMUADBController or obsolete IOPMUNVRAMController",
         "construct/attach/start reconstructed provider-side IOPMUPwrController",
-        "program kPMUSetModem1SecInt from the historical baseline OR the union of later-client interrupt masks"
+        "program kPMUSetModem1SecInt from the historical baseline OR the union of later-client interrupt masks",
+        "root-domain AutoPowerSeconds callback using recovered NewWorld PMU 0x8E startup timer",
+        "relative seconds plus PMU RTC converted to absolute startup time with UInt32 overflow guard",
+        "PMU 0x8E selector 0x00 startup set and selector 0x02 startup disable"
       ]
     },
     "pmupriv.h": {
-      "blob": "ce897e2e7014eae0a671b76d4eefe064502e9be6",
+      "blob": "c4b2a6baccda88e747c0c59c1e4e5b0167a5f8fa",
       "delta": [
         "later sendMisc parameter block",
         "later PMU interrupt callback/client types",
@@ -50,16 +53,19 @@
         "scheduled-wake adapter declaration",
         "remove obsolete internal ADB/NVRAM child pointer state",
         "provider-side IOPMUPwrController state",
-        "later-client PMU hardware interrupt-mask update helper"
+        "later-client PMU hardware interrupt-mask update helper",
+        "scheduled power-on adapter declaration"
       ]
     },
     "pmumisc.h": {
-      "blob": "db8fcea55aa8a5a820e2babf21c70cc9000c3764",
+      "blob": "46093b5f4f986d46ffef90ec974e449826fe8797",
       "delta": [
         "symbolic kPMUcpuSpeed = 0x7D reconstruction constant",
         "symbolic timer-disable 0x82 and power-up-events 0x8F identities",
         "power-up/wake-event subcommands and event-bit identities from pinned later interface evidence",
-        "restore required enum separator after kPMUpowerUpEvents = 0x8F for C++ compilation"
+        "restore required enum separator after kPMUpowerUpEvents = 0x8F for C++ compilation",
+        "symbolic NewWorld kPMUstartupTimer = 0x8E identity",
+        "startup-timer selectors 0x00 set, 0x01 get, 0x02 disable from pinned Apple NewWorld PMU plugins"
       ]
     },
     "IOPMUPwrController.cpp": {
@@ -152,21 +158,21 @@
   "implementation_boundaries": [
     "Apple source remains implementation authority where available",
     "non-Apple sources only corroborate later protocol/lifecycle details absent from published Apple provider source",
-    "candidate is intentionally outside src/powerpc until scheduled-power-on source closure and PowerPC compile/link validation are complete",
+    "candidate is intentionally outside src/powerpc until PowerPC compile/link validation and explicit promotion are complete",
     "later Apple XNU component layout is authoritative: external IOPMUADBController, disabled PMU NVRAM child, provider-side RTC/power source/power controller",
-    "legacy AutoWake/AutoPower public-property redirects are implemented from official Snow AppleCuda behavior; AutoWakeSeconds is reconstructed, while AutoPowerSeconds/private power-on hardware mapping remains unresolved"
+    "legacy AutoWake/AutoPower public-property redirects and private timer endpoints are implemented from official Snow AppleCuda behavior; AutoWakeSeconds and AutoPowerSeconds now use distinct reconstructed PMU hardware mappings"
   ],
   "reconstruction_files": {
     "ApplePMUUserClient.cpp": {
-      "blob": "e3d71cf508007f79684189e96a052960233c5bd6",
-      "role": "Snow compatibility user client reconstructed from Apple's published AppleCudaUserClient behavior"
+      "blob": "361d7b5876c21b17828a7a232549ff90ffd6afe8",
+      "role": "Snow compatibility user client reconstructed from Apple's published AppleCudaUserClient behavior, including private AutoWakePriv/AutoPowerPriv timer endpoints"
     },
     "ApplePMUUserClient.h": {
       "blob": "3dbf55452e87f0b8004c79e94247fd38dd636c1d",
       "role": "non-active ApplePMU user-client declaration"
     },
     "README.md": {
-      "blob": "955535fad70eeff39d6c3a8925a12d849775cdaa",
+      "blob": "6a849ddcccfbfb879aa1298fb0b04a11b8e35143",
       "role": "candidate status/frontier documentation; non-build input"
     },
     "IOPMUPowerSource.cpp": {
@@ -216,20 +222,22 @@
       "root-only 0x0101BEEF newUserClient",
       "legacy AutoWake message redirect",
       "legacy AutoPower message redirect",
+      "private AutoWakePriv direct PMU wake programming from Snow relative seconds",
+      "private AutoPowerPriv direct PMU startup programming from Snow relative seconds",
       "root-domain SleepNow",
       "FileServer restart-on-power-loss property",
       "root-domain RestartOnPowerLoss setting callback",
       "root-domain AutoWakeSeconds callback",
+      "root-domain AutoPowerSeconds callback",
       "PMU 0x80 scheduled-wake programming from current PMU RTC plus Snow relative seconds",
-      "PMU 0x82 scheduled-wake disable when seconds are zero"
+      "PMU 0x82 scheduled-wake disable when seconds are zero",
+      "PMU 0x8E selector 0x00 scheduled-startup programming from current PMU RTC plus Snow relative seconds",
+      "PMU 0x8E selector 0x02 scheduled-startup disable when seconds are zero"
     ],
     "deliberately_unimplemented": [
-      "AutoWakePriv direct legacy user-client timer programming",
-      "AutoPowerPriv direct PMU power-on programming",
-      "root-domain AutoPowerSeconds hardware callback",
       "WakeOnRing"
     ],
-    "boundary": "Scheduled wake is reconstructed from Snow's relative-seconds contract plus the PMU absolute wake-timer protocol. Scheduled power-on remains separate and unimplemented because no authoritative PMU startup-timer wire mapping has been recovered."
+    "boundary": "Scheduled wake and scheduled power-on are reconstructed as distinct hardware paths: 0x80/0x82 for wake and NewWorld 0x8E selector 0x00/0x02 for startup. Public legacy properties remain queue redirects; private timer endpoints directly program the corresponding recovered path."
   },
   "scheduled_wake_reconstruction": {
     "snow_input": "kIOPMSettingAutoWakeSecondsKey supplies UInt32 seconds relative to current time",
@@ -237,7 +245,7 @@
     "conversion": "absolute wake time = current PMU RTC value + relative Snow seconds, guarded against UInt32 overflow",
     "wire_set": "kPMUtimerSet 0x80 with four explicit big-endian bytes",
     "wire_disable": "kPMUtimerDisable 0x82 with zero payload",
-    "power_on_boundary": "kIOPMSettingAutoPowerSecondsKey is intentionally not registered; AppleCuda proves power-on uses a distinct setPowerOnTime operation"
+    "power_on_boundary": "scheduled power-on remains distinct from wake and is reconstructed separately under scheduled_power_on_reconstruction"
   },
   "later_provider_layout": {
     "apple_xnu_file_list": {
@@ -287,9 +295,7 @@
     ],
     "external_adb_provider": "src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/IOPMUADBController.cpp waits for ApplePMU and consumes registerForPMUInterrupts/deRegisterClient/sendMiscCommand",
     "nvram_boundary": "later Apple XNU disables IOPMUNVRAMController; do not port the obsolete PMU NVRAM child into the Snow provider",
-    "unresolved_provider_side": [
-      "scheduled power-on/startup timer wire mapping"
-    ]
+    "unresolved_provider_side": []
   },
   "snow_power_source_authority": {
     "xnu": {
@@ -539,7 +545,6 @@
       }
     },
     "unresolved": [
-      "scheduled power-on/startup-timer PMU wire mapping",
       "PowerPC toolchain compile/link validation",
       "load/runtime/hardware validation"
     ],
@@ -605,5 +610,79 @@
       "com.apple.kpi.unsupported — PE_write_IIC is already supplied by restored System6.0 PPC compatibility exports"
     ],
     "boundary": "source/export dependency closure only; PowerPC KEXT link remains unverified"
+  },
+  "newworld_startup_timer_evidence": {
+    "document": "docs/provenance/ApplePMU-newworld-startup-timer-evidence.md",
+    "newworld_rom": {
+      "repo": "elliotnunn/newworld-rom",
+      "commit": "65240a0d607c1904c2d319974e2ef05274c00f6b",
+      "tree": "c3566589a6ddac17f2ef36e3c1bbe806eeb1ed60",
+      "plugins": {
+        "pmu": {
+          "path": "pef/ndrv/PowerMgrPlugin/pmu",
+          "blob": "b6b5ac5a708005e9e2df5c4e2d5465983f7d2497",
+          "size": 21620,
+          "startup_dispatch": "absent"
+        },
+        "pmu-99": {
+          "path": "pef/ndrv/PowerMgrPlugin/pmu-99",
+          "blob": "0456d357fd4330523037237ff4085bb2dec1854b",
+          "size": 61440,
+          "functions": {
+            "GetStartupTimer": "0x32f0",
+            "SetStartupTimer": "0x337c",
+            "GetWakeTimer": "0x3458",
+            "SetWakeTimer": "0x34d0"
+          }
+        },
+        "pmu-2000": {
+          "path": "pef/ndrv/PowerMgrPlugin/pmu-2000",
+          "blob": "2628d463b386908e6748938f1eaf5230c4c2324c",
+          "size": 60656,
+          "functions": {
+            "GetStartupTimer": "0x3050",
+            "SetStartupTimer": "0x30e0",
+            "GetWakeTimer": "0x31c0",
+            "SetWakeTimer": "0x3238"
+          }
+        }
+      }
+    },
+    "dispatch_annotation": {
+      "repo": "elliotnunn/tbxi-patches",
+      "commit": "96730fe65d79c631a1aaaa38e5b9d1817d28ad1d",
+      "file": "cfmtool.py",
+      "blob": "3aff5afd3e3856551cd0524c5a2c90211390b603",
+      "role": "dispatch-table function-boundary labels only; not wire-protocol authority"
+    },
+    "recovered_protocol": {
+      "command": "0x8E",
+      "set": "selector 0x00 followed by four-byte absolute PMU/1904 time",
+      "get": "selector 0x01",
+      "disable": "selector 0x02",
+      "wake_separation": "same Apple plugin binaries independently use 0x80 set / 0x88 get / 0x82 disable for wake"
+    },
+    "authority": "pinned Apple NewWorld Power Manager plugin binaries; independent PPC instruction decode establishes command, selectors and payload shape",
+    "older_apple_wake_authority": {
+      "repo": "elliotnunn/supermario",
+      "commit": "9dd3c4bef84df2ea30f5ec2c5e97b043e8267b3f",
+      "files": {
+        "base/SuperMarioProj.1994-02-09/Internal/Asm/PowerPrivEqu.a": "e6045e5fdb2d69b939a5115ba9d5b1f92ff106bf",
+        "base/SuperMarioProj.1994-02-09/OS/PowerMgr/PowerMgr.a": "22097317c9eaa8df0f8e54d8516221a9de73b0f0"
+      },
+      "role": "older Apple source corroborates 0x80/0x88/0x82 as wake-only commands; startup authority remains the later NewWorld PMU plugin binaries"
+    }
+  },
+  "scheduled_power_on_reconstruction": {
+    "snow_input": "kIOPMSettingAutoPowerSecondsKey supplies UInt32 seconds relative to current time",
+    "private_input": "Snow AppleCuda AutoPowerPriv supplies UInt32 relative seconds to setPowerOnTime",
+    "pmu_clock": "historical ApplePMU RTC returns the PMU four-byte big-endian 1904-epoch value through kPMUtimeRead",
+    "conversion": "absolute startup time = current PMU RTC value + relative Snow seconds, guarded against UInt32 overflow",
+    "wire_command": "kPMUstartupTimer 0x8E",
+    "wire_set": "selector 0x00 plus four explicit big-endian absolute-time bytes",
+    "wire_get": "selector 0x01 (protocol evidence; not required by Snow scheduling callback)",
+    "wire_disable": "selector 0x02 when relative seconds are zero",
+    "wake_separation": "wake remains independently programmed by 0x80/0x88/0x82",
+    "evidence_document": "docs/provenance/ApplePMU-newworld-startup-timer-evidence.md"
   }
 }

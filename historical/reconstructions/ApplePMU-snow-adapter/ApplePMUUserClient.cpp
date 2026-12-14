@@ -161,13 +161,25 @@ ApplePMUUserClient::setProperties(OSObject * properties)
         return kIOReturnSuccess;
     }
 
-    // These private properties are hardware-programming endpoints. Snow's
-    // normal scheduler uses root-domain AutoWake/AutoPower seconds settings.
-    // Keep them explicit rather than reviving older direct-timer behavior
-    // before the PMU wake-vs-power-on semantics are fully recovered.
-    if (dict->getObject("AutoWakePriv") != NULL ||
-        dict->getObject("AutoPowerPriv") != NULL) {
-        return kIOReturnUnsupported;
+    // Snow AppleCuda also retains private direct-programming endpoints for
+    // PowerManagement-era clients. Their UInt32 payload is relative seconds;
+    // malformed lengths are treated as zero, matching AppleCuda.
+    if ((data = OSDynamicCast(OSData, dict->getObject("AutoWakePriv"))) != NULL) {
+        UInt32 newTime = 0;
+        if (data->getLength() == sizeof(UInt32)) {
+            newTime = *((UInt32 *)data->getBytesNoCopy());
+        }
+        (void)theInterface->setWakeTime(newTime);
+        return kIOReturnSuccess;
+    }
+
+    if ((data = OSDynamicCast(OSData, dict->getObject("AutoPowerPriv"))) != NULL) {
+        UInt32 newTime = 0;
+        if (data->getLength() == sizeof(UInt32)) {
+            newTime = *((UInt32 *)data->getBytesNoCopy());
+        }
+        (void)theInterface->setPowerOnTime(newTime);
+        return kIOReturnSuccess;
     }
 
     // WakeOnRing remains outside this bounded compatibility increment.

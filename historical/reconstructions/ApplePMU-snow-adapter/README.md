@@ -121,14 +121,18 @@ The FileServer hardware update uses the PMU `0x8F` power-up-event
 read/modify/write protocol pinned in the later OpenPMU interface evidence,
 changing only the AC-insert bit while preserving other event bits.
 
-The private `AutoWakePriv` / `AutoPowerPriv` properties remain intentionally
-unsupported in the candidate. Snow's normal scheduler writes distinct relative
-`wake`/`poweron` seconds to IOPMrootDomain. The root-domain `wake` path is
-now reconstructed by reading the current PMU RTC, adding Snow's relative
-seconds with overflow protection, and programming the absolute four-byte
-`0x80` wake timer; zero disables it with `0x82`. AppleCuda establishes that
-scheduled power-on is a distinct controller operation, so `poweron` remains
-unregistered until the PMU startup-timer wire mapping is recovered.
+Snow's normal scheduler writes distinct relative `wake`/`poweron`
+seconds to IOPMrootDomain. The root-domain `wake` path reads the current PMU
+RTC, adds Snow's relative seconds with overflow protection, and programs the
+absolute four-byte `0x80` wake timer; zero disables it with `0x82`.
+
+Scheduled power-on is independently reconstructed from Apple's NewWorld
+`via-pmu-99` and `via-pmu-2000` Power Manager plugins. The `poweron`
+path reads the same PMU RTC, adds the relative seconds, and programs PMU
+`0x8E` selector `0x00` plus the four-byte absolute startup time; selector
+`0x02` disables the startup timer. Private `AutoWakePriv` and
+`AutoPowerPriv` now use those same distinct hardware paths, while the public
+legacy properties remain queue redirects.
 
 
 ## Source authority
@@ -136,6 +140,11 @@ unregistered until the PMU startup-timer wire mapping is recovered.
 Apple source defines the base implementation and required client ABI. The
 canonical contract map is
 `docs/provenance/ApplePMU-snow-client-contract.md`.
+
+Apple's NewWorld `via-pmu-99` and `via-pmu-2000` Power Manager plugin
+binaries are pinned as implementation evidence for the distinct `0x8E`
+startup-timer protocol; see
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`.
 
 OpenDarwin/XPostFacto is pinned only as later interface/behavior evidence.
 Linux and FreeBSD PowerMac PMU implementations are pinned only as independent
@@ -164,9 +173,9 @@ Unsupported KPI is added because the restored System6.0 PPC set already covers
 the legacy `PE_write_IIC` hook. This is build metadata, not a build-success
 claim.
 
-Remaining source closure is the distinct PMU scheduled-power-on/startup-timer
-mapping. The build frontier is now actual PowerPC compile/link compatibility
-validation of the isolated target.
+The scheduled power-on/startup-timer source boundary is now closed by pinned
+Apple NewWorld PMU plugin evidence. The build frontier is actual PowerPC
+compile/link compatibility validation of the isolated target.
 
 Actual PMU interrupt routing, sleep/wake, processor-speed transitions, RTC,
 power-source publication, external PMU-backed ADB, I2C, PC Card eject, and

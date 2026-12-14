@@ -120,9 +120,9 @@ PowerPC compiler/linker has not yet accepted the target.
 
 ## Remaining boundary
 
-Creating the project does not resolve the distinct scheduled-power-on/startup
-timer wire protocol. That remains separate from the already reconstructed wake
-timer.
+The distinct scheduled-power-on/startup timer protocol is now recovered from
+Apple's NewWorld via-pmu-99 and via-pmu-2000 Power Manager plugins and remains
+separate from the already reconstructed wake timer.
 
 The next acceptance sequence is:
 
@@ -130,7 +130,5 @@ The next acceptance sequence is:
 2. run source/build compatibility validation with the later PowerPC toolchain;
 3. repair any compiler/linker-visible Snow API or dependency mismatches from
    source evidence;
-4. resolve scheduled power-on independently if authoritative PMU evidence is
-   recovered;
-5. only then consider active-source promotion and PowerPC hardware validation.
+4. only then consider active-source promotion and PowerPC hardware validation.
 

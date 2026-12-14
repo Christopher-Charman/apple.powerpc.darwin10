@@ -334,8 +334,9 @@ AppleCuda behavior is Apple authority for the PMU cookie, legacy power-
 management compatibility contract, distinct AutoWake/AutoPower controller
 semantics, and root-domain setting split. The PMU AutoWakeSeconds path is now
 bounded to the recovered `0x80` absolute wake timer using the historical PMU
-RTC, with `0x82` disabling it. AutoPowerSeconds remains unregistered until
-the distinct PMU scheduled-startup wire mapping is recovered. The later Apple
+RTC, with `0x82` disabling it. AutoPowerSeconds is now independently bounded
+to Apple's NewWorld PMU `0x8E` startup protocol: selector `0x00` programs
+the four-byte absolute startup time and selector `0x02` disables it. The later Apple
 XNU component split is also authoritative for reconstruction: PMU-backed ADB
 remains a separate open consumer, the historical PMU NVRAM child is excluded,
 and provider-side RTC/power-controller/power-source behavior must be closed
@@ -345,16 +346,17 @@ IOPMPowerSourceList, IOPMPowerSource and root-domain APIs; OpenPMU remains
 corroborating behavior only. It now also carries an explicit ppc-only
 ApplePMU KEXT target and the pinned ApplePMU/AppleVIADevice/pmu personality,
 while remaining outside `src/powerpc/` and outside canonical build inputs.
-The remaining source boundary is the distinct scheduled-power-on/startup timer
-wire mapping; the separate build boundary is PowerPC compile/link validation of
-the isolated target. See
+The provider-side protocol surface is now source-closed at reconstruction
+level, including distinct wake and scheduled-startup timers. The remaining
+build boundary is PowerPC compile/link validation of the isolated target. See
 `docs/provenance/ApplePMU-historical-donor-recovery.md`,
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
-`docs/provenance/ApplePMU-snow-build-target-candidate.md`, and
+`docs/provenance/ApplePMU-snow-build-target-candidate.md`,
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/adb-input-devices-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.

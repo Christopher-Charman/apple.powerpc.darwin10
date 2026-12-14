@@ -115,12 +115,14 @@ interrupt bracket around Snow's processor-speed-change sleep. It remains a
 non-active reconstruction candidate. The generic Snow user-client compatibility
 layer is now also represented from Apple's published AppleCuda behavior:
 root-only PMU cookie `0x0101BEEF`, legacy AutoWake/AutoPower redirects,
-root-domain SleepNow, and FileServer restart-on-power-loss. The Snow
-AutoWakeSeconds hardware path is now also bounded: relative scheduler seconds
+root-domain SleepNow, and FileServer restart-on-power-loss. The Snow AutoWakeSeconds hardware path is bounded: relative scheduler seconds
 are added to the current PMU RTC and programmed through the absolute `0x80`
-wake timer, while zero disables it through `0x82`. AppleCuda establishes that
-scheduled power-on is a distinct controller operation, so AutoPowerSeconds is
-not mapped onto the wake timer. Apple's later XNU layout is now also pinned:
+wake timer, while zero disables it through `0x82`. Scheduled power-on is now
+closed independently from Apple's NewWorld `via-pmu-99` and `via-pmu-2000`
+Power Manager plugins: AutoPowerSeconds uses PMU `0x8E` selector `0x00`
+plus the four-byte absolute 1904-epoch startup time, while selector `0x02`
+disables it. Private AutoWakePriv/AutoPowerPriv endpoints now use those same
+distinct hardware paths. Apple's later XNU layout is now also pinned:
 the open IOPMUADBController is an external ApplePMU consumer, the historical
 PMU NVRAM child is explicitly disabled, and RTC/power-controller/power-source
 functionality remains provider-side. The reconstruction no longer creates
@@ -141,10 +143,10 @@ excludes the historical ADB/NVRAM children. Linker preflight now retains
 `com.apple.kernel.6.0` for the restored Snow PPC compatibility symbols and adds
 `com.apple.kpi.private = 8.0` for the controller's direct
 `IOPlatformExpert::numBatteriesSupported` dependency; IOKit supplies the
-remaining power-source/workloop/root-domain interface surface. The remaining
-provider-source frontier is the PMU scheduled-power-on/startup-timer mapping;
-the build frontier is actual PowerPC compile/link compatibility validation of
-this isolated target. A guarded native Darwin 10/PowerPC build harness is now
+remaining power-source/workloop/root-domain interface surface. The
+provider-side source protocol surface, including distinct wake and scheduled
+startup timers, is now closed at reconstruction level. The build frontier is
+actual PowerPC compile/link compatibility validation of this isolated target. A guarded native Darwin 10/PowerPC build harness is now
 prepared at `tools/native-applepmu-ppc-build.sh`; it builds and inspects the
 isolated KEXT but explicitly performs no KEXT load or hardware test. No native
 PowerPC build result exists yet. No provider, canonical build, runtime or
@@ -155,6 +157,7 @@ hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
 `docs/provenance/ApplePMU-snow-build-target-candidate.md`,
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`,
 `docs/provenance/ApplePMU-native-ppc-build-gate.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 

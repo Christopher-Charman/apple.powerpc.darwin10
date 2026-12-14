@@ -68,6 +68,9 @@ static ApplePMU * gOurself;
 static const OSSymbol * gPMAutoWakeSymbol =
     OSSymbol::withCString(kIOPMSettingAutoWakeSecondsKey);
 
+static const OSSymbol * gPMAutoPowerSymbol =
+    OSSymbol::withCString(kIOPMSettingAutoPowerSecondsKey);
+
 static const OSSymbol * gPMRestartPowerLossSymbol =
     OSSymbol::withCString(kIOPMSettingRestartOnPowerLossKey);
 
@@ -292,14 +295,15 @@ if ( !ourPwrinterface->start(this) ) {
 
     publishResource(kPMUname, this);
 
-    // Snow schedules wake and power-on separately.  The PMU wake-timer wire
-    // contract is recovered, so register AutoWakeSeconds alongside the already
-    // recovered RestartOnPowerLoss setting.  AutoPowerSeconds remains outside
-    // the candidate until its distinct PMU startup-timer mapping is recovered.
+    // Snow schedules wake and power-on separately.  Both PMU wire contracts
+    // are now recovered: 0x80/0x82 for wake and the distinct NewWorld 0x8E
+    // startup-timer protocol for power-on. Register both root-domain settings
+    // alongside RestartOnPowerLoss.
     {
         OSObject * settingHandle = NULL;
         const OSSymbol * settings[] = {
             gPMAutoWakeSymbol,
+            gPMAutoPowerSymbol,
             gPMRestartPowerLossSymbol,
             (const OSSymbol *)NULL
         };
@@ -456,6 +460,48 @@ ApplePMU::setWakeTime(UInt32 secondsFromNow)
 }
 
 
+IOReturn
+ApplePMU::setPowerOnTime(UInt32 secondsFromNow)
+{
+    long currentTime = 0;
+    UInt32 current;
+    UInt32 powerTime;
+    UInt8 command[5] = { kPMUsetStartupTime, 0, 0, 0, 0 };
+    UInt8 reply[32];
+    IOByteCount replyLength = sizeof(reply);
+
+    // Apple's NewWorld via-pmu-99 and via-pmu-2000 Power Manager plugins
+    // independently implement scheduled startup through PMU command 0x8E.
+    // Selector 0 carries a four-byte absolute 1904-epoch startup time;
+    // selector 2 disables the startup timer.  This remains deliberately
+    // separate from the 0x80/0x82 wake-timer path above.
+    if (secondsFromNow == 0) {
+        command[0] = kPMUdisableStartupTime;
+        return sendMiscCommand(kPMUstartupTimer, 1, command,
+                               &replyLength, reply);
+    }
+
+    if (ourRTCinterface == NULL ||
+        PMU_PE_read_write_time_of_day(kPEReadTOD, &currentTime) != 0) {
+        return kIOReturnNotReady;
+    }
+
+    current = (UInt32)currentTime;
+    if (secondsFromNow > (0xFFFFFFFFU - current)) {
+        return kIOReturnBadArgument;
+    }
+
+    powerTime = current + secondsFromNow;
+    command[1] = (UInt8)(powerTime >> 24);
+    command[2] = (UInt8)(powerTime >> 16);
+    command[3] = (UInt8)(powerTime >> 8);
+    command[4] = (UInt8)powerTime;
+
+    return sendMiscCommand(kPMUstartupTimer, sizeof(command), command,
+                           &replyLength, reply);
+}
+
+
 void
 ApplePMU::handleSettingCallback(const OSSymbol * setting,
                                 OSObject * value,
@@ -470,6 +516,9 @@ ApplePMU::handleSettingCallback(const OSSymbol * setting,
 
     if (setting == gPMAutoWakeSymbol) {
         setWakeTime(argument->unsigned32BitValue());
+    }
+    else if (setting == gPMAutoPowerSymbol) {
+        setPowerOnTime(argument->unsigned32BitValue());
     }
     else if (setting == gPMRestartPowerLossSymbol) {
         setFileServerMode(argument->unsigned32BitValue() != 0);

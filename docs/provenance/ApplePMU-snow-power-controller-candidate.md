@@ -95,19 +95,17 @@ it is not an accepted build input.
 
 This increment does **not**:
 
-- infer an `AutoPowerSeconds`/startup-timer PMU wire command;
 - infer G3-era one-second environment polling as a Snow G4/G5 requirement;
-- implement private `AutoPowerPriv` hardware programming;
 - invent battery selectors beyond the two Apple-published PMU slots;
 - infer `ExternalChargeCapable` from non-Apple flag interpretations;
 - promote ApplePMU into `src/powerpc/`;
-- create an active KEXT target/personality;
 - claim compilation or PowerPC runtime validation.
 
-The remaining provider-source frontier is therefore narrower: recover the
-distinct scheduled power-on/startup timer mapping, then add an explicit
-non-active Snow build target/personality and perform source/build compatibility
-review before any active-source promotion.
+The distinct scheduled power-on/startup timer is now closed separately by
+Apple NewWorld PMU plugin evidence rather than inferred from this controller.
+The remaining provider acceptance frontier is native PowerPC compile/link
+validation of the isolated target, followed by explicit active-source
+promotion and hardware/runtime validation.
 
 ## Validation
 
@@ -115,5 +113,6 @@ Regression coverage in
 `tests/test_apple_pmu_snow_adapter_candidate.py` locks the controller's Snow
 lifecycle, two-slot battery bound, environment callback, independent deferred
 battery-refresh workloop, Snow clamshell/power-button/low-power notification
-semantics, provider wiring, non-active location, authority metadata and the
-still-unresolved scheduled-power-on boundary.
+semantics, provider wiring, non-active location and authority metadata.
+Scheduled power-on is guarded separately by the NewWorld startup-timer
+provenance and ApplePMU adapter regressions.
