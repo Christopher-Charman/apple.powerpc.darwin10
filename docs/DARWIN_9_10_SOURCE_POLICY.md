@@ -355,7 +355,8 @@ build boundary is PowerPC compile/link validation of the isolated target. See
 `docs/provenance/ApplePMU-snow-adapter-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-source-candidate.md`,
 `docs/provenance/ApplePMU-snow-power-controller-candidate.md`,
-`docs/provenance/ApplePMU-snow-build-target-candidate.md`, and
+`docs/provenance/ApplePMU-snow-build-target-candidate.md`,
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`, and
 `docs/provenance/ApplePMU-snow-userclient-compat-candidate.md`.
 
 These are source/API/build-policy states, not claims of built or loaded KEXTs. See `docs/provenance/leopard-ppc-adb-i2c-donors.md`, `docs/provenance/IOADBFamily-6-core-snow-source.md`, `docs/provenance/AppleCuda-110.0.2-snow-source.md`, `docs/provenance/adb-input-devices-snow-source.md`, `docs/provenance/IOI2CFamily-111.0.2-snow-source.md` and `docs/provenance/AppleI2C-400.0.3-snow-source.md`.
