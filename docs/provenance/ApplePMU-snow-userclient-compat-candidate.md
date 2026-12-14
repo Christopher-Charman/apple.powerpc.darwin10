@@ -83,42 +83,64 @@ payloads return `kIOReturnBadArgument` rather than reaching
 locks this boundary because Snow XNU returns no byte pointer for empty
 `OSData`.
 
-## Scheduled wake reconstruction
+## Scheduled wake and power-on reconstruction
 
-Snow's normal scheduler writes `kIOPMSettingAutoWakeSecondsKey` as seconds
-relative to current time. Apple's historical PMU source exposes the PMU RTC as
-a four-byte big-endian clock value, while the pinned later OpenPMU interface
-programs `kPMUtimerSet == 0x80` with a four-byte absolute 1904-epoch wake
-time and uses `kPMUtimerDisable == 0x82` to clear it.
+Snow's normal scheduler writes `kIOPMSettingAutoWakeSecondsKey` and
+`kIOPMSettingAutoPowerSecondsKey` as seconds relative to current time.
 
-The candidate therefore registers **AutoWakeSeconds only**. For a non-zero
-relative interval it reads the current PMU RTC, checks 32-bit addition for
-overflow, forms the absolute wake time, encodes it explicitly as four
-big-endian bytes, and sends command `0x80`. A zero interval sends `0x82`.
+The wake path remains the previously recovered PMU contract:
 
-Apple's Snow `AppleCuda-110.0.2` source independently establishes that
-scheduled wake and scheduled power-on are different controller operations:
-`AutoWakePriv` reaches `setWakeTime`, while `AutoPowerPriv` reaches the
-distinct `setPowerOnTime`. The candidate therefore does **not** register
-`kIOPMSettingAutoPowerSecondsKey` and does not reuse the PMU wake timer for
-scheduled power-on.
+- read the current PMU RTC;
+- add the relative interval with UInt32 overflow protection;
+- encode the absolute 1904-epoch time as four explicit big-endian bytes;
+- send PMU `0x80` to set wake;
+- send PMU `0x82` when the interval is zero.
 
-## Deliberately unresolved timer endpoints
+Scheduled power-on now has independent Apple implementation evidence. The
+pinned NewWorld `via-pmu-99` and `via-pmu-2000` Power Manager plugins both
+implement startup through PMU command `0x8E`:
 
-The candidate still does **not** implement:
+- selector `0x00` plus four-byte absolute time sets startup;
+- selector `0x01` reads startup;
+- selector `0x02` disables startup.
 
-- private `AutoWakePriv` direct legacy-user-client programming;
-- private `AutoPowerPriv` direct PMU power-on programming;
-- root-domain `AutoPowerSeconds` hardware callback;
-- WakeOnRing.
+The candidate consequently registers **both** root-domain settings. Its
+`AutoPowerSeconds` callback reads the current PMU RTC, adds Snow's relative
+seconds with the same overflow guard, and sends `0x8E` selector `0x00` with
+the absolute big-endian time. A zero interval sends selector `0x02`.
 
-This is an intentional source-accuracy boundary. Scheduled wake is now
-reconstructed; scheduled power-on remains unresolved until the distinct PMU
-startup-timer wire mapping is recovered rather than inferred.
+This remains deliberately separate from the wake timer. The side-by-side Apple
+NewWorld plugin implementations use `0x80/0x88/0x82` for wake and `0x8E`
+selectors for startup.
+
+See
+`docs/provenance/ApplePMU-newworld-startup-timer-evidence.md`.
+
+## Private compatibility endpoints
+
+Apple's Snow `AppleCuda-110.0.2` source establishes the private legacy
+payload contract as relative seconds:
+
+- `AutoWakePriv` calls its wake-time setter;
+- `AutoPowerPriv` calls `setPowerOnTime(newTime)`, which reads the current
+  RTC and adds `newTime` before programming hardware.
+
+The candidate now mirrors that compatibility surface. Malformed-length private
+timer payloads are treated as zero, matching AppleCuda; the corresponding PMU
+wake or startup timer is therefore disabled.
+
+Public `AutoWake` and `AutoPower` remain message redirects into the modern
+PowerManagement queue path rather than direct hardware writes.
+
+`WakeOnRing` remains outside this bounded compatibility reconstruction.
 
 ## Acceptance boundary
 
-This increment is user-client/API reconstruction only. The provider remains
-outside `src/powerpc/`; no build target/personality is added; no compile,
-link, KEXT-load, PMU timer, shutdown/restart, sleep/wake, or hardware behavior
-is claimed.
+The PMU cookie, public legacy redirects, private timer endpoints, root-domain
+wake/power-on settings and their distinct PMU wire mappings are now represented
+at source level.
+
+The provider remains outside `src/powerpc/`; its Xcode target remains
+non-active. No PowerPC compilation, linking, KEXT loading, scheduled-startup
+hardware result, sleep/wake result or runtime acceptance is claimed by this
+source increment.
