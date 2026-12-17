@@ -46,6 +46,8 @@ This form works in the repository's shallow GitHub Actions checkout and keeps fu
 
 This is source/API/link-closure evidence plus regression locking only. No PowerPC compile/link, KEXT load, provider match, I2C codec transaction, audio I/O, sleep/wake or hardware result is claimed.
 
+The patch record uses standard unified-diff hunk ranges and is replayed with `git apply --check` against the pristine `src/releases/10.5.8/AppleOnboardAudio-258.3.1` donor by the regression guard.
+
 Patch: `patches/AppleOnboardAudio-258.3.1-source-gap-closure.patch`  
 Manifest: `patches/AppleOnboardAudio-258.3.1-source-gap-closure.json`  
 Regression: `tests/test_apple_onboard_audio_source_gap_closure.py`
