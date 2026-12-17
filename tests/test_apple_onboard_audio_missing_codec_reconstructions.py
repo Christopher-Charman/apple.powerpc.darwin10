@@ -1,5 +1,6 @@
 """Regression guard for non-active AppleOnboardAudio Onyx/Toonie reconstructions."""
 
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -12,6 +13,12 @@ TOONIE = RECON / "AppleToonieAudio"
 MANIFEST = RECON / "reconstruction-manifest.json"
 PROJECT = ACTIVE / "AppleOnboardAudio.xcodeproj/project.pbxproj"
 GATE = ROOT / "tools/native-aoa-missing-codecs-ppc-build.sh"
+
+
+def git_blob_sha(path):
+    data = path.read_bytes()
+    header = ("blob %d\\0" % len(data)).encode("ascii")
+    return hashlib.sha1(header + data).hexdigest()
 
 
 class MissingCodecReconstructionTests(unittest.TestCase):
@@ -32,7 +39,9 @@ class MissingCodecReconstructionTests(unittest.TestCase):
         self.assertEqual(donor["source_commit"], "3b611607d1e5c73b8edfa289408c987d635691af")
         self.assertEqual(donor["blobs"]["OpenOnyx.cpp"], "5906b77cf47a6bb5d3a567f2151058291ab89b80")
         for name in ("OpenOnyx.cpp", "OpenOnyx.h", "OpenOnyx_info.c", "Info.plist", "Makefile", "LICENSE"):
-            self.assertTrue((ONYX / name).is_file(), name)
+            path = ONYX / name
+            self.assertTrue(path.is_file(), name)
+            self.assertEqual(git_blob_sha(path), donor["blobs"][name], name)
         cpp = (ONYX / "OpenOnyx.cpp").read_text(encoding="utf-8")
         info = (ONYX / "Info.plist").read_text(encoding="utf-8")
         project = PROJECT.read_text(encoding="latin-1")
