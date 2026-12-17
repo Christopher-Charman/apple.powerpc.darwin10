@@ -96,7 +96,8 @@ class TASTopazPromotionTests(unittest.TestCase):
         active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
-        changed = {p for p in active if active[p] != donor[p]}\n        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
+        changed = {p for p in active if active[p] != donor[p]}
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
             if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")) and path not in SOURCE_GAP_FILES:
                 self.assertEqual(active[path], donor[path], path)
