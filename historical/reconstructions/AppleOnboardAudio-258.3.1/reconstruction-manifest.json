@@ -30,7 +30,14 @@
     "required_source_gap_evidence": [
       "D90",
       "D93"
-    ]
+    ],
+    "product_identity": {
+      "bundle_identifier": "io.github.nyg.driver.OpenOnyx",
+      "executable": "OpenOnyx",
+      "io_class": "OpenOnyxAudio",
+      "relationship_to_apple_target": "separate replacement KEXT; not AppleOnyxAudio.kext"
+    },
+    "promotion_boundary": "A native compile/link pass qualifies the replacement source only. Canonical aggregate packaging must separately stop copying the empty AppleOnyxAudio.kext and install/package OpenOnyx without changing the Onyx PluginID/LoadOnyx provider contract."
   },
   "toonie": {
     "implementation_class": "independent Apple-ABI reconstruction; no Linux implementation code copied",
