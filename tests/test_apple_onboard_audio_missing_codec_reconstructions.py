@@ -17,7 +17,7 @@ GATE = ROOT / "tools/native-aoa-missing-codecs-ppc-build.sh"
 
 def git_blob_sha(path):
     data = path.read_bytes()
-    header = ("blob %d\\0" % len(data)).encode("ascii")
+    header = ("blob %d" % len(data)).encode("ascii") + bytes([0])
     return hashlib.sha1(header + data).hexdigest()
 
 
