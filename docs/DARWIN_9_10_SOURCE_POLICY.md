@@ -387,9 +387,11 @@ This donor has a direct restoration role rather than merely chronological intere
 
 ## Objective-C GC dependency source recovery
 
-The Snow Leopard 10.6 release member `libauto-141` is now vendored at `src/releases/10.6/libauto-141/` from Apple OSS commit `f86a87f7b86eb55e963a2e0ec0a88a0e57339fd8`, exact tree `af6613690cde12aba7da82927ba2c694045f5339`. Apple did not republish libauto in the 10.6.8 manifest, so this remains explicitly classified as a same-era runtime dependency source.
+The Snow Leopard 10.6 release member `libauto-141` remains pinned at `src/releases/10.6/libauto-141/` from Apple OSS commit `f86a87f7b86eb55e963a2e0ec0a88a0e57339fd8`, exact tree `af6613690cde12aba7da82927ba2c694045f5339`. Apple did not republish libauto in the 10.6.8 manifest, so it remains explicitly classified as a same-era runtime dependency rather than a baseline member.
 
-The verified consumer is `DSTools-134/DSObjCWrappers.framework`, whose Snow Leopard configurations require Objective-C GC. The recovered libauto source contains explicit PPC64 runtime paths and closes that source dependency for continued DSObjCWrappers architecture review. Source recovery is not build/runtime acceptance; see `docs/provenance/libauto-141-objc-gc-dependency.md`.
+A reviewed working copy is now admitted at `src/powerpc/libauto-141/`. Snow's `LibSystem` aggregate depends on the new `libauto.a` target plus the compatibility dylib, but that static target's Debug/Release `ARCHS` were narrowed to Intel only. Because the implementation retains PPC/PPC64 runtime paths and the pinned `autozone-77.1` predecessor explicitly shipped PowerPC project policy, the active tree restores `ppc` to those two `libauto.a` configurations only. PPC64 is intentionally not promoted by this increment.
+
+The verified consumer `DSTools-134/DSObjCWrappers.framework` still provides the concrete Objective-C GC dependency. Source/build-policy acceptance is PPC32 only and does not imply successful native build, LibSystem integration, Objective-C GC runtime behavior, or hardware validation; see `docs/provenance/libauto-141-objc-gc-dependency.md`.
 
 ## Notification-service source uplift
 
