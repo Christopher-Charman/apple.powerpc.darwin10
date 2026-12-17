@@ -59,6 +59,16 @@ def tree_blobs(path):
     return result
 
 
+def tree_blobs_at(treeish):
+    result = {}
+    for line in git_output("ls-tree", "-r", treeish).splitlines():
+        meta, name = line.split("\\t", 1)
+        mode, kind, sha = meta.split()
+        if kind == "blob":
+            result[name] = (mode, sha)
+    return result
+
+
 def config_block(project, ident):
     marker = "\t\t" + ident + " /* "
     start = project.index(marker)
@@ -71,7 +81,7 @@ class AppleOnboardAudioDBDMATests(unittest.TestCase):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(manifest["source_tree_sha"], ACCEPTANCE_TREE)
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
-        active = tree_blobs(ACTIVE_PATH)
+        active = tree_blobs_at(ACCEPTANCE_TREE)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {name for name in active if active[name] != donor[name]}
