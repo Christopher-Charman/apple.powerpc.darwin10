@@ -2,18 +2,18 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `a64ef46c6c81b2da7cc39f4a034b42274cb96c45` after merged PR #454 on 17 December 2026. PR #454 stages non-active Onyx/Toonie reconstruction candidates with pinned provenance and a native Darwin 10 PowerPC compile/link gate; neither codec plug-in is promoted into the active tree. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `ae0f98888a0ea0adc1d80376ee14059e8eede801` after merged PR #456 on 17 December 2026. PR #456 promotes exact `AppleUSBAudio-273.4.1` source as an additional DarwinBuild-selected Snow dependency with an explicit native PowerPC build gate; the optional `AppleiSubEngine` service remains a separate unresolved runtime boundary. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | 326 |
-| Active `src/powerpc/` component directories | 372 |
-| Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 46 |
+| Active `src/powerpc/` component directories | 373 |
+| Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 47 |
 | Baseline component trees currently different from pristine 10.6.8 | 176 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 389 |
+| Total provenance documents under `docs/provenance/` | 390 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
