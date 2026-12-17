@@ -11,6 +11,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-tas-topaz-ppc32.json"
 PATCH = ROOT / "patches/AppleOnboardAudio-258.3.1-tas-topaz-ppc32.patch"
 ACCEPTANCE_TREE = "5d4b3adc66f51e1f36cf311acd3262fbe3cea1e0"
@@ -92,9 +96,10 @@ class TASTopazPromotionTests(unittest.TestCase):
         active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
-        self.assertEqual({p for p in active if active[p] != donor[p]}, {PROJECT})
+        changed = {p for p in active if active[p] != donor[p]}
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
-            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")):
+            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")) and path not in SOURCE_GAP_FILES:
                 self.assertEqual(active[path], donor[path], path)
 
     def test_incremental_patch_is_exactly_eight_ppc_additions(self):

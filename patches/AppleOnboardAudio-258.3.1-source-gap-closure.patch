@@ -1,0 +1,33 @@
+diff --git a/AppleOnboardAudio/AppleOnboardAudioUserClient.h b/AppleOnboardAudio/AppleOnboardAudioUserClient.h
+--- a/AppleOnboardAudio/AppleOnboardAudioUserClient.h
++++ b/AppleOnboardAudio/AppleOnboardAudioUserClient.h
+@@ -22,7 +22,9 @@ typedef enum
+ 	kCodec_TAS3004,
+ 	kCodec_CS8406,
+ 	kCodec_CS8420,
+-	kCodec_CS8416
++	kCodec_CS8416,
++	kCodec_PCM3052,
++	kCodec_NumberOfTypes
+ } ;
+ //
+ // HardwarePlugin State
+diff --git a/AppleOnboardAudio/AppleDBDMAClip.c b/AppleOnboardAudio/AppleDBDMAClip.c
+--- a/AppleOnboardAudio/AppleDBDMAClip.c
++++ b/AppleOnboardAudio/AppleDBDMAClip.c
+@@ -3763,5 +3763,15 @@ void volumeToAmplification ( SInt32 volumedB, float * amp )
+ 	*t4 = offset;
+ 	*t5 = volumedB;
+ #endif	
++}
++
++
++static double UInt64ToDouble (UInt64 inValue)
++{
++	return (double)(UInt32)(inValue >> 32) * 4294967296.0 + (double)(UInt32)inValue;
+ }
+ 
++void convertNanosToPercent (UInt64 inNumerator, UInt64 inDenominator, float * percent)
++{
++	*percent = inDenominator ? (float)(UInt64ToDouble (inNumerator) * 100.0 / UInt64ToDouble (inDenominator)) : 0.0f;
++}

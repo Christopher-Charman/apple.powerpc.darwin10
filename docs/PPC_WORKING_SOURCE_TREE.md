@@ -468,3 +468,20 @@ No source mutation is introduced. See
 `docs/provenance/memcached-6-ppc-source-audit.md`. No compilation, server
 startup, cache/network operation or runtime validation is performed on
 PowerPC-Darwin.org.
+
+
+## AppleOnboardAudio published-source gap closure
+
+The accepted `AppleOnboardAudio-258.3.1` working source now closes two defects
+left by Apple's published source export. `HardwarePluginType` now appends the
+missing `kCodec_PCM3052` and `kCodec_NumberOfTypes` members consumed by the
+I2C platform layer without changing existing codec values.
+`AppleDBDMAClip.c` now supplies the declared-and-called
+`convertNanosToPercent` helper used by AppleDBDMAAudio CPU profiling.
+
+Both corrections were independently identified in PowerDarwin D90/D93 and were
+reconciled against this repository's exact donor before application. This is
+source/link-closure work only; no compile or runtime claim is added.
+PowerDarwin's OpenOnyx replacement is pinned as follow-on donor evidence but is
+not activated here, and AppleToonieAudio remains unresolved. See
+`docs/provenance/AppleOnboardAudio-258.3.1-source-gap-closure.md`.

@@ -11,6 +11,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-apple02audio-provider-ppc32.json"
 HAL_MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-aoa-hal-plugin-ppc.json"
 ACTIVE_TREE = "7d5f6e70ea877aacf897614a8fd664bcca8faf48"
@@ -93,7 +97,7 @@ def exact_block(source, marker):
 
 
 class Apple02AudioProviderTests(unittest.TestCase):
-    def test_active_tree_has_project_only_delta_and_manifest_is_current(self):
+    def test_active_tree_has_reviewed_deltas_and_manifest_is_current(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
         self.assertEqual(manifest["source_tree_sha"], ACTIVE_TREE)
@@ -103,9 +107,9 @@ class Apple02AudioProviderTests(unittest.TestCase):
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {path for path in active if active[path] != donor[path]}
-        self.assertEqual(changed, {PROJECT})
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
-            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")):
+            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")) and path not in SOURCE_GAP_FILES:
                 self.assertEqual(active[path], donor[path], path)
 
     def test_provider_configs_and_incremental_patch_are_ppc32_only(self):

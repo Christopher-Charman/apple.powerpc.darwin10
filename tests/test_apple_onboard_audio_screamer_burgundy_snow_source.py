@@ -12,6 +12,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 XNU = ROOT / "src/powerpc/xnu-1504.15.3"
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-screamer-burgundy-ppc32.json"
 ACCEPTANCE_TREE = "396e0c65be580c4ca738b9cf1b6c638ebfd806b5"
@@ -69,9 +73,10 @@ class ScreamerBurgundyPromotionTests(unittest.TestCase):
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
         active, donor = tree_blobs(ACTIVE_PATH), tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
-        self.assertEqual({p for p in active if active[p] != donor[p]}, {PROJECT})
+        changed = {p for p in active if active[p] != donor[p]}
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
-            if path.endswith((".c",".cpp",".h",".s",".S")):
+            if path.endswith((".c",".cpp",".h",".s",".S")) and path not in SOURCE_GAP_FILES:
                 self.assertEqual(active[path], donor[path], path)
 
     def test_incremental_patch_is_exact_codec_delta(self):
