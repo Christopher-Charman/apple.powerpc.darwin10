@@ -1,0 +1,28 @@
+PowerPC Snow Leopard source-closure correction for AppleOnboardAudio-258.3.1.
+Evidence adapted from PowerDarwin D90/D93 at 3b611607d1e5c73b8edfa289408c987d635691af.
+--- a/AppleOnboardAudio/AppleOnboardAudioUserClient.h
++++ b/AppleOnboardAudio/AppleOnboardAudioUserClient.h
+@@
+ 	kCodec_TAS3004,
+ 	kCodec_CS8406,
+ 	kCodec_CS8420,
+-	kCodec_CS8416
++	kCodec_CS8416,
++	kCodec_PCM3052,
++	kCodec_NumberOfTypes
+ } ;
+--- a/AppleOnboardAudio/AppleDBDMAClip.c
++++ b/AppleOnboardAudio/AppleDBDMAClip.c
+@@
+ #endif	
+ }
++
++static double UInt64ToDouble (UInt64 inValue)
++{
++	return (double)(UInt32)(inValue >> 32) * 4294967296.0 + (double)(UInt32)inValue;
++}
++
++void convertNanosToPercent (UInt64 inNumerator, UInt64 inDenominator, float * percent)
++{
++	*percent = inDenominator ? (float)(UInt64ToDouble (inNumerator) * 100.0 / UInt64ToDouble (inDenominator)) : 0.0f;
++}
