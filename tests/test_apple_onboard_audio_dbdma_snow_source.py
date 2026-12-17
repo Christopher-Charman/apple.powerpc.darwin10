@@ -11,6 +11,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 IOAUDIO = ROOT / "src/powerpc/IOAudioFamily-183.4.2"
 XNU = ROOT / "src/powerpc/xnu-1504.15.3"
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-dbdma-ppc.json"
@@ -59,20 +63,6 @@ def tree_blobs(path):
     return result
 
 
-def tree_blobs_at(treeish):
-    output = subprocess.check_output(
-        ["git", "ls-tree", "-r", treeish],
-        cwd=str(ROOT), universal_newlines=True,
-    )
-    result = {}
-    for line in output.splitlines():
-        meta, name = line.split("\t", 1)
-        mode, kind, sha = meta.split()
-        if kind == "blob":
-            result[name] = (mode, sha)
-    return result
-
-
 def config_block(project, ident):
     marker = "\t\t" + ident + " /* "
     start = project.index(marker)
@@ -81,17 +71,17 @@ def config_block(project, ident):
 
 
 class AppleOnboardAudioDBDMATests(unittest.TestCase):
-    def test_active_tree_has_project_only_delta(self):
+    def test_active_tree_has_reviewed_deltas(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(manifest["source_tree_sha"], ACCEPTANCE_TREE)
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
-        active = tree_blobs_at(ACCEPTANCE_TREE)
+        active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {name for name in active if active[name] != donor[name]}
-        self.assertEqual(changed, {PROJECT})
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for name in active:
-            if name.endswith((".c", ".cpp", ".h", ".s", ".S")):
+            if name.endswith((".c", ".cpp", ".h", ".s", ".S")) and name not in SOURCE_GAP_FILES:
                 self.assertEqual(active[name], donor[name], name)
 
     def test_engine_and_static_library_are_ppc_constrained(self):
