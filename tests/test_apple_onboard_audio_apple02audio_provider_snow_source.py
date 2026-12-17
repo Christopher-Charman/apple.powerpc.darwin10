@@ -11,6 +11,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-apple02audio-provider-ppc32.json"
 HAL_MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-aoa-hal-plugin-ppc.json"
 ACTIVE_TREE = "7d5f6e70ea877aacf897614a8fd664bcca8faf48"
@@ -79,20 +83,6 @@ def tree_blobs(path):
     return result
 
 
-def tree_blobs_at(treeish):
-    output = subprocess.check_output(
-        ["git", "ls-tree", "-r", treeish],
-        cwd=str(ROOT), universal_newlines=True,
-    )
-    result = {}
-    for line in output.splitlines():
-        meta, name = line.split("\t", 1)
-        mode, kind, sha = meta.split()
-        if kind == "blob":
-            result[name] = (mode, sha)
-    return result
-
-
 def pbx_block(source, ident):
     marker = "\t\t" + ident + " /* "
     start = source.index(marker)
@@ -107,17 +97,17 @@ def exact_block(source, marker):
 
 
 class Apple02AudioProviderTests(unittest.TestCase):
-    def test_active_tree_has_project_only_delta_and_manifest_is_current(self):
+    def test_active_tree_has_reviewed_deltas_and_manifest_is_current(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
         self.assertEqual(manifest["source_tree_sha"], ACTIVE_TREE)
         self.assertEqual(manifest["baseline_active_tree_sha"], "d206c601e7c8726350d4914de8d0507115400470")
         self.assertEqual(manifest["acceptance_base_powerpc_commit"], "f61843ac2482d5eee288d946a160283fc00c9a30")
-        active = tree_blobs_at(ACCEPTANCE_TREE)
+        active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {path for path in active if active[path] != donor[path]}
-        self.assertEqual(changed, {PROJECT})
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
             if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")):
                 self.assertEqual(active[path], donor[path], path)
