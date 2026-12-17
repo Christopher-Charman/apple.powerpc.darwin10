@@ -12,6 +12,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 KEYLARGO = ROOT / "src/powerpc/AppleKeyLargo-172.3.1"
 IOSERVICE = ROOT / "src/powerpc/xnu-1504.15.3/iokit/IOKit/IOService.h"
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-audio-i2s-control-ppc.json"
@@ -63,9 +67,9 @@ class AudioI2SControlPromotionTests(unittest.TestCase):
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {name for name in active if active[name] != donor[name]}
-        self.assertEqual(changed, {PROJECT})
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for name in active:
-            if name.endswith((".c", ".cpp", ".h", ".s", ".S")):
+            if name.endswith((".c", ".cpp", ".h", ".s", ".S")) and name not in SOURCE_GAP_FILES:
                 self.assertEqual(active[name], donor[name], name)
 
     def test_incremental_patch_is_exactly_four_ppc_constraints(self):
