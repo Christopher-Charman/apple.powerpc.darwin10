@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `1d165aee131a67ff9cab95db3d5e0d75cec91435` after merged PR #442 on 13 December 2026. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`; dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `c48410613f934f8ec2b8978d1c5012613afd12ad` after merged PR #450 on 14 December 2026. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`; dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 384 |
+| Total provenance documents under `docs/provenance/` | 387 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
