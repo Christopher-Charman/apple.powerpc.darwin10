@@ -98,7 +98,7 @@ class TASTopazPromotionTests(unittest.TestCase):
         self.assertEqual(set(active), set(donor))
         changed = {p for p in active if active[p] != donor[p]}\n        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
-            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")):
+            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")) and path not in SOURCE_GAP_FILES:
                 self.assertEqual(active[path], donor[path], path)
 
     def test_incremental_patch_is_exactly_eight_ppc_additions(self):
