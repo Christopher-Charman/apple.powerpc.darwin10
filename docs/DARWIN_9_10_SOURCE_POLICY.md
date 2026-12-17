@@ -402,3 +402,19 @@ The recovered 10A222 project evidence identifies the later Snow Leopard `notify-
 ### Candidate-vs-release distinction
 
 The vendored `src/releases/10.6/Libc-594.9.1` is a retained historical source candidate, **not** the first-party Mac OS X 10.6.0 Libc release member (`Libc-583`). The first-party 10.6.8 Libc member is `Libc-594.9.5`. The release-parity verifier explicitly labels this exception instead of silently promoting it to shipping provenance.
+
+
+### AppleUSBAudio DarwinBuild donor classification
+
+`AppleUSBAudio-273.4.1` is treated as an additional Snow dependency/donor,
+not as a member of Apple's separate 10.6.8 OSS source manifest. DarwinBuild
+10.6.4 explicitly selects 273.4.1 and the 10.6.5–10.6.8 build descriptions
+inherit it without override. The pinned APSL source is promoted unchanged
+because its KEXT, static float-library and project configurations already
+select `ppc`, while the Snow IOAudioFamily/IOUSBFamily dependency contract
+remains represented in the active tree.
+
+This classification does not infer an `AppleiSubEngine` implementation:
+273.4.1 contains none. iSub remains an optional dynamically discovered provider
+boundary. Native PowerPC compile/link evidence is required before build
+acceptance, and runtime USB/audio validation remains a later hardware gate.
