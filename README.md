@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **17 December 2026** at canonical `PowerPC` `ddb1431c58285c513ef6eabc22260665b7d3a51e`, after PR #452 closed two concrete published-source gaps in `AppleOnboardAudio-258.3.1`: the missing PCM3052/codec-count enum members and the missing `convertNanosToPercent` implementation. The isolated ApplePMU provider remains source/protocol closed and awaits native PowerPC compile/link validation before promotion; AppleOnboardAudio's published Onyx/Toonie plug-in stubs remain a separate package-closure frontier. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **17 December 2026** at canonical `PowerPC` `a64ef46c6c81b2da7cc39f4a034b42274cb96c45`, after PR #454 staged non-active source-complete candidates for the two implementation-empty `AppleOnboardAudio-258.3.1` plug-ins: exact permissively licensed PowerDarwin D94 `OpenOnyx` donor source and an independently authored Toonie Apple-ABI reconstruction. Neither candidate is promoted into `src/powerpc/`; native Darwin 10 PowerPC compile/link validation remains required, and OpenOnyx also requires an explicit later aggregate-packaging change. The isolated ApplePMU provider likewise remains source/protocol closed and awaits its native PPC build gate. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
 
 | Source measure | Current state |
 | --- | ---: |
@@ -14,7 +14,7 @@ The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public sour
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
-| Provenance documents under `docs/provenance/` | **388** |
+| Provenance documents under `docs/provenance/` | **389** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
 | Remaining source objective | **Dependency/donor closure and build-gated provider promotion** |
 
