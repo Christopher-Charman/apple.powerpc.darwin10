@@ -60,3 +60,8 @@ No compilation, linking, KEXT loading, provider matching, I2C codec transaction,
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-tas-topaz-ppc32.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-tas-topaz-ppc32.json`.
 Regression: `tests/test_apple_onboard_audio_tas_topaz_snow_source.py`.
+
+
+## Follow-on reconstruction status — 17 December 2026
+
+The explicit Onyx/Toonie boundary above is retained because it was the demonstrated state when this TAS/Topaz increment was accepted. Later work found a pinned permissively licensed Onyx replacement in PowerDarwin D94 and independent Toonie hardware-behavior evidence in upstream Linux v2.6.32. Those inputs now support non-active reconstruction candidates under `historical/reconstructions/AppleOnboardAudio-258.3.1/`; they do not alter this historical TAS/Topaz acceptance or promote either missing Apple plug-in into the active tree.
