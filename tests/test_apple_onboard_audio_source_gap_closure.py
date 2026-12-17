@@ -1,6 +1,7 @@
 """Regression guard for AppleOnboardAudio-258.3.1 published-source gap closure."""
 
 import json
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -52,6 +53,16 @@ class AppleOnboardAudioSourceGapClosureTests(unittest.TestCase):
         patch = PATCH.read_text(encoding="utf-8")
         for token in ("kCodec_PCM3052", "kCodec_NumberOfTypes", "convertNanosToPercent"):
             self.assertIn(token, patch)
+        subprocess.check_call(
+            [
+                "git",
+                "apply",
+                "--check",
+                "--directory=src/releases/10.5.8/AppleOnboardAudio-258.3.1",
+                str(PATCH),
+            ],
+            cwd=str(ROOT),
+        )
 
 
 if __name__ == "__main__":
