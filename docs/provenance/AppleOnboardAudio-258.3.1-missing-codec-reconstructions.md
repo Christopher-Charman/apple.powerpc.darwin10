@@ -8,9 +8,9 @@ This increment stages **non-active** candidates only. It does not replace Apple'
 
 ## Onyx: pinned open donor
 
-PowerDarwin commit `3b611607d1e5c73b8edfa289408c987d635691af` contains a complete `OpenOnyx` plug-in for the PCM3052 codec. The six files under `historical/reconstructions/AppleOnboardAudio-258.3.1/OpenOnyx/` are exact copies of that pinned donor and retain its MIT and BSD-2-Clause notices.
+PowerDarwin D94 at commit `3b611607d1e5c73b8edfa289408c987d635691af` contains a complete `OpenOnyx` plug-in for the PCM3052 codec. The six files under `historical/reconstructions/AppleOnboardAudio-258.3.1/OpenOnyx/` are exact copies of that pinned donor and retain its MIT and BSD-2-Clause notices.
 
-Its personality preserves the Apple provider contract relevant to selection: `PluginID=Onyx`, `IOMatchCategory=Onyx`, `LoadOnyx=YES`, `IOProviderClass=AppleOnboardAudio`, with the same 18-frame input and 20-frame output latency recorded by Apple's target. The implementation uses the PCM3052 I2C path that is made source-complete by the separate D90-style `kCodec_PCM3052` correction.
+D94 depends on the same D90/D93 source-gap closure staged separately in this repository. Its personality preserves the Apple provider contract relevant to selection: `PluginID=Onyx`, `IOMatchCategory=Onyx`, `LoadOnyx=YES`, `IOProviderClass=AppleOnboardAudio`, with the same 18-frame input and 20-frame output latency recorded by Apple's target. The implementation uses the PCM3052 I2C path that is made source-complete by the separate D90-style `kCodec_PCM3052` correction.
 
 No PowerDarwin runtime claim is promoted into this repository's acceptance state. The donor is evidence and a build candidate until this repository's own native gate passes.
 
