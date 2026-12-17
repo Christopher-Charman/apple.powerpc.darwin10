@@ -387,11 +387,32 @@ This donor has a direct restoration role rather than merely chronological intere
 
 ## Objective-C GC dependency source recovery
 
-The Snow Leopard 10.6 release member `libauto-141` remains pinned at `src/releases/10.6/libauto-141/` from Apple OSS commit `f86a87f7b86eb55e963a2e0ec0a88a0e57339fd8`, exact tree `af6613690cde12aba7da82927ba2c694045f5339`. Apple did not republish libauto in the 10.6.8 manifest, so it remains explicitly classified as a same-era runtime dependency rather than a baseline member.
+The earlier Apple OSS `libauto-141` snapshot remains pinned at
+`src/releases/10.6/libauto-141/`, exact tree
+`af6613690cde12aba7da82927ba2c694045f5339`, as historical Snow evidence.
 
-A reviewed working copy is now admitted at `src/powerpc/libauto-141/`. Snow's `LibSystem` aggregate depends on the new `libauto.a` target plus the compatibility dylib, but that static target's Debug/Release `ARCHS` were narrowed to Intel only. Because the implementation retains PPC/PPC64 runtime paths and the pinned `autozone-77.1` predecessor explicitly shipped PowerPC project policy, the active tree restores `ppc` to those two `libauto.a` configurations only. PPC64 is intentionally not promoted by this increment.
+The active dependency is now Apple's exact archived `libauto-141.2` source.
+The recovered Apple tarball has SHA-256
+`8b2be345f1959fb79bacca16a7907d53eaa2bdb9ff0563bf9bbdcdc16ef067fb`;
+its pristine 115-file Git tree is
+`67b88e8ab6dbdf598a68347e6c7d43d46f1aa3f8` and is retained under
+`historical/donors/libauto-141.2/`. This exact later-Snow source materially
+differs from 141 and therefore supersedes the interim active 141 tree rather
+than coexisting as a competing implementation.
 
-The verified consumer `DSTools-134/DSObjCWrappers.framework` still provides the concrete Objective-C GC dependency. Source/build-policy acceptance is PPC32 only and does not imply successful native build, LibSystem integration, Objective-C GC runtime behavior, or hardware validation; see `docs/provenance/libauto-141-objc-gc-dependency.md`.
+The exact 141.2 Xcode project preserves the same demonstrated PPC32 defect:
+Snow's `LibSystem` aggregate depends on the new `libauto.a` target plus the
+compatibility dylib, but the static target's Debug/Release `ARCHS` list only
+Intel. Because the implementation retains PPC/PPC64 paths and the pinned
+`autozone-77.1` predecessor explicitly shipped PowerPC project policy, the
+active `src/powerpc/libauto-141.2/` tree restores `ppc` to those two
+configurations only. PPC64 remains a separate review boundary.
+
+The verified consumer `DSTools-134/DSObjCWrappers.framework` remains the
+concrete Objective-C GC dependency. Source/build-policy acceptance is PPC32
+only and does not imply successful native build, LibSystem integration, or
+Objective-C GC runtime behavior; see
+`docs/provenance/libauto-141.2-objc-gc-dependency.md`.
 
 ## Notification-service source uplift
 

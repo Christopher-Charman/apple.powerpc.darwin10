@@ -1,0 +1,18 @@
+--- a/auto.xcodeproj/project.pbxproj
++++ b/auto.xcodeproj/project.pbxproj
+@@ -945,6 +945,7 @@
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				ARCHS = (
+ 					x86_64,
++					ppc,
+ 					i386,
+ 				);
+ 				BUILD_VARIANTS = normal;
+@@ -966,6 +967,7 @@
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				ARCHS = (
+ 					x86_64,
++					ppc,
+ 					i386,
+ 				);
+ 				BUILD_VARIANTS = (

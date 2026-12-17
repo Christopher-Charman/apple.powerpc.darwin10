@@ -1,0 +1,54 @@
+{
+  "component": "libauto-141.2",
+  "classification": "exact late-Snow Objective-C GC dependency recovered from archived Apple tarball; not a member of the separate 326-project 10.6.8 OSS manifest",
+  "archive": {
+    "url": "https://web.archive.org/web/20111229172738if_/http://opensource.apple.com/tarballs/libauto/libauto-141.2.tar.gz",
+    "sha256": "8b2be345f1959fb79bacca16a7907d53eaa2bdb9ff0563bf9bbdcdc16ef067fb",
+    "file_count": 115,
+    "git_tree_from_exact_archive": "67b88e8ab6dbdf598a68347e6c7d43d46f1aa3f8",
+    "archive_metadata": "root/wheel Apple tar archive dated 2010-07-09; source files retain original modes"
+  },
+  "immutable_donor": "historical/donors/libauto-141.2",
+  "immutable_donor_tree_sha": "67b88e8ab6dbdf598a68347e6c7d43d46f1aa3f8",
+  "active_tree": "src/powerpc/libauto-141.2",
+  "active_tree_sha": "67e0ce4271b18296433a1488267d64e9478aad5f",
+  "active_delta": [
+    "auto.xcodeproj/project.pbxproj"
+  ],
+  "supersedes_interim": {
+    "component": "libauto-141",
+    "release_snapshot": "src/releases/10.6/libauto-141",
+    "release_tree_sha": "af6613690cde12aba7da82927ba2c694045f5339",
+    "interim_active_tree_sha": "46bec58da4fe340da48f16cd1e0e4a7acc72c883",
+    "reason": "Apple release records show 141.2 was the later Snow source; exact archived tarball is now recovered. The 141 release snapshot remains historical evidence but is no longer the active dependency."
+  },
+  "snow_contract": {
+    "aggregate_target": "LibSystem",
+    "dependencies": [
+      "compatibility shim dylib",
+      "libauto.a"
+    ],
+    "libauto_static_target": "libauto.a",
+    "defect": "Exact 141.2 Debug and Release configurations for libauto.a enumerate only x86_64 and i386 despite retained PPC32/PPC64 implementation paths.",
+    "correction": "append ppc to libauto.a Debug and Release ARCHS only"
+  },
+  "predecessor_evidence": {
+    "project": "autozone-77.1",
+    "archive_sha256": "7c4bd3624b3d8fb02bffe8c8eafa2f6f6d43dc5a81885f552726cc0b11bcc1d4",
+    "mirror_repository": "takuma104/iphone-macruby",
+    "mirror_commit": "1e04cdbb5f9fd362558803c03d9c3815f9df8a9c",
+    "project_blob": "a87939eb9e9bbb7d385cdb709930e4066bfc1541",
+    "demonstrated_policy": "Deployment ARCHS contains i386, ppc, ppc64, x86_64; Default contains i386, ppc."
+  },
+  "architecture_scope": {
+    "restored": [
+      "ppc"
+    ],
+    "explicitly_not_restored": [
+      "ppc64"
+    ],
+    "rationale": "PPC32 closes the Snow LibSystem/libauto.a dependency for the base system. PPC64 remains a separately reviewable architecture uplift."
+  },
+  "native_gate": "tools/native-libauto-141.2-ppc-build.sh",
+  "validation_boundary": "exact-source identity plus PPC32 source/build-policy closure only; no native compile, link, LibSystem integration or Objective-C GC runtime claim"
+}
