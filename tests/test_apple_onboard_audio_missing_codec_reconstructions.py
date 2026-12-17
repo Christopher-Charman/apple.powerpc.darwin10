@@ -58,6 +58,22 @@ class MissingCodecReconstructionTests(unittest.TestCase):
             self.assertIn(token, info)
             self.assertIn(token, project)
 
+    def test_openonyx_closes_against_accepted_platform_api(self):
+        cpp = (ONYX / "OpenOnyx.cpp").read_text(encoding="utf-8")
+        header = (ONYX / "OpenOnyx.h").read_text(encoding="utf-8")
+        platform = (ACTIVE / "AppleOnboardAudio/PlatformInterface.h").read_text(encoding="latin-1")
+        support = (ACTIVE / "AppleOnboardAudio/PlatformInterfaceSupportCommon.h").read_text(encoding="latin-1")
+        userclient = (ACTIVE / "AppleOnboardAudio/AppleOnboardAudioUserClient.h").read_text(encoding="latin-1")
+
+        self.assertIn("public AudioHardwareObjectInterface", header)
+        self.assertIn("mPlatformInterface->writeCodecRegister", cpp)
+        self.assertIn("mPlatformInterface->setCodecReset", cpp)
+        self.assertIn("writeCodecRegister", platform)
+        self.assertIn("setCodecReset", platform)
+        self.assertIn("kCodec_PCM3052", userclient)
+        for token in ("kCODEC_RESET_Analog", "kGPIO_Reset", "kGPIO_Run"):
+            self.assertIn(token, support)
+
     def test_toonie_candidate_uses_only_demonstrated_hardware_surface(self):
         cpp = (TOONIE / "AppleToonieAudio.cpp").read_text(encoding="utf-8")
         header = (TOONIE / "AppleToonieAudio.h").read_text(encoding="utf-8")
