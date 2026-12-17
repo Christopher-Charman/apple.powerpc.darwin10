@@ -36,9 +36,9 @@ The investigation that exposed D90/D93 also found a pinned open implementation f
 
 ## Historical regression-scope correction
 
-The earlier DBDMA, device-tree-updater, TAS/Topaz, Apple02Audio and modern-provider acceptance tests originally asserted that the **current** AppleOnboardAudio component tree could differ from the pristine donor only in the Xcode project. That accidentally promoted a point-in-time acceptance condition into a permanent global immutability rule.
+The earlier DBDMA, I2SControl, device-tree-updater, TAS/Topaz, Dallas, Apple02DBDMA, Screamer/Burgundy, Apple02Audio-provider and modern-provider acceptance tests originally asserted that the **current** AppleOnboardAudio component tree could differ from the pristine donor only in the Xcode project. That accidentally promoted a point-in-time acceptance condition into a permanent global immutability rule.
 
-Those five audits now retain their donor/project checks while explicitly allowing only the two separately provenance-locked implementation repairs from this increment: `AppleOnboardAudio/AppleOnboardAudioUserClient.h` and `AppleOnboardAudio/AppleDBDMAClip.c`. All other implementation sources remain byte-identity checked against the donor, and `test_apple_onboard_audio_source_gap_closure.py` independently locks the content and evidence for the two allowed repairs.
+Those nine audits now retain their donor/project checks while explicitly allowing only the two separately provenance-locked implementation repairs from this increment: `AppleOnboardAudio/AppleOnboardAudioUserClient.h` and `AppleOnboardAudio/AppleDBDMAClip.c`. All other implementation sources remain byte-identity checked against the donor, and `test_apple_onboard_audio_source_gap_closure.py` independently locks the content and evidence for the two allowed repairs.
 
 This form works in the repository's shallow GitHub Actions checkout and keeps future source mutations review-visible: any additional implementation change must be deliberately added to the audited delta set with its own provenance.
 
