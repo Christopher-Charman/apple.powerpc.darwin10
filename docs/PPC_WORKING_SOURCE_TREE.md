@@ -513,3 +513,30 @@ Toonie overlay through Apple's existing target and OpenOnyx against the accepted
 AppleOnboardAudio headers on Darwin 10 PowerPC, inspects thin-PPC Mach-O output,
 and does not load either KEXT. See
 `docs/provenance/AppleOnboardAudio-258.3.1-missing-codec-reconstructions.md`.
+
+
+## AppleUSBAudio-273.4.1 Snow donor promotion
+
+`AppleUSBAudio-273.4.1` is now first-class active source at
+`src/powerpc/AppleUSBAudio-273.4.1/`, with an immutable byte-identical donor
+at `historical/donors/AppleUSBAudio-273.4.1/`. The pinned donor commit is
+`62fcb03e2c2ea5c5335b4b488d897d8f7a5ca020`; both trees are `190af8ba12e60d5a9422ee90429ab4dccd707849` and contain the complete 20-file
+Apple source import.
+
+DarwinBuild build `10F569` selects version 273.4.1 for Mac OS X 10.6.4.
+The 10.6.5, 10.6.6, 10.6.7 and 10.6.8 build descriptions inherit forward
+without overriding AppleUSBAudio, so 273.4.1 remains the selected 10.6.8
+project. It is absent from Apple's separate 326-project OSS release manifest
+and is therefore classified as an additional Snow dependency/donor rather than
+an official manifest member.
+
+No source mutation is required for PowerPC: Apple's KEXT and float-library
+configurations already include `ppc`. The active Snow IOAudioFamily and
+IOUSBFamily sources satisfy the project's published dependency classes.
+`AppleiSubEngine` is not present in this AppleUSBAudio source; the optional
+iSub provider remains a separate dynamic-service boundary.
+
+Native compile/link qualification is prepared by
+`tools/native-appleusbaudio-273-ppc-build.sh`; no KEXT load, USB transaction,
+audio I/O or hardware result is claimed. See
+`docs/provenance/AppleUSBAudio-273.4.1-snow-donor.md`.
