@@ -61,6 +61,9 @@ class MissingCodecReconstructionTests(unittest.TestCase):
         header = (TOONIE / "AppleToonieAudio.h").read_text(encoding="utf-8")
         self.assertIn("OSDefineMetaClassAndStructors(AppleToonieAudio", cpp)
         self.assertIn("public AudioHardwareObjectInterface", header)
+        self.assertIn("mAudioDeviceProvider = provider;", cpp)
+        self.assertIn("provider->open(this, kFamilyOption_OpenMultiple)", cpp)
+        self.assertIn("provider->close(this);", cpp)
         self.assertIn("bool AppleToonieAudio::hasHardwareVolume()", cpp)
         self.assertIn("return false;", cpp)
         for rate in ("32000", "44100", "48000", "88200", "96000"):
