@@ -495,9 +495,13 @@ candidates are now staged under
 `historical/reconstructions/AppleOnboardAudio-258.3.1/` without changing the
 canonical Apple source tree or Xcode target graph.
 
-`OpenOnyx/` is an exact copy of the MIT/BSD-licensed PowerDarwin donor pinned
+`OpenOnyx/` is an exact copy of the MIT/BSD-licensed PowerDarwin D94 donor pinned
 at `3b611607d1e5c73b8edfa289408c987d635691af`; its AppleOnboardAudio
-personality and PCM3052 path match the published Onyx contract.
+personality and PCM3052 path match the published Onyx contract. It remains a
+separate replacement KEXT (`io.github.nyg.driver.OpenOnyx` / `OpenOnyxAudio`),
+not an identity clone of the empty `AppleOnyxAudio.kext`; later promotion must
+therefore make an explicit aggregate-packaging change rather than silently
+substituting bundle identities.
 `AppleToonieAudio/` is an independent implementation of Apple's published
 plug-in ABI using only the narrow hardware behavior independently documented by
 upstream Linux v2.6.32: output-only DAC, 16/24-bit PCM, 32/44.1/48/88.2/96 kHz,
