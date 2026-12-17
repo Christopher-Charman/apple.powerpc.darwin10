@@ -485,3 +485,28 @@ source/link-closure work only; no compile or runtime claim is added.
 PowerDarwin's OpenOnyx replacement is pinned as follow-on donor evidence but is
 not activated here, and AppleToonieAudio remains unresolved. See
 `docs/provenance/AppleOnboardAudio-258.3.1-source-gap-closure.md`.
+
+
+## AppleOnboardAudio missing-codec reconstruction candidates
+
+The published AppleOnboardAudio target graph still contains implementation-empty
+`AppleOnyxAudio` and `AppleToonieAudio` plug-ins. Non-active reconstruction
+candidates are now staged under
+`historical/reconstructions/AppleOnboardAudio-258.3.1/` without changing the
+canonical Apple source tree or Xcode target graph.
+
+`OpenOnyx/` is an exact copy of the MIT/BSD-licensed PowerDarwin donor pinned
+at `3b611607d1e5c73b8edfa289408c987d635691af`; its AppleOnboardAudio
+personality and PCM3052 path match the published Onyx contract.
+`AppleToonieAudio/` is an independent implementation of Apple's published
+plug-in ABI using only the narrow hardware behavior independently documented by
+upstream Linux v2.6.32: output-only DAC, 16/24-bit PCM, 32/44.1/48/88.2/96 kHz,
+no codec register bus, and no codec-specific suspend/resume sequence. GPL
+implementation text is not copied.
+
+The candidates remain outside `src/powerpc/` pending the prepared native gate
+`tools/native-aoa-missing-codecs-ppc-build.sh`. That gate compiles/links the
+Toonie overlay through Apple's existing target and OpenOnyx against the accepted
+AppleOnboardAudio headers on Darwin 10 PowerPC, inspects thin-PPC Mach-O output,
+and does not load either KEXT. See
+`docs/provenance/AppleOnboardAudio-258.3.1-missing-codec-reconstructions.md`.
