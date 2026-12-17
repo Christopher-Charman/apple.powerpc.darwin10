@@ -1,0 +1,89 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "AppleUSBAudio-273.4.1",
+  "classification": "additional Snow dependency/donor; DarwinBuild-selected through 10.6.8 but absent from Apple's separate 326-project 10.6.8 OSS manifest",
+  "source_tree": "src/powerpc/AppleUSBAudio-273.4.1",
+  "source_tree_sha": "190af8ba12e60d5a9422ee90429ab4dccd707849",
+  "immutable_donor": "historical/donors/AppleUSBAudio-273.4.1",
+  "immutable_donor_tree_sha": "190af8ba12e60d5a9422ee90429ab4dccd707849",
+  "source_repository": "nickdowell/AppleUSBAudio-273.4.1",
+  "source_commit": "62fcb03e2c2ea5c5335b4b488d897d8f7a5ca020",
+  "file_count": 20,
+  "blobs": {
+    "AppleUSBAudio.xcodeproj/project.pbxproj": "67b78711faa8fcb749c446fe385a6aeb6f289a85",
+    "AppleUSBAudioClip.cpp": "a197b1dbdf2421fd8a981b3398e877d6de3147f2",
+    "AppleUSBAudioClip.h": "541a4c05f7e87665587caf4e8e370bc79274befe",
+    "AppleUSBAudioCommon.h": "a8d5a8f03ea4cff0e05af200d06723cba4324c82",
+    "AppleUSBAudioDevice.cpp": "d69bac500518ac391f18bf64157189ff018884df",
+    "AppleUSBAudioDevice.h": "d047e5632cd087aea60507326627af4399b47fb9",
+    "AppleUSBAudioDictionary.cpp": "eda78165abe641c945dae702875f1d356839639e",
+    "AppleUSBAudioDictionary.h": "df8f0096cfaa89c4db71d5c5a91051d4870ce464",
+    "AppleUSBAudioEngine.cpp": "e511a5c2bcdc0fb93bb98d55bcf03cb1a2e18731",
+    "AppleUSBAudioEngine.h": "5c62e78aa63697e555c99a0a6a33b5962b384684",
+    "AppleUSBAudioPlugin.cpp": "4fc612c3f003b14a4cb413a1da6cb705874139a6",
+    "AppleUSBAudioPlugin.h": "cb0f76f2ee20f29cfa35be2a4ba44ad829b03e48",
+    "AppleUSBAudioProjectProperties.h": "ad32617d1966c8aa0a42055d259fff0378b775f2",
+    "AppleUSBAudioStream.cpp": "98d0b8676809e15193a11c13b96174dbef48a17c",
+    "AppleUSBAudioStream.h": "ca8488b5f4ebfd079b414ff592acb989d20a99bf",
+    "BigNum.cpp": "952544798250961a4940d71e831b149b2b608505",
+    "BigNum.h": "10c53bb9cbc12f05ecf8373bed9d18cc7ce6b629",
+    "English.lproj/InfoPlist.strings": "e7880a0e0ff18745fd8c1fac438f8ece4c9104c3",
+    "Info.plist": "a19e3f9cea01d33a841b94885a492a249dd4c73c",
+    "ReadMe": "d3246488683cb4d0c96a2de0128d0d03614bb1bd"
+  },
+  "source_identity": {
+    "license": "Apple Public Source License 2.0 headers retained",
+    "bundle_identifier": "com.apple.driver.AppleUSBAudio",
+    "bundle_version": "2.7.3f1",
+    "xcode_targets": [
+      "AppleUSBAudio (Kernel Extension)",
+      "AppleUSBAudioFloatLib"
+    ]
+  },
+  "darwinbuild_lineage": [
+    {
+      "build": "10F569",
+      "macosx": "10.6.4",
+      "effect": "sets AppleUSBAudio = 273.4.1"
+    },
+    {
+      "build": "10H574",
+      "macosx": "10.6.5",
+      "inherits": "10F569",
+      "effect": "no AppleUSBAudio override"
+    },
+    {
+      "build": "10J567",
+      "macosx": "10.6.6",
+      "inherits": "10H574",
+      "effect": "no AppleUSBAudio override"
+    },
+    {
+      "build": "10J869",
+      "macosx": "10.6.7",
+      "inherits": "10J567",
+      "effect": "no AppleUSBAudio override"
+    },
+    {
+      "build": "10K540",
+      "macosx": "10.6.8",
+      "inherits": "10J869",
+      "effect": "no AppleUSBAudio override"
+    }
+  ],
+  "powerpc_evidence": {
+    "project_architecture": "all KEXT and AppleUSBAudioFloatLib configurations explicitly include ppc; project configurations also include ppc",
+    "endian_paths": "source retains explicit big-endian/native handling including BigNum and USB little-endian conversion",
+    "mutation": "none"
+  },
+  "snow_dependencies": {
+    "IOAudioFamily": "src/powerpc/IOAudioFamily-183.4.2",
+    "IOUSBFamily": "src/powerpc/IOUSBFamily-424.4.1",
+    "kernel": "Snow Darwin 10 KPI/Kernel.framework"
+  },
+  "optional_boundary": {
+    "AppleiSubEngine": "not present in AppleUSBAudio-273.4.1; AppleOnboardAudio discovers this optional service dynamically, so iSub runtime implementation remains a separate boundary"
+  },
+  "native_gate": "tools/native-appleusbaudio-273-ppc-build.sh",
+  "validation_boundary": "source identity, DarwinBuild lineage, PowerPC project selection and dependency/API review only; no compile, link, KEXT load, USB transaction, audio I/O or hardware validation"
+}
