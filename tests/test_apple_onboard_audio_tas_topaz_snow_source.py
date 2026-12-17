@@ -69,6 +69,16 @@ def tree_blobs(path):
     return result
 
 
+def tree_blobs_at(treeish):
+    result = {}
+    for line in git_output("ls-tree", "-r", treeish).splitlines():
+        meta, name = line.split("\\t", 1)
+        mode, kind, sha = meta.split()
+        if kind == "blob":
+            result[name] = (mode, sha)
+    return result
+
+
 def pbx_block(source, ident):
     marker = "\t\t" + ident + " /* "
     start = source.index(marker)
@@ -89,7 +99,7 @@ class TASTopazPromotionTests(unittest.TestCase):
         self.assertEqual(manifest["baseline_active_tree_sha"], "7d5f6e70ea877aacf897614a8fd664bcca8faf48")
         self.assertEqual(manifest["acceptance_base_powerpc_commit"], "9c81e38d3590024af4f4d5ee5429b557ee7e9244")
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
-        active = tree_blobs(ACTIVE_PATH)
+        active = tree_blobs_at(ACCEPTANCE_TREE)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         self.assertEqual({p for p in active if active[p] != donor[p]}, {PROJECT})
