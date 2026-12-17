@@ -54,3 +54,10 @@ No compilation, linking, KEXT loading, provider matching, MMIO, DBDMA execution,
 Incremental delta: `patches/AppleOnboardAudio-258.3.1-modern-provider-ppc32.patch`.
 Manifest: `patches/AppleOnboardAudio-258.3.1-modern-provider-ppc32.json`.
 Regression: `tests/test_apple_onboard_audio_modern_provider_snow_source.py`.
+
+
+## Follow-on reconstruction status — 17 December 2026
+
+The unresolved-boundary statement above records the state at this provider acceptance point and is retained as historical evidence. Subsequent source work closed two defects in Apple's published 258.3.1 tree (the missing PCM3052/codec-count enum members and the missing `convertNanosToPercent` definition) and then identified PowerDarwin D94's permissively licensed `OpenOnyx` replacement plus upstream Linux v2.6.32 Toonie hardware-behavior evidence.
+
+Non-active candidates are now staged under `historical/reconstructions/AppleOnboardAudio-258.3.1/`. `OpenOnyx` is an exact pinned donor with its own bundle/class identity and therefore requires an explicit later packaging change; the Toonie candidate is independently authored against Apple's published plug-in ABI and does not copy GPL implementation text. Neither candidate is promoted into `src/powerpc/`, and no compile, link, KEXT-load, audio-I/O or hardware claim is added by this follow-on.
