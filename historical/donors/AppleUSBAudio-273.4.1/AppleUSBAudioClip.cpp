@@ -531,7 +531,7 @@ IOReturn convertFromAppleUSBAudioInputStream_NoWrap (const void *sampleBuf,
 }
 
 // aml new routines [3034710]
-#pragma mark Â¥Â¥Â¥ New clipping routines
+#pragma mark ¥¥¥ New clipping routines
 #if	defined(__ppc__)
 
 // this behaves incorrectly in Float32ToSwapInt24 if not declared volatile
