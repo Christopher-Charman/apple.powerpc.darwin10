@@ -24,7 +24,30 @@ bool AppleToonieAudio::start(IOService *provider)
         return false;
     }
 
-    return provider->open(this, kFamilyOption_OpenMultiple);
+    mAudioDeviceProvider = provider;
+    if (!provider->open(this, kFamilyOption_OpenMultiple)) {
+        mAudioDeviceProvider = 0;
+        return false;
+    }
+
+    return true;
+}
+
+bool AppleToonieAudio::willTerminate(IOService *provider, IOOptionBits options)
+{
+    bool result = super::willTerminate(provider, options);
+
+    if (0 != provider && provider == mAudioDeviceProvider) {
+        provider->close(this);
+        mAudioDeviceProvider = 0;
+    }
+
+    return result;
+}
+
+bool AppleToonieAudio::requestTerminate(IOService *provider, IOOptionBits options)
+{
+    return super::requestTerminate(provider, options);
 }
 
 void AppleToonieAudio::initPlugin(PlatformInterface *inPlatformObject)
