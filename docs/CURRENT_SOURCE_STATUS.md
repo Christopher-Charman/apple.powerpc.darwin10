@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `ddb1431c58285c513ef6eabc22260665b7d3a51e` after merged PR #452 on 17 December 2026. PR #452 closes the published AppleOnboardAudio PCM3052/codec-count enum gap and the missing `convertNanosToPercent` implementation; the ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `a64ef46c6c81b2da7cc39f4a034b42274cb96c45` after merged PR #454 on 17 December 2026. PR #454 stages non-active Onyx/Toonie reconstruction candidates with pinned provenance and a native Darwin 10 PowerPC compile/link gate; neither codec plug-in is promoted into the active tree. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 388 |
+| Total provenance documents under `docs/provenance/` | 389 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
