@@ -1,0 +1,30 @@
+{
+  "component": "AppleOnboardAudio-258.3.1",
+  "base_powerpc_commit": "c48410613f934f8ec2b8978d1c5012613afd12ad",
+  "acceptance_class": "PowerPC-adapted source-closure correction; compile/link/runtime validation pending",
+  "donor_evidence": {
+    "repository": "nyg/PowerDarwin",
+    "commit": "3b611607d1e5c73b8edfa289408c987d635691af",
+    "deviations": [
+      "D90",
+      "D93"
+    ],
+    "patches": [
+      "patches/AppleOnboardAudio-258.3.1/0001-declare-onyx-codec-and-codec-count.patch",
+      "patches/AppleOnboardAudio-258.3.1/0002-define-convertnanostopercent.patch"
+    ]
+  },
+  "demonstrated_gaps": {
+    "codec_enum": "PlatformInterfaceI2C and PlatformInterfaceI2C_PlatformFunction size/check arrays with kCodec_NumberOfTypes although Apple's published HardwarePluginType enum omits both that sentinel and PCM3052.",
+    "cpu_usage_helper": "AppleDBDMAAudio.cpp calls convertNanosToPercent for current and average output CPU profiling; AppleDBDMAFloatLib.h declares it, while Apple's published implementation sources provide no definition."
+  },
+  "mutations": [
+    "Append kCodec_PCM3052 and kCodec_NumberOfTypes to HardwarePluginType without renumbering existing codec values.",
+    "Define convertNanosToPercent in AppleDBDMAClip.c using explicit UInt64-to-double conversion and a zero-denominator guard."
+  ],
+  "unresolved_follow_on": [
+    "AppleOnyxAudio remains an Apple-published include-only stub. PowerDarwin OpenOnyx is retained as pinned donor evidence for separate compatibility review; it is not activated by this increment.",
+    "AppleToonieAudio remains unresolved."
+  ],
+  "validation_boundary": "Source/API/link-closure review and regression guards only. No compilation, linking, KEXT loading, audio I/O, I2C transaction, power transition or hardware validation is claimed."
+}
