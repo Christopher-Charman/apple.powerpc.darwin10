@@ -1,0 +1,57 @@
+{
+  "component": "AppleOnboardAudio-258.3.1 missing codec plug-ins",
+  "acceptance_class": "non-active reconstruction candidates; native PowerPC compile/link qualification pending",
+  "parent_source_gap_branch": "fix/appleonboardaudio-source-gaps-20261217",
+  "active_source_policy": "The canonical AppleOnboardAudio tree remains unchanged by this reconstruction increment. Candidates live under historical/reconstructions until separately promoted.",
+  "openonyx": {
+    "source_repository": "nyg/PowerDarwin",
+    "source_commit": "3b611607d1e5c73b8edfa289408c987d635691af",
+    "source_path": "replacements/OpenOnyx",
+    "handling": "exact pinned donor copy with upstream MIT and BSD-2-Clause notices retained",
+    "blobs": {
+      "OpenOnyx.cpp": "5906b77cf47a6bb5d3a567f2151058291ab89b80",
+      "OpenOnyx.h": "05c39cd38f9ff5915c7b9c9fd5dc2a4e593f9c68",
+      "OpenOnyx_info.c": "24ec39c7eb27def47534495d4c6fdf2421f64894",
+      "Info.plist": "5f464929694fa579e457a2bf9e3fff988d0d1f3f",
+      "Makefile": "06abc38f81c2f734fcca4e28c398826cc8ad793a",
+      "LICENSE": "40b880bb114499132d8ee370d566ebcbdbd586d2"
+    },
+    "canonical_personality_contract": [
+      "PluginID=Onyx",
+      "IOMatchCategory=Onyx",
+      "LoadOnyx=YES",
+      "IOProviderClass=AppleOnboardAudio",
+      "InputLatency=18",
+      "OutputLatency=20"
+    ],
+    "hardware": "TI PCM3052 / Apple Onyx"
+  },
+  "toonie": {
+    "implementation_class": "independent Apple-ABI reconstruction; no Linux implementation code copied",
+    "apple_evidence": [
+      "AppleToonieAudio target and include-only .cpp/.h stubs in AppleOnboardAudio-258.3.1",
+      "canonical personality PluginID=Toonie, IOMatchCategory=Toonie, LoadToonie=YES, IOProviderClass=AppleOnboardAudio",
+      "canonical personality InputLatency=50, OutputLatency=50, SoftwareInputGain=false",
+      "AudioHardwareObjectInterface provider ABI and AppleOnboardAudio software-volume fallback"
+    ],
+    "behavioral_evidence": {
+      "repository": "torvalds/linux",
+      "ref": "v2.6.32",
+      "path": "sound/aoa/codecs/toonie.c",
+      "blob": "f13827e17562959d178d92edd76db44e545b84bc",
+      "license": "GPL-2.0",
+      "use": "facts only; implementation text is not copied"
+    },
+    "demonstrated_behavior": [
+      "output-only DAC",
+      "16-bit and 24-bit big-endian PCM",
+      "sample rates 32000, 44100, 48000, 88200 and 96000 Hz",
+      "no codec register/control-bus programming",
+      "no codec-specific suspend/resume operation",
+      "sysclock factor 256 and bus factor 64 are transport facts recorded for later hardware validation"
+    ],
+    "abi_decision": "getPluginType returns kCodec_Unknown because Apple's published HardwarePluginType contains no Toonie value; plug-in matching remains by PluginID. No new diagnostic enum is invented."
+  },
+  "native_gate": "tools/native-aoa-missing-codecs-ppc-build.sh",
+  "validation_boundary": "Static source/provenance regression and prepared native build gate only. No compile, link, KEXT load, codec transaction, audio I/O, sleep/wake or hardware result is claimed."
+}
