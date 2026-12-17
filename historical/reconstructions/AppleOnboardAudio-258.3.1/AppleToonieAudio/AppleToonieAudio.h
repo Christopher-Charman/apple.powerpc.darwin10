@@ -15,8 +15,13 @@ class AppleToonieAudio : public AudioHardwareObjectInterface
 {
     OSDeclareDefaultStructors(AppleToonieAudio);
 
+private:
+    IOService *mAudioDeviceProvider;
+
 public:
     virtual bool start(IOService *provider);
+    virtual bool willTerminate(IOService *provider, IOOptionBits options);
+    virtual bool requestTerminate(IOService *provider, IOOptionBits options);
     virtual void initPlugin(PlatformInterface *inPlatformObject);
     virtual bool preDMAEngineInit();
 
