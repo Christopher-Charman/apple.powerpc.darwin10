@@ -37,6 +37,8 @@ class MissingCodecReconstructionTests(unittest.TestCase):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         donor = manifest["openonyx"]
         self.assertEqual(donor["source_commit"], "3b611607d1e5c73b8edfa289408c987d635691af")
+        self.assertEqual(donor["deviation"], "D94")
+        self.assertEqual(donor["required_source_gap_evidence"], ["D90", "D93"])
         self.assertEqual(donor["blobs"]["OpenOnyx.cpp"], "5906b77cf47a6bb5d3a567f2151058291ab89b80")
         for name in ("OpenOnyx.cpp", "OpenOnyx.h", "OpenOnyx_info.c", "Info.plist", "Makefile", "LICENSE"):
             path = ONYX / name
