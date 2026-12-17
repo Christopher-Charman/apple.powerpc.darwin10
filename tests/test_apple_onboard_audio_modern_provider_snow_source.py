@@ -76,7 +76,7 @@ class ModernAppleOnboardAudioProviderTests(unittest.TestCase):
         changed = {path for path in active if active[path] != donor[path]}
         self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
-            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")):
+            if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")) and path not in SOURCE_GAP_FILES:
                 self.assertEqual(active[path], donor[path], path)
 
     def test_provider_configs_and_incremental_patch_are_ppc32_only(self):
