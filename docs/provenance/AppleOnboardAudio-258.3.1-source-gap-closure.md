@@ -33,6 +33,13 @@ The investigation that exposed D90/D93 also found a pinned open implementation f
 
 `AppleToonieAudio` remains unresolved.
 
+
+## Historical regression-scope correction
+
+The earlier DBDMA, device-tree-updater, TAS/Topaz, Apple02Audio and modern-provider acceptance tests originally compared the **current** AppleOnboardAudio component tree against the pristine donor and therefore encoded an accidental global immutability rule. That was valid only at each acceptance point and would reject any later reviewed implementation repair.
+
+Those five tests now compare the manifest-pinned historical `source_tree_sha` object against the immutable donor when checking the original acceptance identity. Current-tree behavior introduced by this increment is guarded separately by `test_apple_onboard_audio_source_gap_closure.py`. This preserves both facts: the earlier acceptance snapshots remain immutable and the canonical working source may advance through separately reviewed, provenance-locked mutations.
+
 ## Validation boundary
 
 This is source/API/link-closure evidence plus regression locking only. No PowerPC compile/link, KEXT load, provider match, I2C codec transaction, audio I/O, sleep/wake or hardware result is claimed.
