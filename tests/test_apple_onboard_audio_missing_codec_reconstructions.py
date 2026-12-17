@@ -48,6 +48,10 @@ class MissingCodecReconstructionTests(unittest.TestCase):
         info = (ONYX / "Info.plist").read_text(encoding="utf-8")
         project = PROJECT.read_text(encoding="latin-1")
         self.assertIn("writeCodecRegister(kCodec_PCM3052", cpp)
+        self.assertIn("<string>io.github.nyg.driver.OpenOnyx</string>", info)
+        self.assertIn("<string>OpenOnyx</string>", info)
+        self.assertIn("<string>OpenOnyxAudio</string>", info)
+        self.assertNotIn("com.apple.driver.AppleOnyxAudio", info)
         for token in (
             "<string>Onyx</string>",
             "<key>LoadOnyx</key>",
