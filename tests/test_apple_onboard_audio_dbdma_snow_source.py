@@ -81,7 +81,7 @@ class AppleOnboardAudioDBDMATests(unittest.TestCase):
         changed = {name for name in active if active[name] != donor[name]}
         self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for name in active:
-            if name.endswith((".c", ".cpp", ".h", ".s", ".S")):
+            if name.endswith((".c", ".cpp", ".h", ".s", ".S")) and name not in SOURCE_GAP_FILES:
                 self.assertEqual(active[name], donor[name], name)
 
     def test_engine_and_static_library_are_ppc_constrained(self):
