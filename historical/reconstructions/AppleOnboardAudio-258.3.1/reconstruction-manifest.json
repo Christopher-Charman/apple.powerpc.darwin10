@@ -24,7 +24,13 @@
       "InputLatency=18",
       "OutputLatency=20"
     ],
-    "hardware": "TI PCM3052 / Apple Onyx"
+    "hardware": "TI PCM3052 / Apple Onyx",
+    "deviation": "D94",
+    "upstream_classification": "closed-replacement",
+    "required_source_gap_evidence": [
+      "D90",
+      "D93"
+    ]
   },
   "toonie": {
     "implementation_class": "independent Apple-ABI reconstruction; no Linux implementation code copied",
