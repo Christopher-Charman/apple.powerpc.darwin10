@@ -4,13 +4,13 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **17 December 2026** at canonical `PowerPC` `ae0f98888a0ea0adc1d80376ee14059e8eede801`, after PR #456 recovered `AppleUSBAudio-273.4.1` as the DarwinBuild-selected Snow Leopard USB-audio donor and promoted an exact 20-file copy into the active PowerPC tree. The project is an additional Snow dependency rather than a member of Apple's separate 326-project 10.6.8 OSS manifest; its original Xcode targets already select `ppc`, while native Darwin 10 PowerPC compile/link validation remains required. The optional `AppleiSubEngine` service is not supplied by this source and remains a separate runtime boundary. The non-active Onyx/Toonie reconstructions and isolated ApplePMU provider likewise remain behind their native PPC gates. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **17 December 2026** at canonical `PowerPC` `bf46d6c870b2f80339bfd3b3ff0fe6f2dc816687`, after PR #458 promoted `libauto-141` as an active same-era Snow dependency and restored `ppc` on the new `LibSystem → libauto.a` Debug/Release build path. The active libauto tree differs from Apple's pinned Snow source only in the Xcode project; PPC64 remains a separate review boundary and native Darwin 10 PowerPC compile/link validation is still required. `AppleUSBAudio-273.4.1` remains exact active donor source; the non-active Onyx/Toonie reconstructions and isolated ApplePMU provider likewise remain behind their native PPC gates. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
 
 | Source measure | Current state |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | **326** |
-| Active component directories under `src/powerpc/` | **373** |
-| Additional dependency/donor components beyond the 10.6.8 baseline | **47** |
+| Active component directories under `src/powerpc/` | **374** |
+| Additional dependency/donor components beyond the 10.6.8 baseline | **48** |
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
