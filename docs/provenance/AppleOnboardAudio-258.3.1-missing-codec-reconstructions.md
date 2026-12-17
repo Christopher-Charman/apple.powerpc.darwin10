@@ -14,6 +14,8 @@ D94 depends on the same D90/D93 source-gap closure staged separately in this rep
 
 No PowerDarwin runtime claim is promoted into this repository's acceptance state. The donor is evidence and a build candidate until this repository's own native gate passes.
 
+OpenOnyx is intentionally a **separate replacement KEXT**, not a binary or bundle-identity clone of Apple's empty `AppleOnyxAudio.kext`. Its bundle identifier is `io.github.nyg.driver.OpenOnyx`, executable `OpenOnyx`, and I/O Kit class `OpenOnyxAudio`; compatibility is provided through the same `PluginID=Onyx`, `IOMatchCategory=Onyx`, `LoadOnyx=YES`, and `IOProviderClass=AppleOnboardAudio` contract. A later promotion therefore needs an explicit aggregate-packaging change: stop copying the empty Apple plug-in and package/install OpenOnyx instead. Compile/link qualification alone does not authorize that packaging mutation.
+
 ## Toonie: independent ABI reconstruction
 
 Apple's published target provides the canonical Toonie personality but no class body. A contemporary independent implementation exists in upstream Linux `v2.6.32`, `sound/aoa/codecs/toonie.c` (blob `f13827e17562959d178d92edd76db44e545b84bc`, GPL-2.0). That source is used only to establish hardware behavior; its implementation text is not copied.
