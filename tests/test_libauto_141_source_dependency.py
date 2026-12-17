@@ -80,7 +80,7 @@ class Libauto141DependencyTests(unittest.TestCase):
         thread = (ACTIVE / "AutoThread.cpp").read_text(encoding="utf-8")
         util = (ACTIVE / "auto_impl_utilities.c").read_text(encoding="utf-8")
         self.assertIn("__ppc64__", config)
-        self.assertIn("#elif defined(__ppc__)", defs)
+        self.assertIn("#if defined(__ppc__)", defs)
         self.assertIn("#elif defined(__ppc64__)", defs)
         self.assertIn("#elif defined(__ppc__)", thread)
         self.assertIn("#elif defined(__ppc64__)", thread)
