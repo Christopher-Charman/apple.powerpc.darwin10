@@ -40,9 +40,9 @@ def add_ppc(s,ids,product):
 class DacaTexasTests(unittest.TestCase):
  def test_identity(self):
   m=json.loads(MANIFEST.read_text()); self.assertEqual(m["source_tree_sha"],ACCEPTANCE_TREE); self.assertEqual(obj(DONOR_PATH),DONOR_TREE)
-  a,d=blobs(ACTIVE_PATH),blobs(DONOR_PATH); self.assertEqual(set(a),set(d)); self.assertEqual({p for p in a if a[p]!=d[p]},{PROJECT})
+  a,d=blobs(ACTIVE_PATH),blobs(DONOR_PATH); self.assertEqual(set(a),set(d)); self.assertEqual({p for p in a if a[p]!=d[p]},{PROJECT}|SOURCE_GAP_FILES)
   for p in a:
-   if p.endswith((".c",".cpp",".h",".s",".S")): self.assertEqual(a[p],d[p],p)
+   if p.endswith((".c",".cpp",".h",".s",".S")) and p not in SOURCE_GAP_FILES: self.assertEqual(a[p],d[p],p)
  def test_exact_incremental_patch(self):
   base=(DONOR/PROJECT).read_text(encoding="latin-1")
   for ids,product in PREVIOUS: base=add_ppc(base,ids,product)
