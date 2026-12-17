@@ -36,9 +36,11 @@ The investigation that exposed D90/D93 also found a pinned open implementation f
 
 ## Historical regression-scope correction
 
-The earlier DBDMA, device-tree-updater, TAS/Topaz, Apple02Audio and modern-provider acceptance tests originally compared the **current** AppleOnboardAudio component tree against the pristine donor and therefore encoded an accidental global immutability rule. That was valid only at each acceptance point and would reject any later reviewed implementation repair.
+The earlier DBDMA, device-tree-updater, TAS/Topaz, Apple02Audio and modern-provider acceptance tests originally asserted that the **current** AppleOnboardAudio component tree could differ from the pristine donor only in the Xcode project. That accidentally promoted a point-in-time acceptance condition into a permanent global immutability rule.
 
-Those five tests now compare the manifest-pinned historical `source_tree_sha` object against the immutable donor when checking the original acceptance identity. Current-tree behavior introduced by this increment is guarded separately by `test_apple_onboard_audio_source_gap_closure.py`. This preserves both facts: the earlier acceptance snapshots remain immutable and the canonical working source may advance through separately reviewed, provenance-locked mutations.
+Those five audits now retain their donor/project checks while explicitly allowing only the two separately provenance-locked implementation repairs from this increment: `AppleOnboardAudio/AppleOnboardAudioUserClient.h` and `AppleOnboardAudio/AppleDBDMAClip.c`. All other implementation sources remain byte-identity checked against the donor, and `test_apple_onboard_audio_source_gap_closure.py` independently locks the content and evidence for the two allowed repairs.
+
+This form works in the repository's shallow GitHub Actions checkout and keeps future source mutations review-visible: any additional implementation change must be deliberately added to the audited delta set with its own provenance.
 
 ## Validation boundary
 
