@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ACTIVE_PATH="src/powerpc/AppleOnboardAudio-258.3.1"; DONOR_PATH="src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE=ROOT/ACTIVE_PATH; DONOR=ROOT/DONOR_PATH; PROJECT="AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES={"AppleOnboardAudio/AppleOnboardAudioUserClient.h","AppleOnboardAudio/AppleDBDMAClip.c"}
 I2C=ROOT/"src/powerpc/AppleI2C-400.0.3/PPCI2CInterface.h"; XNU=ROOT/"src/powerpc/xnu-1504.15.3"; KEYLARGO=ROOT/"src/powerpc/AppleKeyLargo-172.3.1"
 MANIFEST=ROOT/"patches/AppleOnboardAudio-258.3.1-daca-texas-ppc32.json"
 ACCEPTANCE_TREE="a3b1bafb8c40897b55d000857b85aa0c88c8d8f5"; DONOR_TREE="88fd23eb2748bfbdd0899d62fc01358f627c56a7"
