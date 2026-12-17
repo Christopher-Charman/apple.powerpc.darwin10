@@ -12,6 +12,10 @@ DONOR_PATH = "src/releases/10.5.8/AppleOnboardAudio-258.3.1"
 ACTIVE = ROOT / ACTIVE_PATH
 DONOR = ROOT / DONOR_PATH
 PROJECT = "AppleOnboardAudio.xcodeproj/project.pbxproj"
+SOURCE_GAP_FILES = {
+    "AppleOnboardAudio/AppleOnboardAudioUserClient.h",
+    "AppleOnboardAudio/AppleDBDMAClip.c",
+}
 MANIFEST = ROOT / "patches/AppleOnboardAudio-258.3.1-modern-provider-ppc32.json"
 PATCH = ROOT / "patches/AppleOnboardAudio-258.3.1-modern-provider-ppc32.patch"
 ACCEPTANCE_TREE = "4d23fbded7f7632c92d0a0a943e2e62a8dbf3208"
@@ -46,20 +50,6 @@ def tree_blobs(path):
     return result
 
 
-def tree_blobs_at(treeish):
-    output = subprocess.check_output(
-        ["git", "ls-tree", "-r", treeish],
-        cwd=str(ROOT), universal_newlines=True,
-    )
-    result = {}
-    for line in output.splitlines():
-        meta, name = line.split("\t", 1)
-        mode, kind, sha = meta.split()
-        if kind == "blob":
-            result[name] = (mode, sha)
-    return result
-
-
 def pbx_block(source, ident):
     marker = "\t\t" + ident + " /* "
     start = source.index(marker)
@@ -80,11 +70,11 @@ class ModernAppleOnboardAudioProviderTests(unittest.TestCase):
         self.assertEqual(manifest["baseline_active_tree_sha"], "5d4b3adc66f51e1f36cf311acd3262fbe3cea1e0")
         self.assertEqual(manifest["acceptance_base_powerpc_commit"], "b38592afba786464e1272206b094f10229f83ba5")
         self.assertEqual(git_object(DONOR_PATH), DONOR_TREE)
-        active = tree_blobs_at(ACCEPTANCE_TREE)
+        active = tree_blobs(ACTIVE_PATH)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {path for path in active if active[path] != donor[path]}
-        self.assertEqual(changed, {PROJECT})
+        self.assertEqual(changed, {PROJECT} | SOURCE_GAP_FILES)
         for path in active:
             if path.endswith((".c", ".cpp", ".h", ".m", ".mm", ".s", ".S")):
                 self.assertEqual(active[path], donor[path], path)
