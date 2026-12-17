@@ -22,6 +22,7 @@ The demonstrated hardware facts are unusually narrow: Toonie is an output-only D
 
 `historical/reconstructions/AppleOnboardAudio-258.3.1/AppleToonieAudio/` implements those facts against Apple's published `AudioHardwareObjectInterface`. In particular:
 
+- `start()` retains and opens the AppleOnboardAudio provider with the same multi-open service lifecycle used by Apple's source-complete codec plug-ins, and closes that provider on termination;
 - `preDMAEngineInit()` retains the plug-in only when the provider supplied a platform interface;
 - `hasHardwareVolume()` returns false so the existing AppleOnboardAudio software-volume path is selected;
 - sample rate and sample depth validation are explicit;
