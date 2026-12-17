@@ -79,6 +79,16 @@ def tree_blobs(path):
     return result
 
 
+def tree_blobs_at(treeish):
+    result = {}
+    for line in git_output("ls-tree", "-r", treeish).splitlines():
+        meta, name = line.split("\\t", 1)
+        mode, kind, sha = meta.split()
+        if kind == "blob":
+            result[name] = (mode, sha)
+    return result
+
+
 def pbx_block(source, ident):
     marker = "\t\t" + ident + " /* "
     start = source.index(marker)
@@ -99,7 +109,7 @@ class Apple02AudioProviderTests(unittest.TestCase):
         self.assertEqual(manifest["source_tree_sha"], ACTIVE_TREE)
         self.assertEqual(manifest["baseline_active_tree_sha"], "d206c601e7c8726350d4914de8d0507115400470")
         self.assertEqual(manifest["acceptance_base_powerpc_commit"], "f61843ac2482d5eee288d946a160283fc00c9a30")
-        active = tree_blobs(ACTIVE_PATH)
+        active = tree_blobs_at(ACCEPTANCE_TREE)
         donor = tree_blobs(DONOR_PATH)
         self.assertEqual(set(active), set(donor))
         changed = {path for path in active if active[path] != donor[path]}
