@@ -2,13 +2,13 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `ae0f98888a0ea0adc1d80376ee14059e8eede801` after merged PR #456 on 17 December 2026. PR #456 promotes exact `AppleUSBAudio-273.4.1` source as an additional DarwinBuild-selected Snow dependency with an explicit native PowerPC build gate; the optional `AppleiSubEngine` service remains a separate unresolved runtime boundary. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `bf46d6c870b2f80339bfd3b3ff0fe6f2dc816687` after merged PR #458 on 17 December 2026. PR #458 promotes `libauto-141` as an active same-era Snow dependency and restores the PPC32 `LibSystem → libauto.a` architecture path while retaining PPC64 as a separate review boundary. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
 | Official Apple 10.6.8 baseline projects | 326 |
-| Active `src/powerpc/` component directories | 373 |
-| Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 47 |
+| Active `src/powerpc/` component directories | 374 |
+| Separately sourced active PowerPC/dependency components beyond the 10.6.8 baseline | 48 |
 | Baseline component trees currently different from pristine 10.6.8 | 176 |
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
