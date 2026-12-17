@@ -943,6 +943,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = (
 					x86_64,
+					ppc,
 					i386,
 				);
 				BUILD_VARIANTS = normal;
@@ -964,6 +965,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ARCHS = (
 					x86_64,
+					ppc,
 					i386,
 				);
 				BUILD_VARIANTS = (
