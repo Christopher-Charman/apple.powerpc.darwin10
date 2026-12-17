@@ -60,9 +60,13 @@ def tree_blobs(path):
 
 
 def tree_blobs_at(treeish):
+    output = subprocess.check_output(
+        ["git", "ls-tree", "-r", treeish],
+        cwd=str(ROOT), universal_newlines=True,
+    )
     result = {}
-    for line in git_output("ls-tree", "-r", treeish).splitlines():
-        meta, name = line.split("\\t", 1)
+    for line in output.splitlines():
+        meta, name = line.split("\t", 1)
         mode, kind, sha = meta.split()
         if kind == "blob":
             result[name] = (mode, sha)
