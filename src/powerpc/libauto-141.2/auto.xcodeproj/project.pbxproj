@@ -842,6 +842,7 @@
 				ARCHS = (
 					x86_64,
 					ppc,
+					ppc64,
 					i386,
 				);
 				COPY_PHASE_STRIP = NO;
@@ -858,6 +859,7 @@
 				ARCHS = (
 					x86_64,
 					ppc,
+					ppc64,
 					i386,
 				);
 				COPY_PHASE_STRIP = NO;
@@ -946,6 +948,7 @@
 				ARCHS = (
 					x86_64,
 					ppc,
+					ppc64,
 					i386,
 				);
 				BUILD_VARIANTS = normal;
@@ -968,6 +971,7 @@
 				ARCHS = (
 					x86_64,
 					ppc,
+					ppc64,
 					i386,
 				);
 				BUILD_VARIANTS = (
