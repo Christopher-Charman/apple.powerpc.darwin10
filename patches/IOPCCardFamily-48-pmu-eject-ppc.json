@@ -1,0 +1,65 @@
+{
+  "component": "IOPCCardFamily-48/ApplePMUPCCardEject",
+  "classification": "follow-on PPC32 source/API/build-policy acceptance for the optional PMU-controlled physical eject KEXT",
+  "immutable_donor": "src/releases/10.5.8/IOPCCardFamily-48",
+  "immutable_donor_tree_sha": "01c7f3bab1a4e9e34c44b4cfcbd645c8857e6c0e",
+  "prior_core_acceptance_tree_sha": "9c7ac5d4e1e7df1df2bdbd7c3359712d3b967f28",
+  "active_tree": "src/powerpc/IOPCCardFamily-48",
+  "active_tree_sha": "75915bc4513fc6421a97c4d4f6c0601af403e807",
+  "active_delta": [
+    "IOPCCardFamily.xcodeproj/project.pbxproj"
+  ],
+  "target": {
+    "name": "ApplePMUPCCardEject",
+    "bundle_id": "com.apple.iokit.ApplePMUPCCardEject",
+    "superclass": "IOPCCardEjectController",
+    "configurations": [
+      {
+        "id": "5929272508984A5300AC020E",
+        "name": "Development"
+      },
+      {
+        "id": "5929272608984A5300AC020E",
+        "name": "Deployment"
+      },
+      {
+        "id": "5929272708984A5300AC020E",
+        "name": "Default"
+      }
+    ],
+    "architecture": "ppc",
+    "aggregate_dependency": false
+  },
+  "snow_api_evidence": {
+    "pccard_family": [
+      "IOPCCardEjectController::requestCardEjection",
+      "IOPCCardEjectController::ejectCard"
+    ],
+    "iopci": [
+      "IOPCIDevice provider class"
+    ],
+    "xnu_ioservice": [
+      "waitForService",
+      "serviceMatching",
+      "callPlatformFunction"
+    ],
+    "applepmu_contract": [
+      "sendMiscCommand parameter block",
+      "registerForPMUInterrupts mask/callback/caller",
+      "deRegisterClient caller/mask"
+    ]
+  },
+  "pmu_protocol_evidence": {
+    "interrupt_mask": "0x04",
+    "eject_command": "0x4C",
+    "send_length": 1,
+    "callback_layout": "buffer[0]=operation, buffer[1]=socket"
+  },
+  "runtime_boundary": [
+    "ApplePMU remains a non-active reconstructed provider pending native qualification and explicit promotion.",
+    "Card insertion/ejection, PMU interrupts/timeouts, socket matching and physical eject hardware remain native/hardware validation."
+  ],
+  "cumulative_patch": "patches/IOPCCardFamily-48-pmu-eject-ppc.patch",
+  "native_gate": "tools/native-iopccardfamily-48-pmu-eject-ppc-build.sh",
+  "validation_boundary": "source/API/build-policy only; no native compile/link, KEXT load, PMU attachment, physical eject or hardware claim"
+}

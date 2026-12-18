@@ -35,10 +35,12 @@ materialized at `src/powerpc/IOPCCardFamily-48/`,
 
 Implementation blobs remain donor-identical. Project metadata constrains the
 accepted core family KEXT and ATA targets to PPC. The separate
-`ApplePMUPCCardEject` target remains unaccepted and unchanged because it waits
-for an `ApplePMU` service and consumes PMU platform functions for which no
-accepted Snow provider is active. Historical ApplePMU implementation and OpenPMU
-interface-reconstruction evidence are now pinned separately; neither by itself
+`ApplePMUPCCardEject` target is now also source/API/build-policy accepted for
+PPC32 because the later ApplePMU client ABI it consumes is reconstructed and
+regression locked; the target remains optional and its ApplePMU attachment,
+interrupt delivery and physical ejection remain runtime/native boundaries.
+Historical ApplePMU implementation and OpenPMU interface-reconstruction evidence
+remain pinned separately; neither by itself
 accepts this target.
 
 See `docs/provenance/PCCard-ATA-snow-source.md`.

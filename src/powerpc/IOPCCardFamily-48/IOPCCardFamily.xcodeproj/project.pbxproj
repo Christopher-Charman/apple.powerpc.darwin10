@@ -613,6 +613,7 @@
 		5929272508984A5300AC020E /* Development */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				COPY_PHASE_STRIP = NO;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GCC_DYNAMIC_NO_PIC = NO;
@@ -633,6 +634,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = ApplePMUPCCardEject;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -646,6 +648,7 @@
 		5929272608984A5300AC020E /* Deployment */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				COPY_PHASE_STRIP = YES;
 				FRAMEWORK_SEARCH_PATHS = "";
 				GCC_ENABLE_FIX_AND_CONTINUE = NO;
@@ -662,6 +665,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = ApplePMUPCCardEject;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -675,6 +679,7 @@
 		5929272708984A5300AC020E /* Default */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ARCHS = ppc;
 				FRAMEWORK_SEARCH_PATHS = "";
 				HEADER_SEARCH_PATHS = "";
 				INFOPLIST_FILE = "Info-ApplePMUPCCardEject.plist";
@@ -689,6 +694,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = ApplePMUPCCardEject;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",

@@ -84,6 +84,11 @@ authority.
 - `AppleMacRISC2PE-187.0.5/MacRISC2CPU` is accepted source/build-policy
   working source; it dynamically matches `ApplePMU` and calls `sleepNow`,
   `setSpeedNow` and `cpuReset` through `IOService::callPlatformFunction`.
+- `IOPCCardFamily-48/ApplePMUPCCardEject` is accepted PPC32
+  source/API/build-policy working source. It consumes `sendMiscCommand`,
+  `registerForPMUInterrupts` and `deRegisterClient` through the contract
+  recorded here; ApplePMU attachment, interrupt delivery and physical ejection
+  remain runtime/native validation boundaries.
 - Snow `xnu-1504.15.3` calls `prepareForSleep` and `recoverFromSleep`
   around the PPC `kIOPMProcessorSpeedChange` kernel sleep transition.
 - active `PowerManagement-211.14/pmconfigd` restores the PPC listener for
@@ -96,8 +101,6 @@ it sits on canonical PowerPC I²C, graphics and platform power-management paths.
 
 ### Retained but not yet accepted as ApplePMU consumers
 
-- `IOPCCardFamily-48/ApplePMUPCCardEject` remains a separate unaccepted target
-  consuming `sendMiscCommand` plus interrupt registration/deregistration.
 - `IOADBFamily-6/IOPMUADBController` remains preserved for provenance but is
   intentionally removed from the active source/header phases and personality.
   It consumes `sendMiscCommand` plus interrupt registration/deregistration.
