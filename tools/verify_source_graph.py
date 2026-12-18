@@ -84,6 +84,7 @@ EXPECTED = {
     'src/releases/10.5.8/AppleRS232Serial-130.2.7': ('b0d39eefbc7332f0ab42d69f692290f6b1971bbd', 16),
     'src/releases/10.5.8/AppleSCCSerial-132.4.2': ('44bcfc7a47cbbdfcf545fa1279ca5bc9a20f795d', 23),
     'src/releases/10.5.8/IOPCCardFamily-48': ('01c7f3bab1a4e9e34c44b4cfcbd645c8857e6c0e', 82),
+    'src/powerpc/IOPCCardFamily-48': ('75915bc4513fc6421a97c4d4f6c0601af403e807', 82),
     'src/releases/10.5.8/ApplePCCardATA-103.3.2': ('4295d2b9b086ee979a29cbb0a87322ec18f390c8', 4),
     'src/releases/10.5.8/ApplePCCard16ATA-113': ('25becbed83abf4a70c1e9fe734610e8ef755a6a2', 3),
     'src/releases/10.5.8/AppleSym8xx-122.3.1': ('664ce404178bc76400fe72118bc613cddebf6fa7', 14),
