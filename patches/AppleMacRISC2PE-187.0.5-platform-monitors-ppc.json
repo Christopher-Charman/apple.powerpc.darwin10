@@ -1,0 +1,84 @@
+{
+  "component": "AppleMacRISC2PE-187.0.5",
+  "classification": "Leopard Apple source promoted for Snow PPC32 platform/CPU and monitor target set after Snow KPI/provider review",
+  "immutable_donor": "src/releases/10.5.8/AppleMacRISC2PE-187.0.5",
+  "immutable_donor_tree_sha": "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8",
+  "active_tree": "src/powerpc/AppleMacRISC2PE-187.0.5",
+  "active_tree_sha": "5c9a9a84d54c80ae4718416b1e7e3875f379dfb0",
+  "active_delta": [
+    "AppleMacRISC2PE.xcodeproj/project.pbxproj"
+  ],
+  "accepted_targets": [
+    "AppleMacRISC2PE",
+    "IOPlatformFunction",
+    "Portable_PlatformMonitor",
+    "PB5_1_PlatformMonitor",
+    "Portable2003_PlatformMonitor",
+    "Portable2004_PlatformMonitor"
+  ],
+  "excluded_target": {
+    "name": "PFParse",
+    "reason": "standalone source/tool target; not a PBXTargetDependency of AppleMacRISC2PE and not required for runtime KEXT acceptance"
+  },
+  "build_policy": {
+    "AppleMacRISC2PE": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "IOPlatformFunction": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "Portable_PlatformMonitor": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "PB5_1_PlatformMonitor": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "Portable2003_PlatformMonitor": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "Portable2004_PlatformMonitor": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "architecture": "ppc",
+    "monitor_change": "add ARCHS=ppc and VALID_ARCHS=ppc",
+    "main_and_ioplatformfunction_change": "retain VALID_ARCHS=ppc and add ARCHS=ppc"
+  },
+  "snow_api_evidence": {
+    "xnu": [
+      "ApplePlatformExpert::platformAdjustService/callPlatformFunction",
+      "IOCPU startCPU/haltCPU/signalCPU and PPC machine routines",
+      "IOService PMinit/joinPMtree/registerInterestedDriver/setAggressiveness",
+      "IOUserClient legacy getTargetAndMethodForIndex ABI remains exported on PPC"
+    ],
+    "active_providers": [
+      "AppleKeyLargo-172.3.1 platform functions used by MacRISC2CPU",
+      "AppleMPIC-1.5.3 interrupt-controller platform functions used by MacRISC2CPU",
+      "IOGraphics-392.1 kIOFBLowPowerAggressiveness consumed by monitor targets"
+    ],
+    "applepmu_contract": [
+      "sleepNow",
+      "setSpeedNow",
+      "cpuReset"
+    ]
+  },
+  "runtime_boundaries": [
+    "ApplePMU remains a non-active reconstruction pending native PPC qualification/promotion.",
+    "IOPlatformPlugin resource/model-specific paths require runtime/hardware validation.",
+    "sleep/wake, DFS/voltage changes, MPIC/IPI behavior, clamshell/thermal policy and model matching are not source-only claims."
+  ],
+  "patch": "patches/AppleMacRISC2PE-187.0.5-platform-monitors-ppc.patch",
+  "native_gate": "tools/native-macrisc2pe-187.0.5-ppc-build.sh",
+  "validation_boundary": "source/API/build-policy closure only; no compile/link/KEXT load/sleep-wake/DFS/thermal/hardware claim"
+}
