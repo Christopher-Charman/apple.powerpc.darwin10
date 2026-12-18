@@ -120,6 +120,13 @@ class Libauto1412PPC64Tests(unittest.TestCase):
         self.assertEqual(old["architecture_scope"]["restored"], ["ppc"])
         self.assertEqual(old["architecture_scope"]["explicitly_not_restored"], ["ppc64"])
 
+    def test_source_graph_pin_tracks_cumulative_tree(self):
+        graph = (ROOT / "tools/verify_source_graph.py").read_text(encoding="utf-8")
+        self.assertIn(
+            "'src/powerpc/libauto-141.2': ('" + ACTIVE_TREE + "', 115),",
+            graph,
+        )
+
     def test_cumulative_patch_replays_on_exact_donor(self):
         subprocess.check_call(
             [
