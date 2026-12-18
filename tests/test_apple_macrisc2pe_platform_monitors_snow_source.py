@@ -54,7 +54,9 @@ def tree_blobs(path):
 
 
 def config_block(project, config_id):
-    start = project.index(config_id + " ")
+    # Historical PBX IDs are longer than the stable eight-character prefixes
+    # used by this regression. Match the unique prefix, then enter its settings.
+    start = project.index("\t\t" + config_id)
     settings = project.index("buildSettings = {", start)
     end = project.index("\n\t\t\t};", settings)
     return project[settings:end]
@@ -118,7 +120,7 @@ class AppleMacRISC2PEPlatformAcceptanceTests(unittest.TestCase):
             self.assertIn("/* " + dependency + " */", project)
 
     def test_snow_kpi_and_platform_dependencies_remain_represented(self):
-        platform = (XNU / "iokit/IOKit/platform/ApplePlatformExpert.h").read_text(
+        platform = (XNU / "iokit/IOKit/IOPlatformExpert.h").read_text(
             encoding="latin-1"
         )
         cpu = (XNU / "iokit/IOKit/IOCPU.h").read_text(encoding="latin-1")
@@ -188,7 +190,7 @@ class AppleMacRISC2PEPlatformAcceptanceTests(unittest.TestCase):
             "-target AppleMacRISC2PE",
             "ARCHS=ppc",
             "VALID_ARCHS=ppc",
-            "AppleMacRISC2PE.kext",
+            '*/$name.kext/Contents/MacOS/$name',
         ):
             self.assertIn(token, gate)
         for forbidden in ("kextload", "kextutil", "kmutil"):
