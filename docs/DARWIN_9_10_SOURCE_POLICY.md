@@ -90,13 +90,15 @@ Development, Deployment and Default explicitly select `ppc`, and the KEXT now de
 
 This is source/API/build-policy acceptance only. No compilation, linkage, PCI MMIO, interrupt, DMA, SCSI command, negotiation, reset or hardware validation is claimed. See `docs/provenance/AppleSym8xx-122.3.1-ppc-donor.md` and `docs/provenance/AppleSym8xx-122.3.1-snow-source.md`.
 
-## PowerPC PCCard ATA donor source recovery
+## PowerPC PC Card / ATA working source
 
-The exact 10.5.8 source trees for `IOPCCardFamily-48`, `ApplePCCard16ATA-113` and `ApplePCCardATA-103.3.2` are now vendored immutably under `src/releases/10.5.8/`.
+The exact 10.5.8 source trees for `IOPCCardFamily-48`, `ApplePCCard16ATA-113` and `ApplePCCardATA-103.3.2` remain pinned immutably under `src/releases/10.5.8/`, with reviewed PowerPC working trees under `src/powerpc/`.
 
-This is a bounded PC Card storage chain. IOPCCardFamily publishes CardBus and 16-bit PC Card nubs/enablers with explicit PowerPC I/O ordering support; ApplePCCard16ATA translates an `IOPCCard16Device` into the `pccard-ata` compatibility provider; ApplePCCardATA consumes that provider as an `IOATAController`.
+The accepted storage path is `IOPCCardFamilyKext → IOPCCard16Device/IOPCCard16Enabler → ApplePCCard16ATA → ApplePCCardATA → IOATAFamily-251.0.1`. Its implementation source remains donor-identical; project metadata constrains the accepted runtime configurations to PPC32.
 
-These remain donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.6.8 IOPCCardFamily/IOATA/IOPCI KPI, matching, CardBus/16-bit resource and power-management review. See `docs/provenance/leopard-pccard-ata-donors.md`.
+The optional `ApplePMUPCCardEject` target is now also source/API/build-policy accepted after direct reconciliation with Snow IOPCIDevice/IOService, the active IOPCCard eject-controller superclass, and the reconstructed ApplePMU client ABI. Its Development/Deployment/Default configurations explicitly select and validate `ppc`. The family aggregate still does not depend on the eject target.
+
+ApplePMU provider attachment, PMU interrupt delivery/timeouts, physical ejection, CardBus resource programming, ATA I/O and hardware compatibility remain native/runtime validation boundaries. See `docs/provenance/PCCard-ATA-snow-source.md`, `docs/provenance/IOPCCardFamily-48-pmu-eject-snow-source.md` and `docs/provenance/leopard-pccard-ata-donors.md`.
 
 ## PowerPC SCC and RS-232 serial donor source recovery
 

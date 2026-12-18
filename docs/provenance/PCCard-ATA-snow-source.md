@@ -51,3 +51,22 @@ The PMU eject target is therefore left unchanged and unconstrained. Core PC Card
 This establishes editable, source-reconciled PowerPC working source for the core PC Card family and ATA chain. It does not validate CardBus bridge programming, resource-window allocation, hot insertion/ejection, PMU-controlled physical ejection, interrupt delivery, ATA timing, disk I/O, sleep/wake behaviour or hardware compatibility.
 
 No compilation, linking, KEXT loading, card insertion/ejection, CardBus configuration, ATA I/O or hardware validation is performed on PowerPC-Darwin.org.
+
+
+## Follow-on ApplePMUPCCardEject acceptance — 18 December 2026
+
+The ApplePMU boundary above is retained as the original core/ATA acceptance
+point. The later ApplePMU client ABI is now source-complete and regression
+locked, so the optional `ApplePMUPCCardEject` target is accepted separately
+at source/API/build-policy level.
+
+Its implementation, plist and headers remain donor-identical. Development,
+Deployment and Default now explicitly set `ARCHS = ppc` and
+`VALID_ARCHS = ppc`. The current cumulative IOPCCardFamily working tree is
+`75915bc4513fc6421a97c4d4f6c0601af403e807`, still differing from the exact
+donor only in the Xcode project.
+
+The target remains optional: the `IOPCCardFamily` aggregate does not depend on
+it. ApplePMU provider attachment, PMU interrupt delivery and physical card
+ejection remain runtime/native validation boundaries. See
+`docs/provenance/IOPCCardFamily-48-pmu-eject-snow-source.md`.
