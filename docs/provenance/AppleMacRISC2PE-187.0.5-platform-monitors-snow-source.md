@@ -111,3 +111,18 @@ Not claimed:
 - PCI/AGP/device-tree hardware behavior.
 
 No compilation or hardware action is performed on PowerPC-Darwin.org.
+
+
+## Follow-on architecture hardening — 18 December 2026
+
+This document remains the historical PR #463 acceptance record for active tree
+`28284ca57517a9e8e3b1a117ea9c9a21311911ab`. A separate follow-on hardening
+advances the cumulative active tree to
+`5c9a9a84d54c80ae4718416b1e7e3875f379dfb0` by adding only
+`ARCHS = ppc` to Development/Deployment/Default for all six already accepted
+runtime KEXT targets. Existing `VALID_ARCHS = ppc` settings are retained;
+implementation/header/resource blobs remain donor-identical and `PFParse`
+remains excluded.
+
+See
+`docs/provenance/AppleMacRISC2PE-187.0.5-explicit-ppc-arch.md`.
