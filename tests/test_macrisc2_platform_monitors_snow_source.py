@@ -206,6 +206,8 @@ class AppleMacRISC2SnowSourceTests(unittest.TestCase):
         for token in (
             "NATIVE_MACRISC2PE_187_0_5_PPC_BUILD",
             "-target AppleMacRISC2PE",
+            "SDKROOT=macosx10.6",
+            "MACOSX_DEPLOYMENT_TARGET=10.6",
             "ARCHS=ppc",
             "VALID_ARCHS=ppc",
             "AppleMacRISC2PE",
