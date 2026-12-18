@@ -35,6 +35,8 @@ xcodebuild \
   -project "$project" \
   -target AppleMacRISC2PE \
   -configuration Deployment \
+  SDKROOT=macosx10.6 \
+  MACOSX_DEPLOYMENT_TARGET=10.6 \
   ARCHS=ppc VALID_ARCHS=ppc \
   OBJROOT="$objroot" SYMROOT="$symroot" \
   build > "$run_dir/xcodebuild.log" 2>&1
