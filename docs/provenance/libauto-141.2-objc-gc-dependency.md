@@ -41,3 +41,27 @@ Native qualification is prepared by `tools/native-libauto-141.2-ppc-build.sh`, w
 ## Acceptance boundary
 
 This establishes exact-source identity and PPC32 source/build-policy closure. It does not claim native compilation, linking into LibSystem, Objective-C GC runtime behavior, or hardware/runtime validation.
+
+
+## Follow-on PPC64 closure — 18 December 2026
+
+The PPC32 statements above are retained as the acceptance-point record for the
+first exact-141.2 PowerPC increment. The separate PPC64 architecture review is
+now complete at source/build-policy level.
+
+The 141.2 source has explicit `__ppc64__` arena geometry, PowerPC64
+thread-state capture, `cntlzd`, 64-bit `ldarx`/`stdcx.` atomics and
+PowerPC64 stack-frame access. Apple's pinned `autozone-77.1` predecessor also
+ships `ppc64` in its Deployment architecture list. The Snow compatibility
+shim inherits PBXProject architectures, so PPC64 is restored not only on
+`libauto.a` Debug/Release but also on PBXProject Debug/Release.
+
+The cumulative working tree is
+`75246298197b90146f0e93db3bcc01c71b6f0e5d`; the only donor delta remains
+`auto.xcodeproj/project.pbxproj`. The cumulative donor patch is
+`patches/libauto-141.2-libsystem-ppc64.patch`, the machine-readable record is
+`patches/libauto-141.2-libsystem-ppc64.json`, and the separate native gate is
+`tools/native-libauto-141.2-ppc64-build.sh`.
+
+This follow-on does not make a native compile/link, LibSystem integration,
+Objective-C GC runtime, application-compatibility or G5 hardware claim.
