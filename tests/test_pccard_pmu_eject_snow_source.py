@@ -159,6 +159,13 @@ class PMUPCCardEjectTests(unittest.TestCase):
             )
         )
 
+    def test_source_graph_pins_current_active_tree(self):
+        graph = (ROOT / "tools/verify_source_graph.py").read_text(encoding="utf-8")
+        self.assertIn(
+            "'src/powerpc/IOPCCardFamily-48': ('" + ACTIVE_TREE + "', 82),",
+            graph,
+        )
+
     def test_cumulative_patch_replays_against_donor(self):
         subprocess.check_call(
             [
@@ -176,6 +183,8 @@ class PMUPCCardEjectTests(unittest.TestCase):
         for token in (
             "NATIVE_IOPCCARDFAMILY_48_PMU_EJECT_PPC_BUILD",
             "-target ApplePMUPCCardEject",
+            "SDKROOT=macosx10.6",
+            "MACOSX_DEPLOYMENT_TARGET=10.6",
             "ARCHS=ppc",
             "VALID_ARCHS=ppc",
             "ApplePMUPCCardEject.kext",
