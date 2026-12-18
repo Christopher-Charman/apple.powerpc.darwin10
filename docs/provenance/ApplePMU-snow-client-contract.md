@@ -91,11 +91,16 @@ authority.
 These consumers mean ApplePMU is not merely an ADB/PC Card optional dependency:
 it sits on canonical PowerPC I²C, graphics and platform power-management paths.
 
+### Accepted source consumers with provider/runtime dependency
+
+- `AppleMacRISC2PE-187.0.5/MacRISC2CPU` is now accepted as part of the
+  MacRISC2 PPC32 source/API/build-policy target set. It consumes `sleepNow`,
+  `setSpeedNow` and `cpuReset`; those calls are covered by this contract,
+  while actual ApplePMU attachment and hardware behavior remain unvalidated
+  until the isolated provider is natively qualified and promoted.
+
 ### Present but not yet accepted as ApplePMU consumers
 
-- `AppleMacRISC2PE-187.0.5/MacRISC2CPU` is present in the working source but
-  its platform target remains outside acceptance; it consumes `sleepNow`,
-  `setSpeedNow` and `cpuReset`.
 - `IOPCCardFamily-48/ApplePMUPCCardEject` remains a separate unaccepted target
   consuming `sendMiscCommand` plus interrupt registration/deregistration.
 - `IOADBFamily-6/IOPMUADBController` remains preserved for provenance but is
