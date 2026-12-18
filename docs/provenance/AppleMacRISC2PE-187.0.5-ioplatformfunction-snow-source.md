@@ -62,3 +62,25 @@ The same materialized Apple OSS project also contains:
 Those targets remain donor-derived and **unaccepted** pending their own Snow Leopard KPI, power-management, user-client, matching and hardware review. Their presence under the project path is source materialization, not implicit promotion acceptance.
 
 No compilation, KEXT loading, platform-function execution, power-management mutation or hardware validation is performed on PowerPC-Darwin.org.
+
+
+## Follow-on platform/monitor promotion — 18 December 2026
+
+The target-specific boundary above records the earlier IOPlatformFunction-only
+acceptance point and is retained as historical evidence. Subsequent Snow API
+review now accepts the runtime KEXT graph built by the main project target:
+`AppleMacRISC2PE`, `IOPlatformFunction`, `Portable_PlatformMonitor`,
+`PB5_1_PlatformMonitor`, `Portable2003_PlatformMonitor` and
+`Portable2004_PlatformMonitor`.
+
+Every implementation/header blob remains identical to the immutable
+`3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8` donor. Only the Xcode project is
+changed: the accepted targets explicitly select/validate `ppc`. `PFParse`
+remains excluded because it is a standalone PBXToolTarget rather than a
+main-target dependency.
+
+The current working tree is
+`5c9a9a84d54c80ae4718416b1e7e3875f379dfb0`. The Snow review, target graph,
+provider contracts, runtime boundaries and native qualification gate are
+recorded in
+`docs/provenance/AppleMacRISC2PE-187.0.5-platform-monitors-snow-source.md`.
