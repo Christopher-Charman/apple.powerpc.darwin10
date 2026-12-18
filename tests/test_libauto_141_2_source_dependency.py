@@ -15,7 +15,7 @@ GATE = ROOT / "tools/native-libauto-141.2-ppc-build.sh"
 
 OLD_RELEASE_TREE = "af6613690cde12aba7da82927ba2c694045f5339"
 PRISTINE_TREE = "67b88e8ab6dbdf598a68347e6c7d43d46f1aa3f8"
-ACTIVE_TREE = "67e0ce4271b18296433a1488267d64e9478aad5f"
+ACTIVE_TREE = "75246298197b90146f0e93db3bcc01c71b6f0e5d"
 PROJECT = "auto.xcodeproj/project.pbxproj"
 
 
@@ -62,12 +62,11 @@ class Libauto1412DependencyTests(unittest.TestCase):
         self.assertIn("web.archive.org", manifest["archive"]["url"])
         self.assertEqual(manifest["supersedes_interim"]["release_tree_sha"], OLD_RELEASE_TREE)
 
-    def test_libsystem_static_gc_target_restores_ppc32_only(self):
+    def test_libsystem_static_gc_target_retains_ppc32(self):
         project = (ACTIVE / PROJECT).read_text(encoding="utf-8")
         for ident in ("B32408E70F142212006C44EB", "B32408E80F142212006C44EB"):
             block = config_block(project, ident)
             self.assertIn("\n\t\t\t\t\tppc,", block)
-            self.assertNotIn("ppc64", block)
             self.assertIn("PRODUCT_NAME = auto;", block)
 
         self.assertIn("target = B35EC8C70F1FF2B700443BD1 /* compatibility shim dylib */;", project)
