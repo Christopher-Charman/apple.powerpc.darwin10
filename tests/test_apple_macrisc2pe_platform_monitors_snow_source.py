@@ -18,7 +18,8 @@ XNU = ROOT / "src/powerpc/xnu-1504.15.3"
 PCI = ROOT / "src/powerpc/IOPCIFamily-144"
 PMU = ROOT / "historical/reconstructions/ApplePMU-snow-adapter/pmu.cpp"
 
-ACTIVE_TREE = "28284ca57517a9e8e3b1a117ea9c9a21311911ab"
+PRIOR_ACCEPTED_TREE = "28284ca57517a9e8e3b1a117ea9c9a21311911ab"
+ACTIVE_TREE = "5c9a9a84d54c80ae4718416b1e7e3875f379dfb0"
 DONOR_TREE = "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8"
 
 MONITOR_CONFIG_IDS = {
@@ -171,7 +172,7 @@ class AppleMacRISC2PEPlatformAcceptanceTests(unittest.TestCase):
 
     def test_manifest_records_bounded_acceptance(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        self.assertEqual(manifest["source_tree_sha"], ACTIVE_TREE)
+        self.assertEqual(manifest["source_tree_sha"], PRIOR_ACCEPTED_TREE)
         self.assertEqual(manifest["recovered_source_tree_sha"], DONOR_TREE)
         self.assertEqual(manifest["mutation"], "xcode-build-settings-only")
         self.assertEqual(manifest["source_blob_mutation"], "none")
