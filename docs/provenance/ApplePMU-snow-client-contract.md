@@ -153,3 +153,18 @@ No unresolved semantic should be filled by assumption. Apple source is the
 implementation authority; published Snow/Leopard Apple consumers define the
 required ABI; pinned OpenPMU material may be used only where it supplies
 explicit reconstruction evidence.
+
+
+## Immutable donor metadata boundary — 18 December 2026
+
+The historical donor directory `historical/donors/ApplePMU-xnu-1.1/` is an
+immutable evidence object. Its `SOURCE.json` describes the donor/reconstruction
+evidence and the consumer state at the point that donor record was pinned; it
+must not be edited to track later working-source acceptance.
+
+Current consumer classification is owned by this canonical Snow client-contract
+record and the relevant component provenance. Accordingly, the donor tree is
+restored byte-for-byte to
+`19da2fa23ccb48aa0e00ecbf561e42eeda7fe1ef`. Later MacRISC2 and
+ApplePMUPCCardEject acceptance remains recorded here and in their own provenance
+documents without mutating the historical donor.

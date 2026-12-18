@@ -18,6 +18,7 @@ XNU = ROOT / "src/powerpc/xnu-1504.15.3"
 POWERMANAGEMENT = ROOT / "src/powerpc/PowerManagement-211.14"
 IOADB = ROOT / "src/powerpc/IOADBFamily-6"
 PCCARD = ROOT / "src/powerpc/IOPCCardFamily-48"
+CLIENT_CONTRACT = ROOT / "docs/provenance/ApplePMU-snow-client-contract.md"
 
 
 class ApplePMUHistoricalDonorTests(unittest.TestCase):
@@ -105,6 +106,19 @@ class ApplePMUHistoricalDonorTests(unittest.TestCase):
             manifest["snow_client_contract"]["resource_match"],
             "IOPMU",
         )
+
+    def test_current_consumer_acceptance_is_external_to_immutable_donor(self):
+        donor_manifest = json.loads((DONOR / "SOURCE.json").read_text(encoding="utf-8"))
+        consumers = donor_manifest["snow_client_contract"]["consumers"]
+        self.assertIn("platform target not yet accepted", consumers["AppleMacRISC2PE-187.0.5/MacRISC2CPU"])
+        self.assertIn("preserved but unaccepted target", consumers["IOPCCardFamily-48/ApplePMUPCCardEject"])
+
+        current = CLIENT_CONTRACT.read_text(encoding="utf-8")
+        self.assertIn("MacRISC2CPU", current)
+        self.assertIn("accepted source/build-policy", current)
+        self.assertIn("ApplePMUPCCardEject", current)
+        self.assertIn("accepted PPC32", current)
+        self.assertIn("Immutable donor metadata boundary", current)
 
     def test_active_i2c_consumers_require_applepmu(self):
         pmu_controller = (
