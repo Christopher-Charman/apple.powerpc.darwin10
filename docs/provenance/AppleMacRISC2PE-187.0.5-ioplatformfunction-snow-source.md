@@ -62,3 +62,18 @@ The same materialized Apple OSS project also contains:
 Those targets remain donor-derived and **unaccepted** pending their own Snow Leopard KPI, power-management, user-client, matching and hardware review. Their presence under the project path is source materialization, not implicit promotion acceptance.
 
 No compilation, KEXT loading, platform-function execution, power-management mutation or hardware validation is performed on PowerPC-Darwin.org.
+
+
+## Follow-on project acceptance — 18 December 2026
+
+The target-specific boundary above records the state when IOPlatformFunction was first
+materialized and is retained as historical provenance. A later review accepts the
+AppleMacRISC2PE platform/CPU source and its four bundled platform-monitor KEXTs at
+source/API/build-policy level. The implementation/header blobs remain donor-identical;
+only the Xcode project changes, adding explicit `VALID_ARCHS = ppc` to the
+Development/Deployment/Default configurations of the four monitor targets.
+
+That follow-on does not promote the non-active ApplePMU reconstruction. MacRISC2CPU
+discovers `ApplePMU` dynamically as an `IOService` and uses named platform
+functions (`sleepNow`, `setSpeedNow`, `cpuReset`), so PMU-dependent runtime
+behavior remains a separate provider gate.

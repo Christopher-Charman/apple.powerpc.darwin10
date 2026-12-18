@@ -1,0 +1,101 @@
+{
+  "target": "Snow Leopard PowerPC MacRISC2 platform source/build-policy closure",
+  "source_tree": "src/powerpc/AppleMacRISC2PE-187.0.5",
+  "source_tree_sha": "28284ca57517a9e8e3b1a117ea9c9a21311911ab",
+  "recovered_source": "src/releases/10.5.8/AppleMacRISC2PE-187.0.5",
+  "recovered_source_tree_sha": "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8",
+  "upstream_tag": "AppleMacRISC2PE-187.0.5",
+  "upstream_commit": "a47009027ed6522bf20bf0c367519bfd0450d251",
+  "mutation": "xcode-build-settings-only",
+  "changed_files": [
+    "AppleMacRISC2PE.xcodeproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "accepted_runtime_targets": {
+    "AppleMacRISC2PE": {
+      "existing_valid_archs": [
+        "ppc"
+      ],
+      "sources": [
+        "IOPMSlotsMacRISC2.cpp",
+        "IOPMUSBMacRISC2.cpp",
+        "MacRISC2.cpp",
+        "MacRISC2CPU.cpp",
+        "UniN.cpp",
+        "IOPlatformMonitor.cpp"
+      ],
+      "dependencies": [
+        "IOPlatformFunction",
+        "Portable_PlatformMonitor",
+        "PB5_1_PlatformMonitor",
+        "Portable2003_PlatformMonitor",
+        "Portable2004_PlatformMonitor"
+      ]
+    },
+    "Portable_PlatformMonitor": {
+      "configs": [
+        "Development",
+        "Deployment",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "PB5_1_PlatformMonitor": {
+      "configs": [
+        "Development",
+        "Deployment",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "Portable2003_PlatformMonitor": {
+      "configs": [
+        "Development",
+        "Deployment",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    },
+    "Portable2004_PlatformMonitor": {
+      "configs": [
+        "Development",
+        "Deployment",
+        "Default"
+      ],
+      "valid_archs": [
+        "ppc"
+      ]
+    }
+  },
+  "preaccepted_target": "IOPlatformFunction",
+  "excluded_target": {
+    "PFParse": "host-side parser/tool target; not a runtime KEXT and not accepted by this increment"
+  },
+  "snow_dependencies": {
+    "XNU": "src/powerpc/xnu-1504.15.3",
+    "IOPCIFamily": "src/powerpc/IOPCIFamily-144",
+    "AppleKeyLargo": "src/powerpc/AppleKeyLargo-172.3.1",
+    "AppleMPIC": "src/powerpc/AppleMPIC-1.5.3",
+    "IOPlatformFunction": "same project; previously accepted target"
+  },
+  "apple_pmu_runtime_boundary": {
+    "resolution": "MacRISC2CPU dynamically resolves serviceMatching(\"ApplePMU\") as IOService",
+    "selectors": [
+      "sleepNow",
+      "setSpeedNow",
+      "cpuReset"
+    ],
+    "link_dependency": "none; calls use IOService::callPlatformFunction",
+    "provider_state": "historical/reconstructions/ApplePMU-snow-adapter is non-active pending native PPC compile/link validation and explicit promotion"
+  },
+  "rationale": "The main AppleMacRISC2PE KEXT already explicitly validates PPC and its donor implementation consumes Snow-retained ApplePlatformExpert, IOCPU, root-domain power, PCI and PPC machine-routine interfaces plus already active KeyLargo/MPIC platform services. Its four runtime platform-monitor target dependencies lacked explicit architecture constraints; add VALID_ARCHS = ppc to Development/Deployment/Default for those monitors without modifying implementation source. ApplePMU remains a dynamic runtime provider gate rather than a direct compile/link dependency.",
+  "validation_boundary": "source/API/build-policy only; no compile, link, KEXT load, CPU bring-up, PMU service match, sleep/wake, dynamic frequency/voltage transition, platform-monitor policy, PCI/AGP operation or hardware validation",
+  "reviewer": "pending independent source review",
+  "native_gate": "tools/native-applemacrisc2pe-ppc-build.sh"
+}
