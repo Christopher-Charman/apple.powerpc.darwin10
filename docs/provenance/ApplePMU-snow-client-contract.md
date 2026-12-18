@@ -81,6 +81,9 @@ authority.
   calls `sleepNow` and `setSpeedNow`.
 - `AppleMacRISC4PE-204.0.9/U3` also resolves the `IOPMU` resource as part of
   its sleep preparation state.
+- `AppleMacRISC2PE-187.0.5/MacRISC2CPU` is accepted source/build-policy
+  working source; it dynamically matches `ApplePMU` and calls `sleepNow`,
+  `setSpeedNow` and `cpuReset` through `IOService::callPlatformFunction`.
 - Snow `xnu-1504.15.3` calls `prepareForSleep` and `recoverFromSleep`
   around the PPC `kIOPMProcessorSpeedChange` kernel sleep transition.
 - active `PowerManagement-211.14/pmconfigd` restores the PPC listener for
@@ -91,11 +94,8 @@ authority.
 These consumers mean ApplePMU is not merely an ADB/PC Card optional dependency:
 it sits on canonical PowerPC I²C, graphics and platform power-management paths.
 
-### Present but not yet accepted as ApplePMU consumers
+### Retained but not yet accepted as ApplePMU consumers
 
-- `AppleMacRISC2PE-187.0.5/MacRISC2CPU` is present in the working source but
-  its platform target remains outside acceptance; it consumes `sleepNow`,
-  `setSpeedNow` and `cpuReset`.
 - `IOPCCardFamily-48/ApplePMUPCCardEject` remains a separate unaccepted target
   consuming `sendMiscCommand` plus interrupt registration/deregistration.
 - `IOADBFamily-6/IOPMUADBController` remains preserved for provenance but is
