@@ -1,0 +1,63 @@
+{
+  "component": "libauto-141.2",
+  "classification": "PPC64 follow-on build-policy restoration on Apple's exact archived late-Snow libauto-141.2 source",
+  "immutable_donor": "historical/donors/libauto-141.2",
+  "immutable_donor_tree_sha": "67b88e8ab6dbdf598a68347e6c7d43d46f1aa3f8",
+  "prior_ppc32_acceptance_tree_sha": "67e0ce4271b18296433a1488267d64e9478aad5f",
+  "active_tree": "src/powerpc/libauto-141.2",
+  "active_tree_sha": "75246298197b90146f0e93db3bcc01c71b6f0e5d",
+  "active_delta": [
+    "auto.xcodeproj/project.pbxproj"
+  ],
+  "architecture_scope": {
+    "restored": [
+      "ppc",
+      "ppc64"
+    ],
+    "cumulative_project_lists": [
+      {
+        "configuration_id": "39B520070957B18600E999B7",
+        "scope": "PBXProject Debug",
+        "reason": "project-level architecture list inherited by compatibility shim dylib"
+      },
+      {
+        "configuration_id": "39B520080957B18600E999B7",
+        "scope": "PBXProject Release",
+        "reason": "project-level architecture list inherited by compatibility shim dylib"
+      },
+      {
+        "configuration_id": "B32408E70F142212006C44EB",
+        "scope": "libauto.a Debug",
+        "reason": "static LibSystem GC target architecture list"
+      },
+      {
+        "configuration_id": "B32408E80F142212006C44EB",
+        "scope": "libauto.a Release",
+        "reason": "static LibSystem GC target architecture list"
+      }
+    ],
+    "aggregate_target": "LibSystem",
+    "aggregate_dependencies": [
+      "compatibility shim dylib",
+      "libauto.a"
+    ]
+  },
+  "predecessor_evidence": {
+    "project": "autozone-77.1",
+    "archive_sha256": "7c4bd3624b3d8fb02bffe8c8eafa2f6f6d43dc5a81885f552726cc0b11bcc1d4",
+    "mirror_repository": "takuma104/iphone-macruby",
+    "mirror_commit": "1e04cdbb5f9fd362558803c03d9c3815f9df8a9c",
+    "project_blob": "a87939eb9e9bbb7d385cdb709930e4066bfc1541",
+    "demonstrated_policy": "Deployment ARCHS contains i386, ppc, ppc64, x86_64"
+  },
+  "ppc64_source_evidence": {
+    "AutoConfiguration.h": "__ppc64__ shares the 64-bit arena, pointer-size and allocation-quantum geometry with x86_64.",
+    "AutoDefs.h": "__ppc64__ has cntlzd plus ldarx/cmpd/stdcx. atomic compare/exchange and PPC cache paths.",
+    "AutoThread.cpp": "__ppc64__ uses ppc_thread_state64_t, PPC_THREAD_STATE64_COUNT/PPC_THREAD_STATE64 and r1 stack-pointer capture.",
+    "auto_impl_utilities.c": "__ppc64__ has an explicit 64-bit stack-frame load path using ld.",
+    "AutoMemoryScanner.cpp": "The AltiVec fast scanner is intentionally __ppc__-only; PPC64 uses the generic pointer-size-aware conservative scanner."
+  },
+  "patch": "patches/libauto-141.2-libsystem-ppc64.patch",
+  "native_gate": "tools/native-libauto-141.2-ppc64-build.sh",
+  "validation_boundary": "exact-source identity plus PPC32/PPC64 source and build-policy closure only; no native compile, link, LibSystem integration or Objective-C GC runtime claim"
+}
