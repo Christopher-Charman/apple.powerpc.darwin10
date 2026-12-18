@@ -102,7 +102,7 @@ EXPECTED = {
     'src/releases/10.6/DirectoryService-621': ('bd53241aacad6a7e39e953a02f8663508bab9ce5', 391),
     'src/releases/10.6/libauto-141': ('af6613690cde12aba7da82927ba2c694045f5339', 114),
     'historical/donors/libauto-141.2': ('67b88e8ab6dbdf598a68347e6c7d43d46f1aa3f8', 115),
-    'src/powerpc/libauto-141.2': ('67e0ce4271b18296433a1488267d64e9478aad5f', 115),
+    'src/powerpc/libauto-141.2': ('75246298197b90146f0e93db3bcc01c71b6f0e5d', 115),
     'src/releases/10.6.8/libgcc-13': ('1b8d9722b0aebee3a8f250015e147d5138219677', 2),
     'src/releases/10.6.8/libedit-13': ('13615e39a599110aad2a4306cdfa2eb58cb744b9', 69),
     'src/releases/10.6.8/expat-9': ('4eb08fafdc775ee7a6a8664ebde11252cc7622e8', 136),
