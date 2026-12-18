@@ -1,0 +1,65 @@
+{
+  "component": "AppleMacRISC2PE-187.0.5",
+  "classification": "post-PR-463 PPC32 build-policy hardening; explicit architecture selection for the already accepted runtime KEXT graph",
+  "immutable_donor": "src/releases/10.5.8/AppleMacRISC2PE-187.0.5",
+  "immutable_donor_tree_sha": "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8",
+  "prior_acceptance": {
+    "pull_request": 463,
+    "active_tree_sha": "28284ca57517a9e8e3b1a117ea9c9a21311911ab",
+    "policy": "main and IOPlatformFunction validated ppc; four monitor targets gained VALID_ARCHS=ppc"
+  },
+  "active_tree": "src/powerpc/AppleMacRISC2PE-187.0.5",
+  "active_tree_sha": "5c9a9a84d54c80ae4718416b1e7e3875f379dfb0",
+  "active_delta": [
+    "AppleMacRISC2PE.xcodeproj/project.pbxproj"
+  ],
+  "follow_on_mutation": "add ARCHS=ppc to Development/Deployment/Default for all six already accepted runtime targets; retain all existing VALID_ARCHS=ppc settings",
+  "accepted_targets": [
+    "AppleMacRISC2PE",
+    "IOPlatformFunction",
+    "Portable_PlatformMonitor",
+    "PB5_1_PlatformMonitor",
+    "Portable2003_PlatformMonitor",
+    "Portable2004_PlatformMonitor"
+  ],
+  "excluded_target": {
+    "name": "PFParse",
+    "reason": "host-side PBXToolTarget; not part of the accepted runtime KEXT graph"
+  },
+  "architecture_policy": {
+    "selected": "ARCHS=ppc",
+    "validated": "VALID_ARCHS=ppc",
+    "configurations": [
+      "Development",
+      "Deployment",
+      "Default"
+    ],
+    "accepted_target_configurations": 18
+  },
+  "cumulative_patch": {
+    "path": "patches/AppleMacRISC2PE-187.0.5-explicit-ppc-arch.patch",
+    "applies_to": "immutable 10.5.8 donor",
+    "includes_prior_pr_463_monitor_VALID_ARCHS_delta": true
+  },
+  "historical_acceptance_artifacts_preserved": [
+    "patches/AppleMacRISC2PE-187.0.5-platform-monitors-ppc.patch",
+    "patches/AppleMacRISC2PE-187.0.5-platform-monitors-ppc.json",
+    "docs/provenance/AppleMacRISC2PE-187.0.5-platform-monitors-snow-source.md"
+  ],
+  "native_gate": "tools/native-applemacrisc2pe-ppc-build.sh",
+  "native_gate_policy": [
+    "Darwin 10 host",
+    "PowerPC host",
+    "SDKROOT=macosx10.6",
+    "MACOSX_DEPLOYMENT_TARGET=10.6",
+    "require all six accepted KEXT executables",
+    "thin ppc inspection",
+    "no KEXT loading"
+  ],
+  "runtime_boundaries": [
+    "ApplePMU remains non-active and provider-gated",
+    "IOPlatformPlugin/model matching remains runtime/hardware work",
+    "sleep/wake, DFS/voltage, MPIC/IPI, thermal/clamshell and device-tree behavior are not claimed"
+  ],
+  "validation_boundary": "build-policy/source-graph hardening only; no compile/link/KEXT-load/sleep-wake/DFS/thermal/hardware claim"
+}
