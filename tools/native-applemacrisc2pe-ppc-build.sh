@@ -53,6 +53,7 @@ xcodebuild \
   -project "$project" \
   -target AppleMacRISC2PE \
   -configuration Deployment \
+  SDKROOT=macosx10.6 \
   ARCHS=ppc \
   VALID_ARCHS=ppc \
   MACOSX_DEPLOYMENT_TARGET=10.6 \
@@ -65,6 +66,7 @@ cat "$run_dir/xcodebuild.log"
 found_main=0
 for name in \
   AppleMacRISC2PE \
+  IOPlatformFunction \
   Portable_PlatformMonitor \
   PB5_1_PlatformMonitor \
   Portable2003_PlatformMonitor \
@@ -72,12 +74,8 @@ for name in \
 do
   binary=$(find "$symroot" -type f -path "*/$name.kext/Contents/MacOS/$name" -print | head -1)
   if [ -z "$binary" ]; then
-    if [ "$name" = AppleMacRISC2PE ]; then
-      echo "AppleMacRISC2PE KEXT executable not found" >&2
-      exit 1
-    fi
-    echo "dependency_binary_not_emitted=$name" >> "$run_dir/result.txt"
-    continue
+    echo "$name KEXT executable not found" >&2
+    exit 1
   fi
 
   [ "$name" != AppleMacRISC2PE ] || found_main=1
