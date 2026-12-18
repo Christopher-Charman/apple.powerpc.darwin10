@@ -115,7 +115,7 @@ class ApplePMUHistoricalDonorTests(unittest.TestCase):
 
         current = CLIENT_CONTRACT.read_text(encoding="utf-8")
         self.assertIn("MacRISC2CPU", current)
-        self.assertIn("accepted as part of the", current)
+        self.assertIn("accepted source/build-policy", current)
         self.assertIn("ApplePMUPCCardEject", current)
         self.assertIn("accepted PPC32", current)
         self.assertIn("Immutable donor metadata boundary", current)
