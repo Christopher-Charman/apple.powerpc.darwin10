@@ -37,6 +37,6 @@ The relationships above are present in the donor source itself; they are not inf
 
 `AppleMacRiscPCI-3.4` is now also materialized unchanged at `src/powerpc/AppleMacRiscPCI-3.4/` after its PPC-only PCI/HT/PCIe/AGP bridge interfaces and AppleDART `IOMapper` contract were reconciled with Snow Leopard `IOPCIFamily-144` and XNU. Its direct `pmap_find_phys` dependency remains exported by Snow's System6.0 kernel export set. See `docs/provenance/AppleMacRiscPCI-3.4-snow-source.md`.
 
-`AppleMacRISC4PE` is now the remaining donor-only project in this original platform-foundation group. Its presence in the donor corpus does **not** establish that the Leopard platform expert can be installed unchanged into 10.6.8; it still requires its own XNU/IOKit KPI, processor/power-management, platform-function, matching and dependency review before active-tree promotion.
+`AppleMacRISC4PE-204.0.9` is separately accepted after Snow XNU/IOPCI/IOPlatformFunction review with a project-only PPC build-policy correction; its implementation remains donor-identical. Its ApplePMU/IOPMU sleep and processor-speed runtime paths remain provider-gated. See `docs/provenance/AppleMacRISC4PE-204.0.9-ppc-promotion.md`.
 
 No compilation, KEXT linking/loading, platform-function execution, interrupt manipulation, platform mutation or hardware validation is performed on PowerPC-Darwin.org.
