@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **18 December 2026** at canonical `PowerPC` `bae41ba2dff3630161e3d3aa235b3d7613298f84`, after PR #463 accepted the MacRISC2 main platform/CPU KEXT and four portable platform-monitor KEXTs for PPC32 source/API/build-policy coverage while preserving donor-identical implementation source. `PFParse` remains outside runtime acceptance, and MacRISC2CPU's ApplePMU calls remain a provider/runtime boundary pending native qualification and explicit promotion of the isolated ApplePMU reconstruction. The exact `libauto-141.2` PPC32/PPC64 source/build-policy closure remains active with native compile/link and GC runtime still unclaimed. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **18 December 2026** at canonical `PowerPC` `359bf2f5e00da1e259e418d3cf6082831a3ca9cb`, after PR #467 accepted the optional `IOPCCardFamily-48/ApplePMUPCCardEject` KEXT for PPC32 source/API/build-policy coverage. Its implementation/header/plist source remains donor-identical and only the Xcode project selects/validates `ppc`; ApplePMU attachment, interrupt delivery/timeouts and physical eject remain native/runtime/hardware gates. The MacRISC2 acceptance from PR #463 and exact `libauto-141.2` PPC32/PPC64 policy remain active with their native/runtime boundaries unchanged. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
 
 | Source measure | Current state |
 | --- | ---: |
@@ -14,7 +14,7 @@ The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public sour
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
-| Provenance documents under `docs/provenance/` | **392** |
+| Provenance documents under `docs/provenance/` | **393** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
 | Remaining source objective | **Dependency/donor closure and build-gated provider promotion** |
 
