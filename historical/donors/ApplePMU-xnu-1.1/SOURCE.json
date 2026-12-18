@@ -116,7 +116,7 @@
       "AppleMacRISC4PE-204.0.9/U3": "active platform source; waits for IOPMU resource",
       "xnu-1504.15.3/IOPMrootDomain": "active PPC path; prepareForSleep + recoverFromSleep",
       "PowerManagement-211.14/pmconfigd": "active PPC compatibility path; ApplePMU general-interest AutoWake/AutoPower messages",
-      "AppleMacRISC2PE-187.0.5/MacRISC2CPU": "source present but platform target not yet accepted; sleepNow + setSpeedNow + cpuReset",
+      "AppleMacRISC2PE-187.0.5/MacRISC2CPU": "accepted source/build-policy platform consumer; dynamic ApplePMU service match + sleepNow + setSpeedNow + cpuReset; runtime remains provider-gated",
       "IOPCCardFamily-48/ApplePMUPCCardEject": "preserved but unaccepted target; sendMiscCommand + interrupt register/deregister",
       "IOADBFamily-6/IOPMUADBController": "preserved but excluded from active build/personality; sendMiscCommand + interrupt register/deregister",
       "AppleGPIO-131.0.0/IOI2CDriveBayMGPIO": "ApplePMU fallback is source-commented and is not an active provider dependency"
