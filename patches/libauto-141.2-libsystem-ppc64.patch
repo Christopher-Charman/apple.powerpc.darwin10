@@ -1,0 +1,37 @@
+diff --git a/auto.xcodeproj/project.pbxproj b/auto.xcodeproj/project.pbxproj
+--- a/auto.xcodeproj/project.pbxproj
++++ b/auto.xcodeproj/project.pbxproj
+@@ -842,6 +842,7 @@
+ 				ARCHS = (
+ 					x86_64,
+ 					ppc,
++					ppc64,
+ 					i386,
+ 				);
+ 				COPY_PHASE_STRIP = NO;
+@@ -858,6 +859,7 @@
+ 				ARCHS = (
+ 					x86_64,
+ 					ppc,
++					ppc64,
+ 					i386,
+ 				);
+ 				COPY_PHASE_STRIP = NO;
+@@ -945,6 +947,8 @@
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				ARCHS = (
+ 					x86_64,
++					ppc,
++					ppc64,
+ 					i386,
+ 				);
+ 				BUILD_VARIANTS = normal;
+@@ -966,6 +970,8 @@
+ 				ALWAYS_SEARCH_USER_PATHS = NO;
+ 				ARCHS = (
+ 					x86_64,
++					ppc,
++					ppc64,
+ 					i386,
+ 				);
+ 				BUILD_VARIANTS = (

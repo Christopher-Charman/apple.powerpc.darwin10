@@ -400,19 +400,28 @@ its pristine 115-file Git tree is
 differs from 141 and therefore supersedes the interim active 141 tree rather
 than coexisting as a competing implementation.
 
-The exact 141.2 Xcode project preserves the same demonstrated PPC32 defect:
-Snow's `LibSystem` aggregate depends on the new `libauto.a` target plus the
-compatibility dylib, but the static target's Debug/Release `ARCHS` list only
-Intel. Because the implementation retains PPC/PPC64 paths and the pinned
-`autozone-77.1` predecessor explicitly shipped PowerPC project policy, the
-active `src/powerpc/libauto-141.2/` tree restores `ppc` to those two
-configurations only. PPC64 remains a separate review boundary.
+The exact 141.2 Xcode project preserves a demonstrated PowerPC build-policy
+defect: Snow's `LibSystem` aggregate depends on the new `libauto.a` target
+plus the compatibility dylib, while the relevant architecture lists omit part
+or all of the implementation's retained PowerPC support. The source contains
+explicit PPC32 and PPC64 arena, atomic, thread-state and stack paths, and the
+pinned Apple `autozone-77.1` predecessor explicitly shipped `ppc64` in its
+Deployment architecture policy.
+
+The active `src/powerpc/libauto-141.2/` tree now restores both `ppc` and
+`ppc64` across the four lists that govern the Snow LibSystem products:
+PBXProject Debug/Release and `libauto.a` Debug/Release. The compatibility
+shim has no target-local `ARCHS` and therefore inherits the project-level
+PowerPC64 policy. The cumulative active tree is
+`75246298197b90146f0e93db3bcc01c71b6f0e5d`; all implementation sources
+remain byte-identical to the exact donor.
 
 The verified consumer `DSTools-134/DSObjCWrappers.framework` remains the
-concrete Objective-C GC dependency. Source/build-policy acceptance is PPC32
-only and does not imply successful native build, LibSystem integration, or
-Objective-C GC runtime behavior; see
-`docs/provenance/libauto-141.2-objc-gc-dependency.md`.
+concrete Objective-C GC dependency. Source/build-policy acceptance now covers
+PPC32 and PPC64, but does not imply successful native build, LibSystem
+integration, Objective-C GC runtime behavior or G5 validation; see
+`docs/provenance/libauto-141.2-objc-gc-dependency.md` and
+`docs/provenance/libauto-141.2-ppc64-source.md`.
 
 ## Notification-service source uplift
 
