@@ -1645,6 +1645,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Portable_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1672,6 +1673,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Portable_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1697,6 +1699,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Portable_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1727,6 +1730,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = PB5_1_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1754,6 +1758,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = PB5_1_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1779,6 +1784,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = PB5_1_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1809,6 +1815,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Portable2003_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1836,6 +1843,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Portable2003_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1861,6 +1869,7 @@
 				OTHER_REZFLAGS = "";
 				PRODUCT_NAME = Portable2003_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1891,6 +1900,7 @@
 				OTHER_REZFLAGS = "\U0001";
 				PRODUCT_NAME = Portable2004_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1918,6 +1928,7 @@
 				OTHER_REZFLAGS = "\U0001";
 				PRODUCT_NAME = Portable2004_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
@@ -1943,6 +1954,7 @@
 				OTHER_REZFLAGS = "\U0001";
 				PRODUCT_NAME = Portable2004_PlatformMonitor;
 				SECTORDER_FLAGS = "";
+				VALID_ARCHS = ppc;
 				WARNING_CFLAGS = (
 					"-Wmost",
 					"-Wno-four-char-constants",
