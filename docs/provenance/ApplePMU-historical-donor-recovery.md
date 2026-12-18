@@ -38,15 +38,17 @@ PC Card:
   state;
 - `AppleMacRISC4PE-204.0.9`: `IOPMU` resource plus `sleepNow` /
   `setSpeedNow` CPU transitions;
+- accepted `AppleMacRISC2PE-187.0.5/MacRISC2CPU`: dynamic `ApplePMU` service
+  match plus `sleepNow`, `setSpeedNow` and `cpuReset` platform functions;
 - Snow `xnu-1504.15.3`: `prepareForSleep` / `recoverFromSleep` around the
   PPC processor-speed-change sleep transition;
 - active `PowerManagement-211.14/pmconfigd`: legacy ApplePMU AutoWake /
   AutoPower interest messages.
 
-Additional source-present boundaries remain `MacRISC2CPU` (`sleepNow`,
-`setSpeedNow`, `cpuReset`), the unaccepted
-`ApplePMUPCCardEject` target, and the deliberately excluded
-`IOPMUADBController`.
+Remaining source-present but unaccepted consumer boundaries are the
+`ApplePMUPCCardEject` target and the deliberately excluded
+`IOPMUADBController`. MacRISC2CPU is now accepted source/build-policy working
+source; its PMU-dependent runtime behavior remains provider-gated.
 
 `IOI2CDriveBayGPIO` is not an ApplePMU blocker: its ApplePMU fallback is
 disabled inside Apple's source comment and its compiled interrupt path uses the
