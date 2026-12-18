@@ -10,7 +10,7 @@ ACTIVE = ROOT / "src/powerpc/AppleMacRISC2PE-187.0.5"
 DONOR = ROOT / "src/releases/10.5.8/AppleMacRISC2PE-187.0.5"
 MANIFEST = ROOT / "patches/AppleMacRISC2PE-187.0.5-ioplatformfunction-snow-source.json"
 DONOR_TREE = "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8"
-ACTIVE_TREE = "28284ca57517a9e8e3b1a117ea9c9a21311911ab"
+ACTIVE_TREE = "5c9a9a84d54c80ae4718416b1e7e3875f379dfb0"
 COMMIT = "a47009027ed6522bf20bf0c367519bfd0450d251"
 
 
