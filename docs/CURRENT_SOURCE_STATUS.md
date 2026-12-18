@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `eb2a61938824b968d3d0d8e30a72439078e61442` after merged PR #460 on 17 December 2026. PR #460 replaces the interim active `libauto-141` dependency with Apple's exact archived late-Snow `libauto-141.2` source and preserves the reviewed PPC32 `LibSystem → libauto.a` architecture restoration on that exact donor; PPC64 remains a separate review boundary. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `263e311f07caf2a1239a82c5dbd3940b3dfff1cf` after merged PR #462 on 18 December 2026. PR #462 closes the exact `libauto-141.2` PPC64 source/build-policy boundary by retaining `ppc` and adding `ppc64` across the project and `libauto.a` architecture lists, backed by explicit 141.2 PPC64 implementation paths and Apple `autozone-77.1` precedent. Native compile/link, LibSystem integration and Objective-C GC runtime remain unclaimed. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 390 |
+| Total provenance documents under `docs/provenance/` | 391 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
