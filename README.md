@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **18 December 2026** at canonical `PowerPC` `eb2a61938824b968d3d0d8e30a72439078e61442`, after PR #460 replaced the interim active `libauto-141` dependency with Apple's exact archived late-Snow `libauto-141.2` source. The active `libauto-141.2` tree differs from its pristine 115-file donor only in `auto.xcodeproj/project.pbxproj`, where `ppc` is restored for the `libauto.a` Debug/Release path; PPC64 remains a separate review boundary and native Darwin 10 PowerPC compile/link validation is still required. `AppleUSBAudio-273.4.1` remains exact active donor source; the non-active Onyx/Toonie reconstructions and isolated ApplePMU provider likewise remain behind their native PPC gates. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **18 December 2026** at canonical `PowerPC` `263e311f07caf2a1239a82c5dbd3940b3dfff1cf`, after PR #462 closed the separately reviewed PPC64 source/build-policy boundary on Apple's exact archived late-Snow `libauto-141.2` source. The active tree still differs from its pristine 115-file donor only in `auto.xcodeproj/project.pbxproj`: `ppc` and `ppc64` are restored across PBXProject Debug/Release and `libauto.a` Debug/Release, while native Darwin 10 compile/link, LibSystem integration, Objective-C GC runtime and G5 validation remain separate gates. `AppleUSBAudio-273.4.1` remains exact active donor source; the non-active Onyx/Toonie reconstructions and isolated ApplePMU provider likewise remain behind their native PPC gates. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/provider closure continues.
 
 | Source measure | Current state |
 | --- | ---: |
@@ -14,7 +14,7 @@ The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public sour
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
-| Provenance documents under `docs/provenance/` | **390** |
+| Provenance documents under `docs/provenance/` | **391** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
 | Remaining source objective | **Dependency/donor closure and build-gated provider promotion** |
 
