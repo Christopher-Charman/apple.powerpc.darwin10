@@ -61,5 +61,15 @@
   ],
   "cumulative_patch": "patches/IOPCCardFamily-48-pmu-eject-ppc.patch",
   "native_gate": "tools/native-iopccardfamily-48-pmu-eject-ppc-build.sh",
-  "validation_boundary": "source/API/build-policy only; no native compile/link, KEXT load, PMU attachment, physical eject or hardware claim"
+  "validation_boundary": "source/API/build-policy only; no native compile/link, KEXT load, PMU attachment, physical eject or hardware claim",
+  "native_gate_policy": [
+    "Darwin 10 host",
+    "PowerPC host",
+    "SDKROOT=macosx10.6",
+    "MACOSX_DEPLOYMENT_TARGET=10.6",
+    "ARCHS=ppc",
+    "VALID_ARCHS=ppc",
+    "thin ppc executable inspection",
+    "no KEXT loading"
+  ]
 }
