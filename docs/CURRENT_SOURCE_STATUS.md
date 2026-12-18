@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `bf46d6c870b2f80339bfd3b3ff0fe6f2dc816687` after merged PR #458 on 17 December 2026. PR #458 promotes `libauto-141` as an active same-era Snow dependency and restores the PPC32 `LibSystem → libauto.a` architecture path while retaining PPC64 as a separate review boundary. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `eb2a61938824b968d3d0d8e30a72439078e61442` after merged PR #460 on 17 December 2026. PR #460 replaces the interim active `libauto-141` dependency with Apple's exact archived late-Snow `libauto-141.2` source and preserves the reviewed PPC32 `LibSystem → libauto.a` architecture restoration on that exact donor; PPC64 remains a separate review boundary. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
