@@ -1,0 +1,37 @@
+name: Native PowerPC qualification suite source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - tools/native-*-ppc-build.sh
+      - tools/native-ppc-darwin10-smoke.sh
+      - tools/native-ppc-qualification-suite.sh
+      - tests/test_native_powerpc_qualification_suite.py
+      - docs/NATIVE_POWERPC_CI.md
+      - .github/workflows/native-ppc-qualification-suite-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - tools/native-*-ppc-build.sh
+      - tools/native-ppc-darwin10-smoke.sh
+      - tools/native-ppc-qualification-suite.sh
+      - tests/test_native_powerpc_qualification_suite.py
+      - docs/NATIVE_POWERPC_CI.md
+      - .github/workflows/native-ppc-qualification-suite-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify aggregate native qualification orchestration
+        run: python3 -m unittest -v tests.test_native_powerpc_qualification_suite
