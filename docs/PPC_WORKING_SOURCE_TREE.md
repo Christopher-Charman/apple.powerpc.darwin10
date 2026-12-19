@@ -185,7 +185,7 @@ The accepted `configd-293.8` desktop tree remains unchanged at
 targets now have an explicit dependency classification: the PPP controller
 headers/MIG definition close against active Snow `ppp-412.5`; CoreFoundation,
 IOKit, Security, libedit, libbsm and AppleTalk are represented by active source
-components; project-built SystemConfiguration products remain internal.
+components; SystemConfiguration.framework and the six static plugin-library targets remain project-internal.
 
 The AppleInternal `AspenSDK.xcconfig` and `IndigoSDK.xcconfig` references are
 not consumed by any of the 46 accepted desktop Debug/Release configurations;
