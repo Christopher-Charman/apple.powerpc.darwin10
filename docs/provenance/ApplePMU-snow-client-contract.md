@@ -132,28 +132,35 @@ The reconstruction problem is therefore primarily a **later ABI and lifecycle
 adaptation over an Apple-origin transport**, not a new PMU protocol
 implementation.
 
-## Still unresolved before provider promotion
+## Provider-promotion gate after source closure
 
 The later public Apple source graph does not expose a source-complete
-Leopard/Snow ApplePMU provider. Before a provider can enter `src/powerpc/`,
-the reconstruction must resolve and regression-guard:
+Leopard/Snow ApplePMU provider, so the isolated reconstruction remains outside
+`src/powerpc/`. The original client-contract checklist is now source-closed
+and regression-guarded:
 
 - `IOPMU` resource publication;
 - the later `callPlatformFunction` dispatcher;
 - multi-client PMU interrupt registration/removal and callback fan-out;
-- exact `sleepNow` lifecycle/interrupt sequencing;
-- exact `setSpeedNow` hardware command semantics;
+- `sleepNow` lifecycle/interrupt sequencing;
+- the recovered PowerMac `setSpeedNow` PMU command semantics;
 - `cpuReset` mapping;
 - `prepareForSleep` / `recoverFromSleep` semantics used by Snow XNU;
-- legacy AutoWake/AutoPower service-message behavior expected by the restored
-  `pmconfigd` path;
-- compatibility of the historical driver's IOKit/workloop/interrupt APIs with
-  Snow XNU.
+- legacy AutoWake/AutoPower service-message behavior and the distinct recovered
+  wake/startup timer hardware paths;
+- Snow AppleCuda-compatible FileServer, SleepNow and explicit unsupported
+  `WakeOnRing` user-client behavior;
+- compatibility of the historical transport with Snow IOKit/workloop,
+  power-source, root-domain and interrupt APIs;
+- external later consumers for I²C, platform CPU, PC Card eject and PMU-backed
+  ADB without recreating obsolete internal ADB/NVRAM children.
 
-No unresolved semantic should be filled by assumption. Apple source is the
-implementation authority; published Snow/Leopard Apple consumers define the
-required ABI; pinned OpenPMU material may be used only where it supplies
-explicit reconstruction evidence.
+The remaining provider-promotion gate is native Darwin 10 PowerPC compile/link
+qualification of the isolated target, followed by explicit active-source
+promotion and runtime/hardware validation. No unresolved source semantic is to
+be filled by assumption. Apple source remains the implementation authority;
+published Snow/Leopard Apple consumers define the required ABI; pinned OpenPMU
+material is used only where it supplies explicit reconstruction evidence.
 
 
 ## Immutable donor metadata boundary — 18 December 2026
