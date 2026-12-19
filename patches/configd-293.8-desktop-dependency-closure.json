@@ -1,0 +1,62 @@
+{
+  "component": "configd-293.8",
+  "acceptance_class": "desktop dependency/source closure with native PPC32 gate",
+  "active_tree": "a5d5687cf5a700140d240297122d9a441d80cdd6",
+  "pristine_tree": "a58e10c4742c06267702f41fdb6751f6bc94a8db",
+  "active_source_mutation": "none",
+  "accepted_desktop_target_count": 23,
+  "accepted_desktop_configuration_count": 46,
+  "appleinternal_xcconfigs": {
+    "AspenSDK.xcconfig": "deferred embedded configurations only",
+    "IndigoSDK.xcconfig": "deferred embedded/embedded-simulator configurations only",
+    "accepted_desktop_configs_use_base_xcconfig": false
+  },
+  "ppp_dependency": {
+    "provider_component": "ppp-412.5",
+    "provider_root": "src/powerpc/ppp-412.5/Controller",
+    "inputs": [
+      "ppp_msg.h",
+      "pppcontroller_types.h",
+      "pppcontroller.defs"
+    ],
+    "consumer_sources": [
+      "SystemConfiguration.fproj/SCNetworkConnection.c",
+      "SystemConfiguration.fproj/SCNetworkReachability.c",
+      "SystemConfiguration.fproj/pppcontroller.defs"
+    ],
+    "status": "source-represented"
+  },
+  "external_dependencies": {
+    "source_represented": {
+      "CoreFoundation.framework": "src/powerpc/CF-550.43",
+      "IOKit.framework": "src/powerpc/IOKitUser-514.16.50",
+      "Security.framework": "src/powerpc/Security-55002",
+      "libedit.dylib": "src/powerpc/libedit-13",
+      "libbsm.dylib": "src/powerpc/OpenBSM-21",
+      "AppleTalk.framework": "src/powerpc/AppleTalk-95"
+    },
+    "project_internal": [
+      "SystemConfiguration.framework",
+      "libsystem_configuration.a"
+    ],
+    "snow_sdk_interface": [
+      "ApplicationServices.framework",
+      "System.framework/PrivateHeaders",
+      "libSystem/BSD/Mach/dispatch/notify/resolver interfaces"
+    ]
+  },
+  "native_gate": "tools/native-configd-293.8-ppc-build.sh",
+  "native_gate_policy": [
+    "Darwin 10 host",
+    "PowerPC host",
+    "Release configuration",
+    "SDKROOT=macosx10.6",
+    "MACOSX_DEPLOYMENT_TARGET=10.6",
+    "ARCHS=ppc",
+    "VALID_ARCHS=ppc",
+    "all 23 accepted desktop targets attempted",
+    "representative thin PPC Mach-O inspection",
+    "no install or runtime/network action"
+  ],
+  "validation_boundary": "source/dependency classification only; native compile/link, installed-system integration, embedded targets and runtime/network behavior remain separate"
+}
