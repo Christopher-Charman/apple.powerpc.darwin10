@@ -549,6 +549,33 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             self.assertIn("data->getLength() == sizeof(UInt32)", branch)
             self.assertIn("return kIOReturnSuccess;", branch)
 
+    def test_wake_on_ring_matches_snow_applecuda_unsupported_contract(self):
+        userclient = (
+            CANDIDATE / "ApplePMUUserClient.cpp"
+        ).read_text(encoding="latin-1")
+        cuda_userclient = (
+            ROOT / "src/powerpc/AppleCuda-110.0.2/AppleCudaUserClient.cpp"
+        ).read_text(encoding="latin-1")
+
+        for source in (userclient, cuda_userclient):
+            start = source.index('dict->getObject("WakeOnRing")')
+            next_property = source.find("dict->getObject(", start + 1)
+            end = next_property if next_property != -1 else len(source)
+            branch = source[start:end]
+            self.assertIn("OSDynamicCast", branch)
+            self.assertIn("OSData", branch)
+            self.assertIn("kIOReturnUnsupported", branch)
+
+        manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
+        compatibility = manifest["userclient_compatibility"]
+        self.assertIn(
+            "WakeOnRing OSData compatibility rejection with kIOReturnUnsupported matching Snow AppleCuda",
+            compatibility["implemented"],
+        )
+        self.assertEqual(compatibility["deliberately_unimplemented"], [])
+        self.assertIn("no PMU modem-ring hardware protocol is inferred",
+                      compatibility["boundary"])
+
     def test_snow_scheduler_uses_root_domain_relative_seconds(self):
         scheduler = (
             ROOT
@@ -604,10 +631,11 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             "private AutoPowerPriv direct PMU startup programming from Snow relative seconds",
             compatibility["implemented"],
         )
-        self.assertEqual(
-            compatibility["deliberately_unimplemented"],
-            ["WakeOnRing"],
+        self.assertIn(
+            "WakeOnRing OSData compatibility rejection with kIOReturnUnsupported matching Snow AppleCuda",
+            compatibility["implemented"],
         )
+        self.assertEqual(compatibility["deliberately_unimplemented"], [])
 
         startup = manifest["scheduled_power_on_reconstruction"]
         self.assertEqual(startup["wire_command"], "kPMUstartupTimer 0x8E")
