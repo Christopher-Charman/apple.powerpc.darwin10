@@ -8,8 +8,8 @@ modify the active configd source tree.
 
 The accepted component remains:
 
-- active tree: `a5d5687cf5a700140d240297122d9a441d80cdd6`;
-- pristine 10.6.8 tree: `a58e10c4742c06267702f41fdb6751f6bc94a8db`;
+- active tree: `bd7319c67eb751a0c744d2761526664c04461c5f`;
+- pristine 10.6.8 tree: `4464e775e1623031a5a749ec1c93a35b9907d32e`;
 - only active-tree delta: `configd.xcodeproj/project.pbxproj`;
 - accepted scope: the 23 desktop source-producing targets already constrained
   to PPC32 by the prior acceptance.
