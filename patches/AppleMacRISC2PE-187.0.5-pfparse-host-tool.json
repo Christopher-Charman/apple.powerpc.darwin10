@@ -1,0 +1,48 @@
+{
+  "component": "AppleMacRISC2PE-187.0.5/PFParse",
+  "acceptance_class": "host-side platform-function parser utility",
+  "source_tree": "src/powerpc/AppleMacRISC2PE-187.0.5",
+  "source_tree_sha": "28284ca57517a9e8e3b1a117ea9c9a21311911ab",
+  "recovered_source_tree": "src/releases/10.5.8/AppleMacRISC2PE-187.0.5",
+  "recovered_source_tree_sha": "3f27ade4fda1d317cd8e38fd9ac78594a6d89cb8",
+  "pfparse_mutation": "none",
+  "source_blob_mutation": "none",
+  "existing_component_delta": [
+    "AppleMacRISC2PE.xcodeproj/project.pbxproj"
+  ],
+  "target": {
+    "name": "PFParse",
+    "id": "B00EEA8D0416BED705CE0DA1",
+    "type": "PBXToolTarget",
+    "install_path": "/usr/local/bin",
+    "dependencies": [],
+    "sources": [
+      "IOPlatformFunction/PFParse.c",
+      "IOPlatformFunction/IOPlatformFunction.cpp"
+    ],
+    "configurations": {
+      "Development": "17929D8A0B93E011009C14FB",
+      "Deployment": "17929D8B0B93E011009C14FB",
+      "Default": "17929D8C0B93E011009C14FB"
+    }
+  },
+  "project_architecture_policy": "host-native: PFParse configurations intentionally omit ARCHS and VALID_ARCHS; PowerPC qualification selects ppc externally",
+  "source_contract": [
+    "PFParse.c provides main(), built-in -s standard tests, and stdin parsing",
+    "IOPlatformFunction.h selects user-space stdio/libkern OSTypes under PFPARSE",
+    "IOPlatformFunction.cpp excludes kernel object/metaclass code under PFPARSE",
+    "getNextCommand, scanSubCommand and scanCommand remain available to the host parser"
+  ],
+  "native_gate": "tools/native-applemacrisc2pe-pfparse-ppc-build.sh",
+  "native_gate_policy": [
+    "Darwin 10 host",
+    "PowerPC host",
+    "SDKROOT=macosx10.6",
+    "MACOSX_DEPLOYMENT_TARGET=10.6",
+    "ARCHS=ppc",
+    "VALID_ARCHS=ppc",
+    "thin ppc executable inspection",
+    "no KEXT loading or hardware action"
+  ],
+  "validation_boundary": "source/API/host-build-policy acceptance only; no native compile/link, PFParse execution, KEXT build/load, ApplePMU runtime, platform-function execution or hardware claim"
+}
