@@ -1,0 +1,63 @@
+{
+  "target": "10.6.8 PowerPC reconstruction",
+  "component": "IOADBFamily-6/IOPMUADBController",
+  "acceptance_class": "PMU-backed ADB consumer source/API/build-policy",
+  "source_tree": "src/powerpc/IOADBFamily-6",
+  "source_tree_sha": "894750c7a79597a68534e56a230e12b2e96a9443",
+  "recovered_source": "src/releases/10.5.8/IOADBFamily-6",
+  "recovered_source_tree_sha": "2a1a5e26636168143bdff3a3def412f004ffea1c",
+  "upstream_repository": "https://github.com/apple-oss-distributions/IOADBFamily",
+  "upstream_tag": "IOADBFamily-6",
+  "upstream_commit": "228caa6338975842d71d2bb671c967214c02d83b",
+  "mutation": "project-build-policy-only",
+  "changed_files": [
+    "IOADBFamily.pbproj/project.pbxproj"
+  ],
+  "source_blob_mutation": "none",
+  "architecture": {
+    "accepted_arch": "ppc",
+    "valid_archs": "ppc"
+  },
+  "accepted_sources": [
+    "IOADBBus/IOADBBus.cpp",
+    "IOADBBus/IOADBController.cpp",
+    "IOADBBus/IOADBControllerUserClient.cpp",
+    "IOADBBus/IOADBDevice.cpp",
+    "platform/drvApplePMU/IOPMUADBController.cpp"
+  ],
+  "restored_pmu_boundary": {
+    "source": "platform/drvApplePMU/IOPMUADBController.cpp",
+    "header": "platform/drvApplePMU/IOPMUADBController.h",
+    "compiled": true,
+    "exported_header": true,
+    "personality_published": true,
+    "provider_match": "ApplePMU",
+    "provider_mode": "dynamic IOService runtime boundary",
+    "platform_functions": [
+      "sendMiscCommand",
+      "registerForPMUInterrupts",
+      "deRegisterClient"
+    ]
+  },
+  "apple_pmu_provider": {
+    "active_source_promoted": false,
+    "reconstruction": "historical/reconstructions/ApplePMU-snow-adapter",
+    "contract_closed_at_source_level": true,
+    "native_compile_link_required": true,
+    "runtime_hardware_required": true
+  },
+  "cumulative_patch": "patches/IOADBFamily-6-pmu-adb-ppc.patch",
+  "native_gate": "tools/native-ioadbfamily-6-pmu-adb-ppc-build.sh",
+  "native_gate_policy": [
+    "Darwin 10 host",
+    "PowerPC host",
+    "SDKROOT=macosx10.6",
+    "MACOSX_DEPLOYMENT_TARGET=10.6",
+    "ARCHS=ppc",
+    "VALID_ARCHS=ppc",
+    "thin ppc KEXT executable inspection",
+    "no KEXT loading or ADB/hardware action"
+  ],
+  "supersedes_active_state": "42f6b32802beffb62eed375cf25eb519415df19a provider-neutral core-only acceptance",
+  "validation_boundary": "source/API/build-policy consumer acceptance only; no native compile/link, ApplePMU promotion/attachment, interrupt delivery, ADB traffic, HID/input event, sleep/wake or hardware claim"
+}
