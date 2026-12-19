@@ -181,7 +181,7 @@ The exact Leopard `AppleADBKeyboard-239.1`, `AppleADBMouse-212`, and `AppleADBBu
 ## PowerPC configd-293.8 desktop dependency closure
 
 The accepted `configd-293.8` desktop tree remains unchanged at
-`a5d5687cf5a700140d240297122d9a441d80cdd6`. Its 23 accepted PPC32 desktop
+`bd7319c67eb751a0c744d2761526664c04461c5f`, derived from pristine release tree `4464e775e1623031a5a749ec1c93a35b9907d32e` by the already accepted project-only PPC32 target metadata delta. Its 23 accepted PPC32 desktop
 targets now have an explicit dependency classification: the PPP controller
 headers/MIG definition close against active Snow `ppp-412.5`; CoreFoundation,
 IOKit, Security, libedit, libbsm and AppleTalk are represented by active source
