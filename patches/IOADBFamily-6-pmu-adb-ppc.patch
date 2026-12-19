@@ -1,0 +1,10 @@
+--- a/src/powerpc/IOADBFamily-6/IOADBFamily.pbproj/project.pbxproj
++++ b/src/powerpc/IOADBFamily-6/IOADBFamily.pbproj/project.pbxproj
+@@ -97,6 +97,7 @@
+ 				OTHER_LDFLAGS = "";
+ 				OTHER_REZFLAGS = "";
+ 				PRODUCT_NAME = IOADBFamily;
++				VALID_ARCHS = ppc;
+ 				SECTORDER_FLAGS = "";
+ 				WARNING_CFLAGS = "-Wmost -Wno-four-char-constants -Wno-unknown-pragmas";
+ 				WRAPPER_EXTENSION = kext;

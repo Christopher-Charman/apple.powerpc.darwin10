@@ -39,3 +39,19 @@ No compilation, KEXT loading, input-device mutation, ADB bus traffic, or hardwar
 Exact project delta: `patches/IOADBFamily-6-core-ppc.patch`.
 Manifest: `patches/IOADBFamily-6-core-ppc.json`.
 Regression: `tests/test_ioadb_core_snow_source.py`.
+
+
+## Follow-on state — 19 December 2026
+
+This record intentionally preserves the earlier core-only acceptance at tree
+`42f6b32802beffb62eed375cf25eb519415df19a`. It is no longer the current
+active IOADBFamily state.
+
+After the later ApplePMU client contract was source-closed, the donor-identical
+`IOPMUADBController` source/header and Apple personality were separately
+re-admitted. The current active IOADBFamily tree is
+`894750c7a79597a68534e56a230e12b2e96a9443`; its only donor delta is still
+`VALID_ARCHS = ppc`. See
+`docs/provenance/IOADBFamily-6-pmu-adb-snow-source.md`. The ApplePMU provider
+itself remains non-active pending its native PowerPC gate and explicit
+promotion.

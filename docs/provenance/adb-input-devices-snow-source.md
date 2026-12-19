@@ -25,7 +25,7 @@ All three KEXT personalities match `IOProviderClass = IOADBDevice`. Active `IOAD
 - `handlerID()` / `defaultHandlerID()`;
 - `setHandlerID()`.
 
-The provider-neutral IOADB core is active at tree `42f6b32802beffb62eed375cf25eb519415df19a`. The separately restored `AppleCuda-110.0.2` tree `8ddd28d2474a1ac432fe35d31b4e6f4e253d1cb2` supplies an open CUDA-era concrete ADB controller.
+Active `IOADBFamily-6` is now tree `894750c7a79597a68534e56a230e12b2e96a9443`: the donor-complete IOADB KEXT with its PMU-backed controller restored and the single PPC32 build-policy delta retained. The separately restored `AppleCuda-110.0.2` tree `8ddd28d2474a1ac432fe35d31b4e6f4e253d1cb2` continues to supply the independent open CUDA-era concrete ADB controller.
 
 ## Snow IOHID continuity
 
@@ -45,7 +45,7 @@ Grouping the three devices therefore closes their mutual source/service dependen
 
 The keyboard retains PowerBook-era device-tree lookups containing `via-pmu` and comments describing PMU transport. The compiled driver does not service-match `ApplePMU`, register for PMU interrupts or invoke PMU misc-command APIs; F-key/LED device traffic is issued through the accepted `IOADBDevice` register interface.
 
-Those device-tree paths are hardware-layout/runtime behavior, not acceptance of an ApplePMU service. Historical ApplePMU implementation source from Darwin 1.0/xnu-1.1 is now pinned as donor evidence, with later OpenDarwin/XPostFacto OpenPMU retained as interface-reconstruction evidence; neither is an accepted Snow Leopard provider. The PMU-backed IOADB controller therefore remains excluded from the active IOADBFamily build.
+Those device-tree paths are hardware-layout/runtime behavior, not evidence that the input-device KEXTs directly depend on ApplePMU. Historical ApplePMU implementation source from Darwin 1.0/xnu-1.1 remains pinned as donor evidence, with later OpenDarwin/XPostFacto OpenPMU retained as interface-reconstruction evidence; neither is promoted as the active Snow Leopard provider. The PMU-backed `IOPMUADBController` is now separately accepted in active IOADBFamily because its dynamic consumer contract is source-closed; actual ApplePMU attachment, ADB interrupts and bus traffic remain provider/native/runtime gates.
 
 The donors also contain native multi-byte ADB field reads that were authored for big-endian PowerPC. Constraining the KEXTs to `ppc` preserves that source assumption instead of pretending the same source is architecture-neutral.
 

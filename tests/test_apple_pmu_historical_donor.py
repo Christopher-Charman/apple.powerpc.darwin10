@@ -168,7 +168,7 @@ class ApplePMUHistoricalDonorTests(unittest.TestCase):
         self.assertIn('"prepareForSleep"', root_domain)
         self.assertIn('"recoverFromSleep"', root_domain)
 
-    def test_retained_consumers_define_additional_provider_contract(self):
+    def test_accepted_consumers_define_additional_provider_contract(self):
         risc2 = (MACRISC2 / "MacRISC2CPU.cpp").read_text(encoding="latin-1")
         pccard = (
             PCCARD / "pmueject/ApplePMUPCCardEject.cpp"
@@ -186,12 +186,14 @@ class ApplePMUHistoricalDonorTests(unittest.TestCase):
             self.assertIn('"deRegisterClient"', source)
 
         manifest = json.loads(
-            (ROOT / "patches/IOADBFamily-6-core-ppc.json").read_text(
+            (ROOT / "patches/IOADBFamily-6-pmu-adb-ppc.json").read_text(
                 encoding="utf-8"
             )
         )
-        self.assertFalse(manifest["excluded_pmu_boundary"]["compiled"])
-        self.assertFalse(manifest["excluded_pmu_boundary"]["exported_header"])
+        self.assertTrue(manifest["restored_pmu_boundary"]["compiled"])
+        self.assertTrue(manifest["restored_pmu_boundary"]["exported_header"])
+        self.assertTrue(manifest["restored_pmu_boundary"]["personality_published"])
+        self.assertFalse(manifest["apple_pmu_provider"]["active_source_promoted"])
 
     def test_powermanagement_listens_for_legacy_applepmu_messages(self):
         source = (

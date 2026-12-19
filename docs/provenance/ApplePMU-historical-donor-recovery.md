@@ -45,7 +45,7 @@ PC Card:
 - active `PowerManagement-211.14/pmconfigd`: legacy ApplePMU AutoWake /
   AutoPower interest messages.
 
-`IOPCCardFamily-48/ApplePMUPCCardEject` is now accepted source/API/build-policy working source for PPC32 and consumes the reconstructed interrupt-registration/deregistration plus `sendMiscCommand` ABI. Its ApplePMU attachment, interrupt delivery and physical eject behavior remain provider/native/hardware gates. The remaining source-present but unaccepted consumer boundary is the deliberately excluded `IOPMUADBController`. MacRISC2CPU remains accepted source/build-policy working source with PMU-dependent runtime behavior provider-gated.
+`IOPCCardFamily-48/ApplePMUPCCardEject` is accepted source/API/build-policy working source for PPC32 and consumes the reconstructed interrupt-registration/deregistration plus `sendMiscCommand` ABI. `IOADBFamily-6/IOPMUADBController` is now likewise accepted as donor-identical PPC32 consumer source with its original source/header phases and personality restored. Both remain dynamically gated on ApplePMU provider availability; PC Card interrupt/eject behavior and PMU-backed ADB interrupt/traffic behavior remain native/runtime/hardware gates. MacRISC2CPU remains accepted source/build-policy working source with PMU-dependent runtime behavior provider-gated. There is no longer a preserved-but-unaccepted ApplePMU consumer target in the active source graph; the unresolved boundary is the provider itself.
 
 `IOI2CDriveBayGPIO` is not an ApplePMU blocker: its ApplePMU fallback is
 disabled inside Apple's source comment and its compiled interrupt path uses the
