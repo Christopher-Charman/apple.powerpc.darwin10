@@ -558,8 +558,9 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         ).read_text(encoding="latin-1")
 
         for source in (userclient, cuda_userclient):
-            start = source.index('dict->getObject("WakeOnRing")')
-            next_property = source.find("dict->getObject(", start + 1)
+            key = source.index('dict->getObject("WakeOnRing")')
+            start = source.rfind("if", 0, key)
+            next_property = source.find("dict->getObject(", key + 1)
             end = next_property if next_property != -1 else len(source)
             branch = source[start:end]
             self.assertIn("OSDynamicCast", branch)
