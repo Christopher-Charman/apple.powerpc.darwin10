@@ -439,7 +439,6 @@
       "later-client PMU interrupt masks are ORed into the historical hardware baseline and programmed through kPMUSetModem1SecInt"
     ],
     "deliberately_unimplemented": [
-      "scheduled power-on/startup-timer wire mapping",
       "active KEXT target/personality",
       "compile/link/runtime/hardware validation"
     ],
