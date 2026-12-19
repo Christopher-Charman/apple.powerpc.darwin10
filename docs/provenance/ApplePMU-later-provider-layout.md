@@ -28,12 +28,17 @@ privately constructed ADB and NVRAM controller children.
 
 ## ADB boundary
 
-The separately published later `IOPMUADBController` retained under
-`src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/` waits for
+The separately published later `IOPMUADBController` is retained immutably under
+`src/releases/10.5.8/IOADBFamily-6/platform/drvApplePMU/` and is now also
+active, donor-identical PPC32 working source under
+`src/powerpc/IOADBFamily-6/platform/drvApplePMU/`. It waits for
 `serviceMatching("ApplePMU")` and consumes the later platform functions
 `registerForPMUInterrupts`, `deRegisterClient` and `sendMiscCommand`.
+Its source/header phases and original personality are restored by the
+IOADBFamily consumer acceptance; provider attachment and ADB traffic remain
+runtime/native gates.
 
-The reconstruction therefore no longer creates an internal
+The reconstruction therefore does not create an internal
 `IOPMUADBController`. The existing mask/payload dispatcher in the candidate
 is the provider-side interface used by the external controller. The historical
 ADB callback machinery remains inert compatibility code until a later cleanup
