@@ -37,7 +37,12 @@
     },
     "project_internal": [
       "SystemConfiguration.framework",
-      "libsystem_configuration.a"
+      "IPMonitor",
+      "InterfaceNamer",
+      "KernelEventMonitor",
+      "LinkConfiguration",
+      "NetworkIdentification",
+      "PreferencesMonitor"
     ],
     "snow_sdk_interface": [
       "ApplicationServices.framework",
