@@ -16,6 +16,18 @@ The `PowerPC` branch is the canonical, evolving PowerPC Darwin 10 source develop
 
 A component is **source-accepted** only when its complete working source is tracked on `PowerPC`, its upstream reference is pinned, provenance is recorded, and the PowerPC compatibility boundary is explicit. Two source-level outcomes are valid: **reviewed unchanged**, where the active tree remains byte-identical to upstream and a source audit/regression test demonstrates that no PPC correction is required; and **PowerPC-adapted**, where the exact working-tree diff and rationale restore a demonstrated incompatibility. Presence in `src/powerpc/` alone is not acceptance. Source acceptance does not imply build or runtime acceptance. PPC32/PPC64 compilation, ABI/linking checks, integrated image validation and relevant G4/G5 runtime tests remain separate stages, and system completion still requires a reproducible full build plus hardware boot/userland verification. Existing historical Aqua boots and A5 evidence remain historical evidence, not a new build certificate.
 
+### Focused merge-gate discipline
+
+For a focused component mutation, generic branch-protection checks are necessary
+but are not sufficient when the pull request also triggers a component-specific
+regression workflow that directly exercises the changed acceptance boundary.
+Do not enable auto-merge until every such targeted regression has completed
+successfully. A failing targeted component workflow is an acceptance defect
+even if GitHub does not classify that workflow as a required status check;
+repair it before merge. Documentation-only status synchronization that does not
+trigger a relevant component-specific acceptance workflow may continue through
+the repository's normal required gates.
+
 ## Current measured source state
 
 The concise live metrics and reconciliation frontier are maintained in [`CURRENT_SOURCE_STATUS.md`](CURRENT_SOURCE_STATUS.md). That page is the preferred status reference; this document defines the durable development-tree contract.
