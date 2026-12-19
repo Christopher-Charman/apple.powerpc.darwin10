@@ -65,7 +65,7 @@ then-open dependency boundary. The follow-on review in
   Snow SDK compile/link interfaces rather than missing configd implementation
   source.
 
-The active configd tree remains `a5d5687cf5a700140d240297122d9a441d80cdd6`;
+The active configd tree is `bd7319c67eb751a0c744d2761526664c04461c5f`, with the pristine release tree `4464e775e1623031a5a749ec1c93a35b9907d32e`;
 no source mutation is introduced by the dependency closure. Native PPC32
 compile/link qualification of all 23 accepted desktop targets remains a
 separate gate.
