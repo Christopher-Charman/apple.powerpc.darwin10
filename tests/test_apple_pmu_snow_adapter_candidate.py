@@ -500,6 +500,12 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
             manifest["provider_component_split"]["unresolved_provider_side"],
             [],
         )
+        self.assertNotIn(
+            "scheduled power-on/startup-timer wire mapping",
+            manifest["pmu_power_controller_reconstruction"][
+                "deliberately_unimplemented"
+            ],
+        )
 
     def test_boolean_userclient_properties_reject_empty_osdata(self):
         userclient = (
