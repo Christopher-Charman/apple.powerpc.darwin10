@@ -168,9 +168,12 @@ class AppleCudaSnowSourceTests(unittest.TestCase):
         ).read_text(encoding="latin-1")
         self.assertIn("com.apple.kernel.6.0", system6)
 
+        # IOADBFamily has since advanced from the historical core-only
+        # acceptance by restoring Apple's donor-identical PMU ADB consumer.
+        # AppleCuda still depends only on the unchanged IOADB core interface.
         self.assertEqual(
             git_object("src/powerpc/IOADBFamily-6"),
-            "42f6b32802beffb62eed375cf25eb519415df19a",
+            "894750c7a79597a68534e56a230e12b2e96a9443",
         )
 
     def test_snow_iokit_power_and_userclient_contracts_are_present(self):
