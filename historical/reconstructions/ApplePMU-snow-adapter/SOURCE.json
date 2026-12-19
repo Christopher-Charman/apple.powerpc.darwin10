@@ -226,6 +226,7 @@
       "private AutoPowerPriv direct PMU startup programming from Snow relative seconds",
       "root-domain SleepNow",
       "FileServer restart-on-power-loss property",
+      "WakeOnRing OSData compatibility rejection with kIOReturnUnsupported matching Snow AppleCuda",
       "root-domain RestartOnPowerLoss setting callback",
       "root-domain AutoWakeSeconds callback",
       "root-domain AutoPowerSeconds callback",
@@ -234,10 +235,8 @@
       "PMU 0x8E selector 0x00 scheduled-startup programming from current PMU RTC plus Snow relative seconds",
       "PMU 0x8E selector 0x02 scheduled-startup disable when seconds are zero"
     ],
-    "deliberately_unimplemented": [
-      "WakeOnRing"
-    ],
-    "boundary": "Scheduled wake and scheduled power-on are reconstructed as distinct hardware paths: 0x80/0x82 for wake and NewWorld 0x8E selector 0x00/0x02 for startup. Public legacy properties remain queue redirects; private timer endpoints directly program the corresponding recovered path."
+    "deliberately_unimplemented": [],
+    "boundary": "Scheduled wake and scheduled power-on are reconstructed as distinct hardware paths: 0x80/0x82 for wake and NewWorld 0x8E selector 0x00/0x02 for startup. Public legacy properties remain queue redirects; private timer endpoints directly program the corresponding recovered path. WakeOnRing is source-closed as Snow AppleCuda compatibility behavior only: an OSData property returns kIOReturnUnsupported and no PMU modem-ring hardware protocol is inferred."
   },
   "scheduled_wake_reconstruction": {
     "snow_input": "kIOPMSettingAutoWakeSecondsKey supplies UInt32 seconds relative to current time",
@@ -440,7 +439,6 @@
       "later-client PMU interrupt masks are ORed into the historical hardware baseline and programmed through kPMUSetModem1SecInt"
     ],
     "deliberately_unimplemented": [
-      "scheduled power-on/startup-timer wire mapping",
       "active KEXT target/personality",
       "compile/link/runtime/hardware validation"
     ],

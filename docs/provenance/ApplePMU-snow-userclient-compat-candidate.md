@@ -132,13 +132,20 @@ wake or startup timer is therefore disabled.
 Public `AutoWake` and `AutoPower` remain message redirects into the modern
 PowerManagement queue path rather than direct hardware writes.
 
-`WakeOnRing` remains outside this bounded compatibility reconstruction.
+Snow AppleCuda also supplies the authoritative legacy result for `WakeOnRing`.
+Its user client recognizes an `OSData` `WakeOnRing` property, explicitly
+documents Cuda modem-ring wake as unsupported, and returns
+`kIOReturnUnsupported` instead of programming hardware. The ApplePMU
+candidate now mirrors that typed compatibility branch. This closes the
+user-client behavior without inventing a PMU modem-ring command, interrupt, or
+hardware capability.
 
 ## Acceptance boundary
 
 The PMU cookie, public legacy redirects, private timer endpoints, root-domain
-wake/power-on settings and their distinct PMU wire mappings are now represented
-at source level.
+wake/power-on settings, their distinct PMU wire mappings, and the explicit
+unsupported `WakeOnRing` compatibility result are now represented at source
+level.
 
 The provider remains outside `src/powerpc/`; its Xcode target remains
 non-active. No PowerPC compilation, linking, KEXT loading, scheduled-startup
