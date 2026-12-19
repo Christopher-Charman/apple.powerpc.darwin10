@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = ROOT / "historical/donors/ApplePMU-xnu-1.1"
 CANDIDATE = ROOT / "historical/reconstructions/ApplePMU-snow-adapter"
-EXPECTED_TREE = "585656dd379188d7217183a450b610ddca84c716"
+EXPECTED_TREE = "8589159708f339cac8c9ce7be080a9c5fbde99a1"
 
 DELIBERATE_DELTAS = {
     "IOPMUPwrController.cpp",
@@ -564,13 +564,13 @@ class ApplePMUSnowAdapterCandidateTests(unittest.TestCase):
         ).read_text(encoding="latin-1")
 
         for source in (userclient, cuda_userclient):
-            key = source.index('dict->getObject("WakeOnRing")')
-            start = source.rfind("if", 0, key)
-            next_property = source.find("dict->getObject(", key + 1)
-            end = next_property if next_property != -1 else len(source)
-            branch = source[start:end]
-            self.assertIn("OSDynamicCast", branch)
-            self.assertIn("OSData", branch)
+            key = source.index('"WakeOnRing"')
+            branch = source[max(0, key - 200):key + 1200]
+            compact = "".join(branch.split())
+            self.assertIn(
+                'OSDynamicCast(OSData,dict->getObject("WakeOnRing"))',
+                compact,
+            )
             self.assertIn("kIOReturnUnsupported", branch)
 
         manifest = json.loads((CANDIDATE / "SOURCE.json").read_text())
