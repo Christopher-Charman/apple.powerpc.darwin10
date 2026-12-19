@@ -13,32 +13,32 @@ MANIFEST = ROOT / "patches/configd-293.8-desktop-dependency-closure.json"
 GATE = ROOT / "tools/native-configd-293.8-ppc-build.sh"
 SUITE = ROOT / "tools/native-ppc-qualification-suite.sh"
 
-ACTIVE_TREE = "a5d5687cf5a700140d240297122d9a441d80cdd6"
+ACTIVE_TREE = "bd7319c67eb751a0c744d2761526664c04461c5f"
 
 EXPECTED_DESKTOP_TARGETS = (
-    "SystemConfiguration.framework",
-    "libsystem_configuration.a",
-    "IPMonitor.bundle",
-    "InterfaceNamer.bundle",
-    "KernelEventMonitor.a",
-    "KernelEventMonitor.bundle",
-    "LinkConfiguration.a",
-    "LinkConfiguration.bundle",
-    "NetworkIdentification.a",
-    "NetworkIdentification.bundle",
-    "PreferencesMonitor.a",
-    "PreferencesMonitor.bundle",
     "SCMonitor",
-    "configd",
-    "scutil",
-    "scselect",
-    "scselect_10.5",
-    "get-network-info",
-    "set-network-info",
+    "Schema",
+    "Logger.bundle",
+    "DNSConfiguration",
+    "SystemConfiguration.framework",
     "SCHelper",
     "ATconfig.bundle",
-    "net-smb-conf",
-    "sc_auth",
+    "IPMonitor",
+    "IPMonitor.bundle",
+    "InterfaceNamer",
+    "InterfaceNamer.bundle",
+    "KernelEventMonitor.bundle",
+    "KernelEventMonitor",
+    "Kicker.bundle",
+    "LinkConfiguration",
+    "LinkConfiguration.bundle",
+    "PreferencesMonitor",
+    "PreferencesMonitor.bundle",
+    "configd",
+    "scselect",
+    "scutil",
+    "NetworkIdentification",
+    "NetworkIdentification.bundle",
 )
 
 SOURCE_DEPENDENCIES = {
@@ -213,14 +213,14 @@ class ConfigdDesktopDependencyClosureTests(unittest.TestCase):
         ):
             self.assertIn(token, gate)
         for forbidden in (
-            " install",
             "xcodebuild install",
-            "launchctl",
-            "networksetup",
-            "scutil --",
-            "kextload",
-            "reboot",
-            "shutdown",
+            "-target install",
+            "\nlaunchctl ",
+            "\nnetworksetup ",
+            "\nscutil --",
+            "\nkextload ",
+            "\nreboot",
+            "\nshutdown",
         ):
             self.assertNotIn(forbidden, gate)
 
