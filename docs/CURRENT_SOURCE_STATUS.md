@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `07ec524cb4efdfe826ad7f1b304c7cdc44130331` after merged PR #473 on 19 December 2026. PR #472 accepts MacRISC2 `PFParse` as donor-identical host-tool source/API working source while preserving its host-native project policy; PR #473 restores donor-identical `IOPMUADBController` source/header phases and personality in active `IOADBFamily-6`, whose only donor delta remains `VALID_ARCHS = ppc`. The ApplePMU consumer contract is source-closed, while the ApplePMU provider remains isolated and non-active pending native PowerPC compile/link qualification and later runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `d0dd565ec59c3e82d3248348d9e583e905d3070b` after merged PR #476 on 19 December 2026. PR #475 closes Snow AppleCuda-compatible `WakeOnRing` behavior in the isolated ApplePMU reconstruction and removes the stale scheduled-startup unresolved flag; PR #476 repairs the focused ApplePMU regression and reconciles the canonical client contract so the source/protocol/client surface is explicitly closed at reconstruction level. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -101,10 +101,11 @@ by ApplePMU. Official release snapshots remain unchanged. No kernel/KEXT link
 or runtime result is claimed. See
 `docs/provenance/xnu-1504.15.3-system60-ppc-restore.md`.
 
-**Current provider-closure frontier:** ApplePMU. Historical Apple xnu-1.1
-implementation source is pinned, and the later Snow/Leopard client ABI has now
-been mapped across IOI2CFamily, AppleI2C, IOGraphics, MacRISC4, Snow XNU,
-PowerManagement, accepted MacRISC2, PC Card eject and the now-accepted external PMU-backed ADB consumer.
+**Current provider-closure frontier:** ApplePMU native qualification. Historical
+Apple xnu-1.1 implementation source is pinned, and the later Snow/Leopard
+client ABI is source-closed across IOI2CFamily, AppleI2C, IOGraphics, MacRISC4,
+Snow XNU, PowerManagement, accepted MacRISC2, PC Card eject and the accepted
+external PMU-backed ADB consumer.
 A bounded Snow-compatible provider adaptation is now materialized outside the
 active tree at
 `historical/reconstructions/ApplePMU-snow-adapter/`. It bridges the pinned
@@ -113,9 +114,11 @@ payload-stripped interrupt dispatch, sleep/reset commands, the reconstructed
 PowerMac `0x7D + WOOF + selector` speed transaction, and the PMU unsolicited
 interrupt bracket around Snow's processor-speed-change sleep. It remains a
 non-active reconstruction candidate. The generic Snow user-client compatibility
-layer is now also represented from Apple's published AppleCuda behavior:
-root-only PMU cookie `0x0101BEEF`, legacy AutoWake/AutoPower redirects,
-root-domain SleepNow, and FileServer restart-on-power-loss. The Snow AutoWakeSeconds hardware path is bounded: relative scheduler seconds
+layer is represented from Apple's published AppleCuda behavior: root-only PMU
+cookie `0x0101BEEF`, legacy AutoWake/AutoPower redirects, root-domain
+SleepNow, FileServer restart-on-power-loss, and typed `WakeOnRing` OSData
+handling that deliberately returns `kIOReturnUnsupported` without inferring a
+PMU modem-ring protocol. The Snow AutoWakeSeconds hardware path is bounded: relative scheduler seconds
 are added to the current PMU RTC and programmed through the absolute `0x80`
 wake timer, while zero disables it through `0x82`. Scheduled power-on is now
 closed independently from Apple's NewWorld `via-pmu-99` and `via-pmu-2000`
@@ -144,12 +147,14 @@ excludes the historical ADB/NVRAM children. Linker preflight now retains
 `com.apple.kpi.private = 8.0` for the controller's direct
 `IOPlatformExpert::numBatteriesSupported` dependency; IOKit supplies the
 remaining power-source/workloop/root-domain interface surface. The
-provider-side source protocol surface, including distinct wake and scheduled
-startup timers, is now closed at reconstruction level. The build frontier is
-actual PowerPC compile/link compatibility validation of this isolated target. A guarded native Darwin 10/PowerPC build harness is now
-prepared at `tools/native-applepmu-ppc-build.sh`; it builds and inspects the
-isolated KEXT but explicitly performs no KEXT load or hardware test. No native
-PowerPC build result exists yet. No provider, canonical build, runtime or
+provider-side source protocol and client-contract surface, including distinct
+wake and scheduled-startup timers and explicit unsupported WakeOnRing
+compatibility behavior, is now closed at reconstruction level. The remaining
+provider-promotion frontier is actual PowerPC compile/link compatibility
+validation of this isolated target. A guarded native Darwin 10/PowerPC build
+harness is prepared at `tools/native-applepmu-ppc-build.sh`; it builds and
+inspects the isolated KEXT but explicitly performs no KEXT load or hardware
+test. No native PowerPC build result exists yet. No provider, canonical build, runtime or
 hardware acceptance is claimed. See
 `docs/provenance/ApplePMU-snow-client-contract.md`,
 `docs/provenance/ApplePMU-later-provider-layout.md`,
