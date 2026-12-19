@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `359bf2f5e00da1e259e418d3cf6082831a3ca9cb` after merged PR #467 on 18 December 2026. PR #467 accepts `IOPCCardFamily-48/ApplePMUPCCardEject` as an optional PPC32 source/API/build-policy target with donor-identical implementation source and project-only architecture metadata; ApplePMU provider attachment, PMU interrupt delivery/timeouts and physical ejection remain runtime/native gates. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
+**Source state measured from canonical `PowerPC` at `07ec524cb4efdfe826ad7f1b304c7cdc44130331` after merged PR #473 on 19 December 2026. PR #472 accepts MacRISC2 `PFParse` as donor-identical host-tool source/API working source while preserving its host-native project policy; PR #473 restores donor-identical `IOPMUADBController` source/header phases and personality in active `IOADBFamily-6`, whose only donor delta remains `VALID_ARCHS = ppc`. The ApplePMU consumer contract is source-closed, while the ApplePMU provider remains isolated and non-active pending native PowerPC compile/link qualification and later runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while dependency/donor and provider closure remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 393 |
+| Total provenance documents under `docs/provenance/` | 395 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -104,7 +104,7 @@ or runtime result is claimed. See
 **Current provider-closure frontier:** ApplePMU. Historical Apple xnu-1.1
 implementation source is pinned, and the later Snow/Leopard client ABI has now
 been mapped across IOI2CFamily, AppleI2C, IOGraphics, MacRISC4, Snow XNU,
-PowerManagement, retained MacRISC2, PC Card eject and excluded PMU-backed ADB.
+PowerManagement, accepted MacRISC2, PC Card eject and the now-accepted external PMU-backed ADB consumer.
 A bounded Snow-compatible provider adaptation is now materialized outside the
 active tree at
 `historical/reconstructions/ApplePMU-snow-adapter/`. It bridges the pinned
