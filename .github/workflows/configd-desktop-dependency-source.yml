@@ -1,0 +1,49 @@
+name: configd desktop dependency source regression
+
+on:
+  pull_request:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/configd-293.8/**
+      - src/powerpc/ppp-412.5/**
+      - src/powerpc/AppleTalk-95/**
+      - patches/configd-293.8-desktop-dependency-closure.json
+      - docs/provenance/configd-293.8-ppc32-desktop-targets.md
+      - docs/provenance/configd-293.8-desktop-dependency-closure.md
+      - tools/native-configd-293.8-ppc-build.sh
+      - tools/native-ppc-qualification-suite.sh
+      - tests/test_configd_ppc32_desktop_targets.py
+      - tests/test_configd_desktop_dependency_closure.py
+      - .github/workflows/configd-desktop-dependency-source.yml
+  push:
+    branches:
+      - PowerPC
+    paths:
+      - src/powerpc/configd-293.8/**
+      - src/powerpc/ppp-412.5/**
+      - src/powerpc/AppleTalk-95/**
+      - patches/configd-293.8-desktop-dependency-closure.json
+      - docs/provenance/configd-293.8-ppc32-desktop-targets.md
+      - docs/provenance/configd-293.8-desktop-dependency-closure.md
+      - tools/native-configd-293.8-ppc-build.sh
+      - tools/native-ppc-qualification-suite.sh
+      - tests/test_configd_ppc32_desktop_targets.py
+      - tests/test_configd_desktop_dependency_closure.py
+      - .github/workflows/configd-desktop-dependency-source.yml
+
+permissions:
+  contents: read
+
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify original PPC32 desktop target acceptance
+        run: python3 -m unittest -v tests.test_configd_ppc32_desktop_targets
+      - name: Verify desktop dependency closure
+        run: python3 -m unittest -v tests.test_configd_desktop_dependency_closure

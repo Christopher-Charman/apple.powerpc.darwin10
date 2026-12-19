@@ -23,6 +23,7 @@ The suite currently orchestrates, in order:
 - MacRISC2 platform/monitor targets;
 - `libauto-141.2` PPC32;
 - `AppleUSBAudio-273.4.1`;
+- all 23 accepted `configd-293.8` desktop targets;
 - the isolated ApplePMU reconstruction;
 - the restored IOADBFamily PMU-backed ADB consumer;
 - `ApplePMUPCCardEject`;
