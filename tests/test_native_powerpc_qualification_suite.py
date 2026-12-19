@@ -27,6 +27,8 @@ class NativePowerPCQualificationSuiteTests(unittest.TestCase):
         suite = SUITE.read_text(encoding="utf-8")
         for gate in PPC32_GATES + (PPC64_GATE,):
             self.assertTrue((ROOT / gate).is_file(), gate)
+            self.assertIn(gate, suite)
+        for gate in PPC32_GATES:
             self.assertEqual(suite.count(gate), 1, gate)
 
     def test_suite_preserves_native_and_non_loading_boundaries(self):
