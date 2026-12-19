@@ -182,8 +182,10 @@ ApplePMUUserClient::setProperties(OSObject * properties)
         return kIOReturnSuccess;
     }
 
-    // WakeOnRing remains outside this bounded compatibility increment.
-    if (dict->getObject("WakeOnRing") != NULL) {
+    // Snow AppleCuda accepts a WakeOnRing OSData property only to report
+    // that the legacy operation is unsupported. Preserve that compatibility
+    // result without inferring or programming any PMU modem-ring hardware path.
+    if ((data = OSDynamicCast(OSData, dict->getObject("WakeOnRing"))) != NULL) {
         return kIOReturnUnsupported;
     }
 
