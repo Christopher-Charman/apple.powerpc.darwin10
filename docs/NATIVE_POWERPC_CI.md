@@ -11,8 +11,10 @@ PowerPC-capable Xcode toolchain. The suite verifies the host first, preserves
 all evidence under `SLPPC_WORKDIR` (default:
 `$HOME/slppc-native-qualification`), runs every currently prepared PPC32
 compile/link gate, and writes one aggregate `manifest.txt`, `summary.tsv`
-and `result.txt` while retaining each gate's full log and individual evidence
-directory.
+and `result.txt` while retaining each gate's full log and every component
+evidence directory that the underlying gate emits. The base smoke canary is
+self-cleaning by design, so its aggregate log/result is retained rather than
+its temporary executable.
 
 The suite currently orchestrates, in order:
 
