@@ -61,9 +61,7 @@ The accepted desktop targets link the following finite external set.
   -> `src/powerpc/AppleTalk-95`, whose Apple Project Builder makefile declares
   `PROJECT_TYPE = Framework`.
 
-The project-built `SystemConfiguration.framework` and
-`libsystem_configuration.a` products are internal dependencies of the same
-configd source tree, not external source gaps.
+The project-built `SystemConfiguration.framework` plus the `IPMonitor`, `InterfaceNamer`, `KernelEventMonitor`, `LinkConfiguration`, `NetworkIdentification` and `PreferencesMonitor` static-library targets are internal dependencies of the same configd source tree, not external source gaps.
 
 ### Snow SDK / system interface boundary
 
