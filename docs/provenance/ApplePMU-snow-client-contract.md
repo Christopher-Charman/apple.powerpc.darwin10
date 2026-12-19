@@ -99,11 +99,12 @@ authority.
 These consumers mean ApplePMU is not merely an ADB/PC Card optional dependency:
 it sits on canonical PowerPC I²C, graphics and platform power-management paths.
 
-### Retained but not yet accepted as ApplePMU consumers
-
-- `IOADBFamily-6/IOPMUADBController` remains preserved for provenance but is
-  intentionally removed from the active source/header phases and personality.
-  It consumes `sendMiscCommand` plus interrupt registration/deregistration.
+- `IOADBFamily-6/IOPMUADBController` is now accepted PPC32
+  source/API/build-policy working source. Its donor source/header and original
+  `AppleMacIODevice`/`adb` personality are active, and it dynamically
+  consumes `sendMiscCommand`, `registerForPMUInterrupts`, and
+  `deRegisterClient`. ApplePMU matching, interrupt delivery and ADB traffic
+  remain provider/native/runtime validation boundaries.
 
 ### Not an active ApplePMU dependency
 
