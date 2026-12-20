@@ -49,19 +49,20 @@ mkdir -p "$objroot" "$symroot"
   echo "xcodebuild=$(xcodebuild -version 2>&1 | tr '\n' ';')"
 } > "$run_dir/environment.txt"
 
-if ! xcodebuild \
-    -project "$project" \
-    -target "autofs" \
-    -configuration Release \
-    SDKROOT=macosx10.6 \
-    MACOSX_DEPLOYMENT_TARGET=10.6 \
-    ARCHS=ppc \
-    VALID_ARCHS=ppc \
-    ONLY_ACTIVE_ARCH=NO \
-    OBJROOT="$objroot" \
-    SYMROOT="$symroot" \
-    build > "$run_dir/xcodebuild.log" 2>&1; then
-  rc=$?
+xcodebuild \
+  -project "$project" \
+  -target "autofs" \
+  -configuration Release \
+  SDKROOT=macosx10.6 \
+  MACOSX_DEPLOYMENT_TARGET=10.6 \
+  ARCHS=ppc \
+  VALID_ARCHS=ppc \
+  ONLY_ACTIVE_ARCH=NO \
+  OBJROOT="$objroot" \
+  SYMROOT="$symroot" \
+  build > "$run_dir/xcodebuild.log" 2>&1
+rc=$?
+if [ "$rc" -ne 0 ]; then
   tail -n 60 "$run_dir/xcodebuild.log" >&2 || true
   echo "NATIVE_AUTOFS_154_PPC_BUILD_FAIL build_exit=$rc" >&2
   echo "evidence_dir=$run_dir" >&2
