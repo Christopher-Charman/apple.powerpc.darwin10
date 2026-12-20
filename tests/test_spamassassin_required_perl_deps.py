@@ -1,3 +1,4 @@
+"""Regression for SpamAssassin-144.2 required Perl source dependencies."""
 import json
 import pathlib
 import re
