@@ -1,0 +1,35 @@
+{
+  "target": "Snow Leopard PowerPC SpamAssassin required Perl dependency closure",
+  "component": "SpamAssassin-144.2",
+  "mutation": "none beyond existing SpamAssassin wrapper correction",
+  "required_modules": [
+    {
+      "module": "Digest::SHA1",
+      "minimum": "0.00",
+      "snow_cpan_distribution": "Digest-SHA1-2.11"
+    },
+    {
+      "module": "HTML::Parser",
+      "minimum": "3.43",
+      "snow_cpan_distribution": "HTML-Parser-3.59"
+    },
+    {
+      "module": "Net::DNS",
+      "minimum_unix": "0.34",
+      "snow_cpan_distribution": "Net-DNS-0.65"
+    }
+  ],
+  "providers": {
+    "perl": "perl-63",
+    "cpan": "CPAN-27",
+    "cpan_upstream_commit": "edb298537ac80eb59581af7301ea71c602acef48",
+    "cpan_pristine_tree": "458efcd95b16b12a405df0e6cc20878f4cc9129d"
+  },
+  "architecture_path": [
+    "CPAN-27/GNUmakefile derives and exports RC_CFLAGS from RC_ARCHS when absent",
+    "CPAN-27/GNUmakefile recursively builds Perl 5.10 and 5.8",
+    "CPAN-27/Modules/Makefile.inc passes ARCHFLAGS=$(RC_CFLAGS) to configuration/build/install"
+  ],
+  "optional_modules": "remain optional; ENABLE_SSL=yes is not part of base closure",
+  "validation_boundary": "source/build-policy closure only; no native compile/link, Perl module load, installation, network/service, or runtime claim"
+}
