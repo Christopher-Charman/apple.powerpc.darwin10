@@ -1,0 +1,75 @@
+{
+  "component": "Apple16X50Serial-24",
+  "target": "Apple16X50Serial",
+  "classification": "Snow PowerPC core source-dependency closure",
+  "source_mutation": false,
+  "core_target": {
+    "provider_class": "IOPCIDevice",
+    "target_dependencies": [],
+    "separate_targets_preserved": [
+      "Apple16X50ACPI",
+      "Apple16X50Serial_embedded",
+      "Apple16X50ACPI_embedded"
+    ]
+  },
+  "bundle_dependencies": {
+    "com.apple.iokit.IOPCIFamily": {
+      "minimum": "2.5",
+      "provider": "src/powerpc/IOPCIFamily-144",
+      "provider_version": "2.6.5"
+    },
+    "com.apple.iokit.IOSerialFamily": {
+      "minimum": "10.0.2",
+      "provider": "src/powerpc/IOSerialFamily-56",
+      "provider_version": "10.0.3"
+    },
+    "Darwin 10 KPI": {
+      "provider": "src/powerpc/xnu-1504.15.3"
+    }
+  },
+  "iopci_contract": [
+    "getDeviceNumber",
+    "getFunctionNumber",
+    "getBusNumber",
+    "configRead32",
+    "configWrite32",
+    "mapDeviceMemoryWithRegister",
+    "ioRead8",
+    "ioWrite8",
+    "setIOEnable",
+    "setMemoryEnable",
+    "setBusMasterEnable"
+  ],
+  "ioserial_contract": {
+    "subclass": "IORS232SerialStreamSync",
+    "base": "IOSerialStreamSync",
+    "methods": [
+      "acquirePort",
+      "releasePort",
+      "setState",
+      "getState",
+      "watchState",
+      "nextEvent",
+      "executeEvent",
+      "requestEvent",
+      "enqueueEvent",
+      "dequeueEvent",
+      "enqueueData",
+      "dequeueData"
+    ]
+  },
+  "darwinbuild": {
+    "file": "tooling/darwinbuild/plists/10A432.plist",
+    "project_version": 24,
+    "project_header_dependencies": [
+      "IOACPIFamily",
+      "IOPCIFamily",
+      "IOSerialFamily",
+      "xnu"
+    ],
+    "note": "IOACPIFamily is project-wide because the Apple project also contains ACPI targets; the accepted PowerPC core target is independently selectable after prior separation."
+  },
+  "native_gate": "tools/native-apple16x50serial-24-ppc-build.sh",
+  "aggregate_suite": "tools/native-ppc-qualification-suite.sh",
+  "validation_boundary": "source dependency closure and gate preparation only; no native build, KEXT load, PCI/serial runtime, power-management, interrupt, sleep/wake, or hardware claim"
+}
