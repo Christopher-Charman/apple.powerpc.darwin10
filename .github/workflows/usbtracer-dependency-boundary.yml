@@ -1,0 +1,23 @@
+name: standalone USBTracer dependency boundary
+
+on:
+  pull_request:
+    paths:
+      - 'docs/provenance/USBTracer-standalone-source-dependency-boundary.md'
+      - 'docs/provenance/usbtracer-standalone-ppc.md'
+      - 'docs/DARWIN_9_10_SOURCE_POLICY.md'
+      - 'docs/PPC_WORKING_SOURCE_TREE.md'
+      - 'patches/USBTracer-standalone-source-dependency-boundary.json'
+      - 'tests/test_usbtracer_dependency_boundary.py'
+      - 'tools/native-usbtracer-424.4.1-ppc-build.sh'
+      - 'tools/native-ppc-qualification-suite.sh'
+      - '.github/workflows/usbtracer-dependency-boundary.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate standalone USBTracer dependency boundary
+        run: python3 -m unittest tests.test_usbtracer_dependency_boundary
