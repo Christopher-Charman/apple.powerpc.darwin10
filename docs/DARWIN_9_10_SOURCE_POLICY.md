@@ -501,3 +501,28 @@ configuration, serial I/O, power-management action or hardware validation.
 See
 `docs/provenance/Apple16X50Serial-24-source-dependency-boundary.md`.
 
+## Snow IOATAPI / IOSCSI provider boundary
+
+The accepted `IOATAPIProtocolTransport-251.0.1` PowerPC transport and
+`ATAPILogger` architecture repairs remain source-local. Their open-source
+dependency paths are now explicit: `IOATAFamily-251.0.1` supplies the ATA
+provider contract, `xnu-1504.15.3` supplies Darwin KPI and
+`sys/kdebug.h`, and `libutil-21` supplies/export
+`reexec_to_match_kernel`.
+
+The KEXT also declares `IOSCSIArchitectureModelFamily` as a runtime provider
+and ATAPILogger consumes IOSCSI debugging/timestamp headers through
+Kernel.framework private-header search paths. No
+`IOSCSIArchitectureModelFamily` project exists in Apple's 10.6.8 OSS release
+inventory, so that interface is classified as a closed Snow SDK/runtime
+provider boundary rather than fabricated or substituted source.
+
+The next bounded gate is
+`tools/native-ioatapi-251.0.1-ppc-build.sh`, included in the aggregate native
+PowerPC suite. Building the parent target also builds the dependent logger,
+thereby testing private SDK-header and libutil availability without running the
+logger or mutating tracing/storage state.
+
+See
+`docs/provenance/IOATAPIProtocolTransport-251.0.1-source-dependency-boundary.md`.
+

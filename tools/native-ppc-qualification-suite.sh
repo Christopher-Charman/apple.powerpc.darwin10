@@ -95,6 +95,7 @@ run_gate appleusbaudio tools/native-appleusbaudio-273-ppc-build.sh
 run_gate configd-desktop tools/native-configd-293.8-ppc-build.sh
 run_gate autofs tools/native-autofs-154-ppc-build.sh
 run_gate apple16x50serial tools/native-apple16x50serial-24-ppc-build.sh
+run_gate ioatapi tools/native-ioatapi-251.0.1-ppc-build.sh
 run_gate applepmu tools/native-applepmu-ppc-build.sh
 run_gate ioadb-pmu-consumer tools/native-ioadbfamily-6-pmu-adb-ppc-build.sh
 run_gate pccard-pmu-eject tools/native-iopccardfamily-48-pmu-eject-ppc-build.sh

@@ -1,0 +1,47 @@
+{
+  "component": "IOATAPIProtocolTransport-251.0.1",
+  "classification": "Snow PowerPC source/dependency closure with closed IOSCSI SDK/runtime boundary",
+  "source_mutation": false,
+  "transport": {
+    "bundle_version": "2.5.1",
+    "provider_class": "IOATADevice",
+    "os_bundle_libraries": {
+      "com.apple.iokit.IOATAFamily": {
+        "minimum": "1.4.8f1",
+        "provider": "src/powerpc/IOATAFamily-251.0.1",
+        "classification": "represented Snow source"
+      },
+      "com.apple.iokit.IOSCSIArchitectureModelFamily": {
+        "minimum": "1.0.0",
+        "classification": "closed Snow SDK/runtime provider interface"
+      },
+      "Darwin KPI": {
+        "minimum": "9.0.0",
+        "provider": "src/powerpc/xnu-1504.15.3",
+        "classification": "represented Snow source"
+      }
+    }
+  },
+  "logger": {
+    "target": "ATAPILogger",
+    "direct_link": "/usr/lib/libutil.dylib",
+    "libutil_provider": "src/powerpc/libutil-21",
+    "reexec_symbol": "reexec_to_match_kernel",
+    "kdebug_provider": "src/powerpc/xnu-1504.15.3/bsd/sys/kdebug.h",
+    "private_header_search_paths": [
+      "/System/Library/Frameworks/System.framework/PrivateHeaders",
+      "/System/Library/Frameworks/Kernel.framework/PrivateHeaders"
+    ],
+    "closed_ioscsi_headers": [
+      "IOKit/scsi/IOSCSIArchitectureModelFamilyTimestamps.h",
+      "IOKit/scsi/IOSCSIArchitectureModelFamilyDebugging.h"
+    ]
+  },
+  "release_inventory": {
+    "file": "source-releases/10.6.8.json",
+    "ioscsi_oss_project": false
+  },
+  "native_gate": "tools/native-ioatapi-251.0.1-ppc-build.sh",
+  "aggregate_suite": "tools/native-ppc-qualification-suite.sh",
+  "validation_boundary": "source/dependency classification and gate preparation only; no native build, KEXT load/install, logger execution, kdebug/sysctl mutation, SCSI/ATAPI/storage I/O, mount, or hardware claim"
+}
