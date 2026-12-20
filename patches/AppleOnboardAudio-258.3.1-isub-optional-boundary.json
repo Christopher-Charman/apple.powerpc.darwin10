@@ -1,0 +1,26 @@
+{
+  "component": "AppleiSubEngine",
+  "classification": "optional unavailable/proprietary runtime provider boundary",
+  "base_system_source_dependency": false,
+  "active_interface": "src/powerpc/AppleOnboardAudio-258.3.1/AppleiSubEngine.h",
+  "implementation_source": "not present in published AppleOnboardAudio-258.3.1 or recovered AppleUSBAudio-273.4.1",
+  "consumer": {
+    "path": "src/powerpc/AppleOnboardAudio-258.3.1/AppleLegacyAudio/AppleDBDMAAudio/Apple02DBDMAAudioDMAEngine.cpp",
+    "discovery": "gIOPublishNotification + serviceMatching(\"AppleiSubEngine\")",
+    "required_for_base_operation": false
+  },
+  "evidence": [
+    "AppleOnboardAudio-258.3.1 publishes the interface header but no AppleiSubEngine.cpp target",
+    "AppleUSBAudio-273.4.1 contains no AppleiSubEngine implementation or personality",
+    "CoreAudio API archive commit 921a8219f7d8524a7ee217713a76e83ab9f30339 documents iSub as a separate special USB-audio path"
+  ],
+  "historical_reference": {
+    "repository": "iccir/coreaudio-api-archive",
+    "commit": "921a8219f7d8524a7ee217713a76e83ab9f30339",
+    "messages": [
+      "2001/Oct/msg00014.html",
+      "2001/Oct/msg00021.html"
+    ]
+  },
+  "validation_boundary": "source-graph classification only; no implementation, build, KEXT load, USB/audio runtime, or hardware claim"
+}
