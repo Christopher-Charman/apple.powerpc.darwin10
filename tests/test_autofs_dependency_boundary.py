@@ -14,14 +14,14 @@ GATE = ROOT / "tools/native-autofs-154-ppc-build.sh"
 class AutofsDependencyBoundaryTests(unittest.TestCase):
     def test_direct_framework_set_is_bounded(self):
         text = PROJECT.read_text(encoding="utf-8")
-        frameworks = set(re.findall(r"/\\* ([^*]+\\.framework) in Frameworks \\*/", text))
+        frameworks = set(re.findall(r"/\* ([^*]+\.framework) in Frameworks \*/", text))
         self.assertEqual(frameworks, {
             "CoreFoundation.framework",
             "DirectoryService.framework",
             "NetFS.framework",
             "SystemConfiguration.framework",
         })
-        self.assertNotRegex(text, r"/\\* [^*]+\\.(?:a|dylib) in Frameworks \\*/")
+        self.assertNotRegex(text, r"/\* [^*]+\.(?:a|dylib) in Frameworks \*/")
 
     def test_open_framework_producers_are_represented(self):
         for path in (
