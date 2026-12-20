@@ -1,0 +1,40 @@
+{
+  "component": "autofs-154",
+  "target": "Snow Leopard PowerPC source dependency closure",
+  "source_mutation": false,
+  "direct_frameworks": [
+    {
+      "name": "CoreFoundation.framework",
+      "producer": "src/powerpc/CF-550.43",
+      "classification": "represented Snow source producer"
+    },
+    {
+      "name": "DirectoryService.framework",
+      "producer": "src/powerpc/DirectoryService-621.12",
+      "classification": "represented Snow source producer"
+    },
+    {
+      "name": "SystemConfiguration.framework",
+      "producer": "src/powerpc/configd-293.8",
+      "classification": "represented Snow source producer"
+    },
+    {
+      "name": "NetFS.framework",
+      "path": "/System/Library/Frameworks/NetFS.framework",
+      "classification": "Snow SDK/runtime closed-framework compile/link interface"
+    }
+  ],
+  "netfs": {
+    "oss_release_project": false,
+    "consumer": "src/powerpc/autofs-154/mount_url/mount_url.c",
+    "header": "<NetFS/URLMount.h>"
+  },
+  "darwinbuild": {
+    "file": "tooling/darwinbuild/plists/10A432.plist",
+    "version": 154,
+    "netfs_project_dependency": false
+  },
+  "native_gate": "tools/native-autofs-154-ppc-build.sh",
+  "aggregate_suite": "tools/native-ppc-qualification-suite.sh",
+  "validation_boundary": "source/dependency classification and gate preparation only; no native build, KEXT load/install, mount, directory/network service, NetFS/NFS traffic, filesystem or hardware claim"
+}
