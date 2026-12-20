@@ -1,3 +1,4 @@
+"""Regression for SpamAssassin-144.2 required Perl source dependencies."""
 import json
 import pathlib
 import re
@@ -12,9 +13,9 @@ class SpamAssassinRequiredPerlDependencyClosure(unittest.TestCase):
     def test_required_modules_and_minimums(self):
         text = (SA / "lib/Mail/SpamAssassin/Util/DependencyInfo.pm").read_text(encoding="latin-1")
         required = text.split("my @OPTIONAL_MODULES", 1)[0]
-        self.assertRegex(required, r"'module'\s*=>\s*'Digest::SHA1'.*?'version'\s*=>\s*'0\.00'", re.S)
-        self.assertRegex(required, r"'module'\s*=>\s*'HTML::Parser'.*?'version'\s*=>\s*'3\.43'", re.S)
-        self.assertRegex(required, r"module\s*=>\s*'Net::DNS'.*?'0\.34'", re.S)
+        self.assertIsNotNone(re.search(r"'module'\s*=>\s*'Digest::SHA1'.*?'version'\s*=>\s*'0\.00'", required, re.S))
+        self.assertIsNotNone(re.search(r"'module'\s*=>\s*'HTML::Parser'.*?'version'\s*=>\s*'3\.43'", required, re.S))
+        self.assertIsNotNone(re.search(r"module\s*=>\s*'Net::DNS'.*?'0\.34'", required, re.S))
         optional = text.split("my @OPTIONAL_MODULES", 1)[1]
         self.assertIn("IO::Socket::SSL", optional)
         self.assertNotIn("IO::Socket::SSL", required)
