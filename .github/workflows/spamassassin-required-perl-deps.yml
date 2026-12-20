@@ -1,0 +1,19 @@
+name: SpamAssassin required Perl dependency closure
+
+on:
+  pull_request:
+    paths:
+      - 'docs/provenance/SpamAssassin-144.2-required-perl-deps.md'
+      - 'docs/provenance/spamassassin-144.2-ppc-make-sa-cflags.md'
+      - 'patches/SpamAssassin-144.2-required-perl-deps.json'
+      - 'tests/test_spamassassin_required_perl_deps.py'
+      - '.github/workflows/spamassassin-required-perl-deps.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate SpamAssassin required Perl dependency closure
+        run: python3 -m unittest tests.test_spamassassin_required_perl_deps
