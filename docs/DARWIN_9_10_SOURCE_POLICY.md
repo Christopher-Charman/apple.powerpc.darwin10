@@ -477,3 +477,27 @@ traffic.
 
 See `docs/provenance/autofs-154-source-dependency-boundary.md`.
 
+## Snow Apple16X50Serial core dependency boundary
+
+The accepted `Apple16X50Serial-24` PowerPC core target remains independently
+selectable from the separate ACPI plug-in. Its source-facing runtime/provider
+contract is closed against canonical Snow sources: `IOPCIFamily-144`
+(bundle 2.6.5), `IOSerialFamily-56` (bundle 10.0.3), and
+`xnu-1504.15.3`. These satisfy the core KEXT's declared IOPCI >= 2.5,
+IOSerial >= 10.0.2 and Darwin 10 KPI boundaries, and the consumed
+IOPCIDevice / IOSerialStreamSync interfaces are present.
+
+Apple's project-wide DarwinBuild record still names IOACPIFamily because the
+upstream project also contains ACPI targets. That does not reintroduce ACPI as
+a dependency of the accepted PowerPC core target after the reviewed target
+separation.
+
+The next bounded gate is
+`tools/native-apple16x50serial-24-ppc-build.sh`, also included in the
+aggregate native PowerPC qualification suite. It builds only the core
+`Apple16X50Serial` Deployment target and performs no install, KEXT load, PCI
+configuration, serial I/O, power-management action or hardware validation.
+
+See
+`docs/provenance/Apple16X50Serial-24-source-dependency-boundary.md`.
+
