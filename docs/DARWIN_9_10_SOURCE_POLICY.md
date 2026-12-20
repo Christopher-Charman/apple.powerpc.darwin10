@@ -449,6 +449,10 @@ select `ppc`, while the Snow IOAudioFamily/IOUSBFamily dependency contract
 remains represented in the active tree.
 
 This classification does not infer an `AppleiSubEngine` implementation:
-273.4.1 contains none. iSub remains an optional dynamically discovered provider
-boundary. Native PowerPC compile/link evidence is required before build
-acceptance, and runtime USB/audio validation remains a later hardware gate.
+273.4.1 contains none. The separate iSub service is now explicitly classified as
+an optional unavailable/proprietary runtime-provider boundary, not a missing
+base-system source dependency. AppleOnboardAudio's DBDMA consumer discovers it
+dynamically and continues without it. Any future independently licensed iSub
+implementation is a separate assessment/promotion path. Native PowerPC
+compile/link evidence is required before AppleUSBAudio build acceptance, and
+runtime USB/audio validation remains a later hardware gate.
