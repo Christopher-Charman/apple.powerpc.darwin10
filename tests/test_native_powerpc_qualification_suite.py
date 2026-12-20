@@ -14,6 +14,7 @@ PPC32_GATES = (
     "tools/native-applemacrisc2pe-ppc-build.sh",
     "tools/native-libauto-141.2-ppc-build.sh",
     "tools/native-appleusbaudio-273-ppc-build.sh",
+    "tools/native-configd-293.8-ppc-build.sh",
     "tools/native-applepmu-ppc-build.sh",
     "tools/native-ioadbfamily-6-pmu-adb-ppc-build.sh",
     "tools/native-iopccardfamily-48-pmu-eject-ppc-build.sh",

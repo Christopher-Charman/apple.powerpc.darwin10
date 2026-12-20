@@ -46,3 +46,26 @@ linking, binary inspection, installation, or hardware/runtime validation.
 Private Apple SDK configuration files, external PPP headers, and dependent
 frameworks still require separate source and toolchain reconciliation before
 build or boot readiness can be claimed.
+
+
+## Follow-on dependency closure — 19 December 2026
+
+This record preserves the original PPC32 desktop-target acceptance and its
+then-open dependency boundary. The follow-on review in
+`docs/provenance/configd-293.8-desktop-dependency-closure.md` establishes that:
+
+- the accepted 46 desktop Debug/Release configurations do not consume the
+  AppleInternal Aspen or Indigo xcconfig files; those references belong to
+  the still-deferred embedded target configurations;
+- the PPP headers and MIG definition consumed by SystemConfiguration are
+  supplied by exact active Snow `ppp-412.5` source;
+- CoreFoundation, IOKit, Security, libedit, libbsm and the dynamically loaded
+  AppleTalk framework have active source components in the canonical tree;
+- ApplicationServices plus System.framework private headers remain explicit
+  Snow SDK compile/link interfaces rather than missing configd implementation
+  source.
+
+The active configd tree is `bd7319c67eb751a0c744d2761526664c04461c5f`, with the pristine release tree `4464e775e1623031a5a749ec1c93a35b9907d32e`;
+no source mutation is introduced by the dependency closure. Native PPC32
+compile/link qualification of all 23 accepted desktop targets remains a
+separate gate.

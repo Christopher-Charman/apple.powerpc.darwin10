@@ -175,7 +175,30 @@ The source registers the exact `heathrow_*` platform selectors consumed by `Appl
 
 ## PowerPC ADB input-device working source
 
-The exact Leopard `AppleADBKeyboard-239.1`, `AppleADBMouse-212`, and `AppleADBButtons-300` donors are now materialized under `src/powerpc/` with implementation/header/resource blobs unchanged. The only mutations constrain the KEXT targets to `ppc`. Their `IOADBDevice` personalities and IOADB register/handler APIs close against active `IOADBFamily-6`; their keyboard/pointing interfaces close against active `IOHIDFamily-315.7.16`. Mouse trackpad logic and Buttons notifications explicitly target the accepted `AppleADBKeyboard` service. Legacy `via-pmu` device-tree lookups do not accept ApplePMU itself; the PMU-backed IOADB controller remains excluded pending Snow-compatible ApplePMU provider closure. See `docs/provenance/adb-input-devices-snow-source.md`.
+The exact Leopard `AppleADBKeyboard-239.1`, `AppleADBMouse-212`, and `AppleADBButtons-300` donors are now materialized under `src/powerpc/` with implementation/header/resource blobs unchanged. The only mutations constrain the KEXT targets to `ppc`. Their `IOADBDevice` personalities and IOADB register/handler APIs close against active `IOADBFamily-6`; their keyboard/pointing interfaces close against active `IOHIDFamily-315.7.16`. Mouse trackpad logic and Buttons notifications explicitly target the accepted `AppleADBKeyboard` service. Legacy `via-pmu` device-tree lookups remain hardware-layout evidence only. The donor-identical PMU-backed `IOPMUADBController` is now active and source/API/build-policy accepted as an external ApplePMU consumer; ApplePMU itself remains an isolated non-active provider pending native qualification and explicit promotion. See `docs/provenance/adb-input-devices-snow-source.md`.
+
+
+## PowerPC configd-293.8 desktop dependency closure
+
+The accepted `configd-293.8` desktop tree remains unchanged at
+`bd7319c67eb751a0c744d2761526664c04461c5f`, derived from pristine release tree `4464e775e1623031a5a749ec1c93a35b9907d32e` by the already accepted project-only PPC32 target metadata delta. Its 23 accepted PPC32 desktop
+targets now have an explicit dependency classification: the PPP controller
+headers/MIG definition close against active Snow `ppp-412.5`; CoreFoundation,
+IOKit, Security, libedit, libbsm and AppleTalk are represented by active source
+components; SystemConfiguration.framework and the six static plugin-library targets remain project-internal.
+
+The AppleInternal `AspenSDK.xcconfig` and `IndigoSDK.xcconfig` references are
+not consumed by any of the 46 accepted desktop Debug/Release configurations;
+they belong to the still-deferred embedded configurations. ApplicationServices
+and System.framework private headers remain explicit Snow SDK compile/link
+interfaces rather than missing configd implementation source.
+
+A full PPC32 native gate for all 23 accepted desktop targets is prepared at
+`tools/native-configd-293.8-ppc-build.sh` and is included in the aggregate
+native qualification suite. No native configd build or runtime/network result
+is claimed yet. See
+`docs/provenance/configd-293.8-desktop-dependency-closure.md`.
+
 
 ## PowerPC libstdcxx_40-5 reviewed Snow source
 
