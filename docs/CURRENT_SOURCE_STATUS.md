@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `79b42418ca2c113823093299952dba2f47077b99` after merged PR #479 on 19 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
+**Source state measured from canonical `PowerPC` at `3f1955bb1ad0544e01a4b77be8465d395478c967` after merged PR #481 on 20 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 396 |
+| Total provenance documents under `docs/provenance/` | 397 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -89,6 +89,8 @@ The latest source-reconciliation wave is:
 - PR #419 — `zsh-53`: restores an ABI-consistent PPC32 GNU/XBS build policy with `override RC_ARCHS := ppc i386`. Snow's wrapper performs one configure pass for all requested slices while zsh generates width-sensitive `config.h` results; Leopard's shipped `ppc i386` pair provides the same-width PowerPC precedent. PPC64 zsh is not claimed.
 
 - PR #479 — `configd-293.8`: closes the accepted 23-target PPC32 desktop dependency/source boundary without changing the active component tree; PPP headers/MIG close against active `ppp-412.5`, the remaining source dependencies are classified, Snow SDK private-framework interfaces are explicitly bounded, and a full native PPC32 target gate is added to the aggregate qualification suite.
+
+- PR #481 — `AppleiSubEngine`: classifies the published-header-only iSub service as an optional unavailable/proprietary runtime-provider boundary rather than a missing base-system source dependency. AppleOnboardAudio discovers it dynamically and continues without it; no replacement implementation, native build, USB/audio runtime, or hardware support is claimed.
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
