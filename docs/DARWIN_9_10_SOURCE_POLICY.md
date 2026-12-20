@@ -526,3 +526,25 @@ logger or mutating tracing/storage state.
 See
 `docs/provenance/IOATAPIProtocolTransport-251.0.1-source-dependency-boundary.md`.
 
+## Snow standalone USBTracer dependency boundary
+
+The separately tracked `IOUSBFamily-424.4.1/USBProberV2/USBTracer` project
+keeps its existing scoped PPC architecture restoration. Its source-facing
+dependencies are now explicit: `IOKit.framework` is represented by
+`IOKitUser-514.16.50`; `libutil-21` supplies/export
+`reexec_to_match_kernel`; `xnu-1504.15.3` supplies the power-management and
+kdebug interfaces; and `IOUSBFamily-424.4.1` itself supplies `USB.h`,
+`USBTracepoints.h`, and `IOUSBFamilyInfoPlist.pch`.
+
+The standalone project deliberately uses the Snow System.framework private
+header path and private compiler defines. This is treated as an installed
+Snow SDK/runtime header surface backed by those represented source interfaces,
+not as a reason to fabricate alternate headers.
+
+USBTracer changes kernel trace-buffer and USB debug/sysctl state when executed,
+so source qualification must not run the built tool. The next bounded gate,
+`tools/native-usbtracer-424.4.1-ppc-build.sh`, builds and inspects a thin PPC
+executable only and is included in the aggregate native qualification suite.
+
+See `docs/provenance/USBTracer-standalone-source-dependency-boundary.md`.
+
