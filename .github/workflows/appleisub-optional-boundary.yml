@@ -1,0 +1,20 @@
+name: AppleiSubEngine optional source boundary
+
+on:
+  pull_request:
+    paths:
+      - 'docs/provenance/AppleOnboardAudio-258.3.1-isub-optional-boundary.md'
+      - 'docs/PPC_WORKING_SOURCE_TREE.md'
+      - 'docs/DARWIN_9_10_SOURCE_POLICY.md'
+      - 'patches/AppleOnboardAudio-258.3.1-isub-optional-boundary.json'
+      - 'tests/test_apple_onboard_audio_isub_optional_boundary.py'
+      - '.github/workflows/appleisub-optional-boundary.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate AppleiSubEngine optional boundary
+        run: python3 -m unittest tests.test_apple_onboard_audio_isub_optional_boundary
