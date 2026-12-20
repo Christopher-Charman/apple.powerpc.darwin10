@@ -4,7 +4,7 @@ Source-development project reconstructing Mac OS X 10.6.8 / Darwin 10 for PowerP
 
 ## Current project state
 
-The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation was synchronized on **19 December 2026** at canonical `PowerPC` `d0dd565ec59c3e82d3248348d9e583e905d3070b`, after PRs #475–#476 closed the remaining classified ApplePMU source-contract gaps in the isolated non-active reconstruction. Snow AppleCuda's typed `WakeOnRing` compatibility result is now represented as an explicit `kIOReturnUnsupported` path without inventing PMU modem-ring hardware behavior; the already recovered NewWorld scheduled-startup protocol is no longer misclassified as unresolved; and the canonical client-contract record now identifies the actual remaining provider gate as native Darwin 10 PowerPC compile/link qualification followed by explicit promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/donor closure and build-gated candidate promotion continue.
+The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public source-state documentation is synchronized on **20 December 2026** at canonical `PowerPC` `79b42418ca2c113823093299952dba2f47077b99`, after PR #478 added the aggregate Darwin 10 PowerPC native-qualification suite and PR #479 closed the accepted `configd-293.8` desktop dependency/source boundary. The configd active source tree is unchanged; its 23 accepted PPC32 desktop targets now have explicit dependency classification and a native build gate integrated into the aggregate suite. ApplePMU remains an isolated non-active reconstruction pending native Darwin 10 PowerPC compile/link qualification, explicit promotion, and later runtime/hardware validation. The ordered Apple 10.6.8 manifest reconciliation sequence remains complete through `zsh-53`; broader dependency/donor closure and build-gated candidate promotion continue.
 
 | Source measure | Current state |
 | --- | ---: |
@@ -14,7 +14,7 @@ The canonical development branch is [`PowerPC`](../../tree/PowerPC). Public sour
 | Baseline trees currently different from pristine 10.6.8 | **176** |
 | Baseline trees still byte-identical to pristine 10.6.8 | **150** |
 | Explicit component-level PowerPC source-audit records | **79** |
-| Provenance documents under `docs/provenance/` | **395** |
+| Provenance documents under `docs/provenance/` | **396** |
 | Ordered Apple 10.6.8 manifest source reconciliation | **Complete through `zsh-53`** |
 | Remaining source objective | **Dependency/donor closure and build-gated provider/candidate promotion** |
 
