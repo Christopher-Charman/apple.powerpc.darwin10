@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `4d16e344cd25b454699837e1bb263b0ce6289541` after merged PR #484 on 20 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
+**Source state measured from canonical `PowerPC` at `21370b8b04e8b6ff434880a06ab5806b72ae2eac` after merged PR #487 on 20 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 398 |
+| Total provenance documents under `docs/provenance/` | 399 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -93,6 +93,8 @@ The latest source-reconciliation wave is:
 - PR #481 — `AppleiSubEngine`: classifies the published-header-only iSub service as an optional unavailable/proprietary runtime-provider boundary rather than a missing base-system source dependency. AppleOnboardAudio discovers it dynamically and continues without it; no replacement implementation, native build, USB/audio runtime, or hardware support is claimed.
 
 - PR #483 / #484 — `SpamAssassin-144.2`: closes the required Perl source-dependency graph against accepted `perl-63` and exact Snow `CPAN-27` (`Digest-SHA1-2.11`, `HTML-Parser-3.59`, `Net-DNS-0.65`). Review confirmed CPAN-27 already propagates `RC_ARCHS` through exported `RC_CFLAGS`, so no CPAN source patch was justified. #484 corrects the focused regression guard only; native compile/link/module-load/runtime qualification remains separate.
+
+- PR #486 / #487 — `autofs-154`: closes the direct framework/source dependency boundary without changing autofs implementation source. CoreFoundation, DirectoryService and SystemConfiguration have represented Snow source producers; `NetFS.framework` is explicitly bounded as a Snow SDK/runtime closed-framework interface rather than a missing OSS project. A native PPC build gate is added to the aggregate suite. #487 corrects the focused regression guard only; no native/runtime result is claimed.
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
