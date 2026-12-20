@@ -456,3 +456,24 @@ dynamically and continues without it. Any future independently licensed iSub
 implementation is a separate assessment/promotion path. Native PowerPC
 compile/link evidence is required before AppleUSBAudio build acceptance, and
 runtime USB/audio validation remains a later hardware gate.
+
+## Snow autofs dependency boundary
+
+The accepted `autofs-154` PowerPC working source retains its existing scoped
+project-level architecture restoration. Its direct PBX framework link set is now
+classified explicitly: CoreFoundation, DirectoryService and
+SystemConfiguration have represented Snow source producers in `CF-550.43`,
+`DirectoryService-621.12` and `configd-293.8`; `NetFS.framework` is a
+Snow SDK/runtime closed-framework compile/link interface and is not represented
+as an Apple OSS release project.
+
+Apple's 10A432 DarwinBuild record separately retains the wider autofs build,
+header, library and static-library dependency inventory. That inventory is not
+treated as proof of native compatibility. The next bounded gate is
+`tools/native-autofs-154-ppc-build.sh`, also included in the aggregate native
+qualification suite. It builds/inspects only and performs no install, KEXT load,
+mount, automount mutation, directory/network service transaction or NetFS/NFS
+traffic.
+
+See `docs/provenance/autofs-154-source-dependency-boundary.md`.
+
