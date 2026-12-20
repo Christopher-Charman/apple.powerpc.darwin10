@@ -1,0 +1,23 @@
+name: Apple16X50Serial-24 dependency boundary
+
+on:
+  pull_request:
+    paths:
+      - 'docs/provenance/Apple16X50Serial-24-source-dependency-boundary.md'
+      - 'docs/provenance/apple16x50serial-24-core-target-ppc.md'
+      - 'docs/DARWIN_9_10_SOURCE_POLICY.md'
+      - 'docs/PPC_WORKING_SOURCE_TREE.md'
+      - 'patches/Apple16X50Serial-24-source-dependency-boundary.json'
+      - 'tests/test_apple16x50serial_dependency_boundary.py'
+      - 'tools/native-apple16x50serial-24-ppc-build.sh'
+      - 'tools/native-ppc-qualification-suite.sh'
+      - '.github/workflows/apple16x50serial-dependency-boundary.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Apple16X50Serial dependency boundary
+        run: python3 -m unittest tests.test_apple16x50serial_dependency_boundary
