@@ -29,7 +29,7 @@ target="IOATAFamily"
 downstream_gate="$script_dir/native-ioatapi-251.0.1-ppc-build.sh"
 
 [ -d "$project" ] || { echo "IOATAFamily Xcode project missing" >&2; exit 1; }
-[ -x "$downstream_gate" ] || { echo "downstream IOATAPI gate missing/not executable" >&2; exit 1; }
+[ -f "$downstream_gate" ] || { echo "downstream IOATAPI gate missing" >&2; exit 1; }
 
 : "${SLPPC_WORKDIR:=$HOME/slppc-native-qualification}"
 mkdir -p "$SLPPC_WORKDIR"
@@ -92,7 +92,7 @@ case "$info" in
 esac
 shasum "$artifact" > "$run_dir/ioatafamily-sha1.txt"
 
-"$downstream_gate" > "$run_dir/ioatapi-downstream.log" 2>&1
+SLPPC_WORKDIR="$SLPPC_WORKDIR" sh "$downstream_gate" > "$run_dir/ioatapi-downstream.log" 2>&1
 rc=$?
 if [ "$rc" -ne 0 ]; then
   tail -n 80 "$run_dir/ioatapi-downstream.log" >&2 || true
