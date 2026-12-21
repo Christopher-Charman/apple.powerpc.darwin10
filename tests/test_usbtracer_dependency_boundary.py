@@ -19,9 +19,9 @@ class USBTracerDependencyBoundaryTests(unittest.TestCase):
         self.assertGreaterEqual(project.count('VALID_ARCHS = "ppc i386 x86_64";'), 2)
         self.assertIn("/System/Library/Frameworks/IOKit.framework", project)
         self.assertIn("/usr/lib/libutil.dylib", project)
-        frameworks = set(re.findall(r"/\\* ([^*]+(?:\\.framework|\\.dylib)) in Frameworks \\*/", project))
+        frameworks = set(re.findall(r"/\* ([^*]+(?:\.framework|\.dylib)) in Frameworks \*/", project))
         self.assertEqual(frameworks, {"IOKit.framework", "libutil.dylib"})
-        self.assertRegex(project, r"dependencies = \\(\\s*\\);")
+        self.assertRegex(project, r"dependencies = \(\s*\);")
 
     def test_reexec_helper_is_represented_by_libutil(self):
         source = (TRACER / "USBTracer.cpp").read_text(encoding="latin-1")
