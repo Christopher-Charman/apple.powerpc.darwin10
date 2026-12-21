@@ -1,0 +1,23 @@
+name: AppleRAID-4.0.6 dependency boundary
+
+on:
+  pull_request:
+    paths:
+      - 'docs/provenance/AppleRAID-4.0.6-source-dependency-boundary.md'
+      - 'docs/provenance/AppleRAID-4.0.6-ppc-arch.md'
+      - 'docs/DARWIN_9_10_SOURCE_POLICY.md'
+      - 'docs/PPC_WORKING_SOURCE_TREE.md'
+      - 'patches/AppleRAID-4.0.6-source-dependency-boundary.json'
+      - 'tests/test_appleraid_dependency_boundary.py'
+      - 'tools/native-appleraid-4.0.6-ppc-build.sh'
+      - 'tools/native-ppc-qualification-suite.sh'
+      - '.github/workflows/appleraid-dependency-boundary.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate AppleRAID source/dependency boundary
+        run: python3 -m unittest tests.test_appleraid_dependency_boundary
