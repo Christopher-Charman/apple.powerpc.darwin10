@@ -548,3 +548,27 @@ executable only and is included in the aggregate native qualification suite.
 
 See `docs/provenance/USBTracer-standalone-source-dependency-boundary.md`.
 
+## Snow AppleRAID dependency boundary
+
+The accepted `AppleRAID-4.0.6` PPC architecture restoration is now paired
+with an explicit source/dependency classification. The KEXT's declared
+`IOStorageFamily >= 1.6` contract is satisfied by canonical
+`IOStorageFamily-116.1.41` (bundle 1.6.3), with Darwin 10 KPI interfaces from
+`xnu-1504.15.3`. The static user library consumes represented
+`CF-550.43`, `IOKitUser-514.16.50`, IOStorageFamily and xnu interfaces.
+
+The aggregate Apple target also builds `artest`. That diagnostic tool links
+CoreFoundation, IOKit, the project-built `libAppleRAID.a`, and
+`MediaKit.framework`. No MediaKit project exists in Apple's 10.6.8 OSS
+release inventory, so MediaKit is classified as a closed Snow SDK/runtime
+framework boundary for the diagnostic target only; it is not a kernel-driver
+dependency and no substitute implementation is fabricated.
+
+The next bounded gate is
+`tools/native-appleraid-4.0.6-ppc-build.sh`, included in the aggregate native
+PPC qualification suite. It builds the AppleRAID aggregate target and inspects
+the KEXT, static user library and `artest` products without loading/executing
+them or mutating RAID/LVM/media state.
+
+See `docs/provenance/AppleRAID-4.0.6-source-dependency-boundary.md`.
+
