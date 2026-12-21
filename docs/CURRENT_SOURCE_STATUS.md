@@ -102,6 +102,8 @@ The latest source-reconciliation wave is:
 
 - PR #493 — standalone `USBTracer`: closes the source-facing dependency graph against canonical Snow `IOUSBFamily-424.4.1`, `IOKitUser-514.16.50`, `xnu-1504.15.3` and `libutil-21`. The private System.framework header surface is explicitly bounded to the installed Snow SDK/runtime interface. The native gate is build-only and never executes the tracer or mutates kdebug/USB debug state. No native/runtime result is claimed.
 
+- Pending focused PR — `IOATAFamily-251.0.1`: closes the previously recorded downstream transport boundary by proving the accepted family exports the concrete `IOATADevice` provider consumed by accepted `IOATAPIProtocolTransport-251.0.1`, whose declared IOATAFamily floor is `1.4.8f1` versus the canonical producer's `2.5.1`. The existing closed IOSCSI boundary from PR #491 is preserved. A chained native PPC build gate now builds/inspects IOATAFamily before invoking the accepted downstream IOATAPI gate; no native/runtime/storage/hardware result is claimed.
+
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
 **Snow PPC compatibility-symbol correction:** the active
