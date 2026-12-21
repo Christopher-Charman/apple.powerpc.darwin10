@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `058ab149edc52f962f553a70cebccc65e05eea48` after merged PR #491 on 20 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
+**Source state measured from canonical `PowerPC` at `19643d50300788c593087290eeeb76a5129b0702` after merged PR #493 on 21 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 401 |
+| Total provenance documents under `docs/provenance/` | 402 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -99,6 +99,8 @@ The latest source-reconciliation wave is:
 - PR #489 — `Apple16X50Serial-24`: closes the accepted PowerPC core target's source-facing IOPCI/IOSerial/xnu dependency graph without changing driver implementation source. The declared IOPCI >= 2.5 and IOSerial >= 10.0.2 floors are satisfied by canonical Snow IOPCIFamily 2.6.5 and IOSerialFamily 10.0.3; the consumed interfaces are present. The separate ACPI target remains outside the core dependency, and a bounded native PPC build gate is added to the aggregate suite. No native/runtime result is claimed.
 
 - PR #491 — `IOATAPIProtocolTransport-251.0.1`: closes the open-source transport/logger dependency path against canonical Snow `IOATAFamily-251.0.1`, `xnu-1504.15.3` and `libutil-21`; `reexec_to_match_kernel` and `sys/kdebug.h` are represented. The required IOSCSI architecture-model provider/private headers are explicitly classified as a closed Snow SDK/runtime interface because no IOSCSIArchitectureModelFamily project appears in Apple's 10.6.8 OSS release inventory. A parent-target native PPC gate exercises both the KEXT and dependent logger build paths; no native/runtime result is claimed.
+
+- PR #493 — standalone `USBTracer`: closes the source-facing dependency graph against canonical Snow `IOUSBFamily-424.4.1`, `IOKitUser-514.16.50`, `xnu-1504.15.3` and `libutil-21`. The private System.framework header surface is explicitly bounded to the installed Snow SDK/runtime interface. The native gate is build-only and never executes the tracer or mutates kdebug/USB debug state. No native/runtime result is claimed.
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
