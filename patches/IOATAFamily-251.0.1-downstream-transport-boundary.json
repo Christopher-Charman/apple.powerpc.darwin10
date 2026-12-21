@@ -1,0 +1,22 @@
+{
+  "component": "IOATAFamily-251.0.1",
+  "classification": "Snow PowerPC source/dependency closure for downstream ATAPI transport",
+  "source_mutation": false,
+  "producer": {
+    "bundle": "com.apple.iokit.IOATAFamily",
+    "version": "2.5.1",
+    "provider_class": "IOATADevice",
+    "source": "src/powerpc/IOATAFamily-251.0.1",
+    "kpi_provider": "src/powerpc/xnu-1504.15.3"
+  },
+  "downstream_transport": {
+    "component": "IOATAPIProtocolTransport-251.0.1",
+    "source": "src/powerpc/IOATAPIProtocolTransport-251.0.1",
+    "provider_class": "IOATADevice",
+    "ioatafamily_minimum": "1.4.8f1",
+    "ioscsi_boundary": "closed Snow SDK/runtime provider boundary retained from PR #491"
+  },
+  "native_gate": "tools/native-ioatafamily-251.0.1-downstream-ppc-build.sh",
+  "downstream_gate": "tools/native-ioatapi-251.0.1-ppc-build.sh",
+  "validation_boundary": "source-facing producer/consumer closure and build-gate preparation only; no install, KEXT load, logger execution, ATA/ATAPI/SCSI commands, storage I/O, media mount, runtime or hardware claim"
+}
