@@ -1,0 +1,59 @@
+{
+  "component": "AppleRAID-4.0.6",
+  "classification": "Snow PowerPC source/dependency closure with closed diagnostic MediaKit boundary",
+  "source_mutation": false,
+  "aggregate_target": {
+    "name": "AppleRAID",
+    "dependencies": [
+      "AppleRAIDKext",
+      "AppleRAIDLib",
+      "artest"
+    ]
+  },
+  "kernel": {
+    "target": "AppleRAIDKext",
+    "provider_class": "IOMedia",
+    "bundle_dependencies": {
+      "com.apple.iokit.IOStorageFamily": {
+        "minimum": "1.6",
+        "provider": "src/powerpc/IOStorageFamily-116.1.41",
+        "provider_version": "1.6.3"
+      },
+      "Darwin 10 KPI": {
+        "minimum": "10.0.0d1",
+        "provider": "src/powerpc/xnu-1504.15.3"
+      }
+    }
+  },
+  "user_library": {
+    "target": "AppleRAIDLib",
+    "providers": [
+      "src/powerpc/CF-550.43",
+      "src/powerpc/IOKitUser-514.16.50",
+      "src/powerpc/IOStorageFamily-116.1.41",
+      "src/powerpc/xnu-1504.15.3"
+    ]
+  },
+  "diagnostic": {
+    "target": "artest",
+    "links": [
+      "CoreFoundation.framework",
+      "IOKit.framework",
+      "MediaKit.framework",
+      "libAppleRAID.a"
+    ],
+    "media_headers": [
+      "MediaKit/MKMedia.h",
+      "MediaKit/MKMediaAccess.h"
+    ],
+    "mediakit_oss_release_project": false,
+    "classification": "closed Snow SDK/runtime framework interface for diagnostic tool only"
+  },
+  "darwinbuild": {
+    "file": "tooling/darwinbuild/plists/10A432.plist",
+    "version": "4.0.6"
+  },
+  "native_gate": "tools/native-appleraid-4.0.6-ppc-build.sh",
+  "aggregate_suite": "tools/native-ppc-qualification-suite.sh",
+  "validation_boundary": "source/dependency classification and build-gate preparation only; no native build, KEXT load/install, artest execution, RAID/LVM mutation, media write/mount, storage runtime, or hardware claim"
+}
