@@ -1,0 +1,22 @@
+name: IOATAFamily-251.0.1 downstream transport boundary
+
+on:
+  pull_request:
+    paths:
+      - 'docs/provenance/IOATAFamily-251.0.1-downstream-transport-boundary.md'
+      - 'docs/provenance/IOATAFamily-251.0.1-ppc-arch.md'
+      - 'docs/CURRENT_SOURCE_STATUS.md'
+      - 'patches/IOATAFamily-251.0.1-downstream-transport-boundary.json'
+      - 'tests/test_ioatafamily_downstream_transport_boundary.py'
+      - 'tools/native-ioatafamily-251.0.1-downstream-ppc-build.sh'
+      - 'tools/native-ppc-qualification-suite.sh'
+      - '.github/workflows/ioatafamily-downstream-transport-boundary.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate IOATAFamily downstream transport boundary
+        run: python3 -m unittest tests.test_ioatafamily_downstream_transport_boundary

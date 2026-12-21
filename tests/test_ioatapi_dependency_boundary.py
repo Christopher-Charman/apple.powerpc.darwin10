@@ -74,7 +74,10 @@ class IOATAPIDependencyBoundaryTests(unittest.TestCase):
         self.assertIn('target="IOATAPIProtocolTransport"', gate)
         self.assertIn("logger_execution=not_performed", gate)
         self.assertIn("storage_io=not_performed", gate)
-        self.assertIn("run_gate ioatapi", SUITE.read_text(encoding="utf-8"))
+        suite = SUITE.read_text(encoding="utf-8")
+        self.assertIn("run_gate ioatafamily-downstream tools/native-ioatafamily-251.0.1-downstream-ppc-build.sh", suite)
+        chained = (ROOT / "tools/native-ioatafamily-251.0.1-downstream-ppc-build.sh").read_text(encoding="utf-8")
+        self.assertIn("native-ioatapi-251.0.1-ppc-build.sh", chained)
 
 if __name__ == "__main__":
     unittest.main()
