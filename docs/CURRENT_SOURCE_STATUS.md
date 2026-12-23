@@ -2,7 +2,7 @@
 
 This page is the concise, point-in-time source-reconciliation status for the canonical `PowerPC` branch. Detailed component evidence lives under [`docs/provenance/`](provenance/); the working-tree contract is documented in [`POWERPC_DEVELOPMENT_TREE.md`](POWERPC_DEVELOPMENT_TREE.md).
 
-**Source state measured from canonical `PowerPC` at `19643d50300788c593087290eeeb76a5129b0702` after merged PR #493 on 21 December 2026. PR #478 adds the aggregate Darwin 10 PowerPC native-qualification suite without claiming a native result. PR #479 closes the accepted `configd-293.8` desktop dependency/source boundary without changing its active source tree, adds the 23-target PPC32 native gate, and integrates that gate into the aggregate suite. ApplePMU remains isolated and non-active: its next provider gate is native Darwin 10 PowerPC compile/link qualification, followed by explicit active-source promotion and runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`, while separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
+**Source state measured from canonical `PowerPC` at `9face318580bd4bd77062d61e18226747150d904` after merged PR #496 on 21 December 2026. PR #495 closes the accepted `AppleRAID-4.0.6` KEXT/user-library/diagnostic source dependency boundary, explicitly limiting closed `MediaKit.framework` to the `artest` diagnostic target. PR #496 then closes the `IOATAFamily-251.0.1` downstream producer/consumer boundary into accepted `IOATAPIProtocolTransport-251.0.1`, with a chained native PPC qualification gate. ApplePMU remains isolated and non-active pending native Darwin 10 PowerPC compile/link qualification, explicit promotion, and later runtime/hardware validation. The ordered Apple 10.6.8 manifest source-reconciliation sequence remains complete through `zsh-53`; separately sourced dependency/donor closure and build-gated candidate promotion remain active.**
 
 | Measure | Current value |
 | --- | ---: |
@@ -13,7 +13,7 @@ This page is the concise, point-in-time source-reconciliation status for the can
 | Baseline component trees currently byte-identical to pristine 10.6.8 | 150 |
 | Component-level `*-ppc-source-audit.md` records | 79 |
 | Matching source-audit regression tests | 79 |
-| Total provenance documents under `docs/provenance/` | 402 |
+| Total provenance documents under `docs/provenance/` | 404 |
 
 These counts describe source state only. They are not a count of successfully compiled, linked, booted or hardware-validated components.
 
@@ -103,6 +103,9 @@ The latest source-reconciliation wave is:
 - PR #493 — standalone `USBTracer`: closes the source-facing dependency graph against canonical Snow `IOUSBFamily-424.4.1`, `IOKitUser-514.16.50`, `xnu-1504.15.3` and `libutil-21`. The private System.framework header surface is explicitly bounded to the installed Snow SDK/runtime interface. The native gate is build-only and never executes the tracer or mutates kdebug/USB debug state. No native/runtime result is claimed.
 
 - PR #496 — `IOATAFamily-251.0.1`: closes the previously recorded downstream transport boundary by proving the accepted family exports the concrete `IOATADevice` provider consumed by accepted `IOATAPIProtocolTransport-251.0.1`, whose declared IOATAFamily floor is `1.4.8f1` versus the canonical producer's `2.5.1`. The existing closed IOSCSI boundary from PR #491 is preserved. A chained native PPC build gate now builds/inspects IOATAFamily before invoking the accepted downstream IOATAPI gate; no native/runtime/storage/hardware result is claimed.
+
+- PR #495 — `AppleRAID-4.0.6`: closes the KEXT/user-library source graph against canonical `IOStorageFamily-116.1.41`, `CF-550.43`, `IOKitUser-514.16.50` and `xnu-1504.15.3`; `MediaKit.framework` is explicitly bounded to the `artest` diagnostic target as a closed Snow SDK/runtime framework. The aggregate native PPC gate builds/inspects the KEXT, static library and diagnostic without runtime mutation.
+- PR #496 — `IOATAFamily-251.0.1`: closes the producer→consumer boundary into accepted `IOATAPIProtocolTransport-251.0.1`. The native PPC gate builds/inspects `IOATAFamily.kext` and then chains into the existing IOATAPI transport/logger gate; the previously recorded closed IOSCSI provider boundary remains unchanged.
 
 **Ordered Apple 10.6.8 manifest source reconciliation is complete through `zsh-53`.** The active source objective now continues through separately sourced dependency/donor closure, unresolved target/provider boundaries, and later build/link/hardware validation stages.
 
