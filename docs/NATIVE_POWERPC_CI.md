@@ -24,6 +24,11 @@ The suite currently orchestrates, in order:
 - `libauto-141.2` PPC32;
 - `AppleUSBAudio-273.4.1`;
 - all 23 accepted `configd-293.8` desktop targets;
+- `autofs-154`;
+- the `Apple16X50Serial-24` core target;
+- the chained `IOATAFamily-251.0.1 → IOATAPIProtocolTransport-251.0.1/ATAPILogger` producer/consumer path;
+- standalone IOUSBFamily `USBTracer` (build-only; never executed by the gate);
+- the `AppleRAID-4.0.6` aggregate target (KEXT, static library and `artest`);
 - the isolated ApplePMU reconstruction;
 - the restored IOADBFamily PMU-backed ADB consumer;
 - `ApplePMUPCCardEject`;
