@@ -68,7 +68,7 @@ The exact public Apple source for the CMD646 root/controller chain is now recove
 
 The public tags are not contemporaneous: the root source is a 2007 Leopard update while Apple's final public CMD646ATA tag is from 2005. That version skew is recorded rather than hidden. The dependency edge is explicit in source: CMD646Root publishes `CMD646Device` nubs, and CMD646ATA includes the root header, matches `CMD646Device`, declares the root KEXT, and subclasses `IOPCIATA`.
 
-These remain donor sources, not accepted Snow Leopard KEXTs. Promotion requires explicit root/controller source-delta and 10.6.8 IOATA/IOPCI compatibility review. See `docs/provenance/leopard-cmd646-ata-donors.md`.
+Historical donor status is superseded by the accepted working-source review. `drvAppleCMD646Root-104.2.2` and `CMD646ATA-107.3.1` are materialized unchanged under `src/powerpc/`; the root/controller interface and Snow IOATA/IOPCI contracts are source/API-accepted while the public version skew remains explicit. See `docs/provenance/CMD646-ATA-snow-source.md` and `docs/provenance/leopard-cmd646-ata-donors.md`.
 
 ## Legacy PCI Ethernet donor source recovery
 
@@ -76,7 +76,7 @@ The exact 10.5.8 source trees for `Apple3Com3C90x-10` and `AppleIntel8255x-19` a
 
 This is a bounded legacy PCI networking layer. Both drivers subclass `IOEthernetController`, consume `IOPCIDevice`, install through IONetworkingFamily and declare IONetworkingFamily/IOPCIFamily dependencies. Their source covers the PCI, DMA, EEPROM, PHY/media and power-management paths for 3Com 3C90x and Intel 8255x hardware.
 
-These remain donor sources, not accepted Snow Leopard networking KEXTs. Promotion requires 10.6.8 IONetworkingFamily/IOPCIFamily KPI, DMA/address-width, matching, endian and power-management review. See `docs/provenance/leopard-legacy-pci-ethernet-donors.md`.
+Historical donor status is superseded by the accepted Snow working-source review. `Apple3Com3C90x-10` and `AppleIntel8255x-19` are active PPC32 working sources with donor-identical implementation and scoped project metadata after IONetworkingFamily/IOPCIFamily, DMA/address-width, matching, endian and power-management review. See `docs/provenance/legacy-pci-ethernet-snow-source.md` and `docs/provenance/leopard-legacy-pci-ethernet-donors.md`.
 
 ## PowerPC Symbios 8xx SCSI source recovery
 
@@ -106,7 +106,7 @@ The exact 10.5.8 source trees for `AppleRS232Serial-130.2.7` and `AppleSCCSerial
 
 This is a bounded PowerPC serial hardware layer. Both drivers install as IOSerialFamily plug-ins, consume `AppleMacIODevice`, use PowerPC DBDMA, and expose RS-232/SCC serial streams. AppleSCCSerial explicitly identifies its implementation as Mac OS X IOKit PPC code; AppleRS232Serial additionally contains modem power/reset and power-management paths.
 
-These remain donor sources, not accepted Snow Leopard serial KEXTs. Promotion requires 10.6.8 IOSerialFamily/AppleMacIO/DBDMA, matching and power-management review. See `docs/provenance/leopard-ppc-serial-donors.md`.
+Historical donor status is superseded by the accepted Snow working-source review. `AppleRS232Serial-130.2.7` and `AppleSCCSerial-132.4.2` are active PPC32 working sources after IOSerialFamily/AppleMacIO/DBDMA, matching and power-management review. See `docs/provenance/PowerPC-serial-snow-source.md` and `docs/provenance/leopard-ppc-serial-donors.md`.
 
 ## PowerPC MediaBay working source
 
@@ -128,7 +128,7 @@ The exact 10.5.8 source tree for `AppleMediaBay-102.3.1` is now vendored immutab
 
 This is a bounded MacIO/ATA platform donor. The controller matches KeyLargo/Heathrow/OHare media-bay hardware, uses the KeyLargo/MacIO platform layer, and coordinates an `AppleMediaBayATANub` that subclasses `AppleMacIODevice` and exposes ATA devices underneath the device-tree media-bay.
 
-It remains donor source, not an accepted Snow Leopard KEXT. Promotion requires 10.6.8 AppleMacIO/IOATA/platform-function, matching and power-management review. See `docs/provenance/AppleMediaBay-102.3.1-ppc-donor.md`.
+Historical donor status is superseded by the accepted Snow working-source review. `AppleMediaBay-102.3.1` is active under `src/powerpc/` after AppleMacIO/IOATA/platform-function, matching and power-management review. See `docs/provenance/AppleMediaBay-102.3.1-snow-source.md` and `docs/provenance/AppleMediaBay-102.3.1-ppc-donor.md`.
 
 ## PowerPC NVRAM working sources
 
@@ -154,7 +154,7 @@ The exact 10.5.8 source trees for `AppleCore99NVRAM-111.3.1` and `AppleFlashNVRA
 
 This is a bounded boot/platform-state layer. Both projects subclass `IONVRAMController`, map flash-backed BootROM NVRAM storage, maintain shadow copies and alternating NVRAM regions, and expose read/write/sync operations. AppleFlashNVRAM additionally contains Micron/Sharp and AMD flash implementations.
 
-These remain donor sources, not accepted Snow Leopard NVRAM KEXTs. Promotion requires 10.6.8 IONVRAMController/XNU/IOKit and platform-matching review. See `docs/provenance/leopard-ppc-nvram-donors.md`.
+Historical donor status is superseded by the accepted Snow working-source review. `AppleCore99NVRAM-111.3.1` and `AppleFlashNVRAM-105.4.0` are active unchanged under `src/powerpc/` after IONVRAMController/XNU/IOKit and platform-matching review. See `docs/provenance/PowerPC-NVRAM-snow-source.md` and `docs/provenance/leopard-ppc-nvram-donors.md`.
 
 ## PowerPC Heathrow platform dependency source recovery
 
@@ -231,7 +231,7 @@ The exact 10.5.8 source trees for `DynamicPowerStep-1.6.0`, `AppleThermal-101.3.
 
 This is a bounded PowerPC machine-management layer. AppleThermal and AppleFan consume the recovered PPC I²C interface, AppleGPIO exposes I²C/MacIO GPIO platform-function services, and DynamicPowerStep is explicitly PowerPC-only user-space processor-speed policy.
 
-These are donor sources, not accepted Snow Leopard drivers or services. Promotion requires separate 10.6.8 I²C/platform-function/power-management compatibility review. See `docs/provenance/leopard-ppc-thermal-power-donors.md`.
+Historical donor status is superseded by separate accepted Snow working-source reviews: `AppleThermal-101.3.2`, `AppleFan-110.3.1`, `AppleGPIO-131.0.0`, and `DynamicPowerStep-1.6.0` are active after their I²C/platform-function/power-management contracts were reconciled. See `docs/provenance/AppleThermal-101.3.2-snow-source.md`, `docs/provenance/AppleFan-110.3.1-snow-source.md`, `docs/provenance/AppleGPIO-131.0.0-core-snow-source.md`, `docs/provenance/DynamicPowerStep-1.6.0-snow-source.md`, and `docs/provenance/leopard-ppc-thermal-power-donors.md`.
 
 ## PowerPC K2 SATA working sources
 
@@ -287,7 +287,7 @@ The exact 10.5.8 source trees for `AppleK2SATA-104.3.2`, `AppleK2SATARoot-105.2.
 
 This is a bounded PPC boot-storage layer. K2 SATA and Kiwi have explicit root/controller pairs; Kauai and KeyLargo subclass the retained IOATA controller interfaces. The projects declare IOATA/IOPCI dependencies and boot/root installation roles in their own source metadata.
 
-These are donor sources, not accepted Snow Leopard KEXTs. Promotion requires 10.6.8 IOATA/IOPCI KPI, matching and source-delta review. See `docs/provenance/leopard-ppc-ata-sata-donors.md`.
+Historical donor status is superseded by accepted Snow working-source reviews. The K2 SATA pair, built-in Kauai/KeyLargo ATA drivers, and Kiwi root/controller pair are active under `src/powerpc/` after IOATA/IOPCI, matching and source-delta review. See `docs/provenance/K2-SATA-snow-source.md`, `docs/provenance/Builtin-Parallel-ATA-snow-source.md`, `docs/provenance/Kiwi-ATA-snow-source.md`, and `docs/provenance/leopard-ppc-ata-sata-donors.md`.
 
 ## Snow Leopard IOI2CFamily source materialization
 

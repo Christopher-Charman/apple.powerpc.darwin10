@@ -15,6 +15,11 @@ PPC32_GATES = (
     "tools/native-libauto-141.2-ppc-build.sh",
     "tools/native-appleusbaudio-273-ppc-build.sh",
     "tools/native-configd-293.8-ppc-build.sh",
+    "tools/native-autofs-154-ppc-build.sh",
+    "tools/native-apple16x50serial-24-ppc-build.sh",
+    "tools/native-ioatafamily-251.0.1-downstream-ppc-build.sh",
+    "tools/native-usbtracer-424.4.1-ppc-build.sh",
+    "tools/native-appleraid-4.0.6-ppc-build.sh",
     "tools/native-applepmu-ppc-build.sh",
     "tools/native-ioadbfamily-6-pmu-adb-ppc-build.sh",
     "tools/native-iopccardfamily-48-pmu-eject-ppc-build.sh",
@@ -71,6 +76,15 @@ class NativePowerPCQualificationSuiteTests(unittest.TestCase):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("tools/native-ppc-qualification-suite.sh", doc)
         self.assertIn("SLPPC_INCLUDE_PPC64", doc)
+        for gate_name in (
+            "autofs-154",
+            "Apple16X50Serial-24",
+            "IOATAFamily-251.0.1",
+            "IOATAPIProtocolTransport-251.0.1",
+            "USBTracer",
+            "AppleRAID-4.0.6",
+        ):
+            self.assertIn(gate_name, doc)
         self.assertIn("tests.test_native_powerpc_qualification_suite", workflow)
         self.assertIn("tools/native-ppc-qualification-suite.sh", workflow)
 

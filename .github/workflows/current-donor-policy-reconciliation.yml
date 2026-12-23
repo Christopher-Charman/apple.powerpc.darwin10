@@ -1,0 +1,17 @@
+name: Current donor policy reconciliation
+
+on:
+  pull_request:
+    paths:
+      - 'docs/DARWIN_9_10_SOURCE_POLICY.md'
+      - 'tests/test_current_donor_policy_reconciliation.py'
+      - '.github/workflows/current-donor-policy-reconciliation.yml'
+  workflow_dispatch:
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify current policy does not reopen accepted donor work
+        run: python3 -m unittest tests.test_current_donor_policy_reconciliation
