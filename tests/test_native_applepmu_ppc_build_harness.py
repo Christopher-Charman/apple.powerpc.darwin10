@@ -12,8 +12,9 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
     def test_harness_is_posix_shell_syntax_valid(self):
         result = subprocess.run(
             ["sh", "-n", str(SCRIPT)],
-            capture_output=True,
-            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            universal_newlines=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
