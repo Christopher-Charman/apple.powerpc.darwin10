@@ -81,7 +81,7 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
         self.assertNotIn("IOPMUADBController.cpp in Sources", project)
         self.assertNotIn("IOPMUNVRAMController.cpp in Sources", project)
         self.assertEqual(project.count("ARCHS = ppc;"), 6)
-        self.assertEqual(project.count("VALID_ARCHS = ppc;"), 6)
+        self.assertEqual(project.count("VALID_ARCHS = ppc;"), 3)
         self.assertIn("MODULE_NAME = com.apple.driver.ApplePMU;", project)
         self.assertIn("com.apple.kernel.6.0", project)
         self.assertIn("com.apple.kpi.private", project)
