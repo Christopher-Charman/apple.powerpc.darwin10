@@ -63,5 +63,43 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
         self.assertIn("evidence_dir=$run_dir", script)
 
 
+    def test_candidate_project_wires_only_later_provider_sources(self):
+        project = (
+            ROOT
+            / "historical/reconstructions/ApplePMU-snow-adapter/ApplePMU.xcodeproj"
+            / "project.pbxproj"
+        ).read_text(encoding="utf-8")
+        expected_sources = (
+            "pmu.cpp",
+            "ApplePMUUserClient.cpp",
+            "IOPMURTCController.cpp",
+            "IOPMUPwrController.cpp",
+            "IOPMUPowerSource.cpp",
+        )
+        for source in expected_sources:
+            self.assertIn("/* {} in Sources */".format(source), project)
+        self.assertNotIn("IOPMUADBController.cpp in Sources", project)
+        self.assertNotIn("IOPMUNVRAMController.cpp in Sources", project)
+        self.assertEqual(project.count("ARCHS = ppc;"), 3)
+        self.assertEqual(project.count("VALID_ARCHS = ppc;"), 3)
+        self.assertIn("MODULE_NAME = com.apple.driver.ApplePMU;", project)
+        self.assertIn("com.apple.kernel.6.0", project)
+        self.assertIn("com.apple.kpi.private", project)
+
+    def test_candidate_personality_matches_provider_boundary(self):
+        plist = (
+            ROOT
+            / "historical/reconstructions/ApplePMU-snow-adapter/Info-ApplePMU.plist"
+        ).read_text(encoding="utf-8")
+        for value in (
+            "<string>ApplePMU</string>",
+            "<string>com.apple.driver.ApplePMU</string>",
+            "<string>pmu</string>",
+            "<string>AppleVIADevice</string>",
+            "<string>KEXT</string>",
+        ):
+            self.assertIn(value, plist)
+
+
 if __name__ == "__main__":
     unittest.main()
