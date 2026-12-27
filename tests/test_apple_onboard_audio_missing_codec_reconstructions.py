@@ -23,8 +23,8 @@ def git_blob_sha(path):
 
 class MissingCodecReconstructionTests(unittest.TestCase):
     def test_active_apple_stubs_remain_unpromoted(self):
-        onyx_cpp = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio/AppleOnyxAudio.cpp"
-        onyx_h = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio/AppleOnyxAudio.h"
+        onyx_cpp = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio.cpp"
+        onyx_h = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio.h"
         toonie_cpp = ACTIVE / "AppleOnboardAudio/AppleToonieAudio/AppleToonieAudio.cpp"
         toonie_h = ACTIVE / "AppleOnboardAudio/AppleToonieAudio/AppleToonieAudio.h"
         for path in (onyx_cpp, onyx_h, toonie_cpp, toonie_h):
@@ -126,6 +126,37 @@ class MissingCodecReconstructionTests(unittest.TestCase):
         self.assertIn("-target AppleToonieAudio", gate)
         self.assertIn("OpenOnyx", gate)
         self.assertIn("ARCHS=ppc", gate)
+        for forbidden in ("kextload", "kextutil", "kmutil", "loadKext"):
+            self.assertNotIn(forbidden, gate)
+
+
+    def test_native_gate_qualifies_both_candidates_without_loading(self):
+        gate = GATE.read_text(encoding="utf-8")
+        for token in (
+            '[ "$(uname -s)" = Darwin ]',
+            "Darwin 10 required",
+            "PowerPC host required",
+            "xcodebuild",
+            "make",
+            "gcc-4.0",
+            "g++-4.0",
+            "-target AppleToonieAudio",
+            "ARCHS=ppc",
+            "VALID_ARCHS=ppc",
+            "MACOSX_DEPLOYMENT_TARGET=10.6",
+            "OBJROOT=",
+            "SYMROOT=",
+            'make -C "$onyx"',
+            'AOA_HEADERS="$active/AppleOnboardAudio"',
+            "file",
+            "lipo",
+            "otool",
+            "nm",
+            "shasum",
+            "load_test=not_performed",
+            "hardware_runtime=not_performed",
+        ):
+            self.assertIn(token, gate)
         for forbidden in ("kextload", "kextutil", "kmutil", "loadKext"):
             self.assertNotIn(forbidden, gate)
 

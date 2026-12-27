@@ -52,3 +52,17 @@ The current acceptance is provenance/source-contract only. Neither candidate is 
 
 Manifest: `historical/reconstructions/AppleOnboardAudio-258.3.1/reconstruction-manifest.json`  
 Regression: `tests/test_apple_onboard_audio_missing_codec_reconstructions.py`
+
+
+## Regression qualification
+
+On 27 December 2026 the missing-codec regression was extended to lock the
+prepared native gate itself. The test now verifies the Darwin 10/PowerPC host
+guard, required Xcode 3-era compiler/tool inspection, isolated thin-PPC
+AppleToonieAudio and OpenOnyx build actions, evidence capture, and the
+explicit no-load/no-hardware boundary.
+
+The AppleOnboardAudio missing-codec regression passes **7/7** on the owned
+`powerpc-live` Linux host with Python 3.6. This qualifies the gate and
+candidate metadata only; neither codec candidate has a native compile/link,
+KEXT-load, audio-I/O or hardware acceptance result.
