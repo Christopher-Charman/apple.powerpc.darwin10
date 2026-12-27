@@ -85,3 +85,20 @@ suite passes **10/10**.
 This qualifies the regression harness on the available Linux host only. The
 Darwin 10/PowerPC compile/link gate remains unexecuted; no ApplePMU compile,
 link, load, runtime or hardware acceptance is claimed.
+
+
+## Candidate project-wiring qualification
+
+On 27 December 2026, the focused ApplePMU regression suite was extended to
+lock the isolated Xcode target and personality boundary. It now verifies that
+the KEXT source phase contains exactly the five later provider-side components
+(`pmu.cpp`, `ApplePMUUserClient.cpp`, `IOPMURTCController.cpp`,
+`IOPMUPwrController.cpp` and `IOPMUPowerSource.cpp)), excludes the
+historical ADB/NVRAM child controllers, preserves the PPC architecture policy,
+and retains the ApplePMU personality and kernel-library metadata.
+
+The extended focused harness plus aggregate qualification-suite regression
+passes **12/12** on the owned `powerpc-live` Linux host with Python 3.6.
+This is structural qualification of the candidate metadata and regression
+harness only; the Darwin 10/PowerPC compile/link, KEXT load, runtime and
+hardware gates remain unexecuted.
