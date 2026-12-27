@@ -71,3 +71,17 @@ scheduled-power behavior remain later hardware-validation stages.
 guard, target/build parameters, Mach-O inspection, evidence retention and the
 absence of any KEXT-load action. The source-graph workflow runs that regression
 without executing the native build.
+
+## Portability qualification
+
+On 27 December 2026 the focused ApplePMU harness and aggregate PowerPC
+qualification-suite regression were executed on the owned `powerpc-live`
+host, which provides Python 3.6. The regression initially used the
+Python-3.7-or-newer `subprocess.run(capture_output=...)` keyword and failed
+before evaluating the shell guard. It now uses Python-3.6-compatible
+`stdout=PIPE`, `stderr=PIPE` and `universal_newlines=True`; the focused
+suite passes **10/10**.
+
+This qualifies the regression harness on the available Linux host only. The
+Darwin 10/PowerPC compile/link gate remains unexecuted; no ApplePMU compile,
+link, load, runtime or hardware acceptance is claimed.
