@@ -130,5 +130,36 @@ class MissingCodecReconstructionTests(unittest.TestCase):
             self.assertNotIn(forbidden, gate)
 
 
+    def test_native_gate_qualifies_both_candidates_without_loading(self):
+        gate = GATE.read_text(encoding="utf-8")
+        for token in (
+            '[ "$(uname -s)" = Darwin ]',
+            "Darwin 10 required",
+            "PowerPC host required",
+            "xcodebuild",
+            "make",
+            "gcc-4.0",
+            "g++-4.0",
+            "-target AppleToonieAudio",
+            "ARCHS=ppc",
+            "VALID_ARCHS=ppc",
+            "MACOSX_DEPLOYMENT_TARGET=10.6",
+            "OBJROOT=",
+            "SYMROOT=",
+            'make -C "$onyx"',
+            'AOA_HEADERS="$active/AppleOnboardAudio"',
+            "file",
+            "lipo",
+            "otool",
+            "nm",
+            "shasum",
+            "load_test=not_performed",
+            "hardware_runtime=not_performed",
+        ):
+            self.assertIn(token, gate)
+        for forbidden in ("kextload", "kextutil", "kmutil", "loadKext"):
+            self.assertNotIn(forbidden, gate)
+
+
 if __name__ == "__main__":
     unittest.main()
