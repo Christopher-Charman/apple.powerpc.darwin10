@@ -23,8 +23,8 @@ def git_blob_sha(path):
 
 class MissingCodecReconstructionTests(unittest.TestCase):
     def test_active_apple_stubs_remain_unpromoted(self):
-        onyx_cpp = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio/AppleOnyxAudio.cpp"
-        onyx_h = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio/AppleOnyxAudio.h"
+        onyx_cpp = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio.cpp"
+        onyx_h = ACTIVE / "AppleOnboardAudio/AppleOnyxAudio.h"
         toonie_cpp = ACTIVE / "AppleOnboardAudio/AppleToonieAudio/AppleToonieAudio.cpp"
         toonie_h = ACTIVE / "AppleOnboardAudio/AppleToonieAudio/AppleToonieAudio.h"
         for path in (onyx_cpp, onyx_h, toonie_cpp, toonie_h):
