@@ -83,8 +83,6 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
         self.assertEqual(project.count("ARCHS = ppc;"), 6)
         self.assertEqual(project.count("VALID_ARCHS = ppc;"), 3)
         self.assertIn("MODULE_NAME = com.apple.driver.ApplePMU;", project)
-        self.assertIn("com.apple.kernel.6.0", project)
-        self.assertIn("com.apple.kpi.private", project)
 
     def test_candidate_personality_matches_provider_boundary(self):
         plist = (
@@ -97,6 +95,8 @@ class NativeApplePMUPpcBuildHarnessTests(unittest.TestCase):
             "<string>pmu</string>",
             "<string>AppleVIADevice</string>",
             "<string>KEXT</string>",
+            "<key>com.apple.kernel.6.0</key>",
+            "<key>com.apple.kpi.private</key>",
         ):
             self.assertIn(value, plist)
 
